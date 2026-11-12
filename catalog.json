@@ -63,68 +63,6 @@
       "previewUrl": "https://clear-river-330e.page.stepcloud.com/"
     },
     {
-      "id": "plane-war",
-      "scene": "games",
-      "title": {
-        "zh": "天际突袭",
-        "en": "Sky strike 3D"
-      },
-      "description": {
-        "zh": "Three.js 3D 空战：锁定导弹、波次敌机与 StepFun TTS 中文语音，零构建静态站点。",
-        "en": "Three.js 3D air combat — lock-on missiles, waves of enemies, and StepFun TTS voice lines; zero-build static site."
-      },
-      "dir": "sites/plane-war",
-      "tone": "sea",
-      "cover": "sites/plane-war/preview/cover.png",
-      "coverHover": "sites/plane-war/preview/hover.gif",
-      "previewUrl": "https://swift-otter-3b5f.page.stepcloud.com/"
-    },
-    {
-      "id": "aurora-launch",
-      "scene": "marketing",
-      "title": {
-        "zh": "极光发布",
-        "en": "Aurora launch"
-      },
-      "description": {
-        "zh": "Apple 风格的深色产品发布页：大标题、设备展示与预约表单。",
-        "en": "An Apple-style dark launch page with hero type, device frame, and signup form."
-      },
-      "dir": "sites/aurora-launch",
-      "tone": "ink",
-      "cover": "sites/aurora-launch/preview/cover.png"
-    },
-    {
-      "id": "prism-studio",
-      "scene": "tools",
-      "title": {
-        "zh": "棱镜工作台",
-        "en": "Prism studio"
-      },
-      "description": {
-        "zh": "Google Material 风格的静态数据看板：指标卡、图表与项目列表。",
-        "en": "A Material-inspired static dashboard with metrics, charts, and project rows."
-      },
-      "dir": "sites/prism-studio",
-      "tone": "sea",
-      "cover": "sites/prism-studio/preview/cover.png"
-    },
-    {
-      "id": "atelier",
-      "scene": "sites",
-      "title": {
-        "zh": "Atelier 工作室",
-        "en": "Atelier"
-      },
-      "description": {
-        "zh": "编辑式作品集站点：大字号排版、案例网格与引言区块。",
-        "en": "An editorial portfolio with display type, case grid, and quote section."
-      },
-      "dir": "sites/atelier",
-      "tone": "sand",
-      "cover": "sites/atelier/preview/cover.png"
-    },
-    {
       "id": "stepfun-3d",
       "scene": "creative",
       "title": {
@@ -236,21 +174,6 @@
       "tone": "forest",
       "cover": "sites/periodic-table-3d/preview/cover.png",
       "previewVideo": "sites/periodic-table-3d/preview/video.mp4"
-    },
-    {
-      "id": "pocket-planet",
-      "scene": "app",
-      "title": {
-        "zh": "口袋星球探险",
-        "en": "Pocket planet explorer"
-      },
-      "description": {
-        "zh": "把手机变成星球探测器：相机取景、倾斜操控、定位探索与震动反馈。H5 + 原生桥接，产出 Android APK，扫码下载；iPhone 安装需另行签名或 TestFlight。",
-        "en": "Turn your phone into a planet scanner with camera, tilt controls, location exploration, and haptics. H5 + native bridges produce an Android APK for QR download; iPhone installation requires signing or TestFlight."
-      },
-      "dir": "apps/pocket-planet",
-      "tone": "night",
-      "cover": "apps/pocket-planet/preview/cover.svg"
     },
     {
       "id": "cais",

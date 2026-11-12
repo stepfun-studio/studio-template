@@ -38,6 +38,20 @@ The exact schema is:
 - Adding a template directory or a README table entry alone does not register it in the gallery: add its entry to root [catalog.json](./catalog.json) in the same PR.
 - A template PR or branch change does **not** automatically roll out to Studio. After merge and publication, update Studio's server `STUDIO_TEMPLATE_REF` to the selected full commit SHA, then validate the gallery. Do not read preview/catalog data from an open PR branch or follow a moving `main`/release tag at runtime.
 
+## Unlisted demos (source retained)
+
+The following demos are temporarily removed from the gallery catalog. Their source directories and preview assets remain in this repository; restore their entries in [catalog.json](./catalog.json) to list them again.
+
+| Demo | ID | Retained source |
+| --- | --- | --- |
+| Atelier 工作室 | `atelier` | [sites/atelier](./sites/atelier/) |
+| 极光发布 | `aurora-launch` | [sites/aurora-launch](./sites/aurora-launch/) |
+| 棱镜工作台 | `prism-studio` | [sites/prism-studio](./sites/prism-studio/) |
+| 天际突袭 | `plane-war` | [sites/plane-war](./sites/plane-war/) |
+| 口袋星球探险 | `pocket-planet` | [apps/pocket-planet](./apps/pocket-planet/) |
+
+Unlisting does not delete source or shut down independently deployed live-demo URLs. Studio environments pinned to an older commit must update `STUDIO_TEMPLATE_REF` to a merged commit containing this catalog change before the gallery reflects it.
+
 ## Sites
 
 | ID | Scene | Notes |
