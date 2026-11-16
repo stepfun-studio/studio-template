@@ -46,6 +46,134 @@
   ],
   "templates": [
     {
+      "id": "muse-wardrobe",
+      "scene": "tools",
+      "title": {
+        "zh": "女神衣橱 · 沉浸式试衣室",
+        "en": "MUSE Wardrobe · Fitting Room"
+      },
+      "description": {
+        "zh": "三维试衣室、心情天气搭配与本地衣橱收藏；静态版含预生成试穿示例，完整源码支持配置图像模型服务。",
+        "en": "A 3D fitting room with mood/weather styling and a local wardrobe. The static demo includes pre-generated looks; full source supports a configurable image-model service."
+      },
+      "dir": "sites/muse-wardrobe",
+      "tone": "sand",
+      "cover": "sites/muse-wardrobe/preview/cover.png",
+      "previewVideo": "sites/muse-wardrobe/preview/video.mp4"
+    },
+    {
+      "id": "shanghai-on-foot",
+      "scene": "creative",
+      "title": {
+        "zh": "上海路书 · 梧桐深处",
+        "en": "Shanghai, on foot"
+      },
+      "description": {
+        "zh": "暖色微缩上海街区：九站步行路线、七处 Three.js 地标，支持旋转缩放、地点聚焦与逐站阅读，附交通和资料来源；模型与步行时间为示意和估算。",
+        "en": "A warm miniature Shanghai neighborhood with nine walking stops, seven Three.js landmarks, orbit/zoom, focused stories, and transit/source notes. Models and walking times are illustrative estimates."
+      },
+      "dir": "sites/shanghai-on-foot",
+      "tone": "sand",
+      "cover": "sites/shanghai-on-foot/preview/cover.png",
+      "previewVideo": "sites/shanghai-on-foot/preview/video.mp4"
+    },
+    {
+      "id": "particle-workspace",
+      "scene": "tools",
+      "title": {
+        "zh": "粒子 · 设计师灵感工作台",
+        "en": "Particle · Design Workspace"
+      },
+      "description": {
+        "zh": "纸白与墨黑的设计师素材库：收集图片和网页、整理项目与笔记，支持本地图像调色、整库备份恢复和回收站。数据保存在当前浏览器，未接入云同步或视觉 AI。",
+        "en": "A paper-and-ink design library for images, bookmarks, projects and notes, with local image adjustments, portable backups and a recycle bin. Data stays in the current browser; cloud sync and visual AI are not connected."
+      },
+      "dir": "sites/particle-workspace",
+      "tone": "ink",
+      "cover": "sites/particle-workspace/preview/cover.png",
+      "previewVideo": "sites/particle-workspace/preview/video.mp4"
+    },
+    {
+      "id": "rainy-corner",
+      "scene": "creative",
+      "title": {
+        "zh": "听雨便利店 · 上海街角",
+        "en": "Rainy Corner · Shanghai Diorama"
+      },
+      "description": {
+        "zh": "可旋转缩放的上海街角三维微缩景观：中文便利店、柔焦陆家嘴天际线、雨水倒影与晴雨切换，包含店内陈列和自动门动画；单文件离线运行，店铺与天气均为艺术化演示。",
+        "en": "An orbitable Shanghai corner-shop diorama with Chinese signage, a soft-focus Lujiazui skyline, rainy reflections, sunshine switching, detailed shelves, and animated doors. Runs offline in one HTML file; fictional shop and weather."
+      },
+      "dir": "sites/rainy-corner",
+      "tone": "night",
+      "cover": "sites/rainy-corner/preview/cover.png",
+      "previewVideo": "sites/rainy-corner/preview/video.mp4"
+    },
+    {
+      "id": "snowbound",
+      "scene": "games",
+      "title": {
+        "zh": "雪境漫游 · 3D 滑雪",
+        "en": "Snowbound · Alpine Skiing"
+      },
+      "description": {
+        "zh": "在松林、雪坡、冰蓝山谷与暮色小镇间连续滑行：四个可选出发地、转向跳跃、障碍碰撞与雪痕特效，支持键盘和触屏；本地单人小游戏。",
+        "en": "Ski through pine forests, open slopes, icy valleys and an alpine town with four starting locations, steering, jumps, obstacles and snow trails. Keyboard and touch controls; a local single-player game."
+      },
+      "dir": "sites/snowbound",
+      "tone": "forest",
+      "cover": "sites/snowbound/preview/cover.png",
+      "previewVideo": "sites/snowbound/preview/video.mp4"
+    },
+    {
+      "id": "trendatlas",
+      "scene": "tools",
+      "title": {
+        "zh": "观潮 · 欧美新品研究工作台",
+        "en": "TrendAtlas · Product Research Workspace"
+      },
+      "description": {
+        "zh": "暖棕色外贸新品研究看板：从社媒内容拆解产品系列与打样任务，支持欧美市场筛选、CSV调研导入、精确图表和节日倒排企划。含构造样本与本地保存，未接入实时采集。",
+        "en": "A warm-brown product research dashboard with social-to-product briefs, US/Europe filters, CSV imports, accessible charts and seasonal planning. Includes illustrative data and local storage; no live collection service."
+      },
+      "dir": "sites/trendatlas",
+      "tone": "sand",
+      "cover": "sites/trendatlas/preview/cover.png",
+      "previewVideo": "sites/trendatlas/preview/video.mp4"
+    },
+    {
+      "id": "roam-outdoor",
+      "scene": "marketing",
+      "title": {
+        "zh": "ROAM 山行 · 徒步装备展厅",
+        "en": "ROAM · Outdoor Outfitter"
+      },
+      "description": {
+        "zh": "摄影式 2.5D 户外装备展厅：挂轨与格柜陈列、商品聚焦转场、颜色尺码选择和本地购物袋，含响应式收货表单与演示付款；不提供真实订单或支付服务。",
+        "en": "A photographic 2.5D outdoor outfitter with rails and cubbies, shared product transitions, color/size selection and a local shopping bag, plus responsive shipping and demo payment; no real ordering or payment services."
+      },
+      "dir": "sites/roam-outdoor",
+      "tone": "sea",
+      "cover": "sites/roam-outdoor/preview/cover.png",
+      "previewVideo": "sites/roam-outdoor/preview/video.mp4"
+    },
+    {
+      "id": "autumn-letter",
+      "scene": "creative",
+      "title": {
+        "zh": "秋日来信 · 3D 八音盒",
+        "en": "Autumn Letter · 3D Music Box"
+      },
+      "description": {
+        "zh": "可旋转的秋日微缩八音盒：胡桃木与黄铜底座、山林河湾、车站及环形小火车；支持发条播放、暂停、音量与视角复位，内置原创合成旋律，可离线打开。",
+        "en": "An interactive autumn miniature with a walnut-and-brass base, forest, river, station and looping train. Orbit, wind to play, pause, adjust volume and reset the view; includes an original synthesized melody and works offline."
+      },
+      "dir": "sites/autumn-letter",
+      "tone": "sand",
+      "cover": "sites/autumn-letter/preview/cover.png",
+      "previewVideo": "sites/autumn-letter/preview/video.mp4"
+    },
+    {
       "id": "upward-climbing",
       "scene": "sites",
       "title": {
