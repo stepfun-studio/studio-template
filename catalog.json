@@ -149,8 +149,8 @@
         "en": "ROAM · Outdoor Outfitter"
       },
       "description": {
-        "zh": "摄影式 2.5D 户外装备展厅：挂轨与格柜陈列、商品聚焦转场、颜色尺码选择和本地购物袋，含响应式收货表单与演示付款；不提供真实订单或支付服务。",
-        "en": "A photographic 2.5D outdoor outfitter with rails and cubbies, shared product transitions, color/size selection and a local shopping bag, plus responsive shipping and demo payment; no real ordering or payment services."
+        "zh": "把装备目录变成一间可以逛的户外店：蓝色展厅与冰川蓝、深海蓝绿商品陈列，支持同款换色、尺码选择、本地购物袋和演示结算。附可复用品牌提示词；无真实订单或支付。",
+        "en": "Turn an equipment catalog into a walkable outdoor shop: a blue showroom with glacier and teal merchandise, silhouette-consistent color changes, sizes, a local bag and demo checkout. Includes a reusable brand prompt; no real orders or payments."
       },
       "dir": "sites/roam-outdoor",
       "tone": "sea",

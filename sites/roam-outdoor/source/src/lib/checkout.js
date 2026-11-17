@@ -1,6 +1,14 @@
 import { products, variantsFor } from '../data.js';
 
-const colorAliases = { '琥珀红': '热粉', '天空蓝': '天蓝', '云白': '白色' };
+const colorAliases = {
+  '琥珀红': '深海蓝绿', '热粉': '深海蓝绿', '雾紫': '深海蓝绿',
+  '天空蓝': '冰川蓝', '天蓝': '冰川蓝', '薄荷绿': '冰川蓝',
+  '云白': '云岩白', '白色': '云岩白', '杏砂': '云岩白',
+  '深岩蓝': '深墨蓝', '橄榄绿': '深墨蓝',
+  '岩棕': '深墨蓝', '苔原绿': '深墨蓝',
+  '山岩蓝': '岩雾灰', '梅紫': '岩雾灰', '岩灰': '岩雾灰',
+  '鼠尾草绿': '石灰米',
+};
 
 // Reconcile persisted bags with the current catalog, retaining size and quantity.
 // Prices and images come from catalog data, never the editable stored snapshot.
