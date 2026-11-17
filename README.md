@@ -57,13 +57,11 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 
 | ID | Scene | Notes |
 | --- | --- | --- |
-| `space-dash` | Games | Three.js NEON DASH (provided demo) |
-| `snowbound` | Games | Offline Three.js alpine skiing game with four starting landscapes and keyboard/touch controls ([template notes](./sites/snowbound/README.md)) |
+| `snowbound` | 3D | Offline Three.js alpine skiing game with four starting landscapes and keyboard/touch controls ([template notes](./sites/snowbound/README.md)) |
 | `aurora-launch` | Marketing | Apple-inspired launch page |
 | `prism-studio` | Tools | Google Material–inspired dashboard |
 | `muse-wardrobe` | Tools | Three.js fitting room and local wardrobe; static pre-generated looks plus optional Node image-model service ([template notes](./sites/muse-wardrobe/README.md)) |
 | `atelier` | Sites | Editorial portfolio |
-| `stepfun-3d` | Creative | 3D digital pavilion |
 | `weather-garden` | Creative | Mobile-first Three.js weather Web App; non-commercial public API demo ([template notes](./sites/weather-garden/README.md)) |
 | `rainy-corner` | Creative | Offline Shanghai corner-shop diorama with Chinese signage, orbit controls and rainy/sunny weather ([template notes](./sites/rainy-corner/README.md)) |
 | `step-studio` | Sites | Brand & digital design studio ([demo notes](./sites/step-studio/README.md)) |
@@ -110,7 +108,7 @@ apps/<id>/preview/video.mp4
 | `preview/cover.png` | A real PNG image, stored separately from the video | Default gallery cover, loading poster, and playback-failure fallback |
 | `preview/video.mp4` | MP4 containing H.264 video, no audio track, with the `moov` atom before `mdat` (faststart) | Muted, looping, inline playback on gallery hover/focus, in the selected composer preview, and in the detail preview |
 
-Legacy material is grandfathered: `pocket-planet` retains [preview/cover.svg](./apps/pocket-planet/preview/cover.svg), and `space-dash`, `plane-war`, and `stepfun-3d` retain `preview/hover.gif` via `coverHover`. Other legacy templates retain PNG covers without a video. These files preserve the existing gallery bytes; do not fabricate new videos for legacy entries. A new template or gallery-material refresh must use the PNG/MP4 pair above, with `previewVideo` preferred over legacy `coverHover`.
+Legacy material is grandfathered: `pocket-planet` retains [preview/cover.svg](./apps/pocket-planet/preview/cover.svg), and `plane-war` retains `preview/hover.gif` via `coverHover`. Other legacy templates retain PNG covers without a video. These files preserve the existing gallery bytes; do not fabricate new videos for legacy entries. A new template or gallery-material refresh must use the PNG/MP4 pair above, with `previewVideo` preferred over legacy `coverHover`.
 
 ### Material requirements
 

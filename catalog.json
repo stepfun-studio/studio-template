@@ -4,8 +4,8 @@
     {
       "id": "games",
       "title": {
-        "zh": "游戏",
-        "en": "Games"
+        "zh": "3D",
+        "en": "3D"
       }
     },
     {
@@ -380,40 +380,6 @@
       "tone": "ink",
       "cover": "sites/step-studio/preview/cover.png",
       "previewVideo": "sites/step-studio/preview/video.mp4"
-    },
-    {
-      "id": "stepfun-3d",
-      "scene": "creative",
-      "title": {
-        "zh": "星海藏馆",
-        "en": "Starlit pavilion"
-      },
-      "description": {
-        "zh": "阶跃星辰 3D 数字藏馆：三件 glTF 藏品悬浮于星海中，可拖动旋转凝视。",
-        "en": "StepFun 3D pavilion — three glTF artifacts in a starfield you can orbit and inspect."
-      },
-      "dir": "sites/stepfun-3d",
-      "tone": "night",
-      "cover": "sites/stepfun-3d/preview/cover.png",
-      "coverHover": "sites/stepfun-3d/preview/hover.gif",
-      "previewUrl": "https://kind-meadow-fcff.page.stepcloud.com/"
-    },
-    {
-      "id": "space-dash",
-      "scene": "games",
-      "title": {
-        "zh": "霓虹跑酷",
-        "en": "Neon dash"
-      },
-      "description": {
-        "zh": "Three.js 霓虹跑酷：变道、跳跃、收集小黄鸭，躲开追击的狐狸。",
-        "en": "A Three.js neon runner — switch lanes, jump, collect ducks, and outrun the fox."
-      },
-      "dir": "sites/space-dash",
-      "tone": "lilac",
-      "cover": "sites/space-dash/preview/cover.png",
-      "coverHover": "sites/space-dash/preview/hover.gif",
-      "previewUrl": "https://clear-river-330e.page.stepcloud.com/"
     }
   ]
 }
