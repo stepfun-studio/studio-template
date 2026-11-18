@@ -100,4 +100,21 @@
   --swatch-black: #3c3532;
   --swatch-blue: #829aad;
   --swatch-green: #7b8d72;
+  /* Fashion-cover composition: intentionally oversized masthead per the brief. */
+  --cover-gutter: clamp(24px, 4.5vw, 80px);
+  --cover-min-height: 640px;
+  --cover-title-top: clamp(88px, 10vh, 120px);
+  --cover-masthead-size: min(29.3vw, 52svh);
+  --cover-headline-size: clamp(32px, 3vw, 48px);
+  --cover-portrait-left: 49%;
+  --cover-portrait-top: 9%;
+  --cover-portrait-height: 124%;
+  --cover-invitation-bottom: clamp(80px, 11vh, 128px);
+  --cover-button-width: 224px;
+  --duration-door: 900ms;
+  --ease-door: cubic-bezier(0.32, 0, 0.18, 1);
+  --cover-door-perspective: 1800px;
+  --cover-handle-width: 3px;
+  --cover-handle-height: 56px;
+  --cover-handle-gap: 12px;
 }

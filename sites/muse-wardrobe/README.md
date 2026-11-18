@@ -1,6 +1,6 @@
 # 女神衣橱 · MUSE WARDROBE
 
-粉色、可可棕与米色的私人搭配工作室：Three.js 试衣室、心情与天气推荐、照片/衣物上传、本地衣橱和搭配收藏。提交内容包括**可直接访问的静态演示**和**带真实图像编辑接口的完整 React + Node 源码**。
+粉色、可可棕与米色的私人搭配工作室：大字人物时装封面、Three.js 试衣室、心情与天气推荐、照片/衣物上传、本地衣橱和搭配收藏。提交内容包括**可直接访问的静态演示**和**带真实图像编辑接口的完整 React + Node 源码**。
 
 ## 静态预览
 
@@ -18,6 +18,17 @@ python3 -m http.server 8080 --bind 127.0.0.1
 - 静态版不调用 `/api/tryon`，不向图像模型发送上传照片。新照片的真实 AI 换装需要下述 Node 服务。
 - 天气默认值是演示数据；点击“获取天气”才会访问 Open-Meteo，失败时可手动设置。公共免费 API 仅用于非商业演示。
 - `preview/` 是 Studio 画廊素材，网页运行不依赖它。
+
+### 开屏封面
+
+默认入口先展示 MUSE 大字与本地人物叠层封面，点击“开启我的衣橱”，封面像双开衣橱门一样从中间向外展开，露出原有工作室。桌面沿用奶油米色、浅粉和可可棕；手机为纵向人物与清晰的下部文案区。
+
+- 进入后地址为 `#studio`，刷新或直接访问该地址可直达工作室；浏览器后退回封面，前进再次进入，当前内存搭配会保留。
+- 封面静止时不挂载 Three.js 场景；点击后先在门后创建真实试衣室，再播放约 900ms 的双开门转场。门板是同一组网页内容的装饰副本，带有门缝与细门把手；动画结束即移除，不使用截图假装场景。
+- 开门期间屏蔽底层交互，结束后焦点移至主要内容。键盘 Tab / Enter / Space 可操作入口，Esc 可跳过开门；后退恢复封面入口。连续点击、窗口缩放、切到后台或切换 reduced motion 均会安全收尾；系统开启 reduced motion 时直接进入。
+- 复用 `images/model.webp`；图片失败时回退至原始照片，两份图片均失败仍可进入衣橱。既有 `?gray=1`、`?view=...` 检查入口直接进入场景。
+- 新增界面位于 `source/src/components/OpeningCover.jsx` 与 `source/src/styles/cover.css`；专用排版参数在 `tokens.css`。支持 reduced motion，无新增字体、图片或外部运行依赖。
+- 本轮验证记录与截图见 [verification/OPENING-COVER.md](./verification/OPENING-COVER.md)。
 
 ## 源码与真实换装
 
@@ -81,7 +92,7 @@ muse-wardrobe/
 
 ## Studio 画廊素材与登记
 
-固定素材为 `preview/cover.png` 与 `preview/video.mp4`，均来自本次静态模板的实际浏览器呈现，保持相同比例。视频为 30 fps 的无音轨 faststart H.264，展示全身/近景、平铺、重置及预生成示例切换，不展示上传隐私照片或现场模型生成。解码、时长和大小见 [VERIFICATION.md](./VERIFICATION.md)。
+固定素材为 `preview/cover.png` 与 `preview/video.mp4`，均于 2026-11-18 从当前静态模板的实际浏览器呈现更新为 1280×720。封面为独立 PNG（207,385 bytes）；视频为 30 fps 的无音轨 faststart H.264（10.8 秒、584,923 bytes），展示开屏、双开门进入试衣室、平铺/真人切换和返回封面，不展示上传隐私照片或现场模型生成。解码、播放与截图证据见 [verification/OPENING-COVER.md](./verification/OPENING-COVER.md)；[VERIFICATION.md](./VERIFICATION.md) 保留原发布验证记录。
 
 根 `catalog.json` 登记 `muse-wardrobe`，分类 `tools`、色调 `sand`，同时提供双语标题/说明及仓库相对媒体路径。没有填写虚构或本地 `previewUrl`。
 
