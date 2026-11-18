@@ -1,0 +1,8 @@
+{
+  "glacier": { "label": "冰川蓝", "hex": "#a4c6d1" },
+  "teal": { "label": "深海蓝绿", "hex": "#326b70" },
+  "chalk": { "label": "云岩白", "hex": "#e4e8e4" },
+  "limestone": { "label": "石灰米", "hex": "#c8c9bb" },
+  "ink": { "label": "深墨蓝", "hex": "#334751" },
+  "slate": { "label": "岩雾灰", "hex": "#74838a" }
+}

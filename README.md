@@ -57,6 +57,7 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 
 | ID | Scene | Notes |
 | --- | --- | --- |
+| `monets-garden` | Creative | Painterly journey through Monet's water-lily garden, with five viewpoints, sourced stories and keyboard/touch navigation ([template notes](./sites/monets-garden/README.md), [reusable prompt](./sites/monets-garden/DEVELOPER_PROMPT.md)) |
 | `snowbound` | 3D | Offline Three.js alpine skiing game with four starting landscapes and keyboard/touch controls ([template notes](./sites/snowbound/README.md)) |
 | `aurora-launch` | Marketing | Apple-inspired launch page |
 | `prism-studio` | Tools | Google Material–inspired dashboard |
@@ -69,7 +70,8 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 | `meridian-ops` | Tools | Global operations dashboard ([template notes](./sites/meridian-ops/README.md)) |
 | `particle-workspace` | Tools | Local-first design asset library with projects, portable backups and a recycle bin ([template notes](./sites/particle-workspace/README.md)) |
 | `aurelle` | Marketing | Beauty brand storefront ([template notes](./sites/aurelle/README.md)) |
-| `roam-outdoor` | Marketing | Photographic 2.5D outdoor outfitter with local shopping bag and demo checkout ([template notes](./sites/roam-outdoor/README.md)) |
+| `roam-outdoor` | Marketing | Glacier/teal photographic 2.5D outdoor outfitter with local shopping bag and demo checkout ([template notes](./sites/roam-outdoor/README.md), [reusable brand prompt](./sites/roam-outdoor/DEVELOPER_PROMPT.md)) |
+| `super-salad` | Marketing | Nine-dish food table with animated ingredient receipts, local shopping bag and order preview ([template notes](./sites/super-salad/README.md), [reusable prompt](./sites/super-salad/DEVELOPER_PROMPT.md)) |
 | `cais` | Sites | Porto Rocha 形式语言工作室作品集（[template notes](./sites/cais/README.md)） |
 | `fourier-pelican` | Creative | Dual-coordinate Fourier epicycle animation ([template notes](./sites/fourier-pelican/README.md)) |
 | `periodic-table-3d` | Creative | Offline atomic atlas with light/dark themes and Canvas fallback ([template notes](./sites/periodic-table-3d/README.md)) |
