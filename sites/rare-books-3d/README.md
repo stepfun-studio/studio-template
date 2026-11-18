@@ -362,6 +362,29 @@ idle ─openBook→ opening ─onComplete→ open
 
 素材仅用于画廊静态封面与 hover 静音内联播放；网站代码不引用 `preview/` 下任何文件。
 
+### 封面编码与校验
+
+原始封面生成器未随模板提交；[tools/cover_png.py](./tools/cover_png.py) 是后续生成封面的统一入口。
+它接收 1200 × 600、8-bit、逐行紧密排列的 RGB/RGBA 像素，由同一 `channels` 参数决定行宽和 PNG 颜色类型
+（3 → type 2，4 → type 6），输入长度不符时拒绝写入，输出落盘前检查 CRC 与解压长度。
+不要手动拼接一个固定 RGBA 文件头到 RGB 数据上。
+
+在本模板目录运行：
+
+```sh
+# RGB 输入必须为 2,160,000 字节，不包含 PNG 每行的 filter 字节。
+npm run cover:generate -- --pixels /tmp/frame.rgb --channels 3
+# RGBA 输入为 2,880,000 字节，使用 --channels 4。
+npm run cover:check
+# 回归测试要求当前 python3 安装 Pillow；编码器/结构检查仅需 Python 标准库。
+npm run test:cover
+```
+
+真实浏览器验证用 [tests/cover-browser-check.js](./tests/cover-browser-check.js)：
+在仓库根静态 HTTP 服务的页面中执行该表达式，检查 `decode()`、`createImageBitmap()`、尺寸、
+Canvas 不透明度及原画面 RGB 哈希。结构校验或 HTTP 200 均不能替代真实解码。
+本次修复过程和验证结果见 [COVER-VERIFICATION.md](./COVER-VERIFICATION.md)。
+
 ## 许可与署名
 
 - 应用代码：StepFun Studio 演示代码（未单独指定许可，沿用仓库惯例）。
