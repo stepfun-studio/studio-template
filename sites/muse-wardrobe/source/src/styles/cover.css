@@ -1,0 +1,310 @@
+/* A single fashion cover, using the wardrobe's existing palette and type. */
+.cover-shell { position: relative; }
+.cover-shell:focus { outline: none; }
+
+.cover-shell[data-opening] {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+}
+
+html:has(.cover-shell[data-opening]) { overflow: hidden; }
+.cover-shell[data-opening] > .opening-cover { visibility: hidden; }
+
+.cover-doors {
+  position: absolute;
+  inset: 0;
+  perspective: var(--cover-door-perspective);
+}
+
+.cover-door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.cover-door--left {
+  left: 0;
+  transform-origin: 0 50%;
+  --door-open-transform: translateX(-6%) rotateY(-104deg);
+}
+
+.cover-door--right {
+  right: 0;
+  transform-origin: 100% 50%;
+  --door-open-transform: translateX(6%) rotateY(104deg);
+}
+
+.cover-door .cover-door-art {
+  position: absolute;
+  width: 100vw;
+  max-width: none;
+}
+
+.cover-door--right .cover-door-art { left: -100%; }
+.cover-door-art .cover-masthead,
+.cover-door-art .cover-portrait { animation: none; }
+.cover-door-art .cover-enter { display: inline-flex; }
+
+.cover-door-seam {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--border-subtle);
+  pointer-events: none;
+}
+
+.cover-door-handles {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 51%;
+  height: var(--cover-handle-height);
+  pointer-events: none;
+}
+
+.cover-door-handles::before,
+.cover-door-handles::after {
+  content: "";
+  position: absolute;
+  width: var(--cover-handle-width);
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--border-strong);
+}
+
+.cover-door-handles::before { right: var(--cover-handle-gap); }
+.cover-door-handles::after { left: var(--cover-handle-gap); }
+
+.opening-cover {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--cover-min-height);
+  height: 100svh;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.opening-cover::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 57%;
+  background: var(--bg-selected);
+}
+
+.cover-header,
+.cover-footer {
+  position: absolute;
+  z-index: 4;
+  inset-inline: var(--cover-gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-6);
+}
+
+.cover-header {
+  top: var(--sp-8);
+}
+
+.cover-brand {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.cover-studio-label {
+  font-size: var(--fs-sm);
+  letter-spacing: 0.16em;
+  color: var(--text-secondary);
+}
+
+.cover-masthead {
+  position: absolute;
+  z-index: 1;
+  top: var(--cover-title-top);
+  left: calc(var(--cover-gutter) - 0.02em);
+  font-family: var(--font-latin);
+  font-size: var(--cover-masthead-size);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.84;
+  color: var(--action-dark);
+  animation: cover-type-in var(--duration-scene) var(--ease-enter) both;
+}
+
+.cover-portrait {
+  position: absolute;
+  z-index: 2;
+  left: var(--cover-portrait-left);
+  top: var(--cover-portrait-top);
+  height: var(--cover-portrait-height);
+  aspect-ratio: 563 / 1690;
+  pointer-events: none;
+  animation: cover-portrait-in var(--duration-scene) var(--ease-enter) both;
+}
+
+.cover-portrait img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  max-width: none;
+}
+
+.cover-portrait--photo {
+  aspect-ratio: 1200 / 1803;
+  max-width: 46%;
+}
+
+.cover-portrait--photo img {
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.cover-invitation {
+  position: absolute;
+  z-index: 3;
+  left: var(--cover-gutter);
+  bottom: var(--cover-invitation-bottom);
+}
+
+.cover-headline {
+  font-family: var(--font-editorial);
+  font-size: var(--cover-headline-size);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.cover-description {
+  margin-top: var(--sp-5);
+  font-size: var(--fs-body);
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+.cover-enter {
+  margin-top: var(--sp-8);
+  min-height: var(--sp-14);
+  min-width: var(--cover-button-width);
+  justify-content: space-between;
+  gap: var(--sp-10);
+  padding: var(--sp-4) var(--sp-6);
+  border: 1px solid var(--action-dark);
+  border-radius: var(--button-radius);
+  background: var(--action-dark);
+  color: var(--text-inverse);
+  font-size: var(--fs-body);
+  letter-spacing: 0.08em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cover-enter:hover {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+  }
+}
+
+.cover-signature {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--cover-invitation-bottom);
+  right: var(--cover-gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-latin);
+  font-size: var(--fs-title);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+.cover-footer {
+  bottom: var(--sp-6);
+  font-size: var(--fs-xs);
+  color: var(--text-secondary);
+  letter-spacing: 0.12em;
+}
+
+.cover-image-notice {
+  position: absolute;
+  bottom: var(--sp-16);
+  right: var(--cover-gutter);
+  max-width: 40%;
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+}
+
+@keyframes cover-type-in {
+  from { transform: translateY(var(--sp-3)); }
+  to { transform: translateY(0); }
+}
+
+@keyframes cover-portrait-in {
+  from { transform: translateY(var(--sp-6)); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .opening-cover {
+    --cover-gutter: var(--sp-6);
+    --cover-headline-size: clamp(26px, 3.6vw, 36px);
+    --cover-portrait-left: 49%;
+  }
+  .cover-signature { display: none; }
+}
+
+@media (max-width: 600px) {
+  .opening-cover {
+    --cover-min-height: 560px;
+    --cover-gutter: var(--sp-6);
+    --cover-title-top: 100px;
+    --cover-masthead-size: 29.3vw;
+    --cover-headline-size: clamp(26px, 7.3vw, 38px);
+    --cover-portrait-left: 30%;
+    --cover-portrait-top: 21%;
+    --cover-portrait-height: 104%;
+    --cover-invitation-bottom: var(--sp-16);
+  }
+  .opening-cover::before { left: 50%; }
+  /* The mobile portrait shares the canvas with the invitation. A lower-page
+     veil keeps every line readable while retaining the full-height subject. */
+  .opening-cover::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 40% 0 0;
+    background: linear-gradient(to bottom, transparent, var(--bg-page) 64%);
+    pointer-events: none;
+  }
+  .cover-header { top: var(--sp-6); align-items: flex-start; }
+  .cover-brand { font-size: var(--fs-lg); }
+  .cover-studio-label { max-width: 7em; font-size: var(--fs-xs); line-height: 1.8; text-align: right; }
+  .cover-invitation { right: var(--cover-gutter); }
+  .cover-headline { max-width: 100%; }
+  .cover-description { font-size: var(--fs-sm); margin-top: var(--sp-3); }
+  .cover-enter { margin-top: var(--sp-5); }
+  .cover-footer { bottom: var(--sp-5); font-size: var(--fs-xs); }
+  .cover-footer > :first-child { display: none; }
+  .cover-image-notice { top: 45%; bottom: auto; }
+  .cover-portrait--photo { max-width: 70%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-masthead,
+  .cover-portrait { animation: none; }
+  .cover-enter { transition: none; }
+}
