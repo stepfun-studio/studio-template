@@ -68,6 +68,82 @@
   ft.seek(26);
   check('no horizontal overflow', document.documentElement.scrollWidth <= innerWidth);
   check('canvas has accessible description', cv.getAttribute('aria-label')?.includes('双脚'));
+
+  // Editable controls use the same numerical model as the original guided sequence.
+  const reset = document.querySelector('#btnReset');
+  const field = name => document.querySelector(`#${name}-number`);
+  const range = name => document.querySelector(`#${name}-range`);
+  const input = (name,value) => {
+    field(name).focus(); field(name).value = String(value);
+    field(name).dispatchEvent(new Event('input',{bubbles:true})); field(name).blur();
+  };
+  reset.click(); await nextFrame();
+  check('manual defaults are paused', !ft.isPlaying() && ft.parameters().mode === 'manual' && ft.parameters().order === 20 && ft.parameters().progress === 1 && ft.parameters().speed === 1);
+  const allErrors = Array.from({length:50},(_,i) => ft.orderInfo(i + 1));
+  check('all 50 orders have finite monotonically decreasing RMS', allErrors.every((p,i,a) => Number.isFinite(p.err) && (!i || p.err <= a[i-1].err)));
+  check('custom order cache stays bounded',ft.cachePoints() <= ft.traceCap && ft.traceCap === 9600);
+  let allOrdersInBounds = true, manualProjectionError = 0;
+  for (let N = 1; N <= 50; N++) {
+    for (let j = 0; j <= 60; j++) {
+      const state = ft.manualState(N,j / 60);
+      manualProjectionError = Math.max(manualProjectionError,
+        Math.abs(ft.GREEN.x + state.green.end[0] * ft.S - state.penX),
+        Math.abs(ft.GOLD.y + state.gold.end[0] * ft.S - state.penY));
+      for (const [vectors,anchor,vertical] of [[state.green,ft.GREEN,false],[state.gold,ft.GOLD,true]]) {
+        for (const c of vectors) {
+          const x = anchor.x + (vertical ? c.cy : c.cx) * ft.S;
+          const y = anchor.y + (vertical ? c.cx : c.cy) * ft.S, r = c.r * ft.S;
+          allOrdersInBounds &&= x-r>=0 && x+r<=960 && y-r>=0 && y+r<=1200;
+        }
+      }
+    }
+  }
+  check('3050 manual samples preserve chain bounds and projections',allOrdersInBounds && manualProjectionError < 1e-9);
+  const previousPixels = cv.toDataURL();
+  input('order',7);
+  check('non-preset order input changes pixels and RMS',ft.parameters().order===7 && cv.toDataURL()!==previousPixels && document.querySelector('#error-value').textContent===ft.orderInfo(7).err.toFixed(3)+'%');
+  check('order number synchronizes its slider',range('order').value==='7');
+  const validPixels = cv.toDataURL();
+  for (const invalid of ['',0,51,2.5]) {
+    input('order',invalid); await nextFrame();
+    check(`invalid order ${JSON.stringify(invalid)} preserves the valid state`,field('order').getAttribute('aria-invalid')==='true' && ft.parameters().order===7 && cv.toDataURL()===validPixels);
+  }
+  range('order').value='17';range('order').dispatchEvent(new Event('input',{bubbles:true}));
+  check('slider recovers invalid number input',ft.parameters().order===17 && field('order').value==='17' && !field('order').hasAttribute('aria-invalid'));
+  input('progress',.625);
+  check('numeric progress positions the pen and pauses',ft.parameters().progress===.625 && range('progress').value==='0.625' && !ft.isPlaying());
+  const partialPixels = cv.toDataURL(); input('progress',1);
+  check('full progress differs from the partial trace',cv.toDataURL()!==partialPixels);
+  input('progress',1.1);
+  check('progress range rejects overflow',field('progress').getAttribute('aria-invalid')==='true' && ft.parameters().progress===1);
+  input('progress',.1234);
+  check('progress enforces its precision',field('progress').getAttribute('aria-invalid')==='true' && ft.parameters().progress===1);
+  input('speed',1.5);
+  check('speed input and slider agree',ft.parameters().speed===1.5 && range('speed').value==='1.5');
+  for (const invalid of [0,4.25,1.1]) {
+    input('speed',invalid);
+    check(`invalid speed ${invalid} is rejected`,field('speed').getAttribute('aria-invalid')==='true' && ft.parameters().speed===1.5);
+  }
+  reset.click();input('progress',0);input('speed',1);play.click();
+  await new Promise(resolve=>setTimeout(resolve,450));play.click();
+  const normalDistance=ft.parameters().progress;
+  input('progress',0);input('speed',2);play.click();
+  await new Promise(resolve=>setTimeout(resolve,450));play.click();
+  const doubleDistance=ft.parameters().progress;
+  check('2x speed measurably doubles progress',normalDistance>0 && doubleDistance/normalDistance>1.6 && doubleDistance/normalDistance<2.4);
+  ft.seek(7);input('order',13);
+  check('editing guided order takes over at the same progress',ft.parameters().mode==='manual' && ft.parameters().order===13 && Math.abs(ft.parameters().progress-.75)<1e-9 && !ft.isPlaying());
+  field('order').focus();field('order').dispatchEvent(new KeyboardEvent('keydown',{key:'r',code:'KeyR',bubbles:true,cancelable:true}));
+  check('input editing does not trigger global replay',ft.parameters().progress===.75 && !ft.isPlaying());field('order').blur();
+  document.querySelector('[data-mode="guided"]').click();
+  document.querySelector('[data-mode="manual"]').click();
+  check('manual values survive guided-mode switching',ft.parameters().order===13 && ft.parameters().progress===.75 && !ft.isPlaying());
+  reset.click();
+  check('reset restores numbers sliders and error state',ft.parameters().order===20 && ft.parameters().progress===1 && ft.parameters().speed===1 && ['order','progress','speed'].every(name=>field(name).value===range(name).value&&!field(name).hasAttribute('aria-invalid')));
+  await nextFrame();await nextFrame();
+  draws=0;ctx.fillRect=function(...args){draws++;return fillRect.apply(this,args);};
+  await nextFrame();await nextFrame();ctx.fillRect=fillRect;
+  check('paused manual canvas is not repainted',draws===0);
   const result = { passed: checks.filter(x => x.pass).length, total: checks.length, failures, maxProjectionError, renderedEndpointError, errors: ft.errors };
   if (failures.length) throw new Error(JSON.stringify(result));
   return result;
