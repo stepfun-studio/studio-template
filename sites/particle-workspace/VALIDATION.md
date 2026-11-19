@@ -1,5 +1,54 @@
 # Particle workspace — submission validation
 
+## Homepage follow-up — 2026-11-18
+
+Base: `origin/main` at `7e227a5`. Branch: `feat/particle-home-20261118`.
+Status: implementation and local verification passed; user approved the rendered result on 2026-11-18 (「我觉得可以」).
+
+### Scope and static review
+
+- Added a dedicated paper-and-ink homepage with a two-line serif headline, a real workspace entry link, existing local imagery and the existing 2D particle artwork.
+- Reused product fonts, semantic colors/spacing, `.button.ink` and Lucide. New homepage sizing is explicitly declared in scoped product-extension tokens. No runtime dependency was added.
+- Gate A: token coverage, working controls, static decorative elements, real copy, resolved imagery, requested scope, product fonts and observable acceptance criteria checked against the actual changes.
+- Database namespace/schema, seed content, backup/storage modules, extension source/package and catalog entries are unchanged.
+- `node --check` passed for `app.js`, `storage.js` and `backup.js`; `git diff --check` passed. No build step applies.
+
+### Browser verification
+
+Chrome 157, attached through agent-browser/CDP. Media captured in a dedicated headless Chrome with a fresh local example library.
+
+- Default URL and `#home`: homepage visible, workspace/sidebar hidden and inert. One visible h1; no hidden workspace tab stops.
+- Entry link, return wordmark, browser back/forward: correct surface and focus (`#main` / `#homeTitle`), without a reload or duplicate library.
+- Keyboard: skip link → main landmark → Tab to entry → Enter opens workspace; the skip link does not write an extra history entry. Search shortcut enters the workspace and focuses the search field.
+- Direct `#workspace`, `#library`, `#recent`, `#favorites`, `#trash`, `#project/brand`, and encoded `#tag/自然` opened their corresponding views. Existing project and tag counts remained correct.
+- `#capture?url=...&title=...` bypassed the homepage and opened the incoming confirmation dialog over the library; no capture was submitted.
+- Tested the actual app's early-entry and unavailable-store paths with an in-memory store boundary in a temporary iframe. Homepage was readable before data resolved; early entry showed the loading state; successful initialization showed 12 sample assets; unavailable storage showed the existing retry notice. This harness did not open an application database. History behavior was tested separately in the real page.
+- Reduced motion: particle artwork appeared immediately and the entry remained usable.
+- No overflow or clipped headline at 320, 390, 768, 1024, 1280 and 1440 CSS pixels. Headline sizes: 52 / 52 / 56.8 / 74.8 / 93.4 / 105.1px. At 1280×800 the full homepage, including footer, fits the viewport.
+- Local photographs and SVG study covers loaded. Final browser recording and playback session reported no page errors.
+- Axe 4.12.1, desktop and mobile: **30 passes, 0 violations, 1 incomplete contrast rule** for decorative artwork captions. These captions were visually inspected; foreground `rgb(101,101,101)` on paper `rgb(247,247,247)`. This is not reported as a complete automated contrast pass.
+
+Native regression pages were rerun: **storage 13 PASS / 0 FAIL; backup 23 PASS / 0 FAIL**. Both use disposable databases.
+
+### Updated media
+
+| File | Verified properties |
+| --- | --- |
+| `preview/cover.png` | Actual homepage screenshot; PNG; 1280×900; 199,996 bytes |
+| `preview/video.mp4` | Actual browser recording; H.264; 1280×900; 30 fps; 10.166667 seconds; 672,339 bytes; no audio; faststart |
+
+Sequence: homepage → workspace → library → Mori detail → homepage. The source WebM was converted with libx264, CRF 23, yuv420p, `-an`, and `-movflags +faststart`. Decoded frames, including the final homepage frame, were visually inspected.
+
+Final MP4 browser verification: readyState 4, correct dimensions/duration, playback time advanced, seek to 4.5s succeeded, and playback from the last 0.2s looped to approximately 0.81s with no media error. The Python server does not provide reliable Range seeking, so the complete MP4 was loaded as a Blob for the seek/loop check.
+
+`python3 scripts/validate-catalog.py`: **6 scenes, 23 templates, 0 errors, 1 existing warning** (`step-studio` cover above the recommended 1 MiB). Particle media meets the limits.
+
+Final static audit: **8/8 passed**. Render/interaction evidence was captured immediately before the user's explicit approval. Additional screenshots and the approved design spec are archived in `design-kb/shipped/particle-home/`, with the source deliverable path recorded in `design-kb/history.log`. This is an approved template change submitted for merge review, not a Studio rollout.
+
+---
+
+## Original submission record
+
 Date: 2026-11-12. Browser: Chrome 157 via agent-browser/CDP.
 
 ## Source and registration
