@@ -5,6 +5,7 @@
 - The interactive Shanghai history page and the pelican/Shanghai brand mark were prepared for this project.
 - `assets/plates/` contains ten unmodified 1200×750 PNG plates supplied in `shanghai-timeline-png-svg.zip`.
 - `assets/birds/` contains ten unmodified pixel-pelican SVGs supplied in `shanghai-pixel-birds-png-svg.zip`.
+- The nine-image cover arranges plates 02–10 and their matching static pelicans in chronological order. Original asset files and full image proportions are retained; this is a new composition of the supplied work, not new stock imagery.
 - These assets are included at the contributor's request to submit this project. No separate license text for the application code or supplied illustrations was provided. This contribution does not assert MIT, CC0, unrestricted commercial use, or ownership of third-party material. Confirm the applicable rights before reuse outside the intended project context.
 - Do not remove provenance notices when adapting or redistributing the template.
 
@@ -16,7 +17,7 @@ Lucide uses the ISC License; Feather-derived icons are covered by MIT. The compl
 
 ## Fonts
 
-`styles.css` requests DM Mono, Noto Sans SC, and Noto Serif SC from Google Fonts. These font families are distributed under SIL Open Font License 1.1. No font binaries are bundled. System monospace, PingFang/Songti, sans-serif, and serif fallbacks remain available if Google Fonts cannot be reached; typography can differ offline.
+`app.js` optionally requests DM Mono, Noto Sans SC, and Noto Serif SC from Google Fonts after the local page loads; the stylesheet is non-render-blocking. These font families are distributed under SIL Open Font License 1.1. No font binaries are bundled. System monospace, PingFang/Songti, sans-serif, and serif fallbacks remain available if Google Fonts cannot be reached; typography can differ offline. The current gallery capture exercises this fallback.
 
 - [DM Mono](https://fonts.google.com/specimen/DM+Mono)
 - [Noto Sans SC](https://fonts.google.com/noto/specimen/Noto+Sans+SC)
