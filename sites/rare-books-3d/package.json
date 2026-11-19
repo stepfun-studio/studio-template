@@ -8,6 +8,7 @@
     "dev": "node build.mjs --dev && vite",
     "build": "node build.mjs --dev && tsc --noEmit && vite build && node build.mjs",
     "typecheck": "tsc --noEmit",
+    "test:geometry": "node tests/geometry.test.mjs",
     "preview": "vite preview",
     "cover:generate": "python3 -B tools/cover_png.py",
     "cover:check": "python3 -B tools/cover_png.py --check",

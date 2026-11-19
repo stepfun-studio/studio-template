@@ -9,6 +9,7 @@ import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 type View = 'shelf' | 'immersive';
 
 export default function App() {
+  const cover = new URLSearchParams(location.search).get('cover') === '1';
   const [view, setView] = useState<View>('shelf');
   const reducedMotion = usePrefersReducedMotion();
   /** 滑动药丸的几何：实测激活按钮，避免 padding/gap 造成的百分比误差 */
@@ -30,7 +31,7 @@ export default function App() {
   }, [view]);
 
   return (
-    <div className="app">
+    <div className={`app${cover ? ' app--cover' : ''}`}>
       <header className="app__head">
         <div className="app__brand">
           <span className="app__mark" aria-hidden="true">
@@ -76,7 +77,7 @@ export default function App() {
       </header>
 
       {view === 'shelf' ? (
-        <Scene />
+        <Scene cover={cover} />
       ) : (
         <AstronomyBookProvider books={BOOKS} reducedMotion={reducedMotion} cacheBooks={1}>
           <AstronomyStage />
@@ -96,6 +97,15 @@ export default function App() {
           </>
         )}
       </footer>
+      {cover && <div className="cover-editorial">
+        <div className="cover-editorial__eyebrow">RARE BOOKS <span>THE DIGITAL COLLECTION</span></div>
+        <div className="cover-editorial__title">
+          <p className="cover-editorial__kicker">天文学珍藏</p>
+          <h2>珍稀古籍<br /><em>3D</em> 虚拟书架</h2>
+          <p className="cover-editorial__description">于方寸书脊之间，<br />重访浩瀚星空。</p>
+        </div>
+        <div className="cover-editorial__foot"><span>60 册馆藏 · 4 个主题分区</span><span>旋转 · 抽取 · 探索</span></div>
+      </div>}
     </div>
   );
 }

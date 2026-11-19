@@ -14,7 +14,7 @@ import zlib
 SIGNATURE = b"\x89PNG\r\n\x1a\n"
 COLOR_TYPES = {3: 2, 4: 6}
 COVER = Path(__file__).resolve().parents[1] / "preview" / "cover.png"
-WIDTH, HEIGHT = 1200, 600
+WIDTH, HEIGHT = 1600, 900
 
 
 def chunk(kind, payload):
