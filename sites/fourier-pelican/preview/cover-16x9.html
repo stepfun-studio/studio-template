@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>傅里叶鹈鹕 · 16:9 横版封面</title>
+  <style>
+    :root {
+      --paper: #EFEFEF;
+      --ink: #1A1A1A;
+      --muted: #656565;
+      --rule: #B6B6B6;
+      --blue: #00A9FF;
+      --yellow: #F9B845;
+      --serif: "Source Han Serif CN", "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif;
+      --sans: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "PingFang SC", sans-serif;
+      --mono: "PT Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+      --width: 1920px;
+      --height: 1080px;
+      --inset: 80px;
+      --bottom-inset: 72px;
+      --title-size: 136px;
+      --subtitle-size: 28px;
+      --label-size: 22px;
+      --value-size: 48px;
+      --cover-scale: 1;
+    }
+    * { box-sizing:border-box; }
+    html,body { margin:0; background:var(--paper); color:var(--ink); }
+    body { font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+    .viewport { position:relative; margin-inline:auto; width:calc(var(--width) * var(--cover-scale)); height:calc(var(--height) * var(--cover-scale)); }
+    .poster { width:var(--width); height:var(--height); padding:var(--inset) var(--inset) var(--bottom-inset); display:grid; grid-template-columns:minmax(0,1fr) 704px; grid-template-rows:auto 1fr auto; column-gap:80px; transform:scale(var(--cover-scale)); transform-origin:top left; }
+    .masthead { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; color:var(--muted); font:var(--label-size)/1.3 var(--mono); letter-spacing:.07em; }
+    .masthead .edition { font-family:var(--sans); letter-spacing:.12em; }
+    .intro { grid-column:1; grid-row:2; align-self:center; }
+    h1 { margin:0; font:500 var(--title-size)/1.15 var(--serif); letter-spacing:-.035em; }
+    .subtitle { margin:18px 0 0; color:var(--muted); font-size:var(--subtitle-size); line-height:1.65; }
+    figure { grid-column:2; grid-row:2/span 2; align-self:center; margin:0; }
+    canvas { display:block; width:100%; height:auto; aspect-ratio:4/5; }
+    footer { grid-column:1; grid-row:3; border-top:1px solid var(--rule); padding-top:26px; }
+    .metrics { display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:24px; margin:0; }
+    .metrics dt { margin:0 0 12px; font-size:var(--label-size); line-height:1.3; color:var(--muted); }
+    .metrics dd { margin:0; font:var(--value-size)/1.2 var(--mono); font-variant-numeric:tabular-nums; letter-spacing:-.025em; }
+    .metrics .order { display:inline-block; position:relative; }
+    .metrics .order::after { content:""; position:absolute; bottom:-8px; left:0; right:0; height:7px; background:var(--yellow); }
+    .metrics .error { color:var(--ink); }
+    .footnote { display:flex; justify-content:space-between; align-items:center; margin:30px 0 0; color:var(--muted); font-size:20px; line-height:1.6; }
+    .footnote .accent { color:var(--blue); }
+    #source { position:fixed; left:-10000px; top:0; width:1280px; height:720px; border:0; pointer-events:none; }
+    #failure { color:var(--ink); font-size:28px; line-height:1.6; }
+    [hidden] { display:none!important; }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <article class="poster" aria-label="傅里叶鹈鹕横版封面">
+      <header class="masthead"><span>FOURIER PELICAN</span><span class="edition">数学可视化 · 交互实验</span></header>
+      <div class="intro">
+        <h1>傅里叶鹈鹕</h1>
+        <p class="subtitle">调节阶数、进度与速度，看见数学的形状。</p>
+      </div>
+      <figure aria-label="两条圆链共同重建 50 阶鹈鹕完整轮廓">
+        <canvas id="diagram" width="960" height="1200" role="img" aria-label="蓝色横坐标圆链、墨色纵坐标圆链与鹈鹕轮廓">傅里叶圆链与鹈鹕轮廓。</canvas>
+        <p id="failure" role="alert" hidden></p>
+      </figure>
+      <footer>
+        <dl class="metrics">
+          <div><dt>谐波阶数</dt><dd><span class="order" id="order">N = 50</span></dd></div>
+          <div><dt>绘制进度</dt><dd id="progress">t = 1</dd></div>
+          <div><dt>归一化 RMS 误差</dt><dd class="error" id="error">计算中</dd></div>
+        </dl>
+        <p class="footnote"><span>从旋转的圆，到完整的轮廓。</span><span class="accent">数值可调 · 实时重建</span></p>
+      </footer>
+    </article>
+  </div>
+  <iframe id="source" src="../index.html" title="封面图形源" tabindex="-1" aria-hidden="true" inert></iframe>
+  <script>
+    const root = document.documentElement;
+    function fit() { root.style.setProperty('--cover-scale',Math.min(1,innerWidth / 1920)); }
+    fit();addEventListener('resize',fit);
+    const frame = document.getElementById('source');
+    frame.addEventListener('load',() => {
+      try {
+        const app = frame.contentWindow;
+        if (!app.__ft) throw new Error('图形源未完成初始化。');
+        for (const [name,value] of [['order',50],['progress',1]]) {
+          const input = app.document.getElementById(name + '-number');
+          input.value = String(value);
+          input.dispatchEvent(new app.Event('input',{bubbles:true}));
+        }
+        const values = app.__ft.parameters();
+        const error = app.__ft.orderInfo(values.order).err;
+        const source = app.document.getElementById('cv');
+        const canvas = document.getElementById('diagram');
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(source,0,0,canvas.width,canvas.height);
+        // Match the source's printed-paper background, including its ink overlay.
+        const [r,g,b] = ctx.getImageData(0,0,1,1).data;
+        root.style.setProperty('--paper',`rgb(${r},${g},${b})`);
+        document.getElementById('order').textContent = 'N = ' + values.order;
+        document.getElementById('progress').textContent = 't = ' + values.progress;
+        document.getElementById('error').textContent = error == null ? '—' : error.toFixed(3) + '%';
+        window.__cover = { width:1920,height:1080,order:values.order,progress:values.progress,error,sourceSize:[source.width,source.height] };
+        root.dataset.ready = 'true';
+        frame.remove();
+      } catch (error) {
+        const notice = document.getElementById('failure');
+        notice.textContent = '请通过本地 HTTP 服务打开此封面。' + error.message;
+        notice.hidden = false;
+        root.dataset.ready = 'error';
+      }
+    },{ once:true });
+  </script>
+</body>
+</html>
