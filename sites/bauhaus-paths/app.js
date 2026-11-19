@@ -7,6 +7,9 @@
   const edgePrevious = $('edge-prev');
   const edgeNext = $('edge-next');
   const pages = Array.from(document.querySelectorAll('[data-belongs]'));
+  const cover = $('cover');
+  const reading = $('reading');
+  const footer = document.querySelector('.site-footer');
   const mobile = window.matchMedia('(max-width: 1099px)');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['学校与校长', '从观察到设计', '形式与工坊', '从课堂到作品'];
@@ -98,11 +101,11 @@
   function schedule() {
     if (!raf) raf = requestAnimationFrame(paint);
   }
-  function navigate(index, record = true) {
+  function navigate(index, record = true, forceInstant = false) {
     releasePointer();
     cancelFrame();
     recordHistory = record;
-    const immediate = instant() || Math.abs(index - model.progress) > 1;
+    const immediate = forceInstant || instant() || Math.abs(index - model.progress) > 1;
     model.request(index, performance.now(), immediate);
     updateControls();
     if (immediate) {
@@ -169,6 +172,7 @@
   bindEdge(edgeNext, 1); bindEdge(edgePrevious, -1);
 
   window.addEventListener('keydown', (event) => {
+    if (!cover.hidden) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const target = event.target instanceof Element ? event.target : null;
     if (target?.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),.sources,.objects-chapter')) return;
@@ -177,11 +181,53 @@
     if (direction === undefined) return;
     event.preventDefault(); navigate(direction);
   });
-  window.addEventListener('hashchange', () => {
-    if (/^#spread-[1-4]$/.test(location.hash)) navigate(hashIndex(), false);
-  });
-  window.addEventListener('popstate', () => {
-    if (!location.hash || /^#spread-[1-4]$/.test(location.hash)) navigate(hashIndex(), false);
+  function setView(showCover) {
+    const changed = cover.hidden === showCover;
+    if (showCover) {
+      // A closing cover must not let a pending turn overwrite its URL later.
+      recordHistory = false;
+      settleEnvironment();
+    }
+    cover.hidden = !showCover;
+    cover.inert = !showCover;
+    cover.setAttribute('role', showCover ? 'main' : 'region');
+    reading.hidden = footer.hidden = showCover;
+    reading.inert = footer.inert = showCover;
+    document.documentElement.dataset.view = showCover ? 'cover' : 'reader';
+    return changed;
+  }
+  function syncRoute(focus = true) {
+    const hash = location.hash;
+    const showCover = !hash || hash === '#cover';
+    const changed = setView(showCover);
+    if (/^#spread-[1-4]$/.test(hash)) navigate(hashIndex(), false, changed);
+    if (hash === '#sources') $('sources').open = true;
+    requestAnimationFrame(() => {
+      if (location.hash !== hash) return;
+      if (showCover) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (focus && changed) document.querySelector('.cover-start').focus({ preventScroll: true });
+      } else if (hash === '#sources') {
+        $('sources').scrollIntoView({ block: 'start', behavior: 'auto' });
+        if (focus) $('sources').querySelector('summary').focus({ preventScroll: true });
+      } else if (hash === '#objects') {
+        $('objects').scrollIntoView({ block: 'start', behavior: 'auto' });
+        if (focus && changed) $('objects-heading').focus({ preventScroll: true });
+      } else if (changed || /^#spread-[1-4]$/.test(hash)) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (focus && changed) reading.focus({ preventScroll: true });
+      }
+    });
+  }
+  window.addEventListener('hashchange', () => syncRoute());
+  window.addEventListener('popstate', () => syncRoute());
+  document.querySelectorAll('[data-open-spread]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      const hash = `#spread-${link.dataset.openSpread}`;
+      if (location.hash !== hash) history.pushState({}, '', hash);
+      syncRoute();
+    });
   });
   function settleEnvironment() {
     releasePointer(); cancelFrame();
@@ -197,30 +243,46 @@
   mobile.addEventListener('change', updateEnvironment);
   reduce.addEventListener('change', updateEnvironment);
 
-  const study = $('colour-study');
-  const swap = $('swap-colours');
-  const values = $('show-values');
+  // The cover and page four are two views of one observation exercise.
+  const exercises = ['', 'cover-'].map(prefix => ({
+    study: $(`${prefix}colour-study`),
+    swap: $(`${prefix}swap-colours`),
+    values: $(`${prefix}show-values`),
+    result: $(`${prefix}experiment-result`)
+  }));
+  let shown = false;
+  let swapped = false;
   function updateExercise() {
-    const shown = study.classList.contains('show-values');
-    const swapped = study.classList.contains('is-swapped');
-    values.setAttribute('aria-pressed', String(shown));
-    values.textContent = shown ? '隐藏色值' : '显示色值';
-    $('experiment-result').textContent = shown
-      ? '两块色值都是 #949A96。变化的是背景，不是色块。'
-      : (swapped ? '背景已交换。两块灰色没有改变。' : '试着交换背景，再比较一次。');
+    exercises.forEach(({ study, values, result }) => {
+      study.classList.toggle('show-values', shown);
+      study.classList.toggle('is-swapped', swapped);
+      values.setAttribute('aria-pressed', String(shown));
+      values.textContent = shown ? '隐藏色值' : '显示色值';
+      result.textContent = shown
+        ? '两块色值都是 #949A96。变化的是背景，不是色块。'
+        : (swapped ? '背景已交换。两块灰色没有改变。' : '试着交换背景，再比较一次。');
+    });
   }
-  swap.addEventListener('click', () => { study.classList.toggle('is-swapped'); updateExercise(); });
-  values.addEventListener('click', () => { study.classList.toggle('show-values'); updateExercise(); });
+  exercises.forEach(({ swap, values }) => {
+    swap.addEventListener('click', () => { swapped = !swapped; updateExercise(); });
+    values.addEventListener('click', () => { shown = !shown; updateExercise(); });
+  });
   document.querySelectorAll('a[href="#sources"]').forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
+      if (!cover.hidden) {
+        history.pushState({}, '', '#sources');
+        setView(false);
+      }
       $('sources').open = true;
       $('sources').scrollIntoView({ block: 'start', behavior: 'auto' });
       $('sources').querySelector('summary').focus({ preventScroll: true });
     });
   });
   document.querySelector('.identity').addEventListener('click', (event) => {
-    event.preventDefault(); navigate(0); $('reading').scrollIntoView({ block: 'start', behavior: 'auto' });
+    event.preventDefault();
+    if (location.hash !== '#cover') history.pushState({}, '', '#cover');
+    syncRoute();
   });
   let sourcesBeforePrint = false;
   window.addEventListener('beforeprint', () => {
@@ -234,9 +296,11 @@
     if (!event.persisted) return;
     releasePointer(); cancelFrame(); recordHistory = false;
     model.request(hashIndex(), performance.now(), true); flush();
+    syncRoute(false);
   });
   window.BauhausBook = Object.freeze({ getState: () => model.snapshot() });
   document.documentElement.classList.add('js');
   if (window.BookIcons) window.BookIcons.mount(document);
   paint(performance.now());
+  syncRoute(false);
 })();
