@@ -1,0 +1,61 @@
+name: shanghai-nine-image-cover
+date: 2026-11-19
+status: archived
+source: sites/shanghai-peli/index.html
+output: sites/shanghai-peli/index.html
+brief: Add a nine-image collage cover to the existing illustrated Shanghai history scroll.
+thesis: >-
+  A chronological exhibition contact sheet, with nine complete illustrated plates
+  and their era-specific pelicans. Quiet Song-style title typography sits beside
+  the image grid; the illustrations remain the primary visual content.
+design_dna:
+  palette: Existing ink-green gallery wall, warm paper, muted green and gold.
+  fonts: Existing font-display, font-body and font-mono stacks.
+  surfaces: Flat, square-cornered image tiles with narrow dark gutters; no added decorative cards.
+in_scope:
+  - One new introductory panel before all ten existing story panels.
+  - A true 3x3 collage of plates 02 through 10, in chronological order.
+  - Matching static pelican overlays, preserving all original asset bytes and image ratios.
+  - Title, short introduction, start control and consistent chapter/return navigation.
+  - Desktop/mobile layouts, semantic image descriptions and reduced-motion support.
+  - Load existing optional web fonts without blocking local cover rendering or interaction.
+  - Paired 16:9 PNG/MP4 gallery assets and updated verification/credits documentation.
+out_of_scope:
+  - New history chapters, altered historical copy, new artwork or replacement fonts.
+  - Interactive tile selection, image zoom, automatic chapter playback or extra animations.
+  - Backend services, export UI, catalog rewriting or production deployment.
+content:
+  title: 沿水而生
+  subtitle: 小鹈走过上海
+  description: 跟着一只小鹈，从崧泽聚落到跨江都市，沿着水的线索，走过上海。
+  action: 开始漫游
+  tiles: [崧泽, 从河港到上海县, 治水与江南市镇, 1843开埠, 近代大都市, 断裂与重建, 城市边界展开, 跨江生长, 从水到世界]
+components:
+  - Existing panel, icon registry, start control, timeline and sources dialog.
+  - New cover layout and passive mosaic figure using local original assets.
+tokens:
+  reuse: [wall, wall-deep, ink, muted, gold, line, font-display, font-body, font-mono, top, bottom, motion-fast, ease]
+  add: Cover content width, mosaic width/gap, title scale, spacing and thumbnail bird dimensions.
+interactions:
+  - Start opens the existing prologue, followed by the unchanged ten-plate story.
+  - Brand/Home/restart return to the nine-image cover.
+  - Timeline, wheel, keyboard and drag include the cover as the first panel.
+  - Images remain static and non-clickable; no hover treatment implying tile actions.
+  - Inactive panels cannot receive focus; chapter changes preserve accessible focus.
+acceptance:
+  - Exactly nine complete image tiles are visible in a 1280x720 desktop cover.
+  - The cover uses the same Song-style font stack as the source page.
+  - All original ten panels and sourced historical notes remain reachable.
+  - Start works with pointer/keyboard; drag does not capture interactive controls.
+  - Small-screen collage preserves three columns without document overflow.
+  - Original bird walk, dialog pause, reduced motion and direct chapter links still work.
+  - Final PNG and MP4 show the same 16:9 cover; browser playback/seek/loop verified.
+results:
+  browser_checks: 23 passed
+  media: 1280x720 PNG and 20.233333-second H.264 video; playback, seek and loop passed.
+  font_fallback: System Songti/sans/monospace rendered with optional Google Fonts unavailable.
+  artwork_and_catalog: Unchanged
+  gate_a: passed
+  user_approval: explicit
+  confirmation: 好的兄弟 提pr吧
+  evidence: sites/shanghai-peli/VERIFICATION.md

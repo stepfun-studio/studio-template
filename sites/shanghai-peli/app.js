@@ -35,7 +35,13 @@
     if (index === active) return;
     active = index;
     const panel = panels[index];
-    panels.forEach((item, i) => item.classList.toggle('is-current', i === index));
+    const hidesFocus = panels.some((item, i) => i !== index && item.contains(document.activeElement));
+    panels.forEach((item, i) => {
+      item.classList.toggle('is-current', i === index);
+      item.inert = i !== index;
+      item.setAttribute('aria-hidden', String(i !== index));
+    });
+    if (hidesFocus) story.focus({ preventScroll: true });
     markers.forEach((item, i) => {
       if (i === index) item.setAttribute('aria-current', 'step');
       else item.removeAttribute('aria-current');
@@ -97,6 +103,7 @@
 
   story.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    if (event.target.closest('button,a,input,textarea,select,summary')) return;
     drag = { x: event.clientX, left: story.scrollLeft, moved: false, id: event.pointerId };
     story.setPointerCapture(event.pointerId);
   });
@@ -166,4 +173,16 @@
   story.scrollLeft = initial * story.clientWidth;
   setActive(initial);
   document.documentElement.classList.add('js-ready');
+
+  // Optional web fonts must not block local CSS, deferred scripts or the cover.
+  const loadFonts = () => {
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.media = 'print';
+    stylesheet.addEventListener('load', () => { stylesheet.media = 'all'; }, { once: true });
+    stylesheet.href = 'https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap';
+    document.head.appendChild(stylesheet);
+  };
+  if (document.readyState === 'complete') loadFonts();
+  else window.addEventListener('load', loadFonts, { once: true });
 })();
