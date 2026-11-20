@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./components/Icon";
 import GarmentCard from "./components/GarmentCard";
 import Modal from "./components/Modal";
@@ -6,6 +6,7 @@ import UploadDialog from "./components/UploadDialog";
 import WeatherDialog from "./components/WeatherDialog";
 import FittingRoom from "./components/FittingRoom";
 import FittingStage from "./components/FittingStage";
+import OpeningCover from "./components/OpeningCover";
 import { useTryOn } from "./lib/useTryOn";
 import { useInputModality } from "./lib/useInputModality";
 import { STATIC_DEMO, createId } from "./lib/runtime.js";
@@ -200,8 +201,40 @@ function RecommendationNote({ result, onDismiss }) {
   );
 }
 
+function startsInStudio() {
+  const params = new URLSearchParams(window.location.search);
+  return (
+    window.location.hash === "#studio" ||
+    params.get("gray") === "1" ||
+    params.has("view")
+  );
+}
+
 export default function App() {
   useInputModality();
+  const [entered, setEntered] = useState(startsInStudio);
+  const [opening, setOpening] = useState(false);
+  const finishOpening = useCallback(() => setOpening(false), []);
+  const mainRef = useRef(null);
+  const entryRef = useRef(null);
+  const visitedStudio = useRef(entered);
+  useEffect(() => {
+    const syncEntry = () => {
+      const next = startsInStudio();
+      setEntered(next);
+      if (!next) setOpening(false);
+    };
+    window.addEventListener("hashchange", syncEntry);
+    return () => window.removeEventListener("hashchange", syncEntry);
+  }, []);
+  useEffect(() => {
+    if (entered && !opening) {
+      visitedStudio.current = true;
+      mainRef.current?.focus({ preventScroll: true });
+    } else if (!entered && visitedStudio.current) {
+      entryRef.current?.focus({ preventScroll: true });
+    }
+  }, [entered, opening]);
   const [state, setState] = useState(initialState);
   const [ready, setReady] = useState(false);
   const [page, setPage] = useState("studio");
@@ -264,7 +297,7 @@ export default function App() {
         .filter(Boolean),
     [state.selected, garments],
   );
-  const tryOn = useTryOn(state.photo, selected, ready);
+  const tryOn = useTryOn(state.photo, selected, ready && entered);
   const mood = moods.find((m) => m.id === state.mood) || moods[0];
   const visible = garments.filter(
     (g) =>
@@ -387,8 +420,26 @@ export default function App() {
     setPage(next);
     setCategory("all");
   };
+  function enterWardrobe() {
+    if (entered || opening) return;
+    visitedStudio.current = true;
+    entryRef.current?.blur();
+    setOpening(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setEntered(true);
+    window.location.hash = "studio";
+  }
   return (
-    <div className={`app-shell ${page === "studio" ? "immersive-shell" : ""}`}>
+    <>
+      {(!entered || opening) && (
+      <OpeningCover
+        entryRef={entryRef}
+        onEnter={enterWardrobe}
+        opening={opening}
+        onOpened={finishOpening}
+      />
+      )}
+      {entered && (
+    <div className={`app-shell ${page === "studio" ? "immersive-shell" : ""}`} inert={opening}>
       <a className="skip-link" href="#main-content">
         跳到主要内容
       </a>
@@ -440,7 +491,7 @@ export default function App() {
           </button>
         </div>
       </header>
-      <main id="main-content" aria-busy={!ready}>
+      <main id="main-content" ref={mainRef} tabIndex={-1} aria-busy={!ready}>
         <div className="workspace-heading">
           <div className="breadcrumb">
             <span>我的私人衣橱</span>
@@ -869,5 +920,7 @@ export default function App() {
         </div>
       )}
     </div>
+      )}
+    </>
   );
 }

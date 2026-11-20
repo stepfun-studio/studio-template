@@ -50,7 +50,7 @@ npm run build
 
 ## 预览素材与上架
 
-`preview/cover.png` 与 `preview/video.mp4` 来自本次提交版本的真实浏览器呈现，使用相同的 1280×800 画幅。视频展示路线全景、武康大楼及其他站点的镜头切换，为 30 fps、无音轨、faststart 的 H.264 MP4；精确时长和体积见 [VERIFICATION.md](./VERIFICATION.md)。修改外观或演示交互后应同时更新两份素材。
+`preview/cover.png` 与 `preview/video.mp4` 于 2026-11-18 随“走进梧桐深处”标题强化重新录制，使用相同的 1280×800 画幅。封面为独立 PNG（407,191 bytes）；视频展示强化后的路线总览、武康大楼及返回总览，为 30 fps、9.067 秒、1,541,951 bytes、无音轨、faststart 的 H.264 MP4。当前验证见 [verification/TITLE-EMPHASIS.md](./verification/TITLE-EMPHASIS.md)，原发布记录保留在 [VERIFICATION.md](./VERIFICATION.md)。修改外观或演示交互后应同时更新两份素材。
 
 根 `catalog.json` 登记 ID `shanghai-on-foot`、分类 `creative`、双语文案、`sand` 色调以及固定封面／视频路径。没有公开演示地址，因此省略 `previewUrl`。
 

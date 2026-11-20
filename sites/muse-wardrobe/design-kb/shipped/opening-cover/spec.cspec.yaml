@@ -1,0 +1,65 @@
+name: muse-opening-cover
+mode: experience
+status: approved-for-merge-request
+output: sites/muse-wardrobe/source/src/components/OpeningCover.jsx
+approval: User confirmed the double-door version and requested a merge request on 2026-11-18.
+brief: Add an opening cover with oversized typography and one dominant person.
+visual_authority:
+  palette: Existing cream, rose and cocoa tokens in source/src/styles/tokens.css.
+  typography: Existing Georgia Latin display and Songti Chinese editorial families.
+  composition: Full-viewport fashion cover, oversized MUSE masthead behind the portrait, restrained lower-left copy and one entry action.
+in_scope:
+  - One responsive opening cover before the existing wardrobe experience.
+  - Real entry navigation, browser back/forward and keyboard focus transfer.
+  - Original local portrait, image failure fallback, reduced-motion support.
+  - Refreshed gallery cover and recording of the cover-to-studio flow.
+  - User-approved cover opens as two outward-hinged wardrobe doors on entry.
+out_of_scope:
+  - Changes to the fitting-room geometry, recommendation rules or try-on service.
+  - New shopping, authentication or tutorial flows.
+sections:
+  - header: Existing MUSE identity and a short private-studio descriptor.
+  - cover: Oversized masthead, a single portrait and editorial Chinese copy.
+  - entry: Existing button styling and Icon component; enter the studio.
+tokens:
+  reuse: [bg-page, bg-selected, text-primary, text-secondary, font-latin, font-editorial, button-height, duration-scene, ease-enter]
+  extend: Cover-specific display scale, portrait size, gutters and responsive composition.
+content:
+  masthead: MUSE
+  brand: 女神衣橱
+  heading: 把每一天，穿成喜欢的模样。
+  entry: 开启我的衣橱
+  descriptor: 你的私人搭配工作室
+  portrait: images/model.webp (existing foreground of the credited Andrea Musto photograph)
+interactions:
+  - trigger: Activate the entry button with pointer, Enter or Space.
+    result: Navigate to '#studio', mount the original workspace and focus its main region.
+  - trigger: Browser back/forward.
+    result: Restore the matching cover or studio view without losing the workspace state.
+  - trigger: Direct '#studio', '?gray=1' or '?view=...' URL.
+    result: Open the existing workspace directly for repeat visits and scene verification.
+  - trigger: Portrait loading fails.
+    result: Show the original local photo; if unavailable, retain readable typography and working entry.
+  - trigger: none
+    result: Brand, editorial copy and portrait remain static content.
+acceptance:
+  - At desktop and mobile widths, a dominant MUSE masthead and portrait are immediately visible.
+  - The entry action is visible at 1440x900, 1280x720 and 390x844, with no horizontal overflow.
+  - The cover does not expose hidden studio controls or initialize the Three.js scene.
+  - Entry, browser back/forward, keyboard focus and existing clothing selection work.
+  - Static assets resolve under the repository subdirectory; no new external asset requests.
+  - Build, existing tests and catalog validation pass; refreshed media is a real browser capture.
+verified_pattern:
+  - Keep the cover before the existing workspace, with the same state owner and deferred scene mounting.
+  - Cap desktop masthead sizing by both viewport width and height to preserve the invitation area.
+  - On narrow screens, a lower-canvas veil separates editorial text from the portrait.
+evidence: verification/OPENING-COVER.md
+motion_revision:
+  user_feedback: Cover approved; clicking should feel like opening double doors.
+  job: Reveal the real fitting room behind the cover instead of replacing the page abruptly.
+  selection: Outward hinges express a wardrobe opening more clearly than sliding panels.
+  budget: One 900ms user-triggered transition; immediate busy feedback; no added ambient loops.
+  implementation: Two inert decorative copies of the same live artwork, clipped at the center and transformed around the outer edges.
+  lifecycle: Mount the real workspace behind the doors; use two paint frames before opening; remove panels and release focus after completion.
+  interruption: Repeated entry is ignored; Escape, resize, reduced-motion changes, backgrounding and browser Back finish or cancel safely.
+  reduced_motion: Direct entry without rotation.
