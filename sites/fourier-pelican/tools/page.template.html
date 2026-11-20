@@ -17,6 +17,17 @@
     --font-sans-cn: "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "PingFang SC", sans-serif;
     --font-mono: "PT Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --panel-width: 320px;
+    --panel-gap: 56px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --control-height: 40px;
+    --control-radius: 4px;
+    --type-label: 13px;
+    --type-number: 18px;
+    --type-help: 11px;
+    --input-error: #9B342F;
     --texture-paper: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.035'/></svg>");
   }
   * { box-sizing: border-box; }
@@ -31,8 +42,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    padding: 28px 16px 36px;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
     -webkit-font-smoothing: antialiased;
   }
   .cap { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -82,26 +93,91 @@
   }
   .note b { color: var(--ink); font-weight: 600; }
   .note .m { font-family: var(--font-mono); }
-  @media (max-width: 640px) {
-    .frame { width: min(100%, calc((100vh - 200px) * 0.8)); }
+  .cap { width:min(100%,1000px); justify-content:space-between; }
+  .workspace { width:min(100%,1000px); display:grid; grid-template-columns:auto var(--panel-width); justify-content:center; align-items:center; gap:var(--panel-gap); }
+  .frame { width:min(45vw,calc((100svh - 190px) * .8),520px); min-width:320px; margin:0; }
+  .parameter-panel { min-width:0; }
+  .modes { display:flex; gap:var(--space-sm); margin-bottom:var(--space-lg); }
+  .modes button { flex:1; min-height:var(--control-height); padding:var(--space-sm); font-size:var(--type-label); }
+  .modes button[aria-pressed="true"] { background:var(--ink); color:var(--bg-page); border-color:var(--ink); }
+  .parameter { margin:0 0 var(--space-md); }
+  .parameter-top { display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); }
+  .parameter label { font-size:var(--type-label); font-weight:500; }
+  .parameter label small { display:block; margin-top:4px; font-size:var(--type-help); color:var(--grey); font-weight:400; }
+  .number-box { display:flex; align-items:center; gap:var(--space-sm); }
+  .number-box input { width:88px; min-height:var(--control-height); border:1px solid var(--warm-grey); border-radius:var(--control-radius); background:transparent; color:var(--ink); font:var(--type-number) var(--font-mono); font-variant-numeric:tabular-nums; padding:var(--space-sm); }
+  .number-box span { color:var(--grey); font:var(--type-help) var(--font-mono); }
+  input[type="range"] { display:block; width:100%; height:var(--space-lg); margin:var(--space-sm) 0 0; accent-color:var(--signal-blue); cursor:pointer; }
+  input:focus-visible { outline:2px solid var(--signal-blue); outline-offset:3px; }
+  input[aria-invalid="true"] { border-color:var(--input-error); }
+  .field-error { font-size:var(--type-help); line-height:1.6; color:var(--input-error); margin:var(--space-sm) 0 0; }
+  .field-error:empty { display:none; }
+  .readout { display:flex; justify-content:space-between; align-items:center; gap:var(--space-md); border-top:1px solid var(--warm-grey); padding:var(--space-md) 0; font-size:var(--type-label); }
+  .readout strong { font:var(--type-number) var(--font-mono); font-variant-numeric:tabular-nums; }
+  .controls { flex-wrap:wrap; gap:var(--space-sm); }
+  .controls button { min-height:var(--control-height); padding:var(--space-sm) var(--space-md); letter-spacing:0; }
+  #btnReset { margin-left:auto; border-color:transparent; color:var(--grey); }
+  #btnReset:hover { color:var(--bg-page); }
+  .clock { display:block; margin:var(--space-md) 0 0; font-size:var(--type-help); }
+  .mode-hint { min-height:3.2em; font-size:var(--type-help); line-height:1.6; color:var(--grey); margin:var(--space-sm) 0 0; }
+  .note { max-width:1000px; text-align:left; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  @media (max-width: 760px) {
+    :root { --panel-gap:24px; }
+    body { justify-content:flex-start; }
+    .cap { max-width:520px; gap:var(--space-sm); }
+    .workspace { grid-template-columns:minmax(0,1fr); max-width:520px; }
+    .frame { width:100%; min-width:0; }
+    .parameter-panel { border-top:1px solid var(--warm-grey); padding-top:var(--space-lg); }
+    .note { max-width:520px; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    button { transition:none; }
   }
 </style>
 </head>
 <body>
   <div class="cap">
-    <p class="t">双坐标傅里叶圆链 · 鹈鹕轮廓重建</p>
+    <h1 class="t">双坐标傅里叶圆链 · 鹈鹕轮廓重建</h1>
     <p class="e">Fourier Epicycles · Pelican</p>
   </div>
-  <div class="frame"><canvas id="cv" role="img" aria-label="两条傅里叶圆链逐级描绘参考鹈鹕的完整外轮廓，包含长嘴、翘尾和双脚。">傅里叶鹈鹕轮廓动画，需要支持 Canvas 的浏览器。</canvas></div>
-  <div class="controls">
-    <button id="btnPlay" type="button">暂停</button>
-    <button id="btnReplay" type="button">重播</button>
-    <span class="clock" id="clock">00:00 / 00:26</span>
-  </div>
+  <main class="workspace">
+    <div class="frame"><canvas id="cv" role="img" aria-label="两条傅里叶圆链描绘参考鹈鹕的完整外轮廓，包含长嘴、翘尾和双脚。">傅里叶鹈鹕轮廓动画，需要支持 Canvas 的浏览器。</canvas></div>
+    <section class="parameter-panel" aria-label="傅里叶参数">
+      <div class="modes" role="group" aria-label="演示模式">
+        <button type="button" data-mode="manual" aria-pressed="true">自由调参</button>
+        <button type="button" data-mode="guided" aria-pressed="false">逐阶演示</button>
+      </div>
+      <div class="parameter" data-parameter="order">
+        <div class="parameter-top"><label for="order-number">阶数 N<small>1–50 阶 · 整数</small></label><div class="number-box"><input id="order-number" type="number" min="1" max="50" step="1" value="20" inputmode="numeric" aria-describedby="order-error"></div></div>
+        <input id="order-range" type="range" min="1" max="50" step="1" value="20" aria-label="阶数 N 滑块">
+        <p id="order-error" class="field-error" aria-live="polite"></p>
+      </div>
+      <div class="parameter" data-parameter="progress">
+        <div class="parameter-top"><label for="progress-number">绘制进度 t<small>0–1 · 1 为完整轮廓</small></label><div class="number-box"><input id="progress-number" type="number" min="0" max="1" step="0.001" value="1" inputmode="decimal" aria-describedby="progress-error"></div></div>
+        <input id="progress-range" type="range" min="0" max="1" step="0.001" value="1" aria-label="绘制进度 t 滑块">
+        <p id="progress-error" class="field-error" aria-live="polite"></p>
+      </div>
+      <div class="parameter" data-parameter="speed">
+        <div class="parameter-top"><label for="speed-number">播放速度<small>0.25–4 倍 · 每格 0.25</small></label><div class="number-box"><input id="speed-number" type="number" min="0.25" max="4" step="0.25" value="1" inputmode="decimal" aria-describedby="speed-error"><span aria-hidden="true">×</span></div></div>
+        <input id="speed-range" type="range" min="0.25" max="4" step="0.25" value="1" aria-label="播放速度滑块">
+        <p id="speed-error" class="field-error" aria-live="polite"></p>
+      </div>
+      <div class="readout"><span>重建误差 <span class="m">RMS</span></span><strong id="error-value" aria-live="polite">—</strong></div>
+      <div class="controls">
+        <button id="btnPlay" type="button">播放</button>
+        <button id="btnReplay" type="button">重播</button>
+        <button id="btnReset" type="button">重置参数</button>
+      </div>
+      <span class="clock" id="clock">t = 1.000 · 100.0%</span>
+      <p class="mode-hint" id="mode-hint">直接输入或拖动数值，即时观察变化。编辑阶数或进度会暂停播放。</p>
+      <p class="sr-only" id="parameter-status" role="status"></p>
+    </section>
+  </main>
   <p class="note">
     <b>error 口径</b>：同一等弧长参数 t 下，重建点与输入轮廓采样点的二维欧氏距离 <span class="m">RMS ÷</span> 原轮廓包围盒高度，以百分比计（<span class="m">M = 2048</span> 个等弧长采样点）。
     右上<b>蓝</b>色圆链末端横坐标 = 笔尖横坐标，左下<b>墨</b>色圆链末端纵坐标 = 笔尖纵坐标；系数仅在加载时计算一次。
-    空格 = 播放/暂停，<span class="m">R</span> = 重播，<span class="m">←/→</span> = <span class="m">±1s</span>。
+    空格 = 播放/暂停，<span class="m">R</span> = 重播，<span class="m">←/→</span> = 自由调参时 <span class="m">t ±0.05</span>、逐阶演示时 <span class="m">±1s</span>；输入框内保留原生编辑操作。
   </p>
 
 
@@ -122,7 +198,7 @@ function main() {
   const M = 2048;               // 弧长等距采样点数
   const KMAX = 50;              // 保留的最高谐波阶数
   const TRACE_K = 1200;         // 每阶段轨迹预采样点数
-  const TRACE_CAP = 5 * TRACE_K;// 轨迹缓存上限（5 个阶段合计 6000 点）
+  const TRACE_CAP = 8 * TRACE_K;// Five guided orders plus three custom orders, at most 9600 points.
   const S = 1;
   const PEN = { x: 555, y: 610 };
   const GREEN = { x: PEN.x, y: 265 };   // x projection shares the pen's origin
@@ -251,6 +327,23 @@ function main() {
     });
   }
 
+  // Only non-preset orders enter this bounded LRU cache; DFT coefficients are reused.
+  const customOrders = new Map();
+  function orderData(N) {
+    const preset = PHASE_DATA.find(ph => ph.N === N);
+    if (preset) return preset;
+    if (customOrders.has(N)) {
+      const data = customOrders.get(N);
+      customOrders.delete(N); customOrders.set(N,data);
+      return data;
+    }
+    const pts = Array.from({ length:TRACE_K },(_,i) => reconNorm(N,i / TRACE_K));
+    const data = { N,pts,err:rmsError(N) };
+    if (customOrders.size >= 3) customOrders.delete(customOrders.keys().next().value);
+    customOrders.set(N,data);
+    return data;
+  }
+
   // 圆链向量序列：第 k 个圆的圆心 = 前 k-1 个向量之和，半径 = |C_k|
   function chainVectors(N, p) {
     const out = { x: [], y: [] };
@@ -307,6 +400,12 @@ function main() {
     st.fin = { a: smooth(0.3, 0.9, k), s: lerp(S, FIN.s, e), cx: lerp(PEN.x, FIN.x + (CX.a0 - 256) * FIN.s, e), cy: lerp(PEN.y, FIN.y + (CY.a0 - 255.5) * FIN.s, e) };
     if (t >= T_FADE_END) st.formula = smooth(0, 0.6, (t - T_FADE_END) / (T_END - T_FADE_END));
     return st;
+  }
+
+  function manualState(N, p) {
+    const st = computeState(0), vectors = chainVectors(N,p);
+    return { ...st, manual:true, N, p, green:vectors.x, gold:vectors.y,
+      penX:PEN.x + S * vectors.x.end[0], penY:PEN.y + S * vectors.y.end[0] };
   }
 
   // ============================================================
@@ -501,7 +600,10 @@ function main() {
     // 当前轨迹（Signal Blue）：阶段中画前缀；20s 后整体交给片尾形状前保持可见
     if (st.aTrace > 0.001) {
       let ph, count;
-      if (st.t < T_FADE) {
+      if (st.manual) {
+        ph = orderData(st.N);
+        count = Math.max(1,Math.round(st.p * TRACE_K));
+      } else if (st.t < T_FADE) {
         const i = PHASES.findIndex(p => p.N === st.N);
         ph = PHASE_DATA[i >= 0 ? i : PHASE_DATA.length - 1];
         count = Math.max(1, Math.round(st.p * TRACE_K));
@@ -563,7 +665,7 @@ function main() {
     }
 
     // 左上：N（Marker Yellow 标记，≤1%）与 error（次级灰）
-    const errTxt = PHASE_DATA[PHASES.findIndex(p => p.N === st.N)]?.err;
+    const errTxt = orderData(st.N).err;
     ctx.save();
     ctx.textBaseline = 'alphabetic';
     const x0 = 48;
@@ -605,52 +707,154 @@ function main() {
   const btnReplay = document.getElementById('btnReplay');
   const clock = document.getElementById('clock');
   let tCur = 0, playing = false, last = 0, dirty = true;
+  const defaults = Object.freeze({ order:20,progress:1,speed:1 });
+  const parameters = { ...defaults };
+  let mode = 'manual';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fields = Object.fromEntries(['order','progress','speed'].map(name => [name,{
+    number:document.getElementById(name + '-number'),
+    range:document.getElementById(name + '-range'),
+    error:document.getElementById(name + '-error'),
+  }]));
+  const errorValue = document.getElementById('error-value');
+  const status = document.getElementById('parameter-status');
+  const modeHint = document.getElementById('mode-hint');
+  const modeButtons = [...document.querySelectorAll('[data-mode]')];
 
   const fmt = s => {
     const m = Math.floor(s / 60), r = Math.floor(s % 60);
     return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
   };
-  function syncUI() {
+  function displayed() {
+    if (mode === 'manual') return { ...parameters };
+    const state = computeState(tCur);
+    return { order:state.N,progress:tCur >= T_FADE ? 1 : state.p,speed:parameters.speed };
+  }
+  function syncUI(force = false) {
+    const values = displayed();
     btnPlay.textContent = playing ? '暂停' : '播放';
-    clock.textContent = `${fmt(tCur)} / ${fmt(T_END)}`;
+    clock.textContent = mode === 'manual'
+      ? `t = ${values.progress.toFixed(3)} · ${(values.progress * 100).toFixed(1)}%`
+      : `${fmt(tCur)} / ${fmt(T_END)} · ${parameters.speed}×`;
+    for (const [name,field] of Object.entries(fields)) {
+      const value = String(Number(values[name].toFixed(3)));
+      if (force || (document.activeElement !== field.number && field.number.getAttribute('aria-invalid') !== 'true')) field.number.value = value;
+      field.range.value = value;
+    }
+    const error = orderData(values.order).err;
+    const text = error == null ? '—' : error.toFixed(3) + '%';
+    if (errorValue.textContent !== text) errorValue.textContent = text;
+    document.body.dataset.mode = mode;
+    modeButtons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.mode === mode)));
+    modeHint.textContent = mode === 'manual'
+      ? '直接输入或拖动数值，即时观察变化。编辑阶数或进度会暂停播放。'
+      : '按 1 / 5 / 10 / 20 / 50 阶自动演示。修改阶数或进度，即可接手调参。';
+  }
+  function renderCurrent() {
+    if (mode === 'manual') draw(manualState(parameters.order,parameters.progress));
+    else renderAt(tCur);
   }
   function frame(now) {
     if (!last) last = now;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (playing) {
-      tCur = Math.min(T_END, tCur + dt);
+      if (mode === 'manual') {
+        parameters.progress = Math.min(1,parameters.progress + dt * parameters.speed / PHASE_DUR);
+        if (parameters.progress >= 1) playing = false;
+      } else {
+        tCur = Math.min(T_END,tCur + dt * parameters.speed);
+        if (tCur >= T_END) playing = false;
+      }
       dirty = true;
-      if (tCur >= T_END) playing = false;
     }
     if (playing || dirty) {
-      renderAt(tCur);
+      renderCurrent();
       syncUI();
       dirty = false;
     }
     requestAnimationFrame(frame);
   }
   function setPlaying(v) {
-    if (v && tCur >= T_END) tCur = 0;
+    if (v && mode === 'manual' && parameters.progress >= 1) parameters.progress = 0;
+    if (v && mode === 'guided' && tCur >= T_END) tCur = 0;
     playing = v;
     last = 0;
     dirty = true;
     syncUI();
   }
+  function clearError(name) {
+    fields[name].number.removeAttribute('aria-invalid'); fields[name].error.textContent = '';
+  }
+  function setMode(next, autoplay = false) {
+    mode = next;
+    Object.keys(fields).forEach(clearError);
+    setPlaying(autoplay);
+    syncUI(true); renderCurrent(); dirty = false;
+  }
+  function replay() {
+    if (mode === 'manual') parameters.progress = 0;
+    else tCur = 0;
+    setPlaying(true);
+  }
+  function applyParameter(name) {
+    const field = fields[name], value = field.number.valueAsNumber;
+    if (!Number.isFinite(value) || !field.number.validity.valid) {
+      field.number.setAttribute('aria-invalid','true');
+      field.error.textContent = name === 'order' ? '请输入 1–50 的整数；画面保留上次有效值。'
+        : name === 'progress' ? '请输入 0–1 的数值，最多三位小数。'
+        : '请输入 0.25–4，且为 0.25 的倍数。';
+      return;
+    }
+    clearError(name);
+    if (name !== 'speed') {
+      if (mode === 'guided') {
+        const values = displayed(); parameters.order = values.order; parameters.progress = values.progress;
+        mode = 'manual';
+      }
+      playing = false;
+    }
+    parameters[name] = value; last = 0; dirty = true;
+    syncUI(); renderCurrent(); dirty = false;
+    status.textContent = name === 'order' ? `阶数已更新为 ${value}，重建误差 ${errorValue.textContent}。`
+      : name === 'progress' ? `绘制进度 ${(value * 100).toFixed(1)}%。` : `播放速度 ${value} 倍。`;
+  }
+  for (const [name,field] of Object.entries(fields)) {
+    for (const input of [field.number,field.range]) {
+      if (name !== 'speed') input.addEventListener('focus',() => setPlaying(false));
+    }
+    field.number.addEventListener('input',() => applyParameter(name));
+    field.number.addEventListener('change',() => { if (field.number.getAttribute('aria-invalid') !== 'true') syncUI(); });
+    field.range.addEventListener('input',() => { field.number.value = field.range.value; applyParameter(name); });
+  }
+  modeButtons.forEach(button => button.addEventListener('click',() => {
+    if (button.dataset.mode === 'guided') tCur = 0;
+    setMode(button.dataset.mode,button.dataset.mode === 'guided' && !reduce.matches);
+  }));
+  document.getElementById('btnReset').addEventListener('click',() => {
+    Object.assign(parameters,defaults); tCur = 0; setMode('manual');
+    status.textContent = '已重置：20 阶，完整轮廓，1 倍速度。';
+  });
   btnPlay.addEventListener('click', () => setPlaying(!playing));
-  btnReplay.addEventListener('click', () => { tCur = 0; setPlaying(true); });
+  btnReplay.addEventListener('click', replay);
   window.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
     if (e.code === 'Space') {
       if (e.target.closest('button')) return;
       e.preventDefault(); setPlaying(!playing);
-    } else if (e.key === 'r' || e.key === 'R') { tCur = 0; setPlaying(true); }
+    } else if (e.key === 'r' || e.key === 'R') { replay(); }
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
-      tCur = clamp(tCur + (e.key === 'ArrowRight' ? 1 : -1), 0, T_END);
-      renderAt(tCur); syncUI();
+      const direction = e.key === 'ArrowRight' ? 1 : -1;
+      if (mode === 'manual') {
+        parameters.progress = clamp(parameters.progress + direction * .05,0,1);
+        playing = false;
+      } else tCur = clamp(tCur + direction,0,T_END);
+      renderCurrent(); syncUI();
     }
   });
+  reduce.addEventListener('change',() => { if (reduce.matches) setPlaying(false); });
+  document.addEventListener('visibilitychange',() => { last = 0; });
 
   // ---------- 启动 ----------
   resize();
@@ -661,13 +865,18 @@ function main() {
     state: computeState, errors: PHASE_DATA.map(p => ({ N: p.N, err: p.err })),
     coefs: { ax0: CX.a0, ay0: CY.a0 }, M, KMAX, S, PEN, GREEN, GOLD,
     traceCap: TRACE_CAP, height: HEIGHT,
-    seek: (t) => { tCur = clamp(t, 0, T_END); playing = false; renderAt(tCur); syncUI(); },
+    seek: (t) => { tCur = clamp(t, 0, T_END); setMode('guided'); },
     isPlaying: () => playing,
     time: () => tCur,
+    parameters: () => ({ mode,...parameters,displayed:displayed() }),
+    manualState,
+    orderInfo: (N) => {
+      if (!Number.isInteger(N) || N < 1 || N > KMAX) throw new RangeError('Order must be an integer between 1 and 50');
+      const data = orderData(N); return { N:data.N,err:data.err };
+    },
+    cachePoints: () => (PHASE_DATA.length + customOrders.size) * TRACE_K,
   };
-  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  setPlaying(!reduce);
-  renderAt(tCur);
+  setMode('manual');
   requestAnimationFrame(frame);
 }
 
@@ -700,6 +909,7 @@ function showFatal(err) {
     lines.forEach((ln, i) => c.fillText(ln, 60, 360 + i * 34));
     const btn = document.getElementById('btnPlay');
     if (btn) btn.textContent = '播放';
+    document.querySelectorAll('button,input').forEach(control => { control.disabled = true; });
   } catch (e) { /* 画布也不可用时放弃 */ }
 }
 
