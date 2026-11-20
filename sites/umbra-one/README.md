@@ -33,9 +33,28 @@ python3 -m http.server 8080
 
 ## 预览录制
 
-`preview/cover.png` 和 `preview/video.mp4` 均来自本目录提交版本的真实 Chrome 浏览器渲染，1280×800，未拉伸。视频使用 agent-browser/CDP 实时录屏：首屏停留约 2 秒，18 秒从首屏滚到页脚，尾屏约 2 秒；不是静态长截图平移生成。
+`preview/cover.png` 和 `preview/video.mp4` 均为 **1280×720（16:9）**，来自本目录版本的真实 Chrome 浏览器渲染，未拉伸。
 
-MP4：约 22.07 秒、H.264、30fps、yuv420p、无音轨，FFmpeg 开启 faststart。封面为同一浏览器、同一入口、同一视口在录制前截取的首屏。修改页面视觉或演示行为时需同时刷新这两个固定文件。
+封面用「AI 硬件 / 产品发布页」说明模板用途，列出「规格展示、配置对比、候补预约」。右侧是原网页首屏的等比实时预览，保留黑白液态玻璃、原有刊头与候补表单；底部标明概念产品及本地交互演示。主标题与原网页统一使用 `Gloock, "Songti SC", serif`（英文 Gloock、中文宋体），常规字重，无装饰性标点。
+
+### 封面源文件
+
+`preview/cover.html` 是画廊封面的可复现排版源文件。启动上面的 HTTP 服务后访问：
+
+```text
+http://localhost:8080/sites/umbra-one/preview/cover.html
+```
+
+- 以 1280×720 视口截图；其他视口等比缩放，非 16:9 视口保留黑色留边。
+- 右侧 iframe 加载 `../index.html?gallery-cover=1`，原始视口为 1120×800，统一缩放至 59%；只隐藏缩略预览的滚动条，未重排原网页。
+- 封面复用原文件内嵌的授权字体。截图前等待 `document.documentElement.dataset.ready === 'true'`，确保字体、原首屏及入场动画就绪。加载失败时显示说明，并保留「浏览完整页面」链接。
+- 封面源文件需同源 HTTP 预览；主网页 `index.html` 仍可直接本地打开，不依赖 `preview/`。
+
+### 配套视频
+
+视频使用 agent-browser/CDP 实时录屏：说明型封面 → 点击「浏览完整页面」→ 原网页首屏 → 模拟推理控制台 → Core / Pro 配置切换 → 返回首屏与封面。封面 PNG 在同一浏览器、同一视口、同次录制前单独截图；视频包含相同的封面构图，不是静态长截图平移。
+
+MP4：约 **15.13 秒**、H.264、30fps、yuv420p、无音轨，FFmpeg 开启 faststart。PNG 为 236,828 bytes，MP4 为 1,334,858 bytes。修改封面构图或演示行为时应同时刷新这两个固定文件。
 
 ## 许可与署名
 
@@ -47,12 +66,19 @@ MP4：约 22.07 秒、H.264、30fps、yuv420p、无音轨，FFmpeg 开启 fastst
 
 ## 本次验证
 
-- `python3 scripts/validate-catalog.py`：退出码 0；已有 `step-studio` 封面超过推荐 1 MiB 的警告与本模板无关，未修改其素材。
-- FFprobe：视频 H.264 / 1280×800 / 22.066 秒 / 2,342,173 bytes，仅 video stream；faststart 由仓库脚本确认。
-- Chrome：本地文件入口、字体加载、Core/Pro 切换、付款切换、非法邮箱拦截及合法邮箱页内确认、评语切换、FAQ 展开均已实测。
-- 390×844 窄屏未见横向溢出；减弱动态下标题 filter=none / opacity=1，深滚动处光场 transform=none；点阵生成 128 个圆点。
-- 页面运行时未发出 HTTP(S) 资源请求，浏览器未报告脚本错误。MP4 已在浏览器实际播放并 seek 至第 11 秒，readyState=4。
-- 未接入真实 Studio 环境；未进行跨浏览器全矩阵、完整无障碍或真实硬件测试。
+2026-11-18，Chrome 157：
+
+- 1280×720 实际封面和 320×180 缩略图已截图检查；无文档溢出，缩略图中的中文用途标题可辨认。原网页缩略视口中的候补说明完整可见。
+- 字体调整后再次核对：封面与原首屏标题的 computed font-family 均为 `Gloock, "Songti SC", serif`，Gloock 已实际加载；重新检查桌面与缩略图，并同步录制新版媒体。
+- 390×844 视口的封面等比呈现为 390×219.375，无裁切或拉伸；系统减弱动态设置下父页及 iframe 均正确响应，首屏标题 opacity=1。
+- Tab 可聚焦「浏览完整页面」，有可见焦点，Enter 和鼠标点击均能打开原网页。模拟 iframe 内容不可用时显示错误说明，完整页面链接仍可用。
+- Core / Pro 切换已实测，Pro 显示 235B Q4 / 192 GB / 210 tok/s；12 期演示金额分别为 ¥1,400 和 ¥2,483.33，末期说明保留。
+- 浏览器无意外脚本错误。`index.html` 与本分支主干基线的 Git blob 均为 `0d69fe606aafabef35c2a6796dafb393f96d9ae7`，网站运行文件未改动。
+- `python3 scripts/validate-catalog.py`：6 scenes / 23 templates，退出码 0；仅既有 `step-studio` 封面超推荐大小警告。固定媒体路径和 catalog 条目保持一致。
+- PNG/MP4 均为 1280×720，FFprobe 确认视频 15.133333 秒、H.264 / yuv420p / 30fps，仅 video stream；仓库脚本确认 faststart，FFmpeg 全片解码通过。
+- 已逐秒检查视频联系表，并在浏览器验证实际播放、seek 到第 8 秒（readyState=4）及跨末尾循环。因本地 Python HTTP 服务不支持 Range，本地播放校验使用完整文件 Blob。
+
+本次未接入真实 Studio 环境；画廊 hover/focus、composer 与远程媒体失败回退仍需在部署后验收。未重新进行原网页全部表单/FAQ/轮播回归，也未进行跨浏览器全矩阵、完整无障碍或真实硬件测试。
 
 ## 登记与发布
 

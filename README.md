@@ -58,6 +58,7 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 
 | ID | Scene | Notes |
 | --- | --- | --- |
+| `miniature-playground` | 3D | Pastel miniature playground with animated attractions, orbit/focus controls and day/dusk lighting ([template notes](./sites/miniature-playground/README.md)) |
 | `monets-garden` | Creative | Painterly journey through Monet's water-lily garden, with five viewpoints, sourced stories and keyboard/touch navigation ([template notes](./sites/monets-garden/README.md), [reusable prompt](./sites/monets-garden/DEVELOPER_PROMPT.md)) |
 | `snowbound` | 3D | Offline Three.js alpine skiing game with four starting landscapes and keyboard/touch controls ([template notes](./sites/snowbound/README.md)) |
 | `aurora-launch` | Marketing | Apple-inspired launch page |

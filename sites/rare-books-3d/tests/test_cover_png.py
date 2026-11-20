@@ -10,7 +10,7 @@ import zlib
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from cover_png import COVER, SIGNATURE, chunk, encode_png, validate_png
+from cover_png import COVER, WIDTH, HEIGHT, SIGNATURE, chunk, encode_png, validate_png
 
 
 def replace_chunk(data, target, transform):
@@ -25,6 +25,23 @@ def replace_chunk(data, target, transform):
 
 
 class CoverPngTests(unittest.TestCase):
+    def test_preview_video_faststart(self):
+        data = COVER.with_name("video.mp4").read_bytes()
+        atoms, offset = [], 0
+        while offset < len(data):
+            size, kind = struct.unpack_from(">I4s", data, offset)
+            header = 8
+            if size == 1:
+                size = struct.unpack_from(">Q", data, offset + 8)[0]
+                header = 16
+            elif size == 0:
+                size = len(data) - offset
+            self.assertGreaterEqual(size, header)
+            self.assertLessEqual(offset + size, len(data))
+            atoms.append(kind)
+            offset += size
+        self.assertLess(atoms.index(b"moov"), atoms.index(b"mdat"))
+
     def test_rgb_and_rgba_roundtrip(self):
         for channels, mode, color_type in ((3, "RGB", 2), (4, "RGBA", 6)):
             with self.subTest(mode=mode):
@@ -86,13 +103,13 @@ class CoverPngTests(unittest.TestCase):
 
     def test_checked_in_cover_decodes(self):
         data = COVER.read_bytes()
-        self.assertEqual(validate_png(data, (1200, 600))["inflated_bytes"], 2160600)
+        self.assertEqual(validate_png(data, (WIDTH, HEIGHT))["inflated_bytes"], (WIDTH * 3 + 1) * HEIGHT)
         with Image.open(BytesIO(data)) as image:
             image.verify()
         with Image.open(BytesIO(data)) as image:
             image.load()
             self.assertEqual(image.mode, "RGB")
-            self.assertEqual(len(image.tobytes()), 2160000)
+            self.assertEqual(len(image.tobytes()), WIDTH * HEIGHT * 3)
 
 
 if __name__ == "__main__":

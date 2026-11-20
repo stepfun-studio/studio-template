@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#263e73">
-  <meta name="description" content="以《包豪斯道路》和 Whitford《包豪斯》为参考的翻页阅读与三件作品三维教学示意。">
+  <meta name="description" content="把书里的抽象知识变成可翻阅、可比较、可旋转的交互体验。以《包豪斯道路》和 Whitford《包豪斯》为例，在动手中理解知识。">
   <title>包豪斯道路 · 交互阅读实验</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="book.css">
   <link rel="stylesheet" href="objects.css">
+  <link rel="stylesheet" href="cover.css">
   <script src="book-state.js" defer></script>
   <script src="icons.js" defer></script>
   <script src="app.js" defer></script>
@@ -16,12 +17,40 @@
   <script src="objects.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#reading">跳到书页内容</a>
+<a class="skip-link" href="#reading" data-open-spread="1">跳到书页内容</a>
 <header class="masthead">
-  <a class="identity" href="#spread-1" aria-label="包豪斯道路，返回第一跨页"><span class="identity-mark" data-icon="book-open" aria-hidden="true"></span><span>包豪斯道路<small>BAUHAUS / PATHS</small></span></a>
+  <a class="identity" href="#cover" aria-label="包豪斯道路，返回封面"><span class="identity-mark" data-icon="book-open" aria-hidden="true"></span><span>包豪斯道路<small>BAUHAUS / PATHS</small></span></a>
   <p class="edition">交互阅读实验 <span>试阅本 · 01</span></p>
   <a class="source-link" href="#sources"><span data-icon="book-open" aria-hidden="true"></span>资料与说明</a>
 </header>
+<section class="reading-cover" id="cover" aria-labelledby="cover-title">
+  <div class="cover-main">
+    <div class="cover-copy">
+      <p class="cover-eyebrow">交互阅读 / 从文字到体验</p>
+      <h1 class="cover-title" id="cover-title"><span>把抽象知识</span><span>变成直观理解</span></h1>
+      <p class="cover-description">以包豪斯为例，把书里的概念变成可以翻阅、比较与旋转的交互体验。在动手中，看懂文字背后的关系。</p>
+      <a class="cover-start" href="#reading" data-open-spread="1">打开交互书<span data-icon="arrow-right" aria-hidden="true"></span></a>
+      <p class="cover-source">从《包豪斯道路》与 Whitford《包豪斯》出发</p>
+    </div>
+    <section class="cover-experiment" aria-labelledby="cover-experiment-title">
+      <p class="cover-running-head"><span>先试一个小实验</span><span>观察练习 / 第 04 页</span></p>
+      <h2 id="cover-experiment-title">同一种灰，两种感受</h2>
+      <p class="cover-question">中间的两块灰，哪一块看起来更亮？</p>
+      <figure class="colour-study" id="cover-colour-study" aria-label="两块相同的灰色，分别放在明亮和深色背景上。">
+        <div class="colour-field field-a"><span class="sample-label">A</span><span class="colour-patch"></span><code class="colour-value">#949A96</code></div>
+        <div class="colour-field field-b"><span class="sample-label">B</span><span class="colour-patch"></span><code class="colour-value">#949A96</code></div>
+        <figcaption>背景改变了观看条件；色块本身没有改变。</figcaption>
+      </figure>
+      <div class="experiment-controls enhancement"><button id="cover-swap-colours" type="button"><span data-icon="arrow-left-right" aria-hidden="true"></span>交换背景</button><button id="cover-show-values" type="button" aria-pressed="false">显示色值</button></div>
+      <p class="experiment-result" id="cover-experiment-result" aria-live="polite">试着交换背景，再比较一次。</p>
+    </section>
+  </div>
+  <nav class="cover-contents" aria-label="选择理解知识的方式">
+    <a href="#school-heading" data-open-spread="1"><span>01</span><span><strong>翻阅观念的来路</strong><small>四组跨页，串联学校与课堂</small></span><span data-icon="arrow-right" aria-hidden="true"></span></a>
+    <a href="#experiment-heading" data-open-spread="2"><span>02</span><span><strong>比较色彩的关系</strong><small>交换背景，验证眼睛的判断</small></span><span data-icon="arrow-right" aria-hidden="true"></span></a>
+    <a href="#objects"><span>03</span><span><strong>旋转物件的构造</strong><small>换个角度，看懂三件作品</small></span><span data-icon="arrow-right" aria-hidden="true"></span></a>
+  </nav>
+</section>
 <main id="reading" tabindex="-1">
   <h1 class="sr-only">包豪斯道路：学校与课堂</h1>
   <div class="reading-intro"><span class="reading-tag">一所学校，几条不同的道路。</span><span class="intro-hint">翻阅，也重新观察。</span></div>
@@ -178,7 +207,7 @@
   <p class="objects-jump"><a href="#objects">继续阅读：三件作品的构造 <span class="jump-icon" data-icon="arrow-right" aria-hidden="true"></span></a></p>
   <p class="sr-only" id="reader-status" role="status" aria-live="polite" aria-atomic="true">第1跨页，共4组：学校与校长。</p>
   <section class="objects-chapter" id="objects" aria-labelledby="objects-heading">
-    <header class="objects-intro"><span class="objects-index">续章 / 作品研究</span><h2 id="objects-heading">从作品看见方法。</h2><p>在《包豪斯》的具体作品里，几何不只是图案：它可以变成灯的结构、棋子的走法，也可以撑起一把椅子。</p></header>
+    <header class="objects-intro"><span class="objects-index">续章 / 作品研究</span><h2 id="objects-heading" tabindex="-1">从作品看见方法。</h2><p>在《包豪斯》的具体作品里，几何不只是图案：它可以变成灯的结构、棋子的走法，也可以撑起一把椅子。</p></header>
     <div class="object-layout" id="object-layout" data-object="lamp">
       <div class="object-viewer" id="object-viewer" tabindex="-1" role="img" aria-label="教学示意：尤克尔与瓦根费尔德台灯，可拖动查看">
         <canvas id="object-canvas" aria-hidden="true"></canvas>

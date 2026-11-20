@@ -32,11 +32,12 @@ import {
 } from '../lib/atlasMaterial';
 import type { SpineTextureManager } from '../lib/textures';
 import { FocusBook } from './FocusBook';
+import { createBookGeometry } from '../lib/bookGeometry';
 
 /** 悬停外移距离：2cm */
 const HOVER_OUT = 0.02;
 /** 悬停时的微弱 Z 轴旋转偏移（弧度） */
-const HOVER_ROT = 0.04;
+const HOVER_ROT = 0;
 /** 未激活分区实例的明暗系数 */
 const DIM_FACTOR = 0.42;
 
@@ -45,7 +46,7 @@ export interface BookshelfProps {
   placements: BookPlacement[];
   activeBookId: string | null;
   hoveredBookId: string | null;
-  activeSectionId: SectionId;
+  activeSectionId: SectionId | null;
   reducedMotion: boolean;
   textureManager: SpineTextureManager;
   onHoverChange: (id: string | null) => void;
@@ -281,7 +282,7 @@ export function Bookshelf(props: BookshelfProps) {
       if (!mesh?.instanceColor) continue;
       mesh.getColorAt(0, tmpColor);
       from.set(sec.id, tmpColor.r);
-      to.set(sec.id, sec.id === activeSectionId ? 1 : DIM_FACTOR);
+      to.set(sec.id, !activeSectionId || sec.id === activeSectionId ? 1 : DIM_FACTOR);
     }
     const tween = gsap.to(proxy, {
       k: 1,
@@ -378,10 +379,10 @@ interface SectionInstancesProps {
 /** 一个分区的 InstancedMesh：共享 BoxGeometry + 图集材质 + 每实例 UV 偏移 */
 function SectionInstances({ section, books, atlas, registerMesh, onBookEvent }: SectionInstancesProps) {
   const geometry = useMemo(() => {
-    const g = new THREE.BoxGeometry(1, 1, 1);
-    attachAtlasCells(g, books.length, SPINE_ATLAS_GRID);
+    const g = createBookGeometry();
+    attachAtlasCells(g, books, SPINE_ATLAS_GRID);
     return g;
-  }, [books.length]);
+  }, [books]);
 
   const material = useMemo(
     () =>

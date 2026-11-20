@@ -1,0 +1,72 @@
+name: umbra-cover
+date: 2026-11-18
+status: archived
+brief: >-
+  Make the UMBRA ONE gallery cover immediately explain the website's purpose
+  within a 16:9 preview, retaining its monochrome liquid-glass identity.
+source: sites/umbra-one/index.html
+output: sites/umbra-one/preview/cover.html
+in_scope:
+  - A reproducible 1280 by 720 gallery composition in preview/cover.html.
+  - Clear Chinese template-purpose headline and three existing capabilities.
+  - A live, proportionally scaled view of the actual template in the cover.
+  - A matching cover.png and real-browser video.mp4 recording.
+  - Preview documentation and verification evidence.
+out_of_scope:
+  - A new website homepage, gateway, or changes to the product runtime.
+  - New product claims, features, integrations, or generated hardware imagery.
+  - Other templates, catalog metadata changes, and Studio deployment.
+sections:
+  - name: identity
+    content: UMBRA / ONE; monochrome liquid glass; single-file website.
+  - name: purpose
+    headline: AI 硬件 / 产品发布页
+    context: 端侧 AI 私有计算终端
+    capabilities: [规格展示, 配置对比, 候补预约]
+  - name: real-page-preview
+    component: Same-origin iframe of ../index.html, with its original layout.
+    behavior: Read-only visual; its entire native viewport scales uniformly.
+  - name: footer
+    content: Fictional-product and local-interaction-demo annotation.
+    interaction: A real link to the full website, also used in the recording.
+tokens:
+  palette: Reuse source bg, fg, fg-2, fg-3, glass-line, glass-hi values.
+  typography: >-
+    Match the source heading stack exactly: Gloock, Songti SC, serif.
+    Supporting copy keeps Work Sans; identity keeps IBM Plex Mono.
+  headline: 64px, regular 400, source-title tracking of -.015em, two short lines; no decorative punctuation.
+  geometry: >-
+    Explicit fixed-canvas tokens for 1280x720, 56px horizontal safe margins,
+    48px vertical margins and a 1120x800 source viewport at uniform 0.59 scale.
+states:
+  - Loading: visible purpose copy, no invented or placeholder page content.
+  - Ready: embedded fonts and actual hero visible before image capture.
+  - Failure: explanation and working full-page link if embedding is unavailable.
+  - Small preview: uniform letterboxed scaling, no reflow or distortion.
+interactions:
+  - Full-page link works with pointer and keyboard; visible focus state.
+  - Iframe is intentionally inert; interacting with the actual site follows the link.
+  - No form submission or data transmission in the cover.
+verification:
+  gate_a:
+    - Only requested scope; no modifications to index.html or catalog.
+    - Existing visuals and local font licenses retained; no third-party additions.
+    - Declared geometry/color/type decisions; no placeholder assets or fake controls.
+    - Syntax, link target and loading/error handling verified.
+  gate_b:
+    - Actual screenshots at 1280x720 and thumbnail size; review both.
+    - Fonts loaded, hero fully visible, no document overflow or browser errors.
+    - Real browser recording includes the exact cover and original website.
+    - PNG/MP4 dimensions match; H.264/yuv420p/30fps/no audio/faststart.
+    - Browser playback, seeking and looping; catalog validation.
+    - User approval before committing or creating a merge request.
+results:
+  gate_a: passed
+  browser_and_media_checks: passed
+  user_approval: explicit
+  confirmation: 好的 提pr吧
+  evidence: verification.md
+corrections:
+  - date: 2026-11-18
+    request: Use the same typeface as the website inside the preview.
+    constraint: Cover display type must use the actual source serif heading stack, not its sans-serif body stack.

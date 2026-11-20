@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "miniature-playground",
+      "scene": "games",
+      "title": {
+        "zh": "阳光小象乐园 · 微缩儿童乐园",
+        "en": "Sunny Playground · A Miniature Play Park"
+      },
+      "description": {
+        "zh": "粉彩色的三维微缩儿童乐园：大象滑梯、秋千、跷跷板与彩虹入口。支持拖拽旋转、缩放、点击设施聚焦、动画启停和白天／黄昏切换；纯本地程序化场景，比例为艺术化演绎。",
+        "en": "A pastel miniature playground with an elephant slide, swings, seesaw and rainbow gate. Orbit, zoom, focus attractions, pause animation and switch between day and dusk. A local procedural scene with stylized proportions."
+      },
+      "dir": "sites/miniature-playground",
+      "tone": "lilac",
+      "cover": "sites/miniature-playground/preview/cover.png",
+      "previewVideo": "sites/miniature-playground/preview/video.mp4"
+    },
+    {
       "id": "monets-garden",
       "scene": "creative",
       "title": {

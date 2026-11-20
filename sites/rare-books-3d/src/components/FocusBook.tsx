@@ -10,13 +10,15 @@
  *
  * 同时存在「进入中」与「返回中」两本书时，各自持有独立实例，动画互不干扰。
  */
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import type { Book } from '../types';
 import { computeCameraPose, createPose, easeInOutCubic } from '../lib/pose';
 import type { SpineTextureManager } from '../lib/textures';
+import { createBookGeometry } from '../lib/bookGeometry';
+import { attachAtlasCells, createSpineAtlasMaterial } from '../lib/atlasMaterial';
 
 export interface FocusBookProps {
   book: Book;
@@ -56,6 +58,21 @@ export function FocusBook(props: FocusBookProps) {
   const groupRef = useRef<THREE.Group>(null);
   const matLowRef = useRef<THREE.MeshStandardMaterial>(null);
   const matHighRef = useRef<THREE.MeshStandardMaterial>(null);
+  const geometry = useMemo(() => {
+    const g = createBookGeometry();
+    attachAtlasCells(g, [book], { cols: 1, rows: 1 }, false);
+    return g;
+  }, [book]);
+  const materials = useMemo(() => [0, 1].map(() => {
+    const mat = createSpineAtlasMaterial(textureManager.getSpineTexture(book, 'mid'), { grid: { cols: 1, rows: 1 }, pagesCell: [0, 0] });
+    mat.transparent = true;
+    return mat;
+  }), [book, textureManager]);
+  useEffect(() => () => {
+    cancelled.current = true;
+    materials.forEach(m => { gsap.killTweensOf(m); m.dispose(); });
+    geometry.dispose();
+  }, [geometry, materials]);
 
   /** 抽出进度：0 = 书架上原位，1 = 相机正前方（GSAP 补间的宿主对象） */
   const progress = useRef({ value: 0 });
@@ -101,7 +118,7 @@ export function FocusBook(props: FocusBookProps) {
       const matHigh = matHighRef.current;
       if (matHigh) {
         matHigh.opacity = 0;
-        matHigh.map = null;
+        matHigh.map = textureManager.getSpineTexture(book, 'mid');
         matHigh.needsUpdate = true;
       }
 
@@ -127,12 +144,12 @@ export function FocusBook(props: FocusBookProps) {
         high.opacity = 0;
         high.needsUpdate = true;
         handlers.current.onTextureState(book.id, 'ready');
-        gsap.to(high, { opacity: 1, duration: 0.55, ease: 'power2.out' });
+        gsap.to(high, { opacity: 1, duration: reducedMotion ? 0 : 0.55, ease: 'power2.out' });
         const low = matLowRef.current;
         if (low) {
           gsap.to(low, {
             opacity: 0,
-            duration: 0.55,
+            duration: reducedMotion ? 0 : 0.55,
             ease: 'power2.out',
             onComplete: () => {
               if (matLowRef.current) matLowRef.current.visible = false;
@@ -184,13 +201,11 @@ export function FocusBook(props: FocusBookProps) {
     <group ref={groupRef} visible={false}>
       {/* renderOrder 0/1 + 相同几何体：高分辨率网格稳定覆盖在低分辨率网格之上，
           从而用 opacity 完成交叉淡入，无需自定义着色器 */}
-      <mesh renderOrder={0} onClick={(e) => { e.stopPropagation(); handlers.current.onRequestClose(book.id); }}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial ref={matLowRef} transparent depthWrite roughness={0.58} metalness={0.05} />
+      <mesh geometry={geometry} renderOrder={0} onClick={(e) => { e.stopPropagation(); handlers.current.onRequestClose(book.id); }}>
+        <primitive object={materials[0]} ref={matLowRef} attach="material" />
       </mesh>
-      <mesh renderOrder={1}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial ref={matHighRef} transparent depthWrite roughness={0.5} metalness={0.08} />
+      <mesh geometry={geometry} renderOrder={1}>
+        <primitive object={materials[1]} ref={matHighRef} attach="material" />
       </mesh>
     </group>
   );

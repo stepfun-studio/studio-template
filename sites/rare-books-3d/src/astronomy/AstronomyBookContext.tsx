@@ -93,6 +93,9 @@ export function AstronomyBookProvider({
 
   const openBook = useCallback(
     (bookId: string) => {
+      // Reopening the active id would dispose its resources without changing
+      // the manager's book dependency, leaving it stuck in "opening".
+      if (bookId === activeBookId && phaseRef.current !== 'idle') return;
       if (phaseRef.current === 'idle') {
         progressRef.current = 0;
         setActiveBookId(bookId);
@@ -104,7 +107,7 @@ export function AstronomyBookProvider({
       setPhase('closing');
       managerRef.current?.playClose();
     },
-    []
+    [activeBookId]
   );
 
   const closeBook = useCallback(() => {
