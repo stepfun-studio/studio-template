@@ -17,7 +17,7 @@
   // Directory and explicit index.html entry points resolve to the same namespace.
   const storagePath = location.pathname.replace(/index\.html$/, '').replace(/\/+$/, '') || '/';
   const repository = new ParticleStore(`particle-workspace:${storagePath}`);
-  let data, route = 'workspace', activeProject = '', tagFilter = '', typeFilter = 'all', query = '', view = 'grid', sort = 'newest', searchScope = 'current';
+  let data, route = 'home', activeProject = '', tagFilter = '', typeFilter = 'all', query = '', view = 'grid', sort = 'newest', searchScope = 'current';
   let selectedAsset = '', importTab = 'file', editor = null, lastFocus = null, dragCounter = 0, modalKind = '';
   let persistent = true, saving = 0, heroObserver, heroFrame;
   let initialized = false, writeChain = Promise.resolve(), refreshing = false;
@@ -238,11 +238,22 @@
     if(action)$('button',node).onclick=()=>{action.run();node.remove();};
     $('.toast-dismiss',node)?.addEventListener('click',()=>node.remove());
   }
-  function navigate(next, project='', tag='') {
+  function navigate(next, project='', tag='', updateHistory=true) {
+    const previous=route;
     route=next;activeProject=project;tagFilter=tag;typeFilter='all';query='';searchScope='current';$('#search').value='';
     const hash=next==='project'?`project/${encodeURIComponent(project)}`:next==='tag'?`tag/${encodeURIComponent(tag)}`:next;
-    history.replaceState(null,'',`#${hash}`);closeSidebar();render();window.scrollTo({top:0,behavior:'instant'});
-    if (project) saveChanges([{kind:'touch',entity:'project',id:project,field:'lastOpenedAt',at:Date.now()}], {key:`visit:${project}`,render:false});
+    if(updateHistory&&location.hash!==`#${hash}`){const method=previous==='home'||next==='home'?'pushState':'replaceState';history[method](null,'',`#${hash}`);}
+    closeSidebar(false);render();window.scrollTo({top:0,behavior:'instant'});
+    $(route==='home'?'#homeTitle':'#main').focus({preventScroll:true});
+    if (project&&data) saveChanges([{kind:'touch',entity:'project',id:project,field:'lastOpenedAt',at:Date.now()}], {key:`visit:${project}`,render:false});
+  }
+  function syncPageAccess(){
+    const home=route==='home';
+    $('#homePage').hidden=!home;$('#homePage').inert=!home;
+    $('#sidebar').hidden=home;$('.app-shell').hidden=home;
+    $('.skip-link').href=home?'#homeMain':'#main';
+    document.title=home?'粒子 Particle — 让灵感，自成宇宙。':'粒子 Particle — 你的灵感工作台';
+    syncSidebarAccess();
   }
   function renderNav() {
     const nav=[['workspace','工作台','panels-top-left',''],['library','全部素材','library',data.assets.length],['recent','最近添加','clock-3',''],['favorites','我的收藏','star',data.assets.filter(a=>a.favorite).length],['trash','回收站','trash-2',data.trash.length]];
@@ -292,9 +303,12 @@
     return `<article class="asset-card" data-asset="${escapeHTML(a.id)}" style="--card-height:${a.height||215}px;--mobile-card-height:${Math.round((a.height||215)*.78)}px"><button class="asset-open" data-action="detail" data-id="${escapeHTML(a.id)}" aria-label="查看 ${escapeHTML(a.name)}"><div class="asset-visual">${assetVisual(a)}<span class="asset-kind">${icon(a.kind==='link'?'link-2':'image')}${a.kind==='link'?escapeHTML(hostname(a.url)):escapeHTML(a.format||'IMAGE')}</span></div><div class="asset-copy"><h3>${escapeHTML(a.name)}</h3><div class="asset-subtitle"><span class="tag-label">${escapeHTML(a.tags.slice(0,2).join(' / ')||'待整理')}</span><span>·</span><span>${dateLabel(a.created)}</span></div></div></button><div class="card-actions"><button class="icon-button ${a.favorite?'is-favorite':''}" data-action="favorite" data-id="${escapeHTML(a.id)}" aria-label="${a.favorite?'取消收藏':'收藏'} ${escapeHTML(a.name)}" aria-pressed="${a.favorite}">${icon('star')}</button><button class="icon-button more-action" data-action="asset-menu" data-id="${escapeHTML(a.id)}" aria-label="${escapeHTML(a.name)}的更多操作">${icon('ellipsis')}</button></div>${a.favorite?`<span class="favorite-indicator" aria-hidden="true">${icon('star')}</span>`:''}</article>`;
   }
   function render() {
+    syncPageAccess();
+    cancelAnimationFrame(heroFrame);heroObserver?.disconnect();
+    if(route==='home'){drawParticles($('#homeParticles'));return;}
     if(!data)return;
     const focused = focusIdentity();
-    cancelAnimationFrame(heroFrame);heroObserver?.disconnect();renderNav();
+    renderNav();
     const title=headingTitle(),home=route==='workspace'&&!query,project=data.projects.find(p=>p.id===activeProject);
     const scopeName = searchScope === 'all' ? '全部素材' : contextLabel();
     $('#search').setAttribute('aria-label',scopeName==='全部素材'?'搜索全部素材、标签或灵感':`搜索${scopeName}中的素材、标签或灵感`);
@@ -324,13 +338,15 @@
     hydrateIcons();
     restoreFocus(focused, '#main');
   }
-  function drawParticles() {
-    const canvas=$('#particleCanvas');if(!canvas)return;
+  function drawParticles(canvas=$('#particleCanvas')) {
+    if(!canvas)return;
     const ctx=canvas.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!ctx)return;
+    const home=canvas.id==='homeParticles';
     const draw=(progress=1)=>{
       const box=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
       canvas.width=box.width*dpr;canvas.height=box.height*dpr;ctx.scale(dpr,dpr);
-      const w=box.width,h=box.height,cx=w*.57,cy=h*.47,scale=Math.min(w/3.6,h/1.82);
+      const w=box.width,h=box.height,cx=w*(home ? .5 : .57),cy=h*(home ? .5 : .47),scale=Math.min(w/(home?2.5:3.6),h/(home?1.7:1.82));
       ctx.clearRect(0,0,w,h);
       // Ink particles on a warped annulus; restrained 2D graphic, no WebGL.
       for(let r=0;r<35;r++)for(let t=0;t<155;t++){
@@ -585,9 +601,9 @@
   }
   const mobileNavigation=matchMedia('(max-width:700px)');
   function syncSidebarAccess(){
-    const open=mobileNavigation.matches&&$('#sidebar').classList.contains('open');
-    $('#sidebar').inert=mobileNavigation.matches&&!open;
-    $('.app-shell').inert=open;$('.skip-link').inert=open;$('#contextMenu').inert=open;
+    const home=route==='home',open=!home&&mobileNavigation.matches&&$('#sidebar').classList.contains('open');
+    $('#sidebar').inert=home||(mobileNavigation.matches&&!open);
+    $('.app-shell').inert=home||open;$('.skip-link').inert=open;$('#contextMenu').inert=home||open;
     if(open){$('#sidebar').setAttribute('role','dialog');$('#sidebar').setAttribute('aria-modal','true');}
     else{$('#sidebar').setAttribute('role','complementary');$('#sidebar').removeAttribute('aria-modal');}
     document.body.classList.toggle('drawer-open',open);
@@ -611,7 +627,9 @@
     const action=button.dataset.action,id=button.dataset.id;
     if(button.tagName==='A'){if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();}
     if(action!=='asset-menu')$('#contextMenu').hidden=true;
+    if(!data&&!['navigate','skip-main','menu','close-menu'].includes(action))await dataReady;
     switch(action){
+      case'skip-main':$(route==='home'?'#homeMain':'#main').focus();break;
       case'navigate':navigate(button.dataset.route);break;
       case'project':navigate('project',id);break;
       case'tag-filter':navigate('tag','',button.dataset.tag);break;
@@ -677,7 +695,7 @@
   modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
   modal.addEventListener('cancel',e=>{e.preventDefault();closeDialog();});
   document.addEventListener('keydown',e=>{
-    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(modal.open)closeDialog();closeSidebar(false);$('#search').focus();}
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(modal.open)closeDialog();if(route==='home')navigate('workspace');closeSidebar(false);$('#search').focus();}
     if(e.key==='Escape'&&!modal.open){$('#contextMenu').hidden=true;closeSidebar();}
     if(e.key==='Tab'&&mobileNavigation.matches&&$('#sidebar').classList.contains('open')&&!modal.open){
       const targets=$$('a[href],button:not([disabled]),input,select,textarea,[tabindex="0"]',$('#sidebar')).filter(el=>el.getClientRects().length);
@@ -692,11 +710,31 @@
   document.addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){e.preventDefault();dragCounter++;$('#dropOverlay').hidden=false;}});
   document.addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault();});
   document.addEventListener('dragleave',()=>{dragCounter=Math.max(0,dragCounter-1);if(!dragCounter)$('#dropOverlay').hidden=true;});
-  document.addEventListener('drop',e=>{if(e.dataTransfer.files.length){e.preventDefault();dragCounter=0;$('#dropOverlay').hidden=true;if(modalKind==='backup'&&e.dataTransfer.files.length===1&&e.dataTransfer.files[0].name.endsWith('.json'))previewBackup(e.dataTransfer.files[0]);else importFiles(e.dataTransfer.files);}});
-  document.addEventListener('paste',e=>{const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length){e.preventDefault();importFiles(files);}});
+  document.addEventListener('drop',async e=>{if(e.dataTransfer.files.length){e.preventDefault();const files=[...e.dataTransfer.files];dragCounter=0;$('#dropOverlay').hidden=true;if(route==='home')navigate('workspace');await dataReady;if(modalKind==='backup'&&files.length===1&&files[0].name.endsWith('.json'))previewBackup(files[0]);else importFiles(files);}});
+  document.addEventListener('paste',async e=>{const files=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(files.length){e.preventDefault();if(route==='home')navigate('workspace');await dataReady;importFiles(files);}});
   window.addEventListener('beforeunload',e=>{if(saving||failedWrites.size||fieldDrafts.size||backupState.busy){e.preventDefault();e.returnValue='';}});
   document.addEventListener('error',e=>{const img=e.target;if(img.tagName==='IMG'&&!img.dataset.fallback){img.dataset.fallback='true';const parent=img.parentElement;if(parent.classList.contains('asset-visual')||parent.classList.contains('detail-preview')){const fallback=document.createElement('div');fallback.className='bookmark-cover';fallback.innerHTML=`${icon('image-off')}<strong>原图暂时无法加载</strong><span>可在素材详情查看来源链接</span>`;img.replaceWith(fallback);hydrateIcons();}else{img.src='assets/form-study.svg';}}},true);
-  window.addEventListener('hashchange',async()=>{if(location.hash==='#main')return;if(await captureFromHash())return;const [next,id]=location.hash.slice(1).split('/');if(next==='project')navigate('project',decodeURIComponent(id||''));else if(next==='tag')navigate('tag','',decodeURIComponent(id||''));else navigate(['workspace','library','recent','favorites','trash'].includes(next)?next:'workspace');});
-  async function init(){syncSidebarAccess();await loadData();if(await captureFromHash())return;const [next,id]=location.hash.slice(1).split('/');if(next==='project'&&data.projects.some(p=>p.id===decodeURIComponent(id||''))){route='project';activeProject=decodeURIComponent(id);}else if(next==='tag'){route='tag';tagFilter=decodeURIComponent(id||'');}else route=['workspace','library','recent','favorites','trash'].includes(next)?next:'workspace';render();}
-  init();
+  function routeFromHash(){
+    const [next,rawID='']=location.hash.slice(1).split('/');let id='';
+    try{id=decodeURIComponent(rawID);}catch{return ['home'];}
+    if(next==='project')return ['project',id];
+    if(next==='tag')return ['tag','',id];
+    if(next?.startsWith('capture?'))return ['library'];
+    return [['home','workspace','library','recent','favorites','trash'].includes(next)?next:'home'];
+  }
+  window.addEventListener('hashchange',async()=>{
+    if(['#main','#homeMain'].includes(location.hash))return;
+    if(modal.open)closeDialog();
+    if(data&&await captureFromHash())return;
+    const [next,project='',tag='']=routeFromHash();
+    navigate(next,project,tag,false);
+  });
+  async function init(){
+    [route,activeProject='',tagFilter='']=routeFromHash();render();
+    await loadData();
+    if(await captureFromHash())return;
+    // Navigation can happen while IndexedDB opens; keep the latest route and focus.
+    render();
+  }
+  const dataReady=init();
 })();
