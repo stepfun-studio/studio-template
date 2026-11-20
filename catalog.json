@@ -95,7 +95,7 @@
     },
     {
       "id": "shanghai-on-foot",
-      "scene": "creative",
+      "scene": "games",
       "title": {
         "zh": "上海路书 · 梧桐深处",
         "en": "Shanghai Routebook · Beneath the Plane Trees"
@@ -127,7 +127,7 @@
     },
     {
       "id": "rainy-corner",
-      "scene": "creative",
+      "scene": "games",
       "title": {
         "zh": "听雨便利店 · 上海街角",
         "en": "Rainwatch Convenience Store · A Shanghai Street Corner"
@@ -191,7 +191,7 @@
     },
     {
       "id": "autumn-letter",
-      "scene": "creative",
+      "scene": "games",
       "title": {
         "zh": "秋日来信 · 3D 八音盒",
         "en": "Letters from Autumn · 3D Music Box"
@@ -223,7 +223,7 @@
     },
     {
       "id": "rare-books-3d",
-      "scene": "creative",
+      "scene": "games",
       "title": {
         "zh": "珍稀古籍 · 3D 虚拟书架",
         "en": "Rare Books · 3D Virtual Bookshelf"
@@ -335,7 +335,7 @@
     },
     {
       "id": "periodic-table-3d",
-      "scene": "creative",
+      "scene": "games",
       "title": {
         "zh": "ELEMENTA · 3D 原子图谱",
         "en": "ELEMENTA · 3D Atomic Atlas"

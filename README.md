@@ -64,7 +64,7 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 | `muse-wardrobe` | Tools | Three.js fitting room and local wardrobe; static pre-generated looks plus optional Node image-model service ([template notes](./sites/muse-wardrobe/README.md)) |
 | `atelier` | Sites | Editorial portfolio |
 | `weather-garden` | Creative | Mobile-first Three.js weather Web App; non-commercial public API demo ([template notes](./sites/weather-garden/README.md)) |
-| `rainy-corner` | Creative | Offline Shanghai corner-shop diorama with Chinese signage, orbit controls and rainy/sunny weather ([template notes](./sites/rainy-corner/README.md)) |
+| `rainy-corner` | 3D | Offline Shanghai corner-shop diorama with Chinese signage, orbit controls and rainy/sunny weather ([template notes](./sites/rainy-corner/README.md)) |
 | `step-studio` | Sites | Brand & digital design studio ([demo notes](./sites/step-studio/README.md)) |
 | `trendatlas` | Tools | Warm-brown export product research workspace with CSV imports, accessible charts and seasonal planning ([template notes](./sites/trendatlas/README.md), [developer prompt](./sites/trendatlas/DEVELOPER_PROMPT.md)) |
 | `meridian-ops` | Tools | Global operations dashboard ([template notes](./sites/meridian-ops/README.md)) |
@@ -74,14 +74,14 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 | `super-salad` | Marketing | Nine-dish food table with animated ingredient receipts, local shopping bag and order preview ([template notes](./sites/super-salad/README.md), [reusable prompt](./sites/super-salad/DEVELOPER_PROMPT.md)) |
 | `cais` | Sites | Porto Rocha 形式语言工作室作品集（[template notes](./sites/cais/README.md)） |
 | `fourier-pelican` | Creative | Dual-coordinate Fourier epicycle animation ([template notes](./sites/fourier-pelican/README.md)) |
-| `periodic-table-3d` | Creative | Offline atomic atlas with light/dark themes and Canvas fallback ([template notes](./sites/periodic-table-3d/README.md)) |
+| `periodic-table-3d` | 3D | Offline atomic atlas with light/dark themes and Canvas fallback ([template notes](./sites/periodic-table-3d/README.md)) |
 | `shanghai-peli` | Creative | Horizontal illustrated Shanghai history, full-width pixel-pelican walks and sourced notes ([template notes](./sites/shanghai-peli/README.md)) |
 | `bauhaus-paths` | Creative | Four-spread reading folio with an equal-colour exercise and three approximate 3D design studies ([template notes](./sites/bauhaus-paths/README.md)) |
 | `umbra-one` | Marketing | Offline monochrome liquid-glass launch page with fictional private-compute data ([template notes](./sites/umbra-one/README.md)) |
-| `rare-books-3d` | Creative | Interactive R3F bookshelf: 60 astronomy books in four InstancedMesh batches, spine atlas with on-demand high-res texture streaming, golden-hour lighting, immersive star-map spread ([template notes](./sites/rare-books-3d/README.md)) |
+| `rare-books-3d` | 3D | Interactive R3F bookshelf: 60 astronomy books in four InstancedMesh batches, spine atlas with on-demand high-res texture streaming, golden-hour lighting, immersive star-map spread ([template notes](./sites/rare-books-3d/README.md)) |
 | `upward-climbing` | Sites | Editorial climbing-club website with pricing, equipment guides and local booking demos ([template notes](./sites/upward-climbing/README.md)) |
-| `autumn-letter` | Creative | Offline, interactive autumn music box with a miniature railway, original synthesized melody and centered player ([template notes](./sites/autumn-letter/README.md)) |
-| `shanghai-on-foot` | Creative | Warm-toned Three.js walking guide with nine stops, seven miniature landmarks and sourced neighborhood data ([template notes](./sites/shanghai-on-foot/README.md)) |
+| `autumn-letter` | 3D | Offline, interactive autumn music box with a miniature railway, original synthesized melody and centered player ([template notes](./sites/autumn-letter/README.md)) |
+| `shanghai-on-foot` | 3D | Warm-toned Three.js walking guide with nine stops, seven miniature landmarks and sourced neighborhood data ([template notes](./sites/shanghai-on-foot/README.md)) |
 
 Paths: `sites/<id>/` with `index.html` entry.
 
