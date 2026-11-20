@@ -318,22 +318,6 @@
       "previewVideo": "sites/nova-volt-deck/preview/video.mp4"
     },
     {
-      "id": "stepcode-iphone-duo",
-      "scene": "marketing",
-      "title": {
-        "zh": "StepCode iPhone Duo 发布短片",
-        "en": "StepCode iPhone Duo Launch Film"
-      },
-      "description": {
-        "zh": "Prompt：请制作一个可上手操作的 StepCode iPhone Duo 产品展示网页，保留 6.8 秒折叠设备发布短片，并提供产品概览、交互体验和观看短片三种模式。概览沿用墨黑画布、Signal Blue 强调色、Lora 英文标题与等宽元数据，提供明确的体验入口。体验模式中，左屏可搜索、筛选和新建会话，右屏可输入消息并获得明确标注的本地演示回复；手动折叠后，外屏接续同一会话，切换会话、折叠和切换模式均保留各自草稿与消息。沿用既有 CSS 3D 双面板、侧壁、折痕和铰链动效；手机端通过会话/任务按钮切换可读的单屏界面。短片提供播放、暂停、重播与进度拖动，隐藏标签页暂停，尊重减少动态效果偏好。演示不连接模型、不执行代码，数据仅存于当前页面，刷新重置；输入安全作为文本渲染。交付零构建的单文件 HTML 入口及本地 GSAP/字体资源，支持 HTTP 和双击离线打开，附桌面、手机实测截图及同画幅真实浏览器预览录屏。",
-        "en": "Prompt: Create a hands-on StepCode iPhone Duo product showcase while retaining its 6.8-second foldable-device launch film. Provide overview, interactive demo and film modes. Keep the ink-black canvas, Signal Blue accent, Lora headline and monospaced metadata, with a clear entry into the demo. On the left screen, support session search, filtering and creation; on the right, accept messages and display explicitly labeled deterministic local demo replies. Manually fold the device to continue the same conversation on the cover screen, retaining per-session drafts and messages across session, fold and mode changes. Reuse the existing CSS 3D panels, sidewalls, crease and hinge animation; on phones, switch between readable session and task screens. Add film play, pause, replay and timeline seeking, pause hidden tabs and respect reduced motion. No model connection or code execution is performed; data lives only in the current page and resets on reload, with user input rendered safely as text. Deliver a no-build HTML entry with local GSAP/font assets, HTTP and offline file support, desktop/mobile test screenshots and matching-aspect-ratio browser-recorded gallery media."
-      },
-      "dir": "sites/stepcode-iphone-duo",
-      "tone": "night",
-      "cover": "sites/stepcode-iphone-duo/preview/cover.png",
-      "previewVideo": "sites/stepcode-iphone-duo/preview/video.mp4"
-    },
-    {
       "id": "cais",
       "scene": "sites",
       "title": {

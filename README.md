@@ -50,6 +50,7 @@ The following demos are temporarily removed from the gallery catalog. Their sour
 | 天际突袭 | `plane-war` | [sites/plane-war](./sites/plane-war/) |
 | 口袋星球探险 | `pocket-planet` | [apps/pocket-planet](./apps/pocket-planet/) |
 | 晴屿 · 3D 天气可视化 | `weather-garden` | [sites/weather-garden](./sites/weather-garden/) |
+| StepCode iPhone Duo 发布短片 | `stepcode-iphone-duo` | [sites/stepcode-iphone-duo](./sites/stepcode-iphone-duo/) |
 
 Unlisting does not delete source or shut down independently deployed live-demo URLs. Studio environments pinned to an older commit must update `STUDIO_TEMPLATE_REF` to a merged commit containing this catalog change before the gallery reflects it.
 
