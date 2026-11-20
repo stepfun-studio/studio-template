@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Step Studio — 横版封面</title>
+  <link rel="icon" href="../assets/svg/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <style>
+    :root {
+      /* Gallery-only composition tokens; the website's runtime is not imported. */
+      --cover-surround: var(--bg-surface-cool);
+      --cover-paper: var(--bg-page);
+      --cover-ink: var(--text-primary);
+      --cover-muted: var(--text-secondary);
+      --cover-line: var(--border-hairline);
+      --cover-signal: var(--accent);
+      --cover-inset: 5.5cqw;
+      --cover-label: 1cqw;
+      --cover-title: 3.65cqw;
+      --cover-dot-height: 7.65cqw;
+      --cover-stroke: 0.0625cqw;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100svh; display: grid; place-items: center; background: var(--cover-surround); }
+    .cover {
+      width: min(100vw, 177.7777778svh);
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      container-type: inline-size;
+      color: var(--cover-ink);
+      background: var(--cover-paper);
+    }
+    .rail {
+      position: absolute;
+      left: var(--cover-inset);
+      right: var(--cover-inset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font: 400 var(--cover-label)/1.4 var(--font-mono);
+      letter-spacing: var(--ls-label);
+    }
+    .rail--top { top: 4cqw; padding-bottom: 1.5cqw; border-bottom: var(--cover-stroke) solid var(--cover-line); }
+    .identity { display: flex; align-items: center; gap: 0.8cqw; }
+    .identity img { width: 2cqw; height: 2cqw; }
+    .location { color: var(--cover-muted); }
+    .copy { position: absolute; left: var(--cover-inset); top: 12cqw; }
+    .wordmark { margin: 0; font: 700 8.5cqw/1.1 Arial, sans-serif; letter-spacing: -0.03em; }
+    .wordmark span { display: block; }
+    .wordmark span + span { margin-top: 1.3cqw; }
+    .wordmark svg { display: block; width: auto; height: var(--cover-dot-height); overflow: visible; }
+    .description { margin-top: 3.4cqw; }
+    .description h2 { margin: 0; font: 700 var(--cover-title)/1.42 var(--font-serif-cn); letter-spacing: var(--ls-tight); }
+    .description p { margin: 1.4cqw 0 0; color: var(--cover-muted); font: 400 0.9cqw/1.5 var(--font-mono); letter-spacing: var(--ls-label); }
+    .art { position: absolute; left: 47.5cqw; top: 14cqw; width: 47cqw; height: 31cqw; margin: 0; }
+    .art svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .art figcaption { display: flex; justify-content: space-between; margin-top: 0.6cqw; color: var(--cover-muted); font: 400 0.8cqw/1.5 var(--font-mono); letter-spacing: var(--ls-label); }
+    .rail--bottom { bottom: 3.8cqw; padding-top: 1.2cqw; border-top: var(--cover-stroke) solid var(--cover-line); color: var(--cover-muted); font-size: 0.9cqw; }
+    .rail--bottom strong { color: var(--cover-ink); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <main class="cover" aria-label="Step Studio 工作室横版封面">
+    <header class="rail rail--top">
+      <div class="identity"><img src="../assets/svg/mark.svg" alt=""><span>INDEPENDENT DESIGN PRACTICE</span></div>
+      <span class="location">SHANGHAI · EST. 2019</span>
+    </header>
+
+    <section class="copy" aria-label="工作室名称与定位">
+      <h1 class="wordmark" aria-label="Step Studio"><span data-word="STEP">STEP</span><span data-word="STUDIO">STUDIO</span></h1>
+      <div class="description">
+        <h2>品牌与数字体验<br>设计工作室</h2>
+        <p>BRAND IDENTITY &amp; DIGITAL EXPERIENCE</p>
+      </div>
+    </section>
+
+    <figure class="art">
+      <!-- Existing hero's five-step geometry, recomposed for a gallery cover. -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="100 80 940 660" role="img" aria-label="五级上升台阶与蓝色信号点">
+        <defs>
+          <pattern id="cover-grid" x="120" y="100" width="90" height="90" patternUnits="userSpaceOnUse">
+            <circle cx="0" cy="0" r="2.2" fill="var(--border-hairline)" opacity="0.55"/>
+          </pattern>
+        </defs>
+        <circle cx="875" cy="237" r="197" fill="var(--bg-surface-cool)" opacity="0.65"/>
+        <circle cx="275" cy="208" r="82" fill="var(--bg-surface-warm)"/>
+        <rect x="130" y="98" width="850" height="564" fill="url(#cover-grid)"/>
+        <g fill="var(--cover-ink)">
+          <rect x="160" y="540" width="150" height="80"/>
+          <rect x="310" y="460" width="150" height="160"/>
+          <rect x="460" y="380" width="150" height="240"/>
+          <rect x="610" y="300" width="150" height="320"/>
+          <rect x="760" y="220" width="150" height="400"/>
+        </g>
+        <path d="M310 540V620 M460 460V620 M610 380V620 M760 300V620" stroke="var(--cover-paper)" stroke-opacity="0.18" stroke-width="1.5"/>
+        <path d="M130 620H980" stroke="var(--cover-line)" stroke-width="1.5"/>
+        <g fill="var(--cover-signal)">
+          <circle cx="235" cy="514" r="9"/>
+          <circle cx="385" cy="434" r="9"/>
+          <circle cx="535" cy="354" r="9"/>
+          <circle cx="685" cy="274" r="9"/>
+          <circle cx="835" cy="182" r="14"/>
+        </g>
+        <path d="M835 126V151" stroke="var(--cover-ink)" stroke-width="1.5"/>
+      </svg>
+      <figcaption><span>FIG. 00 — STEP BY STEP</span><span>2019—2026</span></figcaption>
+    </figure>
+
+    <footer class="rail rail--bottom"><span><strong>STEP STUDIO</strong> © 2026</span><span>BRAND / DIGITAL / MOTION</span></footer>
+  </main>
+  <script type="module">
+    import { dotMatrixSVG } from '../assets/dotmatrix.js';
+    // Seeded original renderer; crop its internal font padding, retain the
+    // surrounding composition's generous safe area. No animation or controls.
+    for (const host of document.querySelectorAll('[data-word]')) {
+      const markup = dotMatrixSVG(host.dataset.word, {
+        H: 120, rows: 7, font: '700 100px Arial, sans-serif',
+        tracking: 0.07, color: 'currentColor', seed: 20261119,
+        ariaLabel: host.dataset.word,
+      });
+      host.innerHTML = markup;
+      const svg = host.querySelector('svg');
+      const dots = [...svg.querySelectorAll('circle')];
+      const edges = dots.map(dot => ({ x: +dot.getAttribute('cx'), y: +dot.getAttribute('cy'), r: +dot.getAttribute('r') }));
+      const minX = Math.min(...edges.map(d => d.x - d.r));
+      const minY = Math.min(...edges.map(d => d.y - d.r));
+      const maxX = Math.max(...edges.map(d => d.x + d.r));
+      const maxY = Math.max(...edges.map(d => d.y + d.r));
+      svg.setAttribute('viewBox', `${minX} ${minY} ${maxX - minX} ${maxY - minY}`);
+      svg.setAttribute('aria-hidden', 'true');
+    }
+    await document.fonts.ready;
+    document.documentElement.dataset.coverReady = 'true';
+  </script>
+</body>
+</html>
