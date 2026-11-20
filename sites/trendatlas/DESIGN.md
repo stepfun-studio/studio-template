@@ -56,3 +56,13 @@ Seed data is fabricated to demonstrate a workflow, not a claim about current mar
 Brown and beige establish the atmosphere; wine provides emphasis; green supports the research signals. Do not assign all four colors equal visual weight. Keep status meaning explicit through labels and chart categories distinct through line patterns.
 
 Existing `--forest*` identifiers are compatibility aliases to `--brand-brown*`, not green values. Product-reference color values in the research data are independent of the interface theme.
+
+## Homepage entrance
+
+- Revision 3 uses “看见下一季” without terminal punctuation, set in the existing system sans stack at weight 400. The user explicitly requested restraint and whole-frame harmony: large type must earn its scale through proportion, not through excessive weight or a detached decorative mark.
+- The desktop headline is approximately 100px at 1280px width; mobile keeps one complete line at approximately 62px on a 390px screen. Tracking is -.02em, allowing adjacent Chinese strokes to remain distinct. The photograph has a greater share of the composition, and ornamental side labels have been removed.
+- Keep walnut and cream, with wine restricted to the annotation and entry-arrow disc. The homepage wordmark reuses the existing Waves glyph with a quieter unboxed treatment. All sizing/font extensions remain scoped to `.landing`.
+- Use one uninterrupted local lifestyle photograph rather than layered reference cards. Crop around the furniture/materials on desktop and show more of the room vertically on phones. The caption explicitly identifies it as inspiration, not market evidence.
+- The primary entry is a labeled text link with a circular arrow affordance. Hover turns the arrow toward the workspace; reduced motion removes the transform and transition. Preserve keyboard focus, the research workflow and the demo/non-live label.
+- `HomePage` is a view inside the existing `App`, so its local research state survives homepage/workspace navigation. Only the visible surface is mounted; focus follows the new heading, and direct view hashes bypass the homepage.
+- Existing `trendatlas:` storage keys and data semantics are retained. The entry adds no account, API, dependency or data migration.
