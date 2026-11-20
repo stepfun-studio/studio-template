@@ -2,7 +2,16 @@
 
 天文学珍藏主题的交互式 3D 书架：**React + React Three Fiber + drei + GSAP + TypeScript**。
 60 册古籍分布在 4 个分区，使用 `InstancedMesh` 批量渲染、「书脊柱图集」承载 60 个低分辨率书脊、
-点击后按需流式加载高分辨率纹理，配合黄金时刻光影与微尘粒子。
+点击后按需流式加载高分辨率纹理，配合中性暖光与微尘粒子。
+
+## 2026-11-19：轻量优化与横版封面
+
+- 保留双视图与原书目；书柜调整为约 1.5m 高，每区三层、每层五册，全部书本落在搁板上。
+- 书脊、封板与内缩纸块使用同一合并几何，继续保持四组书架实例绘制；修正书脊标题位置与图集上下行采样。
+- 光线减少橙色偏色；全景不压暗其他分区；新增「返回总览」，窗口变化时重新取景。
+- 横版封面：打开 `index.html?cover=1`，在 **1600×900、DPR 1** 下截图。标题与真实 3D 书架共用页面，不依赖外部图片。
+- `preview/cover.png` 是该页面的 RGB PNG 导出；`preview/video.mp4` 展示同一封面中的书本查看与返回。
+- 下面涉及旧材质、旧布局、旧截图数字的历史验证记录保留作演进参考；本轮结果见 [POLISH-VERIFICATION.md](./POLISH-VERIFICATION.md)。
 
 > 零外部资源即可运行：所有书脊纹理由 Canvas 程序化绘制（ leather + 烫金棱线 + 竖排书名）。
 > 书目数据里预留了 `lowResTextureUrl` / `highResTextureUrl`，接入真实贴图无需改任何逻辑。
@@ -42,7 +51,8 @@ npm run preview    # 预览生产构建
 | 操作 | 效果 |
 | --- | --- |
 | 拖拽 / 滚轮 | 旋转视角 / 缩放（OrbitControls，禁用平移防丢失书架） |
-| 悬停书脊 | 该书向 Z 轴外移 2cm + 微弱旋转偏移（GSAP 补间） |
+| 悬停书脊 | 该书向 Z 轴外移 2cm（GSAP 补间，不再倾斜穿入层板） |
+| 返回总览 | 恢复完整书柜视角与全部分区亮度 |
 | 点击书脊 | GSAP 抽出至相机正前方、书脊朝向读者，就位后打开 2D 详情模态框 |
 | 再次点击该书 / 点击背景 / Esc | 书本平滑返回原位，同时释放高分辨率纹理 |
 | `←` `→` | 在当前分区内按书架顺序切换书本 |
@@ -60,7 +70,8 @@ src/
 ├── data/books.ts              # 4 分区 × 15 册 = 60 本天文学古籍数据
 ├── lib/
 │   ├── prng.ts                # mulberry32 种子随机 → 布局与纹理每次刷新完全一致
-│   ├── layout.ts              # 书架布局算法：分区/层板/贪心装层/缝隙分摊/倾斜与平放抖动
+│   ├── layout.ts              # 三层均衡布局、实际旋转占位、书底支撑
+│   ├── bookGeometry.ts        # 圆角书脊、封板、内缩纸块的合并几何
 │   ├── atlasMaterial.ts       # InstancedMesh 图集材质（onBeforeCompile UV 重映射）
 │   ├── textures.ts            # 纹理流式管理：图集 + 按需高分辨率 + LRU 字节预算
 │   └── pose.ts                # 「相机正前方」位姿计算 + 缓动
@@ -88,13 +99,13 @@ src/
 
 ### 1. 几何体复用（InstancedMesh）
 
-- 60 本书 → **4 个 `InstancedMesh`**（每分区 1 个 draw call），共用 `BoxGeometry(1,1,1)`，
+- 60 本书 → **4 个 `InstancedMesh`**（每分区 1 个 draw call），共用归一化装帧几何，
   按 `dimensions` 缩放出厚薄与高矮。
 - 变换矩阵由布局算法给出静止位姿；悬停 / 抽出时只改「当前位姿」，
   `Bookshelf.writeMatrices()` 以**脏标记**批量 `setMatrixAt`，空闲帧零成本。
 - 每本书一个 instanced attribute `aAtlasCell`，配合 `onBeforeCompile` 注入的 UV 重映射
   （写在**顶点阶段**——`vMapUv` 在片元着色器是只读 varying，无法赋值），
-  让每个实例采样图集中属于自己的格子；用 object-space 法线区分书脊面与纸边面。
+  让每个实例采样图集中属于自己的格子；用 `aSurface` 区分书脊、封板、纸边，圆角处也不混面。
   60 个书脊因此只占 **4 张贴图**（默认 4×4 格 / 128×512px/格）。
 - `instanceColor` 用于分区聚焦时压暗非当前分区（`setColorAt` + GSAP 补间）。
 
@@ -117,7 +128,7 @@ src/
 
 ### 3. 纯动画交互（非物理引擎）
 
-- **悬停**：GSAP 补间 `hoverProxy { z, rot }` → `position.z + 2cm`、`rotation.z + 0.04rad`。
+- **悬停**：GSAP 补间 `hoverProxy` → `position.z + 2cm`；保持底边平直。
 - **抽出**：GSAP 补间进度 `0 → 1`，位姿由 `useFrame` 每帧在「书架原位 ⇄ 相机正前方」之间插值。
   相机位姿**实时重算**，因此抽出过程中继续拖动 OrbitControls，书本会始终追随相机。
   就位后触发 `onFocusReady` → React 打开模态框。
@@ -349,7 +360,7 @@ idle ─openBook→ opening ─onComplete→ open
 ## 已知取舍
 
 - 单包体积 ≈ 1.15 MB（three.js 未做代码分割）；如需可配 `manualChunks` 拆分 three / react。
-- 平放的书抽出后同样以书脊朝向读者（平放时封面朝向读者、书脊朝上，符合真实堆放）。
+- 当前陈列统一直立，以保证搁板支撑与稳定间隙；外观尺寸为主题演绎，非文物测绘。
 - 模态框打开时遮罩会挡住 3D 交互（标准模态语义），需先关闭详情再点其他书。
 - 沉浸模式下 `<Html>` 文本为屏幕对齐（不随纸面倾斜），原因见上文「关于 transform 模式」。
 
@@ -357,32 +368,35 @@ idle ─openBook→ opening ─onComplete→ open
 
 | 文件 | 规格 |
 | --- | --- |
-| `preview/cover.png` | 1200 × 600 PNG，209 KB（< 1 MiB），取自视频代表性帧，独立文件 |
-| `preview/video.mp4` | H.264、1280 × 640、12.8 s、无音轨、faststart（moov 在 mdat 前）、188 KB |
+| `preview/cover.png` | 1600 × 900 RGB PNG，546,334 bytes，浏览器真实截图 |
+| `preview/video.mp4` | H.264、1280 × 720、6 s、15 fps、无音轨、faststart |
 
 素材仅用于画廊静态封面与 hover 静音内联播放；网站代码不引用 `preview/` 下任何文件。
 
 ### 封面编码与校验
 
 原始封面生成器未随模板提交；[tools/cover_png.py](./tools/cover_png.py) 是后续生成封面的统一入口。
-它接收 1200 × 600、8-bit、逐行紧密排列的 RGB/RGBA 像素，由同一 `channels` 参数决定行宽和 PNG 颜色类型
+它接收 1600 × 900、8-bit、逐行紧密排列的 RGB/RGBA 像素，由同一 `channels` 参数决定行宽和 PNG 颜色类型
 （3 → type 2，4 → type 6），输入长度不符时拒绝写入，输出落盘前检查 CRC 与解压长度。
 不要手动拼接一个固定 RGBA 文件头到 RGB 数据上。
 
 在本模板目录运行：
 
 ```sh
-# RGB 输入必须为 2,160,000 字节，不包含 PNG 每行的 filter 字节。
+# 直接将真实浏览器截图发布为标准 RGB PNG（需要 Pillow）。
+python3 -B tools/publish_cover.py /path/to/browser-screenshot.png
+# RGB 输入必须为 4,320,000 字节，不包含 PNG 每行的 filter 字节。
 npm run cover:generate -- --pixels /tmp/frame.rgb --channels 3
-# RGBA 输入为 2,880,000 字节，使用 --channels 4。
+# RGBA 输入为 5,760,000 字节，使用 --channels 4。
 npm run cover:check
 # 回归测试要求当前 python3 安装 Pillow；编码器/结构检查仅需 Python 标准库。
 npm run test:cover
+npm run test:geometry
 ```
 
 真实浏览器验证用 [tests/cover-browser-check.js](./tests/cover-browser-check.js)：
 在仓库根静态 HTTP 服务的页面中执行该表达式，检查 `decode()`、`createImageBitmap()`、尺寸、
-Canvas 不透明度及原画面 RGB 哈希。结构校验或 HTTP 200 均不能替代真实解码。
+Canvas 不透明度及当前画面 RGB 哈希。`tests/preview-browser-check.js` 另检查视频 seek、变化帧及实际播放。结构校验或 HTTP 200 均不能替代真实解码。
 本次修复过程和验证结果见 [COVER-VERIFICATION.md](./COVER-VERIFICATION.md)。
 
 ## 许可与署名

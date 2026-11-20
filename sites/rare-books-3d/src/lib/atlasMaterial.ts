@@ -1,91 +1,65 @@
-/**
- * 图集（Atlas）材质：让 InstancedMesh 的每个实例显示图集中属于自己的那一格。
- *
- * 背景：InstancedMesh 全局只有一份 geometry + material，默认所有实例共用同一张
- * 贴图和同一套 UV——60 本书会长得一模一样。做法是给每本书配一个 instanced
- * attribute `aAtlasCell`（它在图集中的格子坐标），并用 onBeforeCompile 往
- * MeshStandardMaterial 的着色器里注入一小段 UV 重映射：
- *
- *   vMapUv = (vMapUv + mix(pagesCell, aAtlasCell, isSpineFace)) / grid;
- *
- * - 书脊面（局部法线 |z| ≈ 1）→ 该书在低分辨率图集中的格子；
- * - 其余面（封面/书口/书顶）→ 统一的「纸边」格子。
- * 这样 60 本书共用 1 个 draw call + 每分区 1 张贴图，却有各自的颜色、书名与年份。
- */
 import * as THREE from 'three';
+import type { Book } from '../types';
 
-export interface AtlasGrid {
-  cols: number;
-  rows: number;
-}
-
-/** 4×4 = 16 格：15 本书 + 1 格「纸边」 */
-export const SPINE_ATLAS_GRID: AtlasGrid = { cols: 4, rows: 4 };
-/** 「纸边 / 书口」占用的格子（第 16 格，15 本书用不到） */
-export const SPINE_ATLAS_PAGES_CELL: Cell = [3, 3];
-
+export interface AtlasGrid { cols: number; rows: number }
 export type Cell = [number, number];
-
-/** 第 index 本书落在图集中的哪一格（与 textures.buildAtlas 的绘制顺序保持一致） */
+export const SPINE_ATLAS_GRID: AtlasGrid = { cols: 4, rows: 4 };
+export const SPINE_ATLAS_PAGES_CELL: Cell = [3, 3];
 export function atlasCellFor(index: number, grid: AtlasGrid): Cell {
   return [index % grid.cols, Math.floor(index / grid.cols)];
 }
+export interface SpineAtlasMaterialOptions { grid: AtlasGrid; pagesCell: Cell }
 
-export interface SpineAtlasMaterialOptions {
-  grid: AtlasGrid;
-  /** 「书口/纸边」占用的格子 */
-  pagesCell: Cell;
-}
-
-/**
- * 创建带图集 UV 重映射的标准材质。
- * @param atlasTexture 低分辨率图集纹理（CanvasTexture）
- */
-export function createSpineAtlasMaterial(
-  atlasTexture: THREE.Texture,
-  { grid, pagesCell }: SpineAtlasMaterialOptions
-): THREE.MeshStandardMaterial {
-  const material = new THREE.MeshStandardMaterial({
-    map: atlasTexture,
-    roughness: 0.62,
-    metalness: 0.06,
-    color: 0xffffff,
-  });
-
-  material.onBeforeCompile = (shader) => {
+/** Surface identity comes from geometry, never a rounded edge's interpolated normal. */
+export function createSpineAtlasMaterial(texture: THREE.Texture, { grid }: SpineAtlasMaterialOptions): THREE.MeshStandardMaterial {
+  const material = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.78, metalness: 0 });
+  material.onBeforeCompile = shader => {
     shader.uniforms.uAtlasGrid = { value: new THREE.Vector2(grid.cols, grid.rows) };
-    shader.uniforms.uPagesCell = { value: new THREE.Vector2(pagesCell[0], pagesCell[1]) };
-
-    // 重映射必须写在【顶点阶段】：vMapUv 在顶点着色器里是「可写 varying」，
-    // 到了片元着色器就是只读输入（GLSL ES 1.00 不允许赋值）。
-    // 判面用 object-space 法线（书脊面局部法线 = ±Z），不受实例旋转影响。
+    const varyings = 'varying float vBookSurface; varying vec2 vBookUv; varying vec3 vBindingColor; varying vec3 vGiltColor;';
     shader.vertexShader = shader.vertexShader
-      .replace(
-        '#include <common>',
-        '#include <common>\nattribute vec2 aAtlasCell;\nuniform vec2 uAtlasGrid;\nuniform vec2 uPagesCell;'
-      )
-      .replace(
-        '#include <uv_vertex>',
-        `#include <uv_vertex>
+      .replace('#include <common>', `#include <common>
+        attribute float aSurface; attribute vec2 aAtlasCell;
+        attribute vec3 aBindingColor; attribute vec3 aGiltColor;
+        uniform vec2 uAtlasGrid; ${varyings}`)
+      .replace('#include <uv_vertex>', `#include <uv_vertex>
+        vBookSurface = aSurface; vBookUv = uv;
+        vBindingColor = aBindingColor; vGiltColor = aGiltColor;
         #ifdef USE_MAP
-          float spineFace = step(0.5, abs(normal.z));
-          vMapUv = (vMapUv + mix(uPagesCell, aAtlasCell, spineFace)) / uAtlasGrid;
-        #endif`
-      );
+          vec2 cell = vec2(aAtlasCell.x, uAtlasGrid.y - 1.0 - aAtlasCell.y);
+          vec2 insetUv = mix(vec2(0.035, 0.009), vec2(0.965, 0.991), clamp(uv, 0.0, 1.0));
+          vMapUv = (insetUv + cell) / uAtlasGrid;
+        #endif`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\n${varyings}`)
+      .replace('#include <map_fragment>', `#include <map_fragment>
+        if (vBookSurface > 1.5) {
+          float paper = 0.93 + 0.07 * sin(vBookUv.y * 630.0);
+          diffuseColor.rgb = vec3(0.72, 0.64, 0.48) * paper;
+        } else if (vBookSurface > 0.5) {
+          vec2 edge = min(vBookUv, 1.0 - vBookUv);
+          float border = min(edge.x, edge.y);
+          float line = 1.0 - smoothstep(0.002, 0.006, min(abs(border - 0.075), abs(border - 0.094)));
+          float ring = 1.0 - smoothstep(0.003, 0.009, abs(length((vBookUv - 0.5) * vec2(1.0, 1.6)) - 0.16));
+          diffuseColor.rgb = mix(vBindingColor, vGiltColor * 0.8, max(line, ring) * 0.6);
+        }`);
   };
-
-  // 4 个分区的材质源码完全一致 → 共享同一个 program，只各自持有 uniform
-  material.customProgramCacheKey = () => `spine-atlas-${grid.cols}x${grid.rows}`;
+  material.customProgramCacheKey = () => `binding-atlas-v2-${grid.cols}x${grid.rows}`;
   return material;
 }
 
-/** 给 InstancedMesh 的 geometry 附加每实例的图集格子属性 */
-export function attachAtlasCells(geometry: THREE.BufferGeometry, count: number, grid: AtlasGrid): void {
+export function attachAtlasCells(geometry: THREE.BufferGeometry, books: Book[], grid: AtlasGrid, instanced = true): void {
+  const count = instanced ? books.length : geometry.getAttribute('position').count;
   const cells = new Float32Array(count * 2);
+  const colors = new Float32Array(count * 3);
+  const gilts = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
-    const [cx, cy] = atlasCellFor(i, grid);
-    cells[i * 2] = cx;
-    cells[i * 2 + 1] = cy;
+    cells.set(atlasCellFor(instanced ? i : 0, grid), i * 2);
+    const book = books[instanced ? i : 0];
+    new THREE.Color(book.spineColor).toArray(colors, i * 3);
+    new THREE.Color(book.giltColor).toArray(gilts, i * 3);
   }
-  geometry.setAttribute('aAtlasCell', new THREE.InstancedBufferAttribute(cells, 2));
+  const Attribute = instanced ? THREE.InstancedBufferAttribute : THREE.BufferAttribute;
+  geometry.setAttribute('aAtlasCell', new Attribute(cells, 2));
+  geometry.setAttribute('aBindingColor', new Attribute(colors, 3));
+  geometry.setAttribute('aGiltColor', new Attribute(gilts, 3));
 }

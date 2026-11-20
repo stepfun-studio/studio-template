@@ -4,7 +4,7 @@ import type { Section, SectionId } from '../types';
 
 export interface SectionTabsProps {
   sections: Section[];
-  activeId: SectionId;
+  activeId: SectionId | null;
   counts: Record<string, number>;
   onChange: (id: SectionId) => void;
 }
@@ -27,7 +27,7 @@ export function SectionTabs({ sections, activeId, counts, onChange }: SectionTab
     if (!list) return;
     const measure = () => {
       const active = list.querySelector<HTMLElement>('[aria-selected="true"]');
-      if (!active) return;
+      if (!active) { setIndicator({ x: 0, w: 0 }); return; }
       setIndicator({ x: active.offsetLeft, w: active.offsetWidth });
     };
     measure();
@@ -62,7 +62,7 @@ export function SectionTabs({ sections, activeId, counts, onChange }: SectionTab
     >
       {/* 共享滑动指示器：在标签间滑动而不是逐项淡变 */}
       <span className="tabs__indicator" aria-hidden="true" />
-      {sections.map((sec) => {
+      {sections.map((sec, index) => {
         const active = sec.id === activeId;
         return (
           <button
@@ -72,7 +72,7 @@ export function SectionTabs({ sections, activeId, counts, onChange }: SectionTab
             id={`tab-${sec.id}`}
             aria-selected={active}
             aria-controls="shelf-panel"
-            tabIndex={active ? 0 : -1}
+            tabIndex={active || (!activeId && index === 0) ? 0 : -1}
             className={`tab${active ? ' tab--active' : ''}`}
             onClick={() => onChange(sec.id)}
           >
