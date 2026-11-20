@@ -1,6 +1,6 @@
 # 粒子 Particle · 设计师灵感工作台
 
-纸白、墨黑与细线组成的本地优先素材库。图片、网页书签、项目和笔记集中在同一个响应式工作空间。原生 HTML/CSS/JavaScript，无依赖安装或构建步骤。
+纸白、墨黑与细线组成的本地优先素材库。以「让灵感，自成宇宙。」大字首页进入工作台，集中整理图片、网页书签、项目和笔记。原生 HTML/CSS/JavaScript，无依赖安装或构建步骤。
 
 ## 启动
 
@@ -13,6 +13,8 @@ python3 -m http.server 8080 --bind 127.0.0.1
 打开 <http://127.0.0.1:8080/sites/particle-workspace/>。也可单独托管本模板目录。备份校验需要 HTTPS 或 localhost 安全上下文；推荐通过服务器访问，不使用 `file://`。
 
 网站运行文件：`index.html`、`styles.css`、`app.js`、`storage.js`、`backup.js`、`assets/`、`particle-extension.zip`。`preview/` 只供 Studio 画廊使用，网站代码不依赖该目录。
+
+默认地址与 `#home` 显示首页；点击「进入工作台」进入 `#workspace`，点击工作台左侧「粒子」返回首页。首页与工作台之间支持浏览器前进/后退。已有 `#workspace`、`#library`、项目、标签及 `#capture?...` 链接仍直接打开对应内容。目录入口与 `index.html` 共用原有资料库。
 
 ## 功能
 
@@ -68,7 +70,7 @@ python3 scripts/validate-catalog.py
 
 模板 ID 为 `particle-workspace`，在根 `catalog.json` 的 `tools` 分类登记，配色为 `ink`。预览固定使用独立 `preview/cover.png` 和实际浏览器录制的 `preview/video.mp4`。视频为无音轨、faststart 的 H.264 MP4，录制内容与模板相同；媒体参数与解码结果见验收记录。
 
-封面为 1280×900、约 297 KiB；视频保持相同比例，30 fps、9.3 秒、约 610 KiB，展示工作台、素材库和素材详情。
+封面为 1280×900、约 195 KiB，展示大字首页；视频保持相同比例，30 fps、约 10.2 秒、657 KiB，展示首页 → 工作台 → 素材库 → 素材详情 → 首页。
 
 本次提交仅登记模板，不修改 Studio 环境配置。PR 合并后，由目标 Studio 环境负责人选择包含源码、清单、媒体的同一个完整已合并 SHA，设置 `STUDIO_TEMPLATE_REF`，再验收封面、hover/focus、选中/详情播放及失败回退。没有提供可验证的公网 demo，因此未填写 `previewUrl`。
 

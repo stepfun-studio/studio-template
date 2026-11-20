@@ -30,4 +30,12 @@ assert(html.includes(`const CONTOUR_D = "${outline}"`), 'Built path matches sour
 assert(html.includes(JSON.stringify({ layers })), 'Built art matches source');
 assert(!/__CONTOUR_D__|__FALLBACK__|__BIRD_ART__/.test(html), 'No unexpanded placeholders');
 new Script(html.match(/<script>([\s\S]*?)<\/script>/)[1], { filename: 'index.html' });
-console.log('PASS: contour topology, two feet, reference aspect ratio, 100 coefficient pairs, monotonic error, generated sources, and JavaScript syntax.');
+const replacements = {
+  __CONTOUR_D__: outline,
+  __FALLBACK__: JSON.stringify({ ax0:data.meta.ax0,ay0:data.meta.ay0,x:data.coefs.x,y:data.coefs.y,height:data.meta.height }),
+  __BIRD_ART__: JSON.stringify(JSON.parse(read('tools/bird-parts.json'))),
+};
+let expected = read('tools/page.template.html');
+for (const [token,value] of Object.entries(replacements)) expected = expected.replaceAll(token,value);
+assert.equal(html,expected,'Generated entry exactly matches its source template and embedded data');
+console.log('PASS: contour topology, two feet, reference aspect ratio, 100 coefficient pairs, monotonic error, exact source/build parity, and JavaScript syntax.');
