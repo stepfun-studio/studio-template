@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>阳光小象乐园 · 微缩儿童乐园 3D</title>
+<style>
+  :root {
+    --ink: #4a4458;
+    --muted: #8a849a;
+    --pill: rgba(255, 255, 255, 0.78);
+    --pill-on: #f7b2c4;
+    --line: rgba(120, 110, 140, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(120% 90% at 50% 10%, #fdf7ec 0%, #e7f4f1 48%, #d6ecf6 100%);
+    transition: background 0.8s ease;
+  }
+  body.dusk { background: radial-gradient(120% 90% at 50% 10%, #ffd9c4 0%, #d9c6ee 50%, #9fa9d8 100%); }
+  body.gray { background: #eeeeee; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; touch-action: none; }
+
+  header {
+    position: fixed; top: 22px; left: 28px; pointer-events: none;
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 0.04em; font-weight: 700; }
+  header p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  body.dusk header h1 { color: #4a3f62; }
+
+  .bar {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center;
+    padding: 6px; border-radius: 999px; width: max-content; max-width: calc(100vw - 24px);
+    background: rgba(255, 255, 255, 0.55); border: 1px solid var(--line);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(90, 80, 130, 0.12);
+  }
+  .bar .sep { width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+  .bar button {
+    font: inherit; font-size: 13px; color: var(--ink); cursor: pointer;
+    border: 0; border-radius: 999px; padding: 8px 14px; background: transparent;
+    transition: background 0.18s ease, transform 0.12s ease, color 0.18s ease;
+  }
+  .bar button:hover { background: rgba(255, 255, 255, 0.9); }
+  .bar button:active { transform: scale(0.96); }
+  .bar button:focus-visible { outline: 2px solid #9cc7ef; outline-offset: 2px; }
+  .bar button.on { background: var(--pill-on); color: var(--ink); }
+
+  #tip {
+    position: fixed; left: 0; top: 0; width: 240px; pointer-events: none;
+    padding: 10px 12px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.92); border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(90, 80, 130, 0.16);
+    opacity: 0; transition: opacity 0.15s ease;
+  }
+  #tip.show { opacity: 1; }
+  #tip b { display: block; font-size: 14px; margin-bottom: 3px; color: #e2829c; }
+  #tip p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink); }
+  #tip small { display: block; margin-top: 5px; font-size: 11px; color: var(--muted); }
+
+  .hint { position: fixed; right: 24px; top: 26px; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.6; pointer-events: none; }
+
+  #loading {
+    position: fixed; inset: 0; display: grid; place-items: center;
+    background: #fdf7ec; transition: opacity 0.5s ease; z-index: 10;
+  }
+  #loading.hide { opacity: 0; pointer-events: none; }
+  #loading p { font-size: 14px; color: var(--muted); }
+  @media (max-width: 640px) {
+    header h1 { font-size: 18px; }
+    .hint { display: none; }
+    .bar button { padding: 7px 10px; font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <header>
+    <h1>阳光小象乐园</h1>
+    <p>微缩儿童乐园 · 可拖拽旋转的 3D 模型</p>
+  </header>
+  <div class="hint">拖拽旋转 · 滚轮缩放 · 右键平移<br />悬停设备看介绍，点击飞过去</div>
+
+  <nav class="bar" aria-label="场景控制">
+    <button data-action="view" data-value="overview"><span>全景</span></button>
+    <button data-action="view" data-value="elephant"><span>大象滑梯</span></button>
+    <button data-action="view" data-value="swing"><span>秋千</span></button>
+    <button data-action="view" data-value="top"><span>俯视</span></button>
+    <i class="sep"></i>
+    <button data-action="auto"><span>自动旋转</span></button>
+    <button data-action="play"><span>暂停动画</span></button>
+    <button data-action="dusk"><span>切换黄昏</span></button>
+  </nav>
+
+  <div id="tip"><b></b><p></p><small>点击飞过去看看</small></div>
+  <div id="loading" role="status"><p>正在搭建乐园…</p><noscript>请启用 JavaScript 后刷新，查看三维乐园。</noscript></div>
+
+  <script>
+    // 脚本出错或浏览器不支持 WebGL 时，把原因显示在加载层上而不是永远转圈
+    (function () {
+      function fail(msg) {
+        var el = document.getElementById('loading');
+        if (el && !el.classList.contains('hide')) el.querySelector('p').textContent = '乐园加载失败：' + msg;
+      }
+      window.addEventListener('error', function (e) { fail(e.message || '脚本错误'); });
+      setTimeout(function () { fail('超时，请确认浏览器已开启 WebGL 后刷新'); }, 15000);
+    })();
+  </script>
+  <script src="dist/playground.js"></script>
+</body>
+</html>
