@@ -302,22 +302,6 @@
       "previewVideo": "sites/nova-volt-deck/preview/video.mp4"
     },
     {
-      "id": "stepcode-iphone-duo",
-      "scene": "marketing",
-      "title": {
-        "zh": "StepCode iPhone Duo 发布短片",
-        "en": "StepCode iPhone Duo Launch Film"
-      },
-      "description": {
-        "zh": "Prompt：请制作一个约 7 秒的产品发布短片网页，以虚构产品「StepCode」移动版为例：单文件场景、零构建、循环自动播放，呈现 App 跑在真机比例的折叠设备上——开场从铰链处微拍拉远露出整机，随后标志性折叠、封面屏接力当前对话，再展开归位呈现双屏分屏（左屏会话列表、右屏当前任务），最后落版标题收尾。设备尺寸按官方技术规格折算：展开与闭合两种状态比例、屏幕尺寸、中央折痕与侧壁厚度，右屏以铰链为轴翻转到背后并抬升避让；三块屏幕均为静态 UI 快照，会话、对话与数据为演示内容，不是可操作的 App，也不代表真实产品能力。品牌风格用单一强调色且占比克制、深色画布配发丝线分隔、等宽字体排全部结构化数据、无投影；动效由一条时间线统一编排，尊重减少动态效果偏好。交付双击即可离线打开的单文件 HTML，附桌面与手机实测截图。",
-        "en": "Prompt: Create an approximately seven-second product-launch-film webpage using the fictional mobile product StepCode as the example. Use a single-file scene with no build step and looping autoplay, showing the app on a true-to-scale foldable device. Open with a macro shot at the hinge that pulls back to reveal the whole device, followed by its signature fold as the cover screen picks up the current conversation. Unfold back into position to reveal a dual-screen split view with the session list on the left and the current task on the right, then finish with a title card. Derive device dimensions from official technical specifications: proportions in both open and closed states, screen dimensions, the central crease and sidewall thickness. Rotate the right screen behind the device around the hinge, lifting it to avoid intersections. All three screens are static UI snapshots; sessions, conversations and data are demo content, not an operable app or a representation of actual product capabilities. Use one restrained accent color, a dark canvas with hairline dividers, monospaced type for all structured data and no drop shadows. Choreograph the animation on one unified timeline and respect reduced-motion preferences. Deliver a single HTML file that opens offline by double-clicking, with screenshots from desktop and mobile testing."
-      },
-      "dir": "sites/stepcode-iphone-duo",
-      "tone": "night",
-      "cover": "sites/stepcode-iphone-duo/preview/cover.png",
-      "previewVideo": "sites/stepcode-iphone-duo/preview/video.mp4"
-    },
-    {
       "id": "cais",
       "scene": "sites",
       "title": {
