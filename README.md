@@ -67,7 +67,7 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 | `muse-wardrobe` | Tools | Three.js fitting room and local wardrobe; static pre-generated looks plus optional Node image-model service ([template notes](./sites/muse-wardrobe/README.md)) |
 | `atelier` | Sites | Editorial portfolio |
 | `weather-garden` | Creative | Mobile-first Three.js weather Web App; non-commercial public API demo ([template notes](./sites/weather-garden/README.md)) |
-| `rainy-corner` | 3D | Offline Shanghai corner-shop diorama with Chinese signage, orbit controls and rainy/sunny weather ([template notes](./sites/rainy-corner/README.md)) |
+| `rainy-corner` | 3D | Offline Nanshan-inspired five-shop neighborhood with illuminated glass storefronts, indoor walking and sun/rain/snow ([template notes](./sites/rainy-corner/README.md)) |
 | `step-studio` | Sites | Brand & digital design studio ([demo notes](./sites/step-studio/README.md)) |
 | `trendatlas` | Tools | Warm-brown export product research workspace with CSV imports, accessible charts and seasonal planning ([template notes](./sites/trendatlas/README.md), [developer prompt](./sites/trendatlas/DEVELOPER_PROMPT.md)) |
 | `meridian-ops` | Tools | Global operations dashboard ([template notes](./sites/meridian-ops/README.md)) |
