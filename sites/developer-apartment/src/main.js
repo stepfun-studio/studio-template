@@ -556,8 +556,8 @@ $('attic-walk').onclick=()=>startEnter();
 // 链接在点下去的那一刻才带上布置（布置随时在变）
 $('attic-solo').onclick=e=>{e.currentTarget.href=atticLink('attic.html');};
 if($('solo-back'))$('solo-back').onclick=e=>{e.currentTarget.href=atticLink('index.html#room=9');};
-// 语言切换（中文 ⇄ EN）：同名页面换到另一种语言的目录（data-to：中文版 en/，英文版 ../），带上当前房间；顶楼带上布置
-if($('lang'))$('lang').onclick=e=>{const a=e.target.closest('a[data-to]');if(!a)return;const f=location.pathname.split('/').pop()||'index.html';a.href=a.dataset.to+f+(SOLO?location.hash:selected===ATT?atticLink('#room=9'):selected>=0?'#room='+(selected+1):'');};
+// 语言切换（中文 ⇄ EN）：同一个文件里原地换成另一种语言（src/lang-boot.js 的 __aptLang），带上当前房间；顶楼带上布置
+if($('lang'))$('lang').onclick=e=>{const b=e.target.closest('button[data-lang]');if(!b||b.hasAttribute('aria-current')||!window.__aptLang)return;window.__aptLang(b.dataset.lang,SOLO?location.hash:selected===ATT?atticLink('#room=9'):selected>=0?'#room='+(selected+1):'');};
 $('attic-share').onclick=async()=>{
   const b=$('attic-share'),url=location.href.split('#')[0]+'#attic='+attic.code();
   const say=t=>{b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='复制分享链接';},2000);};
