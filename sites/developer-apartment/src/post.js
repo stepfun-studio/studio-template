@@ -1,6 +1,6 @@
 // 渲染管线：场景只渲染一次到离屏缓冲（颜色 + 深度），再经一道全屏着色器输出。
 //   1. 移轴：微缩视角下按屏幕高度做景深模糊，走进房间后淡出
-//   2. 画风覆写线：由深度重建每个像素的世界高度，线以下换成另一种画风（ASCII / 像素）
+//   2. 画风覆写线：由深度重建每个像素的世界高度，线以下换成另一种画风（漫画速写；ASCII / 像素保留给 hash 调试）
 //   3. 色调映射与色彩空间：直接调用 three 内置的 toneMapping / linearToOutputTexel，
 //      与直接渲染到屏幕的结果一致
 import * as T from 'three';
@@ -15,7 +15,8 @@ uniform vec2 uRes;
 uniform float uTilt, uFocus, uBand, uDpr;
 uniform mat4 uProjInv, uCamWorld;
 uniform float uFocusDist;
-uniform float uStyle;      // 0 关闭  1 ASCII  2 像素
+uniform float uStyle;      // 0 关闭  1 ASCII  2 像素  3 漫画速写
+uniform vec3 uInk, uPaper;
 uniform float uLineY;      // 世界高度，线以下被覆写
 uniform float uGlyphCount, uLumCount;   // 图集：亮度阶 + 4 个边缘笔画 + 乱码
 uniform vec3 uAsciiBg, uAsciiFg, uLineColor;
@@ -280,6 +281,63 @@ vec3 pixel(vec2 frag){
   return mix(src, src * 0.82, min(edge, 1.0));
 }
 
+
+// ——— 漫画速写 ———
+// 墨线（深度断层 / 折角 + 强色差）+ 按明暗叠加的排线（斜 → 交叉 → 横向加密）+ 一层淡彩。
+// 线条每 1/6 秒轻微抖一次（手绘动画的 "boil"），排线按笔触分段、深浅不一，像真的一笔笔画上去
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+// 一组平行排线：ang 方向，间距 sp（物理像素），返回 0..1 的笔触覆盖
+float hatch(vec2 f, float ang, float sp, float seed){
+  vec2 d = vec2(cos(ang), sin(ang));
+  float across = dot(f, vec2(-d.y, d.x)), along = dot(f, d);
+  across += (vnoise(vec2(along * 0.018, seed)) - 0.5) * sp * 0.5;          // 线不是尺子画的：沿线缓慢弯
+  float id = floor(across / sp);
+  float dist = abs(fract(across / sp) - 0.5) * sp;
+  float w = (0.35 + 0.3 * hash(vec2(id, seed))) * uDpr;                     // 每根线粗细不同
+  float stroke = step(0.28, vnoise(vec2(along / (90.0 * uDpr) + hash(vec2(id, seed + 3.0)) * 9.0, id)));   // 笔触断开成段
+  return (1.0 - smoothstep(w, w + uDpr, dist)) * stroke;
+}
+vec3 sketch(vec2 frag){
+  float boil = floor(uTime * 6.0);
+  vec2 wob = (vec2(vnoise(frag * 0.035 / uDpr + boil * 7.1), vnoise(frag * 0.035 / uDpr + 31.0 + boil * 3.7)) - 0.5) * 1.6 * uDpr;
+  vec2 uv = (frag + wob) / uRes;
+  vec4 px4 = texture2D(tScene, uv);
+  vec3 pc = toOutput(px4.rgb);
+  bool scr = px4.a < 0.5;   // 屏幕（alpha=0）：内容要看得清，只褪一点色、不排线
+  bool sky = texture2D(tDepth, uv).r >= 0.99999;
+  float l = luma(pc);
+  // 明暗：主要看朝向（受光面留白、背光面排线），材质本身的深浅只占一部分——
+  // 否则深色房间（501、801）会整间被交叉排线糊满
+  float face = sky ? 1.0 : max(dot(normalAt(uv, vec2(uDpr) / uRes), KEY), 0.0);
+  float tone = sky ? 1.0 : (0.48 + 0.52 * pow(l, 0.55)) * (0.62 + 0.38 * face);
+  // 淡彩：把颜色提亮成粉彩再铺到纸上——深色房间也认得出自己的色调（501 紫、201 绿）
+  float mx = max(max(pc.r, pc.g), pc.b);
+  vec3 lifted = mix(vec3(1.0), pc / max(mx, 0.2) * 0.9, 0.85);
+  vec3 wash = sky ? uPaper : mix(uPaper, lifted * mix(0.82, 1.0, pow(l, 0.5)), 0.38);
+  // 排线：越暗叠越多层；细、淡，像铅笔不像网格
+  float sp = 7.0 * uDpr;
+  float h = hatch(frag, 0.785, sp, 1.0) * smoothstep(0.62, 0.52, tone) * 0.5
+          + hatch(frag, -0.785, sp * 1.1, 2.0) * smoothstep(0.42, 0.34, tone) * 0.4
+          + hatch(frag, 0.12, sp * 0.75, 4.0) * smoothstep(0.28, 0.2, tone) * 0.35;
+  h = scr ? 0.0 : clamp(h, 0.0, 0.8);
+  if (scr) wash = mix(pc, uPaper, 0.3);
+  // 墨线：几何轮廓为主（粗），颜色边界为辅（细、淡）
+  float e = sky ? 0.0 : max(edgeAt(uv, 1.4 * uDpr), edgeAt(uv, 0.7 * uDpr) * 0.8);
+  vec2 px = vec2(uDpr) / uRes;
+  float lx = luma(toOutput(texture2D(tScene, uv + vec2(px.x, 0.0)).rgb)) - luma(toOutput(texture2D(tScene, uv - vec2(px.x, 0.0)).rgb));
+  float ly = luma(toOutput(texture2D(tScene, uv + vec2(0.0, px.y)).rgb)) - luma(toOutput(texture2D(tScene, uv - vec2(0.0, px.y)).rgb));
+  e = max(e, smoothstep(0.10, 0.22, length(vec2(lx, ly))) * 0.6);
+  e *= 0.75 + 0.25 * vnoise(frag * 0.06 / uDpr + boil);                    // 下笔轻重
+  float grain = (hash(floor(frag / uDpr)) - 0.5) * 0.035;                    // 纸纹
+  vec3 col = wash + grain;
+  col = mix(col, uInk, h);
+  col = mix(col, uInk, clamp(e, 0.0, 1.0) * 0.92);
+  return col;
+}
+
 // ——— 401 ———
 bool in401(vec2 uv){
   if (texture2D(tDepth, uv).r >= 0.99999) return false;
@@ -326,12 +384,16 @@ void main(){
   if (uStyle > 0.5) {
     vec3 p = worldAt(vUv);
     float below = step(p.y, uLineY);
-    vec3 styled = uStyle < 1.5 ? ascii(gl_FragCoord.xy) : pixel(gl_FragCoord.xy);
+    bool sk = uStyle > 2.5;
+    vec3 styled = sk ? sketch(gl_FragCoord.xy) : uStyle < 1.5 ? ascii(gl_FragCoord.xy) : pixel(gl_FragCoord.xy);
     col = mix(col, styled, below);
-    // 线本身：按屏幕导数保持 1.5px 宽，任何距离都清晰
+    // 线本身：按屏幕导数保持 1.5px 宽，任何距离都清晰；速写时是一道略抖的铅笔线
     float fw = max(fwidth(p.y), 1e-4);
-    float lineMask = 1.0 - smoothstep(0.0, 1.5 * uDpr, abs(p.y - uLineY) / fw);
-    col = mix(col, uLineColor, lineMask * 0.95);
+    float sd = (p.y - uLineY) / fw;
+    if (sk) sd += (vnoise(vec2(gl_FragCoord.x * 0.03 / uDpr, floor(uTime * 6.0))) - 0.5) * 3.0 * uDpr;
+    float ld = abs(sd);
+    float lineMask = 1.0 - smoothstep(0.0, (sk ? 1.2 : 1.5) * uDpr, ld);
+    col = mix(col, sk ? uInk : uLineColor, lineMask * 0.95);
   }
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -356,7 +418,7 @@ GLYPHS.all = GLYPHS.lum + GLYPHS.edge + GLYPHS.scramble;
 const srgb = (hex) => new T.Color().setHex(parseInt(hex.slice(1), 16), T.LinearSRGBColorSpace);
 const PICO8 = ['000000', '1d2b53', '7e2553', '008751', 'ab5236', '5f574f', 'c2c3c7', 'fff1e8', 'ff004d', 'ffa300', 'ffec27', '00e436', '29adff', '83769c', 'ff77a8', 'ffccaa'];
 
-export const STYLES = { none: 0, ascii: 1, pixel: 2 };
+export const STYLES = { none: 0, ascii: 1, pixel: 2, sketch: 3 };
 
 export function createPost(renderer) {
   const size = renderer.getDrawingBufferSize(new T.Vector2());
@@ -376,7 +438,7 @@ export function createPost(renderer) {
       uP: { value: 0 }, uPCell: { value: 3 }, uPOrigin: { value: new T.Vector3() }, uPMin: { value: new T.Vector3() }, uPMax: { value: new T.Vector3() },
       uPPal: { value: Array.from({ length: 20 }, () => new T.Vector3()) },
       uAsciiBg: { value: srgb('#0f2a20') }, uAsciiFg: { value: srgb('#9ff0ae') },
-      uLineColor: { value: srgb('#f5e6b8') },
+      uLineColor: { value: srgb('#f5e6b8') }, uInk: { value: srgb('#2a2f2c') }, uPaper: { value: srgb('#eeeae1') },
       uPal: { value: PICO8.map((h) => { const c = srgb('#' + h); return new T.Vector3(c.r, c.g, c.b); }) },
     },
   });
