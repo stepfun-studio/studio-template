@@ -1,0 +1,22 @@
+{
+  "programs": [],
+  "stream_groups": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1280,
+      "height": 900,
+      "r_frame_rate": "30/1"
+    }
+  ],
+  "format": {
+    "duration": "23.433008",
+    "size": "7974780"
+  },
+  "cover_bytes": 625133,
+  "cover_dimensions": [
+    1280,
+    900
+  ]
+}

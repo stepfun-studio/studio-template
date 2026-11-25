@@ -1,7 +1,7 @@
 import {T,scene,mesh,texture} from './kit.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {SHOPS} from './corner-data.js';
-import {furnish} from './corner-interiors.js';
+import {loadInteriors,furnishInterior} from './interior-runtime.js';
 import {buildNanshanShop} from './nanshan-architecture.js';
 import {createNanshanStreet} from './nanshan-street.js';
 import {physicalize,M,block,finish} from './nanshan-materials.js';
@@ -39,14 +39,15 @@ function batchRoot(root){
     const mesh=new T.Mesh(merged,items[0].material);mesh.castShadow=items[0].castShadow;mesh.receiveShadow=items[0].receiveShadow;items.forEach(o=>o.removeFromParent());root.add(mesh);
   }
 }
-export function createNeighborhood(){
+export async function createNeighborhood(){
+  const interiors=await loadInteriors();
   const shops=SHOPS.map(s=>({...s}));
   for(const shop of shops){
-    buildNanshanShop(shop);furnish(shop);interiorFinishes(shop);physicalize(shop.root);batchRoot(shop.root);
+    buildNanshanShop(shop);furnishInterior(shop,interiors);physicalize(shop.root);batchRoot(shop.root);
     const light=new T.PointLight('#fff0d0',16,7.8,2);light.position.set(0,2.48,-.35);light.shadow.mapSize.set(512,512);light.shadow.camera.near=.1;light.shadow.camera.far=8;light.shadow.bias=-.0004;shop.root.add(light);shop.light=light;
   }
   const street=createNanshanStreet();physicalize(street);batchRoot(street);
   const shadow=texture((c,w,h)=>{const grad=c.createRadialGradient(w/2,h/2,24,w/2,h/2,w*.49);grad.addColorStop(0,'rgba(40,54,45,.28)');grad.addColorStop(1,'rgba(40,54,45,0)');c.fillStyle=grad;c.fillRect(0,0,w,h);},256,256);
   const ground=mesh(new T.PlaneGeometry(42,42),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}),3,-.323,3);ground.rotation.x=-Math.PI/2;ground.castShadow=false;
-  return {shops,street,update(dt,active){let changed=false;for(const s of shops){const previous=s.doorOpen;s.doorOpen=T.MathUtils.damp(s.doorOpen,active===s.id?1:0,8,dt);s.door.position.x=-s.doorWidth*.91*s.doorOpen;changed ||= Math.abs(s.doorOpen-previous)>.0001;if(s.light.castShadow!==(active===s.id)){s.light.castShadow=active===s.id;changed=true;}}return changed;}};
+  return {shops,street,update(dt,active){let changed=false;for(const s of shops){const previous=s.doorOpen;s.doorOpen=T.MathUtils.damp(s.doorOpen,active===s.id?1:0,8,dt);s.door.position.x=-s.doorWidth*.91*s.doorOpen;changed ||= Math.abs(s.doorOpen-previous)>.0001;if(s.windowLight.castShadow!==(active===s.id)){s.windowLight.castShadow=active===s.id;changed=true;}}return changed;}};
 }

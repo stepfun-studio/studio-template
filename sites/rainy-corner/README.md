@@ -1,84 +1,27 @@
-# 听雨街角 · 南山路灵感
+# 主理人小屋 / Curator’s House
 
-杭州南山路建筑语言启发的 L 形五店街角：现代玻璃便利店、灰砖咖啡馆、赭红食堂、深绿釉砖酒吧和浅粉留白房间。便利店三层临街面均为明亮、通透的落地玻璃，能看到楼板与陈列；邻楼退让，保留完整门头与步行入口。默认雨天，提供晴、雨、雪三种天气。
+直接打开唯一入口 **index.html**，或将本目录部署到HTTP子目录。右上角 **EN / 中文** 按钮即时切换界面、提示、门头与菜单，不刷新页面，保留当前店铺、视角、天气、录像和下载结果。语言保存在本地；URL参数 `?lang=en` / `?lang=zh-CN` 可指定初始语言。门面照片里的原始招牌属于照片内容。
 
-沿用原模板 ID `rainy-corner`，本次更新为五店版本。完整改编提示词见 [PROMPT.md](./PROMPT.md)。
+## 操作
+- 街区拖动旋转、滚轮缩放、右键平移，点击建筑、编号或底部店名进入首层；WASD、方向键或屏幕按钮行走。Esc / 返回按钮恢复原街区视角。
+- 晴、雨、雪切换保持镜头；默认雨天。环绕按钮浏览街区。减少动态效果时雨雪静止、进出即时切换。
+- 第五间标注“待装修 / To Renovate”，保留旧工作室陈设；上层仅作外观。
 
-## 本地运行
-
-直接用支持 WebGL 2 的现代浏览器打开 `index.html`。也可以在仓库根运行：
-
-```sh
-python3 -m http.server 8080 --bind 127.0.0.1
-```
-
-访问 <http://127.0.0.1:8080/sites/rainy-corner/>。HTML 已内嵌脚本、样式、图标及程序化资源，运行无需依赖安装、联网、后端或 API key，支持子目录部署。
-
-## 交互
-
-- 全景：左键拖动旋转、滚轮缩放、右键拖动平移，缩放范围 17–110 场景单位。聚焦画布后也可用方向键、`+` / `-` 与 `Home` 查看、缩放和复位。
-- 点击建筑、编号或底部店名进入首层。拖动环视，`WASD` / 方向键或按住屏幕方向按钮行走；家具和墙体具有碰撞边界。
-- 左上角“返回街区”或 `Esc` 恢复进店前的视角，底部店名可以直接换店。五个首层均可进入，第五间保留待开发陈列；上层仅作建筑展示。
-- 右上角切换晴、雨、雪，保留所在店铺和相机。晴天有暖日光与干地树影；雨天有雨线、湿地倒影和涟漪；雪天有雪花、屋顶/路面积雪、车辙和清扫路径。雨雪按建筑高度遮挡。
-- “环绕街角”开始一周约 24 秒的环绕；再次点击、直接操控或进店停止。
-- “保存当前画面”实际下载 PNG，仅包含场景画布，文件名含店铺和天气，分辨率跟随当前画布。
-- 减少动态效果时雨雪静止、天气和进出即时切换，环绕按钮改为单次 45°。控件有可访问名称与可见键盘焦点。
+## 拍照录像
+拍摄面板只有拍照/录像。照片和视频固定960×1280（3:4），自动把完整版白色StepFun标识写入左下角；独立竖幅相机，不拉伸、不黑边、不改变网页镜头。下载PNG或最长约60秒的无声视频，MP4优先、WebM回退。可播放、seek和下载；录像期间可换语言、天气、店铺和窗口尺寸。切后台结束并保留录像；重拍或离页释放临时资源。没有摄像头/麦克风权限请求。
 
 ## 编辑与构建
+运行 `npm ci`、`npm run build` 重建唯一入口。`corner-i18n.js` 管理实时语言与词典，`assets/interiors/copy.json` 管理店内菜单；既有Canvas纹理原位重绘，不重建场景。`corner-data.js` 管理五店布局，`nanshan-*.js` 管理外观/街景/天气，`interior-runtime.js` 加载内嵌GLB并装配窗光和碰撞，`corner-navigation.js` 管理漫游，`corner-capture*.js` 管理竖幅拍摄。
 
-Node.js 18+ 和 npm，仅重建时需要。在本模板目录运行：
+## Blender与材质
+`Blender工程/` 包含灰模、细节、材质、最终灯光四个工程；最终为 `04-final.blend`，43张贴图已打包。模型1单位=1米，咖啡/酒吧/工作室相框使用各店自己的门面截图。`blender/interior-layout.json` 共用家具和碰撞数据。
 
-```sh
-npm ci
-npm run build
-```
+Blender5.2.1：`--background --python blender/make-interiors.py -- --stage final` 重建最终工程与GLB；`--background Blender工程/04-final.blend --python blender/render-final.py` 渲染五店；`--background --python blender/verify-interiors.py` 回读验收。macOS使用应用内部可执行文件。已附优化贴图，无需下载即可建模；重做贴图使用 `python3 blender/prepare-textures.py`（Pillow、NumPy、curl）。Cycles与网页实时光照有所区别。
 
-构建以 `corner-scene.js` 为入口，通过 esbuild 生成 `index.html`；依赖由 `package-lock.json` 锁定。修改源码后需重新构建。
+## 许可与边界
+Three.js0.170.0 MIT；Lucide0.468.0 ISC / inherited Feather MIT，完整许可在 `licenses/` 并内嵌HTML。Poly Haven扫描PBR为CC0，URL与校验值见 `assets/interiors/texture-sources.json`。本项目自产门面截图，系统字体不分发。StepFun标识保留用户提供的SVG，品牌权利归原所有者；应用整体代码许可未另行指定。
 
-| 文件 | 内容 |
-| --- | --- |
-| `corner-data.js` | 五店名称、布局、楼高、屋顶、主题色、街区边界和树位 |
-| `nanshan-architecture.js` / `nanshan-model.js` | 建筑、玻璃展示层、室内装配、门与合批 |
-| `nanshan-materials.js` | 砖石、木纹、釉砖的颜色/结构高度/粗糙度贴图和物理材质 |
-| `nanshan-greenery.js` / `nanshan-street.js` | 梧桐、实例化叶片、道路、露台和街景设施 |
-| `nanshan-weather.js` | 三天气、粒子遮挡、反射与积雪 |
-| `corner-interiors.js` / `corner-props.js` | 五个首层、家具碰撞及复用构件 |
-| `corner-navigation.js` | 进出、相机恢复、行走和碰撞 |
-| `corner-ui.js` / `corner-ui.css` | 中文导览、天气与响应式方向按钮 |
-| `corner-scene.js` | 光照、相机、环绕和 PNG 下载 |
-| `kit.js` / `architecture.js` / `icons.js` | 几何、文字贴图、采样和 Lucide 图标工具 |
-| `corner-massing.js` | 建筑布局与高度的灰模检查入口 |
-| `build.mjs` / `export-template.mjs` | 单文件构建、可编辑包导出 |
-| `licenses/` / `preview/` | 依赖许可 / 独立画廊素材 |
+需支持WebGL2与DecompressionStream的现代浏览器，GLB gzip内嵌，离线可用。室内按既有门窗与用途推定，非实测复原。手机视口已验证，真实手机性能及其他浏览器尚未实机验收。上架封面/视频若存在仅为画廊素材，不是运行依赖。
 
-`node export-template.mjs <新目录>` 可导出可编辑包。现有目标必须显式传 `--update` 才会覆盖同名交付文件。
-
-## 许可与署名
-
-- 应用代码未指定独立开源许可证，不将所有代码一概声明为 MIT。
-- Three.js 0.170.0（含 controls、后处理与 Reflector）：MIT，见 `licenses/three-LICENSE.txt`。
-- Lucide 0.468.0：ISC / 继承 Feather MIT，见 `licenses/lucide-LICENSE.txt`。许可也内嵌于 HTML。
-- 几何由代码生成，纹理由 Canvas 绘制，使用系统字体；没有下载模型、外部字体或运行时照片。六张用户提供的南山路照片只作建筑参考，不包含在模板里，也不为其宣称再分发许可。
-
-## 演示边界
-
-这是艺术化微缩街区，不是实测复原、地图、真实商户或气象服务。底座约 28.5×28.5、每间首层约 6×6，店名、菜单与比例为设计推定。没有上楼漫游；第五间是可访问的待开发空间。雨雪为粒子和简化高度遮挡，倒影为局部平面反射，积雪为表面覆盖。
-
-需要 WebGL 2 和图形加速，没有等价的非 WebGL 场景。性能取决于设备、GPU 与画布大小；手机检查使用浏览器视口模拟，未认证真实手机 GPU 性能或多指手势。页面不提供真实登录、支付、AI Remix、线上分享、实时天气或数据持久化。
-
-## Studio 画廊素材
-
-- `preview/cover.png`：1280×900，707,628 bytes，从本次视频的 0.8 秒处提取并独立保存。
-- `preview/video.mp4`：1280×900，30 fps，21.13 秒，4,386,188 bytes；H.264 / yuv420p，无音轨，faststart。
-- 实录本次独立构建后的页面，通过真实按钮展示雨→晴→雪、进入便利店、返回街区和恢复雨天，包含新的三层通透玻璃。没有拼接静态截图或拉伸画幅。
-- 两项固定路径均登记于根 `catalog.json`；运行源码不依赖画廊素材。
-
-## 本次验证（2026-11-24）
-
-- `npm ci --offline --no-audit --no-fund`、`npm run build`、全部 JS/MJS 的 `node --check` 与 `git diff --check` 通过。npm 对 esbuild postinstall 的未批准脚本提示保留，平台二进制可用并完成构建，未绕过安装策略。
-- 独立构建与工作区最终单文件逐字节一致；file:// 离线入口和 HTTP 子目录实际打开。运行无外部资源请求，无页面异常或 console 错误。
-- 三天气 × 五店共 15 组合通过：所在店铺正确、天气权重 1、切换保持位置和方向、出生点没有碰撞；返回恢复原相机。五店键盘行走均有约 1.2m 位移且终点合法；长按行走停留在墙体边界内，屏幕方向按钮实测移动。
-- 实测旋转、平移、缩放 17/110 边界、Home 复位、环绕及输入打断、减少动态效果、晴雨雪 PNG 实际下载。四面外观、玻璃近景、三个天气、室内与 390×844 手机布局截图已打开审阅；手机无横向溢出或屏外按钮。
-- 封面完整解码并审图；视频通过 FFmpeg 全量解码和 ffprobe 检查，浏览器实际播放、跳转至 11 秒并从末尾循环。仓库 `python3 scripts/validate-catalog.py` 退出 0：6 个分类、24 个模板、0 告警。
-
-本次是更新已有登记，不改变条目顺序。提交 MR 不代表已在 Studio 上架；合并后由目标 Studio 环境负责人选择包含清单、源码和素材的已合并完整 SHA，配置 `STUDIO_TEMPLATE_REF`，再在目标环境检查封面、hover/focus、详情与选中预览、失败回退。目标环境和发布负责人待仓库维护者确认，参见[上架规范](../../docs/template-publishing.md)。
+## English quick start
+Open **index.html**, then use the **EN / 中文** button to change language in place. It updates the interface and scene signs while preserving the active shop, camera, weather, recording and existing download. The preference is stored locally; `?lang=en` sets the initial language. Walk with WASD/arrows, use Esc to return, and export portrait PNG or silent MP4/WebM with the full white StepFun logo. Run `npm ci` and `npm run build` to rebuild this single bilingual template. Four editable Blender checkpoints, a meter-scale GLB and texture credits are included.
