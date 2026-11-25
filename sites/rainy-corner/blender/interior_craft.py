@@ -1,6 +1,7 @@
 """Editable furniture, textiles and working-shop details; all dimensions are meters."""
 import bpy, bmesh, math, random
 from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 def xyz(p):return (p[0],-p[2],p[1])
 def signed(v,power):return math.copysign(abs(v)**power,v)
@@ -120,6 +121,64 @@ class Craft:
         if copy_id:o['copyId']=copy_id
         return o
 
+def sofa_throw(c,w,d,seats):
+    """Follow the real seat crowns, then wrap outside the cushion and timber lip."""
+    verts=[];faces=[]
+    for seat in seats:
+        offset=len(verts)
+        verts.extend(seat.matrix_basis @ v.co for v in seat.data.vertices)
+        faces.extend(tuple(offset+i for i in p.vertices) for p in seat.data.polygons)
+    support=BVHTree.FromPolygons(verts,faces)
+    def height(x,z):
+        # Bridge the narrow cushion seams instead of dropping into their gaps.
+        hits=[support.ray_cast(Vector(xyz((x+dx,1,z))),Vector((0,0,-1)))[0] for dx in [-.05,-.025,0,.025,.05]]
+        return max(p.z for p in hits if p is not None)
+
+    width=min(.61,w*.28);center=-w*.24
+    seat_front=.06+d*.37;turn_start=seat_front-.075
+    front=max(seat_front,d/2-.04)+.014
+    n=40;top_rows=32;bend_rows=24;hanging_rows=12
+    verts=[];faces=[]
+    for j in range(top_rows+bend_rows+hanging_rows+1):
+        v=j/(top_rows+bend_rows+hanging_rows)
+        for i in range(n+1):
+            u=i/n;x=center+(u-.5)*width
+            fold=.003*(1+math.sin(u*24+v*5))+.0015*(1+math.cos(u*41-v*8))
+            if j<=top_rows:
+                z=-d*.12+(turn_start+d*.12)*j/top_rows
+                y=height(x,z)+.010+fold
+            elif j<=top_rows+bend_rows:
+                angle=(j-top_rows)/bend_rows*math.pi/2
+                direction=Vector(xyz((0,math.cos(angle),math.sin(angle))))
+                crown=height(x,turn_start)
+                radius=1/math.sqrt((math.cos(angle)/(crown-.305))**2+(math.sin(angle)/(front-turn_start))**2)
+                # The cushion is squarer than an ellipse: trace its actual front
+                # shoulder so the bend cannot cut through the leather crown.
+                for dx in [-.05,-.025,0,.025,.05]:
+                    origin=Vector(xyz((x+dx,.305,turn_start)))
+                    hit=support.ray_cast(origin+direction*2,-direction)[0]
+                    if hit is not None:radius=max(radius,(hit-origin).dot(direction))
+                y=.305+(radius+.010+fold)*math.cos(angle)
+                z=turn_start+(radius+.010+fold)*math.sin(angle)
+            else:
+                t=(j-top_rows-bend_rows)/hanging_rows
+                y=.305-.135*t+.006*math.sin(u*17)*t*t
+                z=front+.010+fold+.004*t*t
+            verts.append((x,y,z))
+    for j in range(top_rows+bend_rows+hanging_rows):
+        for i in range(n):
+            a=j*(n+1)+i;faces.append((a,a+n+1,a+n+2,a+1))
+    o=c.mesh('Naturally draped linen throw',verts,faces,surface='flax',smooth=True)
+    thickness=o.modifiers.new('Fabric thickness','SOLIDIFY');thickness.thickness=.002;thickness.offset=0
+    # Continuous cloth coordinates: avoid switching projection at the front fold.
+    o['clothUV']=True;uv=o.data.uv_layers.new(name='UVMap')
+    for poly in o.data.polygons:
+        for loop in poly.loop_indices:
+            row,col=divmod(o.data.loops[loop].vertex_index,n+1)
+            length=sum((Vector(verts[k*(n+1)+col])-Vector(verts[(k-1)*(n+1)+col])).length for k in range(1,row+1))
+            uv.data[loop].uv=(col/n*width/.35,length/.35)
+    return o
+
 def sofa(c,w,h,d,tone):
     for x in [-w*.37,w*.37]:
         for z in [-d*.3,d*.3]:c.box('Tapered walnut foot',(.075,.15,.075),(x,.075,z),'walnut',.006)
@@ -127,15 +186,15 @@ def sofa(c,w,h,d,tone):
     c.box('Timber lower reveal',(w-.1,.037,d-.08),(0,.16,0),'walnut',.014)
     for x in [-w/2+.09,w/2-.09]:c.cushion('Rounded leather arm',(.18,.49,d-.03),(x,.47,0),tone,.008)
     c.cushion('Leather back frame',(w-.18,.64,.17),(0,.57,-d*.39),tone,.005)
-    n=2 if w<2.2 else 3;cw=(w-.39)/n
+    n=2 if w<2.2 else 3;cw=(w-.39)/n;seats=[]
     for i in range(n):
         x=(i-(n-1)/2)*(cw+.012)
-        c.cushion('Naturally sagged seat cushion',(cw-.02,.19,d*.74),(x,.39,.06),tone,.028)
+        seats.append(c.cushion('Naturally sagged seat cushion',(cw-.02,.19,d*.74),(x,.39,.06),tone,.028))
         c.piping((cw-.023,d*.73),(x,.385,.06),tone)
         back=c.cushion('Soft back cushion',(cw-.022,.43,.16),(x,.685,-d*.30),tone,.006);back.rotation_euler.x=-.13
         for bx in [-.12,.12]:c.lathe('Upholstery covered button',[(0,0),(.009,.001),(.009,.005),(0,.006)],(x+bx,.70,-d*.2),tone,12).rotation_euler.x=math.pi/2
     cushion=c.cushion('Woven throw pillow',(.42,.39,.18),(w*.22,.62,-.045),'blue-fabric',.014);cushion.rotation_euler.y=.15;cushion.rotation_euler.z=.1
-    c.cloth('Naturally draped linen throw',.61,.76,(-w*.24,.505,.13),'flax',True)
+    sofa_throw(c,w,d,seats)
 
 def table(c,w,h,d,low=True):
     c.box('Solid worn timber top',(w,.055,d),(0,h-.025,0),'oak',.02)

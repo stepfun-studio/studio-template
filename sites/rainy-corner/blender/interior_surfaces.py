@@ -57,6 +57,7 @@ def apply_materials(roots,path):
     for file in path.glob('copy-*.jpg'):make(file.stem,mapname=file.stem,rough=.94)
 
     def uv(o,m):
+        if o.get('clothUV'):return
         mesh=o.data;layer=mesh.uv_layers.get('UVMap') or mesh.uv_layers.new(name='UVMap')
         bounds=[(min(v.co[i] for v in mesh.vertices),max(v.co[i] for v in mesh.vertices)) for i in range(3)]
         extent=[b-a for a,b in bounds];meters=m.get('meters',1)
