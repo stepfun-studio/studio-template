@@ -2,7 +2,7 @@
 // 同一个 HTML 里带着中文、英文两份完整页面（<script type="application/json" id="apt-doc-zh|en">），
 // 解析时按语言把其中一份 document.write 进来；切换时原地拆掉旧页面再写入另一份——
 // 不跳转、不刷新，只认这一个入口文件，任何能打开 index.html 的环境都能切。
-// 初始语言：?lang=en|zh-CN → localStorage（apt-language）→ 中文。
+// 中英文同一个网址；初始语言：?lang=en|zh-CN（可选）→ localStorage（apt-language）→ 中文。
 (() => {
   const W = window, KEY = 'apt-language';
   const read = (id) => { const el = document.getElementById(id), s = JSON.parse(el.textContent); el.remove(); return s; };
@@ -38,18 +38,14 @@
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch {}
   }
 
-  // 页面里的「中文 | EN」按钮调用：to = 'zh' | 'en'；hash = 切过去要停在哪（#room=… / #attic=…）
+  // 页面里的「中文 | EN」按钮调用：to = 'zh' | 'en'；hash = 切过去要停在哪（#room=… / #attic=…）。
+  // 中英文是同一个网址：切换不改地址栏，停留位置经 window.__aptResume 交给新页面（main.js 读一次即清）。
   W.__aptLang = (to, hash) => {
     to = norm(to);
     if (!to || to === lang) return;
     lang = to;
     try { localStorage.setItem(KEY, to === 'en' ? 'en' : 'zh-CN'); } catch {}
-    try {
-      const u = new URL(location.href);
-      if (u.searchParams.has('lang')) u.searchParams.set('lang', to === 'en' ? 'en' : 'zh-CN');
-      u.hash = hash || '';
-      history.replaceState(history.state, '', u.href);
-    } catch {}
+    W.__aptResume = hash || '';
     teardown();
     document.open();
     document.write(DOC[to]);
