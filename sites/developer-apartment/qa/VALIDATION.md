@@ -1,5 +1,48 @@
 # Developer Apartment · 提交验收
 
+## 2026-11-25 更新：中英文切换
+
+### 变更范围
+
+- `src/` 同步为提交者当前工作目录版本（45 个文件，逐文件一致）：新增标题区「中文 | EN」语言切换；含此前已在工作目录完成的改动（漫画速写画风、拍照/录像 3:4 成片与 StepFun 标志水印 `stepfun-logo.js`、页脚与顶楼取景调整）。
+- 新增 `en.mjs` 翻译表，`build.mjs` 在原中文构建之后用同一份源码生成英文版 `en/index.html`、`en/attic.html`；保留原有 Three.js 许可注释，四个入口各内嵌一份。
+- `.gitattributes` 对两个英文生成入口加与中文入口相同的 whitespace 属性。`package.json`、锁文件、`docs/`、画廊媒体未改。
+- 根 `catalog.json` 只在本条目的中英文描述末尾补充语言切换，位置、分类、色调与媒体路径不变；根 `README.md`、`THIRD_PARTY_NOTICES.md` 各改一句。
+
+### 命令
+
+```sh
+npm run build                      # 生成四个入口；连续两次构建 SHA-256 一致
+node --check build.mjs && node --check en.mjs
+for f in src/*.js; do node --check "$f" || exit; done
+python3 scripts/validate-catalog.py   # catalog.json OK: 6 scenes, 24 templates, 0 warning(s)
+git diff --check
+```
+
+以上退出码均为 0。
+
+### 浏览器检查
+
+Chrome 158，agent-browser；仓库根目录 `python3 -m http.server` 子目录访问及 `file://` 两种方式。
+
+| 检查 | 结果 |
+| --- | --- |
+| 中文 → EN | `/sites/developer-apartment/#room=5` 点 EN → `en/index.html#room=5`，`<html lang="en">`，仍在 501。 |
+| EN → 中文 | 反向回到 `index.html#room=5`，`lang="zh-CN"`。 |
+| 目录地址 | `…/en/`（不带文件名）点「中文」→ `…/index.html`。 |
+| 顶楼布置跟随 | 主页面顶楼摆好 6 件后切换，英文页 hash 带同一 `attic=` 布局；独立顶楼 `attic.html` ⇄ `en/attic.html` 同样保留布局。 |
+| 英文独立顶楼返回 | 「Back to the whole building」进入 `en/index.html#room=9&attic=…`，不会掉回中文。 |
+| 隐藏标注 | 按 H 后按钮与标题一起隐藏（不进录屏画面）。 |
+| 页面异常 | 以上过程 agent-browser `errors` 为空。 |
+
+布局截图（真 GPU 渲染）：[桌面：中文全景 / 英文 401 / 中文独立顶楼](./lang-switch-desktop.jpg)、[手机竖屏中英 + 横屏房间 / 独立顶楼](./lang-switch-mobile.jpg)。按钮在竖屏与桌面位于标题区末尾，避开房间模式右上角的拍照胶囊；横屏手机（标题单行）排在标题右侧。
+
+英文版中 101 汉字家具、701《营造法式》题字与图样标注刻意保留中文。画廊封面与预览视频沿用下方 11-24 的实录，未重新录制。
+
+---
+
+## 2026-11-24 首次提交
+
 日期：2026-11-24。目标：模板仓库登记与 MR 审核；本记录不是 Studio 生产发布证明。
 
 ## 来源与变更范围

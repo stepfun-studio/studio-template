@@ -126,7 +126,7 @@ function shotPR(){
 }
 const capture=createCapture({canvas:renderer.domElement,$,
   label:()=>selected>=0?`${ROOMS[selected].no} ${ROOMS[selected].name}`:'全景',
-  crop:()=>selected===ATT&&mode==='room'?atticCrop():null,
+  crop:()=>mode==='room'&&selected>=0?(camHold?{x:0,y:0,w:innerWidth,h:innerHeight}:shotCrop(selected===ATT?ATTIC_PTS:ROOM_PTS)):null,   // 单间：只取房间本身；镜头被演出接管时整幅都要（capture 上下补底色成 3:4）；漫游：不给框，裁中间
   beforeShot:()=>{shotHidden=[...attic.spots.flatMap(s=>[s.mk,s.cap]),attic.pill,attic.ghost].filter(o=>o.visible);shotHidden.forEach(o=>o.visible=false);shotPR();},
   afterShot:()=>{shotHidden.forEach(o=>o.visible=true);shotHidden=[];prRestore=true;},
   onOpen:()=>{if(mode==='walk')walker.setEnabled(false);},
@@ -202,9 +202,9 @@ function atticFree(){
 function freeRect(kind){
   const W=innerWidth,Ht=innerHeight,b=document.body,m0=b.dataset.mode,a0=b.hasAttribute('data-attic'),cta=$('attic-cta'),cap=$('cap'),h0=cta.hidden,c0=cap.hidden;
   b.dataset.mode=kind==='home'?'overview':'room';b.toggleAttribute('data-attic',kind==='attic');
-  if(kind==='attic'){cta.hidden=false;cap.hidden=false;}
+  if(kind==='attic')cta.hidden=false;if(kind!=='home')cap.hidden=false;   // 单间都有拍照条
   const R=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return r.width>1&&r.height>1?r:null;};
-  const hd=R('header'),as=R('aside'),nt=R('.note'),ft=R('footer'),ca=kind==='attic'?R('#attic-cta'):null,cp=kind==='attic'?R('#cap'):null;
+  const hd=R('header'),as=R('aside'),nt=R('.note'),ft=R('footer'),ca=kind==='attic'?R('#attic-cta'):null,cp=kind!=='home'?R('#cap'):null;
   b.dataset.mode=m0;b.toggleAttribute('data-attic',a0);cta.hidden=h0;cap.hidden=c0;
   const lo=(...r)=>Math.min(...r.filter(v=>v!=null)),hi=(...r)=>Math.max(...r.filter(v=>v!=null));
   let F;
@@ -256,12 +256,11 @@ function atticPose(dir=DIRS.attic){
   }
   return{target:t,dir,half};
 }
-// 顶楼单间拍照 / 录像的取景框：阁楼轮廓投影的外接矩形，四周留白，再补成不窄于 4:3 的横幅（竖屏不补宽）
-function atticCrop(){
+// 单间拍照 / 录像的取景框：房间 / 阁楼轮廓投影的外接矩形，四周留白（capture 再把它补成 3:4 竖幅）
+function shotCrop(pts){
   const v=new T.Vector3();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
-  for(const p of ATTIC_PTS){v.copy(p).project(camera);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
-  const pad=.14*Math.max(x1-x0,y1-y0);x0-=pad;x1+=pad;y0-=pad;y1+=pad*1.3;
-  if(!mobile()&&(x1-x0)<(y1-y0)*4/3){const cx=(x0+x1)/2,hw=(y1-y0)*2/3;x0=cx-hw;x1=cx+hw;}
+  for(const p of pts){v.copy(p).project(camera);const x=(v.x+1)/2*innerWidth,y=(1-v.y)/2*innerHeight;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+  const pad=.08*Math.max(x1-x0,y1-y0);x0-=pad;x1+=pad;y0-=pad;y1+=pad*1.3;
   return{x:x0,y:y0,w:x1-x0,h:y1-y0};
 }
 const roomPose=(i,dir=DIRS.room)=>i===ATT?atticPose(dir):compact()?fitPose(ROOM_PTS,ROOM_TARGET,dir.clone().normalize(),freeRect('room')):{target:ROOM_TARGET,dir:DIRS.room,half:roomHalf()};
@@ -291,9 +290,16 @@ const HELP={orbit:'拖动旋转 · 滚轮缩放 · H 隐藏标注',room:'拖动�
 function updateUI(){
   $('cutaway').setAttribute('aria-pressed',selected===-1&&open);
   $('exterior').setAttribute('aria-pressed',selected===-1&&!open);
+  // 页脚：整栋楼时给「剖开看 / 看外观」分段开关；进了房间换成「← 整栋楼」+ 主按钮「走进房间 →」（漫游中变「← 走出房间」）
+  $('seg').hidden=selected>=0;$('home').hidden=selected<0;
+  const inside=mode==='walk'||mode==='enter';
   $('walk').hidden=selected<0;
-  $('walk').textContent=mode==='walk'||mode==='enter'?'退出漫游':'走进房间';
+  $('walk').querySelector('.t').textContent=inside?'走出房间':'走进房间';
+  $('walk').title=inside?'回到模型视角（Esc）':'以第一人称走进去逛（双击 / E）';
   $('walk').setAttribute('aria-pressed',mode==='walk');
+  $('walk').dataset.dir=inside?'out':'in';
+  // 页脚的房号与「重播」用当前房间的颜色（整栋楼剖开时是 201 的编译）
+  document.querySelector('footer').style.setProperty('--room-color',ROOMS[selected>=0?selected:ENG]?.color??'');
   document.querySelectorAll('[data-room]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.room)===selected));
   const g4=selected===GAME&&game.built,m5=selected===MUS&&music.built,d6=selected===DIR&&director.built,a7=selected===ARC,w1=selected===WRI&&writer101.built,s8=selected===SCI&&science801.built;
   $('help').textContent=mode==='walk'?(g4?HELP.play:HELP.walk):selected===ATT?HELP.attic:selected===DES&&design.built?HELP.design:g4?HELP.game:m5?HELP.music:d6?HELP.director:a7?HELP.arch:w1?HELP.writer:s8?HELP.science:selected===ENG&&has201?HELP.engineer:selected>=0?HELP.room:HELP.orbit;
@@ -310,7 +316,8 @@ function updateUI(){
   // 301 单间里同一个按钮变成"重新对齐"（重播共创）
   const des=selected===DES&&design.built;
   $('recompile').hidden=!des&&!((g4||m5||d6||a7||w1||s8)&&mode==='room')&&(!has201||!(selected===ENG||(selected<0&&open)));
-  $('recompile').innerHTML=des?'重新对齐<span class="rc-no"> 301</span>':s8?'重新拉远<span class="rc-no"> 801</span>':w1?'重新落笔<span class="rc-no"> 101</span>':a7?'重新搭建<span class="rc-no"> 701</span>':d6?'重新开拍<span class="rc-no"> 601</span>':m5?'重新演奏<span class="rc-no"> 501</span>':g4?'重新生成<span class="rc-no"> 401</span>':'重新编译<span class="rc-no"> 201</span>';
+  // 文案统一成「↻ 重播」+ 房号（第一次来的人一眼知道是"再看一遍"）；每间房各自的说法留在悬停提示里
+  $('recompile').querySelector('.rc-no').textContent=des?'301':s8?'801':w1?'101':a7?'701':d6?'601':m5?'501':g4?'401':'201';
   $('recompile').title=des?'301：从一张草稿，到整间房自动对齐（R）':s8?'801：蛋白质折叠，一镜到底拉远到星空（R）':w1?'101：笔尖补完半句话，春天从纸上长出来（R）':a7?'701：木构从上方一块块落下，柱、额、斗拱依次搭起（R）':d6?'601：大幕拉开，一个片场换出三个世界（R）':m5?'501：从一段节拍，长成一整个世界（R）':g4?'401：空白关卡 → AI 生成 → 溢出屏幕铺满房间（R）':'201：一行代码，编译整个房间（R）';
   document.body.dataset.world=stage.world;
   // 顶楼：引导按钮与进度
@@ -500,27 +507,31 @@ function stepTransition(dt){
 }
 
 // ——— 画风覆写线 ———
-// 一条水平线扫过世界：线以下被重新画成另一种画风。演示用 ASCII（201）与像素（401）。
-const override={style:STYLES.none,y:0,anim:null};
+// 一条铅笔线从下往上扫过画面：线以下被重画成漫画速写。是开关——扫满后一直保持（可以拍照 / 录像 / 换房间），再点一次线退回去
+// （hash 里 override=ascii|pixel 仍可用于调试旧画风）
+const ALL=1e4;   // 扫满后线停在"无限高"：换房间、回整栋楼也整幅都是速写
+const override={style:STYLES.none,y:0,anim:null,on:false};
 function setOverride(style,y){
   override.style=style;override.y=y;
   post.uniforms.uStyle.value=style;post.uniforms.uLineY.value=y;
-  $('override').setAttribute('aria-pressed',style!==STYLES.none);
+  const on=style!==STYLES.none&&!(override.anim&&override.anim.dir<0);
+  $('override').setAttribute('aria-pressed',on);
+  $('override').title=on?'再点一次，换回原来的画面':'一条铅笔线扫过画面，把整栋楼重画成漫画速写';
 }
 function sweepRange(){return selected>=0?[-.3,ROOM.wallH+.4]:[GROUND_Y-.5,ROOF_Y+6];}
-let nextStyle=STYLES.ascii;
 function playOverride(){
-  const [a,b]=sweepRange(),style=nextStyle;nextStyle=nextStyle===STYLES.ascii?STYLES.pixel:STYLES.ascii;
-  override.anim={t:0,a,b,style};
+  const [a,b]=sweepRange(),on=override.on;override.on=!on;
+  override.anim={t:0,a,b,dir:on?-1:1,style:on?override.style:STYLES.sketch};
+  setOverride(override.anim.style,on?b:a);
 }
 function stepOverride(dt){
   const an=override.anim;if(!an)return;
   an.t+=dt;
-  // 0–3.2s 向上扫，停 1.4s，1.6s 退回
-  const up=Math.min(an.t/3.2,1),down=Math.max(0,(an.t-4.6)/1.6);
-  const k=ease(up)-ease(Math.min(down,1));
-  setOverride(an.style,T.MathUtils.lerp(an.a,an.b,k));
-  if(an.t>6.2){override.anim=null;setOverride(STYLES.none,0);}
+  const D=an.dir>0?2.4:1.4,k=ease(Math.min(an.t/D,1));   // 画上去慢一点，收回快一点
+  const y=an.dir>0?T.MathUtils.lerp(an.a,an.b,k):T.MathUtils.lerp(an.b,an.a,k);
+  if(an.t<D){setOverride(an.style,y);return;}
+  override.anim=null;
+  if(an.dir>0)setOverride(an.style,ALL);else setOverride(STYLES.none,0);
 }
 
 // ——— 界面与输入 ———
@@ -545,6 +556,8 @@ $('attic-walk').onclick=()=>startEnter();
 // 链接在点下去的那一刻才带上布置（布置随时在变）
 $('attic-solo').onclick=e=>{e.currentTarget.href=atticLink('attic.html');};
 if($('solo-back'))$('solo-back').onclick=e=>{e.currentTarget.href=atticLink('index.html#room=9');};
+// 语言切换（中文 ⇄ EN）：同名页面换到另一种语言的目录（data-to：中文版 en/，英文版 ../），带上当前房间；顶楼带上布置
+if($('lang'))$('lang').onclick=e=>{const a=e.target.closest('a[data-to]');if(!a)return;const f=location.pathname.split('/').pop()||'index.html';a.href=a.dataset.to+f+(SOLO?location.hash:selected===ATT?atticLink('#room=9'):selected>=0?'#room='+(selected+1):'');};
 $('attic-share').onclick=async()=>{
   const b=$('attic-share'),url=location.href.split('#')[0]+'#attic='+attic.code();
   const say=t=>{b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='复制分享链接';},2000);};
@@ -599,7 +612,7 @@ $('scene').addEventListener('pointerup',e=>{
 
 // 地址栏参数（便于分享与自动截图）：
 // mode=exterior · room=1..9 · view=front|top|back|left|right · walk=1 · t=0..1 冻结过渡进度
-// override=ascii|pixel & line=<世界高度> · tilt=1（移轴，默认关）· post=0 · ui=0
+// override=sketch|ascii|pixel & line=<世界高度，缺省 sketch 为整幅> · tilt=1（移轴，默认关）· post=0 · ui=0
 function applyHash(){
   const p=new URLSearchParams(location.hash.slice(1));
   if(SOLO){p.set('room','9');['mode','view','world','reveal','seen'].forEach(k=>p.delete(k));}
@@ -662,7 +675,8 @@ function applyHash(){
   if(sp==='idle'||sp==='done'){science801.reset(sp==='done');releaseCam();}
   else if(sp!=null&&isFinite(Number(sp))){if(!camHold&&mode==='room')holdCam();science801.freeze(Number(sp));}
   if(p.has('tele')&&selected===SCI&&mode==='room'){science801.reset(true);if(!camHold)holdCam();science801.tele={t:Number(p.get('tele')),out:null,frozen:true};}
-  if(st)setOverride(st,p.has('line')?Number(p.get('line')):sweepRange().reduce((a,b)=>(a+b)/2));
+  override.anim=null;override.on=!!st;
+  if(st)setOverride(st,p.has('line')?Number(p.get('line')):p.get('override')==='sketch'?ALL:sweepRange().reduce((a,b)=>(a+b)/2));
   else setOverride(STYLES.none,0);
   tiltOn=p.get('tilt')==='1';   // 移轴默认关闭（用户要求画面上下不虚化），tilt=1 可临时打开对比
   document.body.classList.toggle('hidden-ui',p.get('ui')==='0');
@@ -726,7 +740,7 @@ function tick(){
   attic.update(dt,timer.getElapsed(),{active:model.rooms[ATT].visible,pinScale:coarse||mobile()?1.6:1});
   if(selected===ATT&&mode==='room'&&!$('attic-cta').hidden)attic.bake(renderer,2,atticMenu.thumb);
   pixel401();
-  capture.show(attic.built&&selected===ATT&&mode==='room'||mode==='walk');
+  capture.show(mode==='room'&&selected>=0&&(selected!==ATT||attic.built)||mode==='walk');   // 每间房都能拍照 / 录像（顶楼等家具库建好）
   if(prRestore){prRestore=false;resize();Q.cool=1.5;Q.win.length=0;}
   capture.before();
   post.render(scene,camera,focus);
