@@ -1,19 +1,24 @@
 import {T,scene,box,mesh,mat,texture,group,signTextureSize} from './kit.js';
+import {tr,onLocaleChange} from './corner-i18n.js';
 
 // Modern retail palette. Approximate meter units; fictional architecture.
 export const P={white:'#f2f5ed',inside:'#fff0d1',frame:'#427a94',dark:'#23455f',roof:'#4d91bc',roofSeam:'#76adc8',roofEdge:'#70a0b9',silver:'#c0dce3',blue:'#138dbc',cyan:'#45e0e8',pale:'#f0ffe9',ink:'#155375',road:'#304f6d',warm:'#ffe2a0',pink:'#e697aa',coral:'#e28b8c'};
 export const SITE={left:-4.5,right:4.5,back:-4.1,front:2.2,cutX:2.5,cutZ:.2,roof:3.65};
 
 export function sign(text,w,h,x,y,z,{bg=P.pale,fg=P.ink,rot=0,parent=scene,sub='',border=false,fontScale=.62}={}){
+  const originalText=text,originalSub=sub;
   const [W,H]=signTextureSize(w,h);
-  const tex=texture((c)=>{
+  const draw=(c)=>{
+    text=tr(originalText);sub=tr(originalSub);
     c.fillStyle=bg;c.fillRect(0,0,W,H);if(border){c.strokeStyle=fg;c.lineWidth=3;c.strokeRect(15,15,W-30,H-30);}
     c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';const font='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
     let size=H*(sub?.44:fontScale);c.font=`600 ${size}px ${font}`;if(c.measureText(text).width>W*.88)size*=W*.88/c.measureText(text).width;
     c.font=`600 ${size}px ${font}`;c.fillText(text,W/2,H*(sub?.4:.52));
     if(sub){c.font=`500 ${Math.min(H*.2,W/(sub.length+2))}px ${font}`;c.fillText(sub,W/2,H*.8);}
-  },W,H);
+  };
+  const tex=texture(draw,W,H);
   tex.name=`sign:${text}`;
+  onLocaleChange(()=>{draw(tex.image.getContext('2d'));tex.name=`sign:${text}`;tex.needsUpdate=true;});
   const material=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});
   const o=mesh(new T.PlaneGeometry(w,h),material,x,y,z,parent);o.rotation.y=rot;o.castShadow=false;return o;
 }

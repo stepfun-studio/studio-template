@@ -5,7 +5,8 @@ import {M,block,seeded} from './nanshan-materials.js';
 import {prism} from './nanshan-architecture.js';
 import {STREET,TREE_SITES} from './corner-data.js';
 
-export const WEATHER_NAMES=Object.freeze({sun:'晴天',rain:'雨天',snow:'雪天'});
+import {tr} from './corner-i18n.js';
+export const WEATHER_NAMES=Object.freeze({sun:tr('晴天'),rain:tr('雨天'),snow:tr('雪天')});
 
 function accumulationMask(size,min,span,road=false){
   const random=seeded(road?371:731),map=texture(c=>{
@@ -114,5 +115,5 @@ export function createWeather(neighborhood){
     }
     return weights;
   }
-  return {select(next){if(!Object.hasOwn(WEATHER_NAMES,next))throw new Error(`Unknown weather: ${next}`);mode=next;},update,weights,floorAt,rain,flakes,rings,reflection,snow,get mode(){return mode;},get time(){return time;},get name(){return WEATHER_NAMES[mode];}};
+  return {select(next){if(!Object.hasOwn(WEATHER_NAMES,next))throw new Error(`Unknown weather: ${next}`);mode=next;},update,weights,floorAt,rain,flakes,rings,reflection,snow,get mode(){return mode;},get time(){return time;},get name(){return tr(WEATHER_NAMES[mode]);}};
 }

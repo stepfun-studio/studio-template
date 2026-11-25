@@ -3,15 +3,19 @@ import {sign} from './architecture.js';
 import {PALETTE as P} from './corner-data.js';
 import {M,finish,block,metricUV} from './nanshan-materials.js';
 import {flowerBox} from './nanshan-greenery.js';
+import {tr,onLocaleChange} from './corner-i18n.js';
 
 export function prism(points,depth,y,material,parent){
   const shape=new T.Shape();points.forEach(([x,z],i)=>i?shape.lineTo(x,-z):shape.moveTo(x,-z));shape.closePath();
   const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false});geo.rotateX(-Math.PI/2);metricUV(geo,material.userData.meters||2.4);return mesh(geo,material,0,y,0,parent);
 }
 export function lettering(text,w,h,x,y,z,{parent,fg=P.ink,rot=0,serif=false,weight=600}={}){
+  const originalText=text;
   const [W,H]=signTextureSize(w,h);
-  const map=texture(c=>{c.clearRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';const family=serif?'"Songti SC","Noto Serif CJK SC",serif':'"PingFang SC","Microsoft YaHei",sans-serif';let size=H*.72;c.font=`${weight} ${size}px ${family}`;if(c.measureText(text).width>W*.95)size*=W*.95/c.measureText(text).width;c.font=`${weight} ${size}px ${family}`;c.fillText(text,W/2,H*.54);},W,H);
+  const draw=c=>{text=tr(originalText);c.clearRect(0,0,W,H);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';const family=serif?'"Songti SC","Noto Serif CJK SC",serif':'"PingFang SC","Microsoft YaHei",sans-serif';let size=H*.72;c.font=`${weight} ${size}px ${family}`;if(c.measureText(text).width>W*.95)size*=W*.95/c.measureText(text).width;c.font=`${weight} ${size}px ${family}`;c.fillText(text,W/2,H*.54);};
+  const map=texture(draw,W,H);
   map.name=`lettering:${text}`;
+  onLocaleChange(()=>{draw(map.image.getContext('2d'));map.name=`lettering:${text}`;map.needsUpdate=true;});
   const material=new T.MeshBasicMaterial({map,transparent:true,alphaTest:.015,side:T.DoubleSide,toneMapped:false,depthWrite:false});const o=mesh(new T.PlaneGeometry(w,h),material,x,y,z,parent);o.rotation.y=rot;o.castShadow=false;return o;
 }
 function rail(parent,x,y,z,w,rot=0,h=.7){
@@ -106,7 +110,8 @@ export function buildNanshanShop(shop){
   const g=shop.root=group(shop.x,.36,shop.z,shop.rotation);g.userData.shopId=shop.id;
   const material=shop.id==='coffee'?M.brick:shop.id==='diner'?M.terra:shop.id==='bar'?M.tile:shop.id==='room'?M.blush:M.plaster;
   const points=shop.id==='mart'?[[-2.96,-2.96],[2.96,-2.96],[2.96,.9],[.9,2.96],[-2.96,2.96]]:[[-2.96,-2.96],[2.96,-2.96],[2.96,2.96],[-2.96,2.96]];
-  prism(points,.13,-.045,M.limestone,g);prism(points,.14,3.5,M.plaster,g);
+  // Keep the structural slab below the authored interior finish at y=.08.
+  prism(points,.11,-.045,M.limestone,g);prism(points,.14,3.5,M.plaster,g);
   block(5.92,3.5,.17,0,1.77,-2.9,M.plaster,g);block(5.94,3.5,.07,0,1.77,-3.02,material,g);
   if(shop.id==='room'){
     // Real side-window openings: the ground-floor visitor sees the same glazing.

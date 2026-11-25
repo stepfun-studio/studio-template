@@ -1,0 +1,156 @@
+[
+  {
+    "id": "brown_leather",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/brown_leather",
+    "maps": {
+      "color": {
+        "file": "brown_leather-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_albedo_1k.jpg",
+        "source_md5": "080b3bf1372766ff2c7ff121ed07b5e8"
+      },
+      "normal": {
+        "file": "brown_leather-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_nor_gl_1k.jpg",
+        "source_md5": "b63ae0121a415c23d74eed0b07fc6065"
+      },
+      "rough": {
+        "file": "brown_leather-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+        "source_md5": "0f3a0148c8d2d25fbeca67e64e79bca0"
+      }
+    }
+  },
+  {
+    "id": "wood_floor_worn",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/wood_floor_worn",
+    "maps": {
+      "color": {
+        "file": "wood_floor_worn-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor_worn/wood_floor_worn_diff_1k.jpg",
+        "source_md5": "160b2c683907f592dee214a23d8dfa1e"
+      },
+      "normal": {
+        "file": "wood_floor_worn-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor_worn/wood_floor_worn_nor_gl_1k.jpg",
+        "source_md5": "b273afec89ec38d3b8e9f9790635f3eb"
+      },
+      "rough": {
+        "file": "wood_floor_worn-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_floor_worn/wood_floor_worn_rough_1k.jpg",
+        "source_md5": "cca134929e27d4de4637226e7135f89b"
+      }
+    }
+  },
+  {
+    "id": "wood_planks",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/wood_planks",
+    "maps": {
+      "color": {
+        "file": "wood_planks-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_diff_1k.jpg",
+        "source_md5": "922505c35c2d0dc6a44da7ac77757134"
+      },
+      "normal": {
+        "file": "wood_planks-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_nor_gl_1k.jpg",
+        "source_md5": "98d2313130880f8ed7b87e843f6ba149"
+      },
+      "rough": {
+        "file": "wood_planks-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_planks/wood_planks_rough_1k.jpg",
+        "source_md5": "69c9313315808cc9d858a648c2335fec"
+      }
+    }
+  },
+  {
+    "id": "grey_plaster",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/grey_plaster",
+    "maps": {
+      "color": {
+        "file": "grey_plaster-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster/grey_plaster_diff_1k.jpg",
+        "source_md5": "42d2ffe5338fcc0065e28076cbe15eba"
+      },
+      "normal": {
+        "file": "grey_plaster-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster/grey_plaster_nor_gl_1k.jpg",
+        "source_md5": "add2064b193d083c892aead5eaf461d2"
+      },
+      "rough": {
+        "file": "grey_plaster-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_plaster/grey_plaster_rough_1k.jpg",
+        "source_md5": "b97159bbbb4817965892ec7ab6efe46f"
+      }
+    }
+  },
+  {
+    "id": "fabric_pattern_07",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/fabric_pattern_07",
+    "maps": {
+      "color": {
+        "file": "fabric_pattern_07-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_col_1_1k.jpg",
+        "source_md5": "c82406b5ac4086b14db6b3ad9c84946f"
+      },
+      "normal": {
+        "file": "fabric_pattern_07-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_nor_gl_1k.jpg",
+        "source_md5": "cdbbc2ebe5d75f6edd66ba090f3be49f"
+      },
+      "rough": {
+        "file": "fabric_pattern_07-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/fabric_pattern_07/fabric_pattern_07_rough_1k.jpg",
+        "source_md5": "28f47eb9de3e4ebe1dc519f601335fc4"
+      }
+    }
+  },
+  {
+    "id": "denim_fabric",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/denim_fabric",
+    "maps": {
+      "color": {
+        "file": "denim_fabric-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+        "source_md5": "3835b5e277dd99784bfe68d985da14ae"
+      },
+      "normal": {
+        "file": "denim_fabric-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_nor_gl_1k.jpg",
+        "source_md5": "9008fe723671f9cb3e6d0889eab9adb0"
+      },
+      "rough": {
+        "file": "denim_fabric-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_rough_1k.jpg",
+        "source_md5": "7eebb4a6185f2e6805976bc356dd1b41"
+      }
+    }
+  },
+  {
+    "id": "rusty_metal_04",
+    "license": "CC0",
+    "page": "https://polyhaven.com/a/rusty_metal_04",
+    "maps": {
+      "color": {
+        "file": "rusty_metal_04-color.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_04/rusty_metal_04_diff_1k.jpg",
+        "source_md5": "91832efd8e5896387e2af18a5b49b895"
+      },
+      "normal": {
+        "file": "rusty_metal_04-normal.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_04/rusty_metal_04_nor_gl_1k.jpg",
+        "source_md5": "25f7f28b3546391532a5567b86e65aeb"
+      },
+      "rough": {
+        "file": "rusty_metal_04-rough.jpg",
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_04/rusty_metal_04_rough_1k.jpg",
+        "source_md5": "177da306d0543cc56c2df6b51e3d5a8b"
+      }
+    }
+  }
+]

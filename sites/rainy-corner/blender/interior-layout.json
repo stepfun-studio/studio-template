@@ -1,0 +1,52 @@
+{
+  "units": "meters",
+  "rooms": [
+    {"id":"mart","spawn":[1.15,1.65,1.35],"look":[-0.55,1.32,-1.45],"objects":[
+      {"type":"fridge","name":"Refrigerator bank","p":[0,1.37,-2.43],"s":[5.2,2.55,0.68]},
+      {"type":"gondola","name":"Grocery island","p":[-1.65,0.73,0.1],"s":[0.85,1.3,2.45]},
+      {"type":"checkout","name":"Cash desk","p":[0.5,0.56,-0.55],"s":[1.72,0.96,0.82]},
+      {"type":"ledge","name":"Window counter","p":[-1.15,0.93,2.57],"s":[2.6,0.12,0.35]},
+      {"type":"crate","name":"Delivery crate","p":[-2.35,0.3,1.96],"s":[0.57,0.44,0.47]}
+    ]},
+    {"id":"coffee","spawn":[1.52,1.65,2.08],"look":[-0.4,1.22,-0.65],"objects":[
+      {"type":"coffee_counter","name":"Walnut service counter","p":[-0.2,0.58,-1.48],"s":[4.15,1.0,0.78]},
+      {"type":"sofa","name":"Caramel reading sofa","p":[-2.2,0.08,0.62],"s":[2.15,0.93,0.88],"rot":1.5707963268},
+      {"type":"coffee_table","name":"Reading table","p":[-0.83,0.08,0.56],"s":[1.04,0.47,0.72]},
+      {"type":"bookcase","name":"Reading shelves","p":[-2.52,0.08,-1.18],"s":[1.1,2.05,0.38],"rot":1.5707963268},
+      {"type":"ledge","name":"Window ledge","p":[-0.85,0.95,2.56],"s":[2.8,0.1,0.4]},
+      {"type":"stool","name":"Window stool","p":[-0.1,0.08,1.98],"s":[0.46,0.66,0.46]},
+      {"type":"chair","name":"Reading chair","p":[0.23,0.08,0.31],"s":[0.54,0.88,0.58],"rot":-1.5707963268}
+    ]},
+    {"id":"diner","spawn":[1.5,1.65,2.05],"look":[-0.45,1.38,-1.18],"objects":[
+      {"type":"kitchen","name":"Working cookline","p":[0,0.54,-2.45],"s":[4.85,0.92,0.6]},
+      {"type":"diner_counter","name":"Worn timber counter","p":[-0.2,0.61,-0.76],"s":[4.15,1.06,0.84]},
+      {"type":"stool","name":"Counter stool 1","p":[-1.8,0.08,0.42],"s":[0.46,0.74,0.46]},
+      {"type":"stool","name":"Counter stool 2","p":[-0.96,0.08,0.42],"s":[0.46,0.74,0.46]},
+      {"type":"stool","name":"Counter stool 3","p":[-0.12,0.08,0.42],"s":[0.46,0.74,0.46]},
+      {"type":"stool","name":"Counter stool 4","p":[0.72,0.08,0.42],"s":[0.46,0.74,0.46]},
+      {"type":"stool","name":"Counter stool 5","p":[1.56,0.08,0.42],"s":[0.46,0.74,0.46]},
+      {"type":"bench","name":"Waiting bench","p":[-2.25,0.08,1.65],"s":[1.65,0.8,0.58],"rot":1.5707963268},
+      {"type":"dining_table","name":"Window table","p":[-1.2,0.08,1.62],"s":[0.68,0.73,0.86]}
+    ]},
+    {"id":"bar","spawn":[1.35,1.65,2.12],"look":[-0.6,1.34,-1.1],"objects":[
+      {"type":"bottle_wall","name":"Back bar shelving","p":[0,0.08,-2.54],"s":[4.9,2.74,0.43]},
+      {"type":"bar_counter","name":"Dark walnut bar","p":[-0.25,0.62,-0.96],"s":[4.1,1.08,0.83]},
+      {"type":"stool","name":"Bar stool 1","p":[-1.75,0.08,0.02],"s":[0.46,0.79,0.46]},
+      {"type":"stool","name":"Bar stool 2","p":[-0.75,0.08,0.02],"s":[0.46,0.79,0.46]},
+      {"type":"stool","name":"Bar stool 3","p":[0.25,0.08,0.02],"s":[0.46,0.79,0.46]},
+      {"type":"stool","name":"Bar stool 4","p":[1.25,0.08,0.02],"s":[0.46,0.79,0.46]},
+      {"type":"sofa","name":"Oxblood listening sofa","p":[-2.2,0.08,1.5],"s":[1.85,0.93,0.86],"rot":1.5707963268},
+      {"type":"coffee_table","name":"Listening table","p":[-1.08,0.08,1.5],"s":[0.62,0.48,0.72]},
+      {"type":"record_cabinet","name":"Record cabinet","p":[2.46,0.08,1.32],"s":[1.02,0.76,0.43],"rot":-1.5707963268}
+    ]},
+    {"id":"room","spawn":[1.5,1.65,2.12],"look":[-0.10,1.2,-0.62],"objects":[
+      {"type":"sofa","name":"Studio leather sofa","p":[-2.2,0.08,-0.04],"s":[2.3,0.96,0.94],"rot":1.5707963268},
+      {"type":"coffee_table","name":"Studio low table","p":[-0.85,0.08,-0.03],"s":[1.13,0.43,0.75]},
+      {"type":"bookcase","name":"Full studio bookcase","p":[-1.6,0.08,-2.54],"s":[1.76,2.38,0.42]},
+      {"type":"desk","name":"Personal work desk","p":[1.05,0.08,-2.25],"s":[2.03,0.76,0.83]},
+      {"type":"chair","name":"Work chair","p":[1.13,0.08,-1.16],"s":[0.55,0.9,0.61]},
+      {"type":"suitcase","name":"Leather travel case","p":[-0.49,0.3,-1.48],"s":[0.66,0.43,0.3]},
+      {"type":"floor_lamp","name":"Reading floor lamp","p":[-2.32,0.08,1.65],"s":[0.48,1.58,0.48]}
+    ]}
+  ]
+}

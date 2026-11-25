@@ -23,8 +23,8 @@ export function signTextureSize(w,h){
 }
 export function configureTextureSampling(renderer,root){
   const maximum=renderer.capabilities.getMaxAnisotropy(),seen=new Set();
-  root.traverse(o=>{for(const m of [o.material].flat().filter(Boolean))for(const key of ['map','bumpMap','roughnessMap','alphaMap']){
-    const t=m[key];if(!t?.isCanvasTexture||seen.has(t))continue;seen.add(t);t.anisotropy=maximum;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
+  root.traverse(o=>{for(const m of [o.material].flat().filter(Boolean))for(const key of ['map','bumpMap','normalMap','roughnessMap','metalnessMap','aoMap','alphaMap']){
+    const t=m[key];if(!t?.isTexture||seen.has(t))continue;seen.add(t);t.anisotropy=maximum;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
   }});
 }
 export function label(text,w,h,x,y,z,{bg='#173b40',fg='#edffdf',size=100,rot=0,parent=scene,sub='',glow=true,canvasWidth=1024}={}){

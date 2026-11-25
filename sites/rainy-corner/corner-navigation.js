@@ -56,7 +56,7 @@ export function createNavigation({camera,controls,canvas,shops,pickables,reduced
   const movingKeys=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&saved){e.preventDefault();e.stopPropagation();exit();return;}
-    const key=e.key.toLowerCase();if(!active||transition||!movingKeys.includes(key)||e.target.closest('button,input,textarea,select'))return;
+    const key=e.key.toLowerCase();if(!active||transition||!movingKeys.includes(key)||e.target.closest('button,input,textarea,select,a,video,[data-capture-panel]'))return;
     e.preventDefault();keys.add(key);
   });
   document.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',flush);document.addEventListener('visibilitychange',flush);

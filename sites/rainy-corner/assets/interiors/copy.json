@@ -1,0 +1,12 @@
+{
+  "coffee":{"aspect":0.902,"en":["DAILY COFFEE","ESPRESSO  /  18","LATTE  /  26","FILTER  /  28","TAKE YOUR TIME"],"zh-CN":["日常咖啡","浓缩  /  18","拿铁  /  26","手冲  /  28","日常，值得一杯。"]},
+  "roast":{"aspect":2.3,"en":["SMALL BATCH / DAILY ROAST"],"zh-CN":["每日烘焙 · 慢慢来"]},
+  "diner-0":{"aspect":0.83,"en":["RAMEN","28"],"zh-CN":["拉面","28"]},
+  "diner-1":{"aspect":0.83,"en":["ONIGIRI","12"],"zh-CN":["饭团","12"]},
+  "diner-2":{"aspect":0.83,"en":["ODEN","18"],"zh-CN":["关东煮","18"]},
+  "diner-3":{"aspect":0.83,"en":["TEA","8"],"zh-CN":["热茶","8"]},
+  "bar":{"aspect":0.739,"en":["BLUE HOUR","RECORDS","COCKTAILS","SLOW EVENINGS"],"zh-CN":["微醺俱乐部","唱片","一杯酒","今晚的故事，慢慢说。"]},
+  "studio":{"aspect":2.15,"en":["THE NEXT ROOM","A LITTLE ROOM FOR BIG IDEAS"],"zh-CN":["下一间，会是什么？","留一间空房，等你的好点子。"]},
+  "mart":{"aspect":5.55,"en":["CHILLED GOODS / KEEP IT FRESH"],"zh-CN":["冷藏好物  /  KEEP IT FRESH"]},
+  "community":{"aspect":0.75,"en":["NEIGHBORHOOD","NOTES","GOOD DAYS. RAINY DAYS.","ALWAYS A LIGHT ON."],"zh-CN":["街坊小记","晴天，雨天。","总有一盏灯，","为你亮着。"]}
+}
