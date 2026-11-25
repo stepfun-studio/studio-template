@@ -556,8 +556,8 @@ $('attic-walk').onclick=()=>startEnter();
 // 链接在点下去的那一刻才带上布置（布置随时在变）
 $('attic-solo').onclick=e=>{e.currentTarget.href=atticLink('attic.html');};
 if($('solo-back'))$('solo-back').onclick=e=>{e.currentTarget.href=atticLink('index.html#room=9');};
-// 语言切换（中文 ⇄ EN）：同名页面换到另一种语言的目录（data-to：中文版 en/，英文版 ../），带上当前房间；顶楼带上布置
-if($('lang'))$('lang').onclick=e=>{const a=e.target.closest('a[data-to]');if(!a)return;const f=location.pathname.split('/').pop()||'index.html';a.href=a.dataset.to+f+(SOLO?location.hash:selected===ATT?atticLink('#room=9'):selected>=0?'#room='+(selected+1):'');};
+// 语言切换（中文 ⇄ EN）：同一个文件里原地换成另一种语言（src/lang-boot.js 的 __aptLang），带上当前房间；顶楼带上布置
+if($('lang'))$('lang').onclick=e=>{const b=e.target.closest('button[data-lang]');if(!b||b.hasAttribute('aria-current')||!window.__aptLang)return;window.__aptLang(b.dataset.lang,SOLO?location.hash:selected===ATT?atticLink('#room=9'):selected>=0?'#room='+(selected+1):'');};
 $('attic-share').onclick=async()=>{
   const b=$('attic-share'),url=location.href.split('#')[0]+'#attic='+attic.code();
   const say=t=>{b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='复制分享链接';},2000);};
@@ -613,8 +613,8 @@ $('scene').addEventListener('pointerup',e=>{
 // 地址栏参数（便于分享与自动截图）：
 // mode=exterior · room=1..9 · view=front|top|back|left|right · walk=1 · t=0..1 冻结过渡进度
 // override=sketch|ascii|pixel & line=<世界高度，缺省 sketch 为整幅> · tilt=1（移轴，默认关）· post=0 · ui=0
-function applyHash(){
-  const p=new URLSearchParams(location.hash.slice(1));
+function applyHash(h){
+  const p=new URLSearchParams((typeof h==='string'?h:location.hash).slice(1));
   if(SOLO){p.set('room','9');['mode','view','world','reveal','seen'].forEach(k=>p.delete(k));}
   freezeT=null;
   dcam=p.get('dcam')!=='0';   // 601：dcam=0 开演时不锁镜头（便于从任意角度看换景）
@@ -809,8 +809,10 @@ function pixel401(){
   u.uPCell.value=Math.round((selected===GAME?3+2*eye:2)*renderer.getPixelRatio());
 }
 
-applyHash();
-addEventListener('hashchange',applyHash);
+// 切换语言后接着停在原来的位置（lang-boot 传入，读一次即清；地址栏不变）
+const resume=window.__aptResume;delete window.__aptResume;
+applyHash(typeof resume==='string'?resume:location.hash);
+addEventListener('hashchange',()=>applyHash());
 // 尺寸变化只重新取景、保留当前朝向（不能回到 home：那会丢掉地址栏里的 view= 和用户转到的角度）
 // 转屏 / 改窗口：家具库跨过小屏界线时重设折叠；手机与宽屏的全景看向点不同（办公桌世界），跨界时换看向点
 let wasMobile=mobile();

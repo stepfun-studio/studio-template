@@ -1,4 +1,4 @@
-// 英文版翻译表：node build.mjs 时按文件对源码做「中文 → 英文」替换，产出 en/index.html、en/attic.html。
+// 英文版翻译表：node build.mjs 时按文件对源码做「中文 → 英文」替换，得到英文版页面，与中文版一起装进 index.html / attic.html。
 // 规则：每条 [原文, 译文] 必须在对应文件的源码里命中（否则构建报错）；同一文件内按原文长度从长到短替换。
 // 原文是源码里的字面文本（单引号字符串里的内容），译文里不要出现英文单引号 ' —— 一律用 ’。
 // 刻意保留的中文：101 作家房的汉字家具 / 稿纸诗句 / 飞字 / 书脊 / 印章（字数与格子硬编码，汉字本身就是画面）；
@@ -97,7 +97,6 @@ export const SRC = {
 
   'capture.js': [
     ['这个浏览器不支持录屏', 'This browser can’t record video'],
-    ['`开发者公寓 · ${label()}`', '`Developer Apartments · ${label()}`'],
     ["`开发者公寓-${label().replace(/\\s|·/g, '')}-", "`Developer-Apartments-${label().replace(/\\s*·\\s*|\\s+/g, '-')}-"],
     [`'开发者公寓'`, `'Developer Apartments'`],
     ['刚拍的照片', 'The photo you just took'],
@@ -343,9 +342,9 @@ const EN_CSS = [
 
 export const HTML = [
   ['<html lang="zh-CN">', '<html lang="en">'],
-  // 语言切换：英文版在 en/，「中文」指回上一级的同名页面，当前语言是 EN
-  ['<nav class="lang" id="lang" aria-label="语言 / Language"><a aria-current="page" lang="zh-CN">中文</a><a href="en/index.html" data-to="en/" lang="en" hreflang="en" title="Switch to English">EN</a></nav>',
-    '<nav class="lang" id="lang" aria-label="Language / 语言"><a href="../index.html" data-to="../" lang="zh-CN" hreflang="zh-CN" title="切换到中文">中文</a><a aria-current="page" lang="en">EN</a></nav>'],
+  // 语言切换：英文版里当前语言是 EN，「中文」的提示用中文
+  ['<nav class="lang" id="lang" aria-label="语言 / Language"><button type="button" data-lang="zh" lang="zh-CN" aria-current="true">中文</button><button type="button" data-lang="en" lang="en" title="Switch to English">EN</button></nav>',
+    '<nav class="lang" id="lang" aria-label="Language / 语言"><button type="button" data-lang="zh" lang="zh-CN" title="切换到中文">中文</button><button type="button" data-lang="en" lang="en" aria-current="true">EN</button></nav>'],
   // 英文专用样式：住户名不折行；中等宽度标题缩小免得压到模型；手机底栏英文按钮更宽，收一点间距
   ['</style>', EN_CSS + '</style>'],
   ['<title>开发者公寓 · 空间概念草图</title>', '<title>Developer Apartments · Spatial Concept Sketch</title>'],

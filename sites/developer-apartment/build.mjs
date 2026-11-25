@@ -1,15 +1,17 @@
 // 打包：src/main.js + src/template.html → 单文件 index.html / attic.html（可直接用 file:// 打开）
-// 同一份源码再按 en.mjs 的翻译表替换一遍 → 英文版 en/index.html、en/attic.html
+// 同一份源码再按 en.mjs 的翻译表替换一遍得到英文版；两种语言都装进同一个入口文件，
+// 由 src/lang-boot.js 按语言写入、页内「中文 | EN」原地切换（不跳转、不刷新）
 // node build.mjs          生产构建（压缩）
 // node build.mjs --watch  开发：源码变动自动重建
-import { context } from 'esbuild';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { context, transformSync } from 'esbuild';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import * as EN from './en.mjs';
 
 const watch = process.argv.includes('--watch');
-// 独立 HTML 也完整保留所分发 Three.js 的许可声明（中英四个入口都带）。
+// 独立 HTML 也完整保留所分发 Three.js 的许可声明：壳顶部一份明文，中英两份文档的 <head> 里各一份。
 const license = readFileSync('licenses/three-LICENSE.txt', 'utf8');
+const notice = `<!--\nThird-party notice: Three.js 0.187.0\n${license}\n-->`;
 
 const header = (html) => /<header>.*?<\/header>/s.exec(html)[0];
 // 独立顶楼换掉整段标题，但语言切换要留着：从原标题里取出来放回新标题末尾
@@ -48,6 +50,20 @@ const enSource = {
   },
 };
 
+// 两种语言各自构建出「整栋公寓」与「独立顶楼」两份完整页面，凑齐后写进同一个入口文件的壳里
+const docs = {};
+const enc = (s) => JSON.stringify(s).replace(/</g, '\\u003c');   // 全部 < 转义：JSON 里出现 </script、<!-- 也不会打断外层 <script>
+const shell = (zh, en, boot) => `<!doctype html>\n<meta charset="utf-8">\n${notice}\n<script type="application/json" id="apt-doc-zh">${enc(zh)}</script>\n<script type="application/json" id="apt-doc-en">${enc(en)}</script>\n<script>${boot}</script>\n`;
+function emit() {
+  if (!docs.zh || !docs.en) return;
+  const boot = transformSync(readFileSync('src/lang-boot.js', 'utf8'), { minify: !watch, target: 'es2020', legalComments: 'none' }).code.trim().replace(/<\/script/g, '<\\/script');
+  for (const [file, key] of [['index.html', 'main'], ['attic.html', 'solo']]) {
+    const out = shell(docs.zh[key], docs.en[key], boot);
+    writeFileSync(file, out);
+    console.log(`${file}  ${(out.length / 1024).toFixed(0)} KB（中文 ${(docs.zh[key].length / 1024).toFixed(0)} + EN ${(docs.en[key].length / 1024).toFixed(0)}）  ${new Date().toLocaleTimeString()}`);
+  }
+}
+
 const inline = (lang) => ({
   name: 'inline-html',
   setup(b) {
@@ -57,21 +73,17 @@ const inline = (lang) => ({
       let tpl = readFileSync('src/template.html', 'utf8');
       if (lang === 'en') tpl = translate(tpl, EN.HTML, 'template.html').replace(/\/\*[^*]*\p{Script=Han}[^*]*\*\//gu, '');
       const html = tpl.replace('/*__BUNDLE__*/', () => js)
-        .replace('</head>', () => `<!--\nThird-party notice: Three.js 0.187.0\n${license}\n-->\n</head>`);
-      const dir = lang === 'en' ? 'en/' : '';
-      if (dir) mkdirSync(dir, { recursive: true });
-      writeFileSync(dir + 'index.html', html);
-      console.log(`${dir}index.html  ${(html.length / 1024).toFixed(0)} KB  ${new Date().toLocaleTimeString()}`);
+        .replace('</head>', () => `${notice}\n</head>`);
       // 顶楼独立页：同一份代码，body 加 data-solo，换标题与页眉
       let solo = html;
       for (const [a, b] of SOLO[lang](html)) { if (!solo.includes(a)) throw new Error('attic.html 模板替换失败：' + a.slice(0, 40)); solo = solo.replace(a, b); }
-      writeFileSync(dir + 'attic.html', solo);
-      console.log(`${dir}attic.html  ${(solo.length / 1024).toFixed(0)} KB`);
       if (lang === 'en') {
         // 残留中文提示（101 汉字家具、701 古典题字是刻意保留的）
         const left = [...new Set(solo.match(/\p{Script=Han}[\p{Script=Han}\s·，。、：；！？「」《》—…0-9]*/gu) || [])];
         console.log(`en 残留中文 ${left.length} 段：${left.join(' | ').slice(0, 1200)}`);
       }
+      docs[lang] = { main: html, solo };
+      emit();
     });
   },
 });

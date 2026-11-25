@@ -1,5 +1,51 @@
 # Developer Apartment · 提交验收
 
+## 2026-11-25 第二次更新：页内原地切换语言、水印只留标志
+
+### 起因
+
+- 上一版（!27）把英文版放在 `en/` 目录、靠链接跳转切换，中英文是两个网址，测试环境反馈切中文失败。改为与 rainy-corner 等双语模板一致：中英文同一个网址，页内切换，地址栏不变。
+- 拍照 / 录像水印按反馈去掉文字，只保留悬浮的 StepFun 标志。
+
+### 变更范围
+
+- 新增 `src/lang-boot.js`；`build.mjs` 把中英两份完整页面以 JSON（`<` 全部转义）装进同一个 `index.html` / `attic.html`，启动时按 `?lang=en|zh-CN` → localStorage `apt-language` → 中文 选一份写入。切换时作废旧页面的 rAF / 计时器、释放 WebGL 上下文，再写入另一份，不跳转、不刷新、不改地址栏；当前房间 / 顶楼布置经 `window.__aptResume` 交给新页面。
+- 删除 `en/index.html`、`en/attic.html` 及其 `.gitattributes` 条目。Three.js 许可在入口顶部明文一份，中英两份页面内各一份。
+- `src/main.js`、`src/template.html`：语言按钮由链接改为 `<button>`，带当前房间 / 顶楼布置调用切换。
+- `src/capture.js`：水印只画深色磨砂胶囊 + 白色 StepFun 标志（保留落影、模糊与高光），删除分隔线和两行文字；`en.mjs` 同步删掉对应翻译条目。
+- 根 `THIRD_PARTY_NOTICES.md` 改一句（四个入口 → 两个入口）；`catalog.json`、画廊媒体未改。
+
+### 命令
+
+```sh
+npm run build                      # index.html / attic.html 各约 2400 KB（中文 1171 + EN 1151）；连续两次构建 SHA-256 一致
+node --check build.mjs && node --check en.mjs
+for f in src/*.js; do node --check "$f" || exit; done
+python3 scripts/validate-catalog.py
+git diff --check
+```
+
+以上退出码均为 0。
+
+### 浏览器检查
+
+Chrome 158，agent-browser；仓库根目录 `python3 -m http.server` 子目录访问及 `file://`。
+
+| 检查 | 结果 |
+| --- | --- |
+| 同一网址 | 打开 `/sites/developer-apartment/`、点进 501 后点 EN：页面内标记变量保留（未跳转、未刷新），`lang="en"`，仍在 501，地址栏仍是 `/sites/developer-apartment/`；再点「中文」回到中文，地址不变、仍在 501。 |
+| 指定语言 | `?lang=en` 直接打开英文（可选参数）；页内切中文后地址栏不变。`attic.html` 切换前后地址同样不变。 |
+| 记住选择 | 切到 EN 后刷新仍为 EN（localStorage `apt-language`）。 |
+| 顶楼布置跟随 | 主页面顶楼摆 6 件后来回切换，布置保留；独立 `attic.html` 双向切换同样保留。 |
+| 资源释放 | 切换后旧 WebGL 上下文 `isContextLost()` 为 true，canvas 数恒为 4；无「Multiple instances of Three.js」警告。连续切换 12 次，强制 GC 后堆内存 83 → 87 MB，帧率 36 → 34 fps。 |
+| 页面异常 | 以上过程 agent-browser `errors` 为空。 |
+
+水印：[浅色顶楼 / 深色 201 第一人称](./watermark.jpg)，均由页面拍照按钮实际下载的成片裁出。
+
+已知限制：旧地址 `en/index.html`、`en/attic.html` 不再存在。主页面与独立顶楼之间的「单独打开这间 / 返回整栋楼」仍是 `index.html` ⇄ `attic.html` 的文件跳转，若测试环境只托管单一入口，这两条链接需另行确认。
+
+---
+
 ## 2026-11-25 更新：中英文切换
 
 ### 变更范围

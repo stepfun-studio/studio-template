@@ -1,6 +1,6 @@
 // ——— 拍照 / 录像 ———
 // 只取三维画面（WebGL 画布），界面不会进画面；成片统一 3:4 竖幅。
-// 左下角浮一枚深色磨砂玻璃胶囊：白色 StepFun 标志 │ 开发者公寓 · 房间 / 日期。
+// 左下角浮一枚深色磨砂玻璃胶囊，里面只有白色 StepFun 标志（不带文字）。
 // 渲染完同一帧里立刻把画布拷到 2D 画布（不用 preserveDrawingBuffer，不拖慢平时的渲染）。
 // 照片：原分辨率 JPEG。录像：1440×1920 以内、30fps、约 12Mbps，优先 MP4（iPhone 相册认），不支持再退 WebM；最长 60 秒。
 // 存到手机：预览层里「保存到手机」直接在点击里调系统分享面板（iOS / 安卓可选"存储图像 / 存到相册"）；
@@ -30,20 +30,16 @@ export function createCapture({ canvas, $, label, crop, beforeShot, afterShot, o
   let wantPhoto = false, rec = null, file = null, url = null;
 
   const pill = (g, x, y, w, h) => { const r = h / 2; g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arc(x + w - r, y + r, r, -Math.PI / 2, Math.PI / 2); g.lineTo(x + r, y + h); g.arc(x + r, y + r, r, Math.PI / 2, Math.PI * 1.5); g.closePath(); };
-  const SANS = '"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
-  // 水印：左下角一枚深色磨砂玻璃胶囊——白色 StepFun 标志 │ 公寓 · 房间 / 日期。
+  // 水印：左下角一枚深色磨砂玻璃胶囊，只放白色 StepFun 标志。
   // 背后画面先模糊再压一层墨色，白字在纸色白墙、夜景、屏幕特写上都清楚；外圈柔和落影 + 发丝高光，像浮在照片上而不是印上去的。
   // 画幅太窄（手机小视频）放不下横版标志时，换成单独图形。
   function watermark(g, W, H) {
     const s = Math.min(W, H), lh = Math.max(18, Math.round(s * 0.032));
-    const f1 = Math.max(12, Math.round(lh * 0.44)), f2 = Math.max(10, Math.round(lh * 0.34));
-    const d = new Date(), date = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`, name = `开发者公寓 · ${label()}`;
     g.save();
-    g.font = `500 ${f1}px ${SANS}`; const t1 = g.measureText(name).width;
-    g.font = `${f2}px ${SANS}`; const t2 = g.measureText(date).width;
-    const px = Math.round(lh * 0.6), py = Math.round(lh * 0.42), gap = Math.round(lh * 0.5), tw = Math.max(t1, t2);
-    let full = true, lw = lh * LOGO_W / LOGO_H, pw = px * 2 + lw + gap * 2 + 1 + tw;
-    if (pw > W * 0.72) { full = false; lw = lh * MARK_W / LOGO_H; pw = px * 2 + lw + gap * 2 + 1 + tw; }
+    // 胶囊两端是半圆：左右留白比上下多一点，标志不会贴到弧线上
+    const px = Math.round(lh * 0.78), py = Math.round(lh * 0.42);
+    let full = true, lw = lh * LOGO_W / LOGO_H, pw = px * 2 + lw;
+    if (pw > W * 0.6) { full = false; lw = lh * MARK_W / LOGO_H; pw = px * 2 + lw; }
     pw = Math.round(pw); const ph = Math.round(lh + py * 2), m = Math.round(s * 0.045), x = m, y = H - m - ph;
     // 落影：只画在胶囊外（里面半透明，落影透上来会发脏）
     g.save();
@@ -64,14 +60,6 @@ export function createCapture({ canvas, $, label, crop, beforeShot, afterShot, o
     // 标志（白）
     g.fillStyle = "#fff";
     (full ? drawLogo : drawMark)(g, x + px, y + py, lh);
-    // 细分隔线
-    const dx = Math.round(x + px + lw + gap);
-    g.fillStyle = "rgba(255,255,255,.26)"; g.fillRect(dx, Math.round(y + ph * 0.28), Math.max(1, Math.round(lh * 0.025)), Math.round(ph * 0.44));
-    // 两行字：公寓 · 房间（白）/ 日期（淡）
-    const tx = dx + gap, lead = f2 * 0.32, top = y + (ph - (f1 + lead + f2)) / 2;
-    g.textBaseline = "top"; g.textAlign = "left";
-    g.font = `500 ${f1}px ${SANS}`; g.fillStyle = "rgba(255,255,255,.95)"; g.fillText(name, tx, top);
-    g.font = `${f2}px ${SANS}`; g.fillStyle = "rgba(255,255,255,.7)"; g.fillText(date, tx, top + f1 + lead);
     g.restore();
   }
   // 出画的部分（3:4 竖幅比画布高 / 宽时）：把贴边那一条压成几十个色块再拉开，接上画面边缘的底色，不留硬边
