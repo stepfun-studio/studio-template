@@ -18,6 +18,8 @@
 
 Blender5.2.1：`--background --python blender/make-interiors.py -- --stage final` 重建最终工程与GLB；`--background Blender工程/04-final.blend --python blender/render-final.py` 渲染五店；`--background --python blender/verify-interiors.py` 回读验收。macOS使用应用内部可执行文件。已附优化贴图，无需下载即可建模；重做贴图使用 `python3 blender/prepare-textures.py`（Pillow、NumPy、curl）。Cycles与网页实时光照有所区别。
 
+沙发毯子按实际坐垫表面与前沿轮廓垂落，待装修、咖啡店和酒吧三处共用修正后的几何。`--background Blender工程/04-final.blend --python-exit-code 1 --python blender/verify-sofa-throws.py` 检查加厚后的毯子与沙发各部件是否相交；检查导出GLB使用 `--background --python-exit-code 1 --python blender/verify-sofa-throws.py -- --glb`，结果写入 `验收/室内精修/`。
+
 ## 许可与边界
 Three.js0.170.0 MIT；Lucide0.468.0 ISC / inherited Feather MIT，完整许可在 `licenses/` 并内嵌HTML。Poly Haven扫描PBR为CC0，URL与校验值见 `assets/interiors/texture-sources.json`。本项目自产门面截图，系统字体不分发。StepFun标识保留用户提供的SVG，品牌权利归原所有者；应用整体代码许可未另行指定。
 

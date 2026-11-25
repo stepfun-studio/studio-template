@@ -16,10 +16,10 @@
 - Final naming verified: `Curator’s House-To Renovate-Rain-…png`; weather labels also follow the live locale.
 
 ## Gallery media
-- Actual recording of this revision: the overview, five interiors, in-place language switching and rain/sun changes.
-- `cover.png`:1280×900,625,133bytes, separate full-color PNG showing the final title and language control.
-- `video.mp4`:1280×900,30fps,H.264,23.433008s,7,974,780bytes, no audio, faststart.
-- Browser play, seek to18s and end-to-start loop tested successfully; full FFmpeg decoding passed. Cover and recorded frames were opened and visually checked.
+- Refreshed after the sofa-throw fix: actual recording of the overview, five interiors, in-place language switching, corrected throw close-up and rain/sun changes.
+- `cover.png`:1280×900,627,148bytes, separate full-color PNG showing the final title and language control.
+- `video.mp4`:1280×900,30fps,H.264,20.3s,6,776,155bytes, no audio, faststart.
+- Browser playback/seek and full FFmpeg decoding are checked for the refreshed media. Cover and the recorded throw close-up are visually inspected.
 - Measured fields: `media-properties.json`.
 
 ## Build and catalog
@@ -27,5 +27,23 @@
 - HTTP subdirectory and file:// entry tested. No external runtime resource requests or natural page exceptions.
 - `python3 scripts/validate-catalog.py`:6scenes,24templates,0warnings. `git diff --check` passed.
 - Four Blender stages, packed final textures, meter-scale GLB and source/checksum metadata are included. Model/.blend readback and geometry dimensions were verified during interior delivery.
+
+## Sofa throw fix
+- The old generic fold dropped into the leather cushion and timber frame. The dedicated throw now follows the actual cushion mesh, bridges seat seams and wraps outside the front shoulder before hanging down. Continuous cloth UVs cross the bend without changing projection.
+- Studio, café and bar share the corrected recipe; detail/material/final Blender checkpoints and the embedded GLB are rebuilt.
+- The old final model fails `blender/verify-sofa-throws.py`; both the corrected .blend and re-imported GLB pass. Each evaluated 2mm-thick throw is checked against every sofa component with triangle intersection and 16,970 surface samples. Sampled GLB minimum clearances: café6.333mm, bar6.317mm, studio7.624mm; no intersecting triangles or interior samples.
+- Gray-model front/side/top renders were inspected before material export. Browser front/left/right/top close-ups, café/bar close-ups and updated Cycles room renders were opened and visually checked.
+- Five-shop entry/exit, three weather modes, WASD, furniture/wall collisions and camera restoration pass on the new model. No missing translations or external runtime requests. No natural page exceptions.
+- New portrait PNG and53.012933s H.264 MP4 downloaded at960×1280 with the full white StepFun logo. Switching English to Chinese during recording continues recording. Browser play/seek30s and full FFmpeg decoding pass; offscreen resources release after capture.
+- Local primary HTML, independently built editable package and repository HTML match byte-for-byte.
+- Evidence and numeric reports: `throw-fix/`.
+
+| Before | Corrected |
+| --- | --- |
+| ![Before](throw-fix/before.jpg) | ![After](throw-fix/after.jpg) |
+
+| Side | Top |
+| --- | --- |
+| ![Side](throw-fix/right.jpg) | ![Top](throw-fix/top.jpg) |
 
 Real phones and other browser engines are not hardware-tested. Storefront photographs retain their original Chinese lettering as photographic content. Upper floors are exterior detail. This commit is a repository submission; Studio rollout requires the merged immutable SHA to be selected by its environment owner.
