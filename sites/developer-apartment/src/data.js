@@ -8,5 +8,5 @@ export const ROOMS=[
   {no:'601',name:'导演',en:'DIRECTOR',style:'生活正在拍摄',view:'正视 · 电影舞台',color:'#ac8056',wall:'#6b675c',floor:'#7c604b',accent:'#ebc184',description:'相机、布景片与绿幕组成微型片场。时间线经过的地方，光影也跟着改变。',moment:'共创时刻 / 场记板落下，整个房间成为电影。'},
   {no:'701',name:'建筑师',en:'ARCHITECT',style:'从一根线开始',view:'三维 · 营造法式',color:'#587fa1',wall:'#214567',floor:'#2b5170',inWall:'#e2d8c3',inFloor:'#4d585f',accent:'#9b3f2f',description:'一栋巴黎公寓里，藏着一间宋式木构的图样房。檐下一圈斗拱，案上一张草样，凡构屋之制，皆以材为祖。',moment:'共创时刻 / 一根线，一张图，一座城。'},
   {no:'801',name:'科学家',en:'SCIENTIST',style:'分子之后是宇宙',view:'三维 · 科学可视化',color:'#5295a5',wall:'#1c303e',floor:'#263b49',accent:'#9edbde',description:'漂浮的双螺旋、折叠的蛋白质与望远镜，在同一个房间连接微观和宏观。',moment:'共创时刻 / 从分子一路拉远，直到宇宙。'},
-  {no:'顶楼',name:'空房间',en:'',style:'留给尚未发生的事',view:'三维 · 斜顶阁楼',color:'#a2a497',wall:'#edece4',floor:'#eeebe0',accent:'#ffffff',description:'圆窗、白色空间、一颗暖白光点。底部的家具库里有五十多件家具——生活日常，加上金融、教师、产品经理、律师、医生、运营、研究员的工作台。旅程的最后，这一层留给你。',moment:'共创时刻 / 挑一件家具，这间房就开始有人住。'},
+  {no:'顶楼',name:'空房间',en:'',style:'留给尚未发生的事',view:'三维 · 斜顶阁楼',color:'#a2a497',wall:'#edece4',floor:'#eeebe0',accent:'#ffffff',description:'圆窗、浅青绿墙纸、窗外的晚霞。底部的家具库里有五十多件家具——生活日常，加上金融、教师、产品经理、律师、医生、运营、研究员的工作台。旅程的最后，这一层留给你。',moment:'共创时刻 / 挑一件家具，这间房就开始有人住。'},
 ];

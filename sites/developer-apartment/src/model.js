@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { addRoundWindow } from './window-detail.js';
+import { loftFinishes, wainscot } from './loft-finishes.js';
 import { ROOMS } from './data.js';
 import { H, FLOORS, ROOF_Y, BLD, ROOM, CORE, STAIR, FACADE, BASE, GROUND_Y, ENV, levelY, ATTIC, DOOR } from './layout.js';
 import { buildExterior } from './exterior.js';
@@ -93,6 +95,7 @@ function stairLevel(a,k,gray) {
 // 后山墙开圆窗；正面敞开对着镜头。尺寸见 layout.js 的 ATTIC。光点、光标与可布置的家具见 attic.js。
 const LOFT={wall:C.white,slate:C.slate,section:C.trim,beam:'#b48d62',floor:'#d6bf98',stone:'#e2d7c3'};
 function attic(root) {
+  const finish=loftFinishes();
   const A=ATTIC,g=new T.Group();g.position.y=ROOF_Y;g.userData.room=FLOORS;root.add(g);g.visible=false;
   const r=new T.Group();r.position.x=A.cx;g.add(r);          // 以阁楼中线为原点
   const D=A.z1-A.z0,zc=(A.z0+A.z1)/2,t=A.t,Dr=A.zR-A.z0,zr=(A.z0+A.zR)/2;   // 斜顶只盖到 zR（剖切模型：前段揭开，镜头看得进去）
@@ -101,13 +104,13 @@ function attic(root) {
   const shade=m=>{m.receiveShadow=true;return m;};
   // 贴图材质：UV 由 batch.js 盒投影按"米"生成（boxUV），所以木地板和石板瓦在所有构件上密度一致
   const tx=(c,set,o={})=>{const m=new T.MeshStandardMaterial({color:c,roughness:.8,...set,...o});m.normalScale=new T.Vector2(.8,.8);m.userData={...(o.userData||{}),boxUV:true};return m;};
-  const floorM=tx(LOFT.floor,atticTextures().floor,{roughness:.62});
+  const floorM=tx('#dac4a2',atticTextures().floor,{roughness:.59});
   const slateM=tx(LOFT.slate,exteriorTextures().slate,{roughness:.7,userData:{noShadow:true}});slateM.color.offsetHSL(0,0,.03);
   // 地板 + 前沿剖切边
   box(r,0,-.11,zc-t/2,2*A.hw+2*t,.22,D+t,floorM);
   box(r,0,-.05,A.z1-.02,2*A.hw+2*t,.18,.14,C.trim);
   // 踢脚线：后墙 + 两侧矮墙，白色木线压住墙地交接
-  const kick=material(C.trim),kh=.09,kd=.025;
+  const kick=finish.trim,kh=.09,kd=.025;
   box(r,0,kh/2,A.z0+kd/2,2*A.hw,kh,kd,kick);
   for(const s of [1,-1])box(r,s*(A.hw-kd/2),kh/2,zc,kd,kh,D,kick);
   // 斜顶：每段一块厚板（内面刷白），外面贴一层石板瓦。左右两侧各自显式建（不用负缩放：合批会把镜像面翻成背面）
@@ -126,13 +129,13 @@ function attic(root) {
     const P=prof.map(([x,y])=>[s*x,y]);
     for(let i=0;i<P.length-1;i++){
       const knee=i===P.length-2;
-      if(knee){slab(P[i],P[i+1],t,D,zc,material(LOFT.wall),t/2,t*1.2);continue;}   // 矮墙通长
-      slab(P[i],P[i+1],t,Dr,zr,mat(LOFT.wall),t/2,t*1.2);
+      if(knee){slab(P[i],P[i+1],t,D,zc,finish.panel,t/2,t*1.2);continue;}   // 矮墙通长
+      slab(P[i],P[i+1],t,Dr,zr,finish.ceiling,t/2,t*1.2);
       skin(P[i],P[i+1],Dr,zr,slateM);
     }
   }
   // 木构：一榀榀椽子沿剖面走一圈（避开穹顶圆洞），转折处纵向檩条通长
-  const beam=mat(LOFT.beam),bw=.12,bd=.13;
+  const beam=finish.beam,bw=.12,bd=.13;
   const frame=(z,from=0)=>{for(const s of [1,-1]){const P=prof.map(([x,y])=>[s*x,y]);for(let i=from;i<P.length-1;i++)slab(P[i],P[i+1],bd,bw,z,beam,-bd/2,i===0?0:bd);}};
   for(const z of [A.z0+.12,A.zR-.07]){frame(z);slab([-A.flat[0],A.flat[1]],[A.flat[0],A.flat[1]],bd,bw,z,beam,-bd/2);}   // 整榀：后墙一榀、剖切口一榀
   const n=4;for(let k=1;k<n;k++)frame(A.z0+.12+(A.zR-A.z0-.19)*k/n,1);                                                // 中间只走斜面（避开穹顶圆洞）
@@ -146,13 +149,13 @@ function attic(root) {
   const ceil=new T.Shape([new T.Vector2(-fx,-A.z0),new T.Vector2(fx,-A.z0),new T.Vector2(fx,-A.zR),new T.Vector2(-fx,-A.zR)]);
   ceil.holes.push(new T.Path().absarc(0,-A.dome.z,A.dome.r,0,Math.PI*2,true));
   const cg=new T.ExtrudeGeometry(ceil,{depth:t,bevelEnabled:false,curveSegments:48});cg.rotateX(-Math.PI/2);
-  const cm=shade(new T.Mesh(cg,mat(LOFT.wall)));cm.position.y=fy;r.add(cm);
+  const cm=shade(new T.Mesh(cg,finish.ceiling));cm.position.y=fy;r.add(cm);
   const top=shade(new T.Mesh(new T.ShapeGeometry(ceil,48).rotateX(-Math.PI/2),slateM));top.position.y=fy+t+.003;r.add(top);
   // 穹顶：鼓座 + 半球（顶上留天窗），内外分两片：内壁 BackSide 白，外壁石材 / 石板
   const dm=A.dome,dy0=fy+t,cap=.22;
   const drum=new T.CylinderGeometry(dm.r,dm.r,dm.drum,64,1,true),sph=new T.SphereGeometry(dm.r,64,20,0,Math.PI*2,cap,Math.PI/2-cap);
   for(const [geo,y,out] of [[drum,dy0+dm.drum/2,LOFT.stone],[sph,dy0+dm.drum,LOFT.slate]])
-    for(const [side,c] of [[T.FrontSide,out],[T.BackSide,LOFT.wall]]){const m=shade(new T.Mesh(geo,mat(c,{side})));m.position.set(0,y,dm.z);r.add(m);}
+    for(const [side,c] of [[T.FrontSide,out],[T.BackSide,LOFT.wall]]){const paint=side===T.BackSide?finish.ceiling.clone():mat(c,{side});paint.side=side;const m=shade(new T.Mesh(geo,paint));m.position.set(0,y,dm.z);r.add(m);}
   const ring=new T.Mesh(new T.TorusGeometry(dm.r+.04,.07,8,64),mat(C.trim));ring.rotation.x=Math.PI/2;ring.position.set(0,fy-.02,dm.z);r.add(ring);
   const lantY=dy0+dm.drum+dm.r*Math.cos(cap),lantR=dm.r*Math.sin(cap);
   const sky=new T.Mesh(new T.CircleGeometry(lantR,32),new T.MeshBasicMaterial({color:'#dfe9e4',side:T.DoubleSide,userData:{noShadow:true,pane:'sky'}}));sky.rotation.x=Math.PI/2;sky.position.set(0,lantY,dm.z);r.add(sky);
@@ -161,9 +164,10 @@ function attic(root) {
   const gp=[[-A.hw,0],[-A.hw,A.knee],[-A.brk[0],A.brk[1]],[-fx,fy],[fx,fy],[A.brk[0],A.brk[1]],[A.hw,A.knee],[A.hw,0]];
   const gable=new T.Shape(gp.map(([x,y])=>new T.Vector2(x,y)));
   gable.holes.push(new T.Path().absarc(0,A.win.y,A.win.r+.02,0,Math.PI*2,true));
-  const gm=shade(new T.Mesh(new T.ExtrudeGeometry(gable,{depth:t,bevelEnabled:false,curveSegments:48}),material(LOFT.wall)));gm.position.z=A.z0-t;r.add(gm);
-  torus(r,0,A.win.y,A.z0+.03,A.win.r+.08,.1,C.trim);
-  const win=new T.Mesh(new T.CircleGeometry(A.win.r+.03,48),new T.MeshBasicMaterial({color:'#d1ddd6',side:T.DoubleSide,userData:{noShadow:true,pane:'win'}}));win.position.set(0,A.win.y,A.z0-t/2);r.add(win);
+  const gm=shade(new T.Mesh(new T.ExtrudeGeometry(gable,{depth:t,bevelEnabled:false,curveSegments:96}),finish.wallpaper));gm.position.z=A.z0-t;r.add(gm);
+  const panel=wainscot(r,2*A.hw);panel.position.z=A.z0+.002;
+  for(const side of [-1,1]){const p=wainscot(r,D-.04);p.position.set(side*(A.hw-.006),0,zc);p.rotation.y=-side*Math.PI/2;}
+   addRoundWindow(r,{y:A.win.y,z:A.z0,r:A.win.r,depth:t});
   return g;
 }
 export function buildModel(gray=false) {
