@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
-    "dev": "node build.mjs --watch"
+    "dev": "node build.mjs --watch",
+    "test": "node tools/capture-tour.test.mjs && node tools/apartment-regressions.test.mjs"
   },
   "dependencies": {
     "esbuild": "^0.28.2",

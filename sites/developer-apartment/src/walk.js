@@ -4,6 +4,8 @@ import * as T from 'three';
 import { ROOM, BAYS, WIN, DOOR } from './layout.js';
 import { C, box, material } from './primitives.js';
 import { railing } from './railing.js';
+import { addArchedWindow } from './window-detail.js';
+import { batch } from './batch.js';
 
 export const EYE = 1.55;          // 视线高度（房间净高 3.2）
 const RADIUS = 0.28;              // 人体半径
@@ -34,8 +36,6 @@ export function buildInteriorShell(color, arch = false) {
   const winW = arch ? WIN.archW : WIN.w, sill = arch ? 0.4 : WIN.sill, head = arch ? WIN.archTop : WIN.head;
   const spring = arch ? head - winW / 2 : head;
   const xs = BAYS.front.filter((x) => x + winW / 2 < ROOM.partitionX);
-  // 玻璃几乎全透：窗外是 vista.js 的街景；留一点点冷色反光，读得出"隔着一层玻璃"
-  const glassM = new T.MeshBasicMaterial({ color: new T.Color(color).lerp(new T.Color('#eef4f4'), 0.8), transparent: true, opacity: 0.07, depthWrite: false });
   let last = ROOM.x0;
   for (const x of xs) {
     const l = x - winW / 2;
@@ -47,14 +47,7 @@ export function buildInteriorShell(color, arch = false) {
       const sp = new T.Mesh(new T.ExtrudeGeometry(s, { depth: 0.12, bevelEnabled: false, curveSegments: 18 }), wall);
       sp.position.set(x, spring, z - 0.06); g.add(sp);
     } else box(g, x, (head + h) / 2, z, winW, h - head, 0.12, wall);
-    // 窗外是一层带房间色调的柔光，窗框沿用立面语言
-    const gs = new T.Shape(); gs.moveTo(-winW / 2, sill); gs.lineTo(winW / 2, sill); gs.lineTo(winW / 2, spring);
-    if (arch) gs.absarc(0, spring, winW / 2, 0, Math.PI, false); else gs.lineTo(-winW / 2, head);
-    gs.lineTo(-winW / 2, sill);
-    const glass = new T.Mesh(new T.ShapeGeometry(gs, 18), glassM);
-    glass.position.set(x, 0, z + 0.05); glass.rotation.y = Math.PI; g.add(glass);
-    box(g, x, (sill + spring) / 2, z - 0.07, 0.06, spring - sill, 0.05, C.iron);
-    for (const dy of arch ? [-1, 0, 1, 2] : [-1, 0, 1]) box(g, x, (sill + spring) / 2 + dy * (spring - sill) / 4, z - 0.07, winW, 0.04, 0.05, C.iron);
+    addArchedWindow(g,{x,z:z-.06,w:winW,sill,spring,depth:.12,facing:-1,rectangular:!arch});
     // 楼上的落地窗外有一道铁艺栏杆（garde-corps），底层拱窗没有
     if (!arch) { const r = railing(winW + 0.1, 0.8); r.position.set(x, sill - 0.02, z + 0.16); g.add(r); }
     last = x + winW / 2;
@@ -71,6 +64,7 @@ export function buildInteriorShell(color, arch = false) {
   box(g, ROOM.x0 + 0.25, h - 0.05, 0, 0.1, 0.1, ROOM.d - 0.4, C.white);
   g.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
   ceil.receiveShadow = false;
+  batch(g);
   return g;
 }
 

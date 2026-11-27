@@ -81,7 +81,7 @@ export const SRC = {
     ['共创时刻 / 从分子一路拉远，直到宇宙。', 'Co-creation moment / Pull back from a molecule all the way to the cosmos.'],
 
     [`no:'顶楼'`, `no:'Attic'`], [`name:'空房间'`, `name:'Empty Room'`], [`style:'留给尚未发生的事'`, `style:'Saved for What’s Next'`], [`view:'三维 · 斜顶阁楼'`, `view:'3D · Sloped-roof attic'`],
-    ['圆窗、白色空间、一颗暖白光点。底部的家具库里有五十多件家具——生活日常，加上金融、教师、产品经理、律师、医生、运营、研究员的工作台。旅程的最后，这一层留给你。', 'A round window, white space, one warm-white point of light. The library below holds fifty-plus pieces — everyday living, plus workstations for finance, teaching, product, law, medicine, operations and research. At the end of the journey, this floor is yours.'],
+    ['圆窗、浅青绿墙纸、窗外的晚霞。底部的家具库里有五十多件家具——生活日常，加上金融、教师、产品经理、律师、医生、运营、研究员的工作台。旅程的最后，这一层留给你。', 'A round window, seafoam wallpaper and sunset beyond the glass. The library below holds fifty-plus pieces — everyday living, plus workstations for finance, teaching, product, law, medicine, operations and research. At the end of the journey, this floor is yours.'],
     ['共创时刻 / 挑一件家具，这间房就开始有人住。', 'Co-creation moment / Pick one piece of furniture, and someone starts living here.'],
   ],
 
@@ -97,7 +97,7 @@ export const SRC = {
 
   'capture.js': [
     ['这个浏览器不支持录屏', 'This browser can’t record video'],
-    ["`开发者公寓-${label().replace(/\\s|·/g, '')}-", "`Developer-Apartments-${label().replace(/\\s*·\\s*|\\s+/g, '-')}-"],
+    ["`开发者公寓-${sessionLabel.replace(/\\s|·/g, '')}-", "`Developer-Apartments-${sessionLabel.replace(/\\s*·\\s*|\\s+/g, '-')}-"],
     [`'开发者公寓'`, `'Developer Apartments'`],
     ['刚拍的照片', 'The photo you just took'],
     ['下载照片', 'Download photo'], ['下载视频', 'Download video'],
@@ -108,7 +108,6 @@ export const SRC = {
     ['`已录好 ${ext.toUpperCase()} 视频，下载后可以发到手机。`', '`${ext.toUpperCase()} video recorded. Download it to send to your phone.`'],
     ['系统分享没打开，换成下载：', 'The share sheet didn’t open — download instead:'],
     ['停止录像', 'Stop recording'],
-    ['录一段视频（最长 ${MAX_SEC} 秒）', 'Record a video (up to ${MAX_SEC} s)'],
     [`'录像'`, `'Record'`],
     ['`停止 ${', '`Stop ${'],
   ],
@@ -390,6 +389,7 @@ export const HTML = [
   ['<span>拍照</span>', '<span>Photo</span>'],
   ['<span id="cap-rec-t">录像</span>', '<span id="cap-rec-t">Record</span>'],
   ['拍摄预览', 'Capture preview'],
+  ['拍摄设置', 'Capture settings'], ['正在自动巡游', 'Guided tour recording'], ['巡游进度', 'Tour progress'],
   ['>保存到手机<', '>Save to phone<'],
   ['download>下载<', 'download>Download<'],
   ['>关闭<', '>Close<'],

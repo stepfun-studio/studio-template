@@ -22,7 +22,11 @@ import { attic } from './attic.js';
 import { atticUI } from './attic-ui.js';
 import { buildAtticShell } from './attic-shell.js';
 import { createCapture } from './capture.js';
+import { SHOTS, planTour, captureText as ct } from './capture-tour.js';
 import { createVista } from './vista.js';
+import { pickVisibleRoom } from './room-picking.js';
+import { planBuildingTour } from './building-tour.js';
+import { clearEntryView } from './entry-view.js';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.hash.slice(1));
@@ -113,24 +117,113 @@ post.uniforms.uPMax.value.set(ROOM.x1+.01,ROOM.wallH+.012,ROOM.z1+.055);
 post.uniforms.uRMin.value.set(ROOM.x0-.015,-.004,ROOM.z0-.015);   // 楼板前沿和门牌不字符化：201 坐在真实的楼板上
 post.uniforms.uRMax.value.set(ROOM.x1+.01,ROOM.wallH+.012,ROOM.z1+.055);
 const walker=createWalker(camera,$('scene'));
-// 拍照 / 录像：顶楼单间与所有第一人称漫游里可用。预览打开时漫游暂停（Esc 只关预览）
+const filming={locked:false,station:null,route:null,elapsed:0,active:false,scope:'room',floor:null,fade:0,visited:[]};
+// Capture is available on all floors; station selection and tours explicitly own the camera.
 let shotHidden=[],prRestore=false;
-// 照片要比屏幕清晰：拍照那一帧临时把像素比提到 2.5（顶楼单间，只取画面中间一块）/ 2（漫游），
+// Still capture temporarily raises DPR to 3 for the promotional attic, 2 elsewhere;
 // 总像素夹在桌面 16MP、手机 8MP 以内（手机显存小，后期管线还有几张同尺寸缓冲）。
 // 拍完下一帧开头再恢复（同一帧里改尺寸会清空画布，闪一下白）；期间画质调节暂停，不把这一帧的慢算成卡顿。
 function shotPR(){
-  const want=selected===ATT&&mode==='room'?2.5:2,px=innerWidth*innerHeight,cap=Math.sqrt((mobile()?8e6:16e6)/px);
+  const want=selected===ATT?3:2,px=innerWidth*innerHeight,cap=Math.sqrt((mobile()?8e6:16e6)/px);
   const pr=Math.max(renderer.getPixelRatio(),Math.min(want,cap,mobile()?2.5:3));
   if(pr<=renderer.getPixelRatio())return;
   renderer.setPixelRatio(pr);renderer.setSize(innerWidth,innerHeight);post.resize();
 }
 const capture=createCapture({canvas:renderer.domElement,$,
   label:()=>selected>=0?`${ROOMS[selected].no} ${ROOMS[selected].name}`:'全景',
-  crop:()=>mode==='room'&&selected>=0?(camHold?{x:0,y:0,w:innerWidth,h:innerHeight}:shotCrop(selected===ATT?ATTIC_PTS:ROOM_PTS)):null,   // 单间：只取房间本身；镜头被演出接管时整幅都要（capture 上下补底色成 3:4）；漫游：不给框，裁中间
-  beforeShot:()=>{shotHidden=[...attic.spots.flatMap(s=>[s.mk,s.cap]),attic.pill,attic.ghost].filter(o=>o.visible);shotHidden.forEach(o=>o.visible=false);shotPR();},
-  afterShot:()=>{shotHidden.forEach(o=>o.visible=true);shotHidden=[];prRestore=true;},
-  onOpen:()=>{if(mode==='walk')walker.setEnabled(false);},
-  onClose:()=>{if(mode==='walk')walker.setEnabled(true);$('scene').focus({preventScroll:true});}});
+  stations:()=>[ct(...SHOTS[selected].hero),ct(...SHOTS[selected].detail),selected===ATT?ct('晚霞窗景','Sunset window'):ct('窗边风景','Window view')],
+  stationHint:i=>i===0?ct(...SHOTS[selected].why):i===1?ct('人眼高度对准创作主体，机位会避开家具。','Eye-level framing of the creative subject, clear of furniture.'):ct('从室内看向窗外，留下这一层独有的光线。','Look out from inside and capture this floor’s distinctive light.'),
+  selectFreeView, selectStation, releaseStation, prepareTour,canBuilding:!SOLO,canRoom:()=>selected>=0,
+  beginTour:()=>{
+    filming.active=true;filming.elapsed=0;filming.floor=null;filming.visited=[];
+    if(filming.scope==='building'){
+      clearEntryURL();
+      compile.reset(true);design.reset(true);game.reset(true);music.reset(true);director.reset(true);writer101.reset(true);science801.reset(true);arch701.finish();
+      home(true,true);controls.enabled=false;filming.introEye=camera.position.clone();filming.introTarget=controls.target.clone();
+    }
+    else setFilmingInterior();
+    applyTourPose(0);
+  },
+  endTour:()=>{if(!filming.active)return;filming.active=false;filming.fade=0;$('tour-transition').style.opacity=0;
+    if(mode==='walk'){const look=camera.position.clone().add(camera.getWorldDirection(new T.Vector3()));walker.place(camera.position,look);resumeCaptureWalk();}else controls.enabled=true;},
+  overlay:()=>({fade:filming.fade,caption:filming.active&&filming.scope==='building'?(selected<0?ct('开发者公寓 · 街角启程','Developer Apartments · Arrival'):`${ROOMS[selected].no} · ${ROOMS[selected].name}`):''}),
+  onRecording:on=>{document.body.toggleAttribute('data-recording',on);for(const el of document.querySelectorAll('header,aside,footer,#attic-cta'))el.inert=on;},
+  crop:()=>filming.active?null:mode==='room'&&selected>=0?(camHold?{x:0,y:0,w:innerWidth,h:innerHeight}:shotCrop(selected===ATT?ATTIC_PTS:ROOM_PTS)):null,
+  beforeShot:photo=>{shotHidden=[...attic.spots.flatMap(s=>[s.mk,s.cap]),attic.pill,attic.ghost].filter(o=>o.visible);shotHidden.forEach(o=>o.visible=false);if(photo)shotPR();},
+  afterShot:photo=>{shotHidden.forEach(o=>o.visible=true);shotHidden=[];if(photo)prRestore=true;},
+  onOpen:()=>{controls.enabled=false;if(mode==='walk')walker.setEnabled(false);},
+  onClose:()=>{controls.enabled=(mode==='room'||mode==='overview')&&!filming.locked;resumeCaptureWalk();}});
+
+function resumeCaptureWalk(){
+  if(mode!=='walk'||filming.locked||filming.active||capture.open)return;
+  if(selected===GAME&&game.built){if(!game.live?.walk)game.enterWalk();walker.setColliders(colliders[GAME]);walker.setPhysics(game.physics());}
+  walker.setEnabled(true);
+}
+
+function quietCaptureScene(){
+  glide=null;freezeT=null;trans=null;releaseCam();settle();
+  compile.reset(compile.compiled);game.finish();music.finish();director.finish();arch701.finish();writer101.finish();science801.finish();design.reset(design.done||design.t!=null);design.clearPick();
+}
+function roomObstacles(index){
+  let obstacles=index===ATT?attic.colliders():colliders[index];
+  if(index===GAME&&game.built)obstacles=[...obstacles,...game.physics().solids().filter(s=>s[1]<1.75&&s[4]>.2).map(s=>[s[0],s[2],s[3],s[5],s[1],s[4]])];
+  return obstacles;
+}
+function prepareTour(scope='room'){
+  if(scope==='building'&&!SOLO){
+    quietCaptureScene();attic.settle();
+    const routes=ROOMS.map((_,i)=>planTour(i,roomObstacles(i),new T.Vector3(i===ATT?ATTIC.cx:ROOM.cx,EYE,2.55)));
+    filming.scope='building';filming.route=planBuildingTour(routes);return filming.route;
+  }
+  if(selected<0)throw new Error('NO_ROOM');
+  quietCaptureScene();walker.setPhysics(null);walker.setArea(selected===ATT?ATTIC_AREA:null);
+  if(selected===ATT)attic.settle();
+  let obstacles=roomObstacles(selected);
+  // Generated 401 platforms are dynamic and not present in the pre-batch furniture list.
+  walker.setColliders(obstacles);
+  const entry=selected===ATT?new T.Vector3(ATTIC.cx,EYE,2.55):walker.entryPose().eye;
+  filming.scope='room';filming.route=planTour(selected,obstacles,entry);return filming.route;
+}
+function setFilmingInterior(){
+  quietCaptureScene();mode='walk';controls.enabled=false;walker.setEnabled(false);walker.setPhysics(null);
+  if(selected===ATT)attic.setWalk(true);
+  camera.fov=FOV_EYE;camera.updateProjectionMatrix();updateUI();
+}
+function selectStation(index){
+  if(selected<0)return;
+  quietCaptureScene();filming.locked=true;filming.station=index;
+  if(index===0&&selected!==ATT){
+    leaveWalk();mode='room';
+    const dir=new T.Vector3(...SHOTS[selected].dir).normalize();
+    const panel=$('cap-options').getBoundingClientRect();
+    const bounds=mobile()&&panel.height?{l:innerWidth*.06,r:innerWidth*.94,t:100,b:Math.max(180,panel.top-16)}:compact()?freeRect(selected===ATT?'attic':'room'):{l:innerWidth*.2,r:innerWidth*.77,t:innerHeight*.14,b:innerHeight*.78};
+    const pose=fitPose(selected===ATT?ATTIC_PTS:ROOM_PTS,selected===ATT?ATTIC_TARGET:ROOM_TARGET,dir,bounds);
+    frame(pose.target,pose.dir,pose.half);setDollyRange();updateUI();
+  }else{
+    const route=prepareTour(),s=route.stops[index===0?0:index===1?1:3];setFilmingInterior();walker.place(s.eye,s.target);
+  }
+  if(index===0&&selected!==ATT)settle();controls.enabled=false;walker.setEnabled(false);
+}
+function selectFreeView(){
+  // A cinematic must relinquish the camera without snapping back to its opening pose.
+  if(camHold){
+    const owner=holder();if(owner?.t!=null)owner.freeze(owner.t);
+    const distance=Math.max(1,camera.position.distanceTo(controls.target));
+    controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(new T.Vector3()),distance);
+    camHold=null;setDollyRange();
+  }
+  glide=null;releaseStation();
+}
+function releaseStation(){filming.locked=false;filming.station=null;controls.enabled=(mode==='room'||mode==='overview')&&!capture.open;resumeCaptureWalk();}
+function applyTourPose(seconds){
+  const p=filming.route.sample(seconds);
+  if(filming.scope==='building'){
+    filming.fade=p.fade;$('tour-transition').style.opacity=p.fade;
+    if(p.floor<0){const d=filming.introEye.clone().sub(filming.introTarget);d.applyAxisAngle(new T.Vector3(0,1,0),p.introProgress*.06);camera.position.copy(filming.introTarget).add(d);camera.lookAt(filming.introTarget);return p;}
+    if(filming.floor!==p.floor){selectRoom(p.floor,true);setFilmingInterior();walker.setArea(p.floor===ATT?ATTIC_AREA:null);walker.setColliders(roomObstacles(p.floor));filming.floor=p.floor;filming.visited.push(p.floor);}
+  }
+  camera.position.copy(p.eye);camera.quaternion.copy(p.quaternion);return p;
+}
 
 // ——— 取景 ———
 const tmp=new T.Vector3();
@@ -340,7 +433,14 @@ function resize(){
 function settle(){const d=controls.enableDamping;controls.enableDamping=false;controls.update();controls.enableDamping=d;}
 function leaveWalk(){walker.setEnabled(false);walker.setPhysics(null);walker.setArea(null);game.exitWalk();controls.enabled=true;trans=null;shells.forEach(s=>s.visible=false);
   if(atticShell.visible)atticGlow(false);atticShell.visible=false;atticPanes.forEach(m=>m.visible=true);if(attic.walk)attic.setWalk(false);design.clearPick();releaseCam();}
-function home(shouldOpen=true){
+function clearEntryURL(){
+  if(SOLO)return;
+  const hash=clearEntryView(location.hash);
+  if(hash!==location.hash)history.replaceState(null,'',location.pathname+location.search+hash);
+}
+function home(shouldOpen=true,forTour=false,fromLink=false){
+  if(!forTour&&!fromLink)clearEntryURL();
+  if(!forTour)capture.contextChange();
   leaveWalk();settle();game.finish();music.finish();director.finish();arch701.finish();writer101.finish();science801.finish();
   mode='overview';selected=-1;open=shouldOpen;model.architecture.visible=true;
   model.setOpen(open);
@@ -349,8 +449,10 @@ function home(shouldOpen=true){
   const v=homeView();frame(v.target,v.dir,v.half);setDollyRange();
   setNote(initialNote);updateUI();
 }
-function selectRoom(index){
+function selectRoom(index,forTour=false,fromLink=false){
   if(index<0||index>FLOORS)return;
+  if(!forTour&&!fromLink)clearEntryURL();
+  if(!forTour)capture.contextChange();
   const prev=selected;
   leaveWalk();settle();
   mode='room';selected=index;model.architecture.visible=false;Q.cool=1.5;Q.win.length=0;
@@ -359,6 +461,7 @@ function selectRoom(index){
   {const r=roomPose(index);frame(r.target,r.dir,r.half);}setDollyRange();
   markSeen(index);
   if(index===ATT&&prev!==ATT)attic.enter();
+  if(!forTour){
   // 第一次走到 201：自动编译一次（之后用"重新编译"重播）
   if(index===ENG&&has201&&!compile.compiled&&compile.t==null)playCompile(.5);
   else if(index!==ENG&&compile.t!=null&&compile.frozen)compile.reset(compile.compiled);
@@ -382,6 +485,7 @@ function selectRoom(index){
   // 701：每次从别处进来都落一遍木（从漫游退回单间不重播）
   if(index===ARC&&prev!==ARC)arch701.play(.35);
   else if(index!==ARC)arch701.finish();
+  }
   updateUI();
 }
 
@@ -456,6 +560,7 @@ function toggleWorld(){
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function startEnter(){
   if(selected<0||selected>FLOORS||mode==='walk'||mode==='enter')return;
+  capture.contextChange();
   glide=null;
   if(selected===GAME){game.finish();releaseCam();}
   if(selected===DIR){director.finish();releaseCam();}   // 走上舞台：大幕拉起、台上是片场
@@ -476,6 +581,7 @@ function startEnter(){
 }
 function startExit(){
   if(mode!=='walk')return;
+  capture.contextChange();
   const look=new T.Vector3();camera.getWorldDirection(look);
   const eye=camera.position.clone(),target=eye.clone().addScaledVector(look,5.5);
   walker.setEnabled(false);
@@ -545,13 +651,15 @@ const replay=()=>selected===ARC?arch701.play():selected===SCI&&science801.built?
 $('recompile').onclick=replay;
 addEventListener('keydown',e=>{
   if(capture.open){if(e.key==='Escape'){capture.close();e.preventDefault();}return;}   // 预览开着：Esc 只关预览，其它键不穿透到场景
+  if(capture.busy){if(e.key==='Escape'){capture.stop();e.preventDefault();}return;}
+  if(capture.optionsOpen){if(e.key==='Escape'){capture.closeOptions();e.preventDefault();}return;}
   const k=e.key.toLowerCase();
   if(k==='h')document.body.classList.toggle('hidden-ui');
   if(k==='r'&&!$('recompile').hidden&&mode!=='walk')replay();
   if(k==='e'&&mode==='room')startEnter();
   if(e.key==='Escape'){if(mode==='walk')startExit();else if(mode!=='enter'&&mode!=='exit'&&!SOLO)goHome(true);}
 });
-$('scene').addEventListener('dblclick',()=>{if(mode==='room'&&selected!==ATT)startEnter();});   // 顶楼的点击是摆家具，双击不进门（用按钮或 E）
+$('scene').addEventListener('dblclick',()=>{if(!capture.busy&&!capture.optionsOpen&&mode==='room'&&selected!==ATT)startEnter();});   // 顶楼的点击是摆家具，双击不进门（用按钮或 E）
 $('attic-walk').onclick=()=>startEnter();
 // 链接在点下去的那一刻才带上布置（布置随时在变）
 $('attic-solo').onclick=e=>{e.currentTarget.href=atticLink('attic.html');};
@@ -574,9 +682,10 @@ $('attic-share').onclick=async()=>{
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
 let pointerStart;
 $('scene').addEventListener('pointerdown',e=>{pointerStart=[e.clientX,e.clientY];});
+$('scene').addEventListener('pointercancel',()=>{pointerStart=null;});
 // 801：按在 DNA 上 → 拖动旋转（不转镜头），松手带惯性。window 捕获阶段先于 OrbitControls
 addEventListener('pointerdown',e=>{
-  if(e.target!==$('scene')||selected!==SCI||!science801.built||mode!=='room'||camHold||e.button!==0)return;
+  if(capture.busy||capture.optionsOpen||e.target!==$('scene')||selected!==SCI||!science801.built||mode!=='room'||camHold||e.button!==0)return;
   const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);
   if(!science801.dragStart(ray,e.clientX))return;
   e.stopPropagation();pointerStart=null;controls.enabled=false;document.body.style.cursor='grabbing';
@@ -586,6 +695,7 @@ addEventListener('pointerdown',e=>{
 },true);
 // 顶楼：悬停在 ＋ / 虚线框 / 家具上时高亮并换成手形光标
 $('scene').addEventListener('pointermove',e=>{
+  if(capture.optionsOpen||capture.busy)return;
   if(selected===ENG&&has201&&mode==='room'&&!e.buttons){const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);const h=compile.hover(ray);if(h!==atticHover){atticHover=h;document.body.style.cursor=h?'pointer':'';}return;}
   if(selected!==ATT||mode!=='room'||e.buttons||!attic.built){if(atticHover){atticHover=false;attic.hover(null);document.body.style.cursor='';}return;}
   const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);
@@ -594,7 +704,9 @@ $('scene').addEventListener('pointermove',e=>{
 $('attic-go').onclick=()=>attic.next();
 attic.onChange=()=>updateUI();
 $('scene').addEventListener('pointerup',e=>{
-  if(!pointerStart||Math.hypot(e.clientX-pointerStart[0],e.clientY-pointerStart[1])>5)return;
+   const start=pointerStart;pointerStart=null;
+   if(capture.busy||capture.optionsOpen)return;
+  if(!start||e.button!==0||Math.hypot(e.clientX-start[0],e.clientY-start[1])>5)return;
   const ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);
   // 301：单间与漫游里可以点选房间里的任何东西（Figma 式选框）
   if(selected===ENG&&has201&&mode==='room'){if(compile.pick(ray)){playCompile();atticHover=false;document.body.style.cursor='';}return;}
@@ -606,8 +718,8 @@ $('scene').addEventListener('pointerup',e=>{
   if(selected===ATT&&attic.built&&mode==='room'){attic.pick(ray);return;}
   if(selected===SCI&&science801.built&&(mode==='room'||mode==='walk')){const r=science801.pick(ray);if(r==='replay'&&mode==='room')playScience();else if(r==='tele'&&mode==='room'&&!camHold)holdCam();else if(r==='tele'&&mode!=='room')science801.tele=null;return;}
   if(mode!=='overview'||!open)return;
-  const hits=ray.intersectObjects(model.rooms.slice(0,FLOORS),true);
-  if(hits[0]){let root=hits[0].object;while(root.parent&&root.userData.room===undefined)root=root.parent;if(root.userData.room!==undefined)selectRoom(root.userData.room);}
+  const hit=pickVisibleRoom(ray,model.rooms.slice(0,FLOORS));
+  if(hit>=0)selectRoom(hit);
 });
 
 // 地址栏参数（便于分享与自动截图）：
@@ -628,9 +740,9 @@ function applyHash(h){
   if(w==='desk'||w==='street'){stage.world=w;if(w==='desk'){stage.revealed=true;store.set('apt-revealed','1');}}
   const rv=p.has('reveal')?T.MathUtils.clamp(Number(p.get('reveal')),0,1):null;
   if(rv!=null){stage.world='street';stage.revealed=true;}
-  home(p.get('mode')!=='exterior');
+  home(p.get('mode')!=='exterior',false,true);
   setStage(stage.world==='desk'?1:0);
-  if(p.has('room')){const index=Number(p.get('room'))-1;if(Number.isInteger(index)&&index>=0&&index<=FLOORS)selectRoom(index);}
+  if(p.has('room')){const index=Number(p.get('room'))-1;if(Number.isInteger(index)&&index>=0&&index<=FLOORS)selectRoom(index,false,true);}
   const dir=DIRS[p.get('view')];
   if(dir&&selected<0){frame(controls.target.clone(),dir,homeSpan());setDollyRange();}
   if(rv!=null&&selected<0){setStage(rv);poseBetween(HOME.street(),HOME.desk(),ease(rv),true);stage.world=rv>=.5?'desk':'street';updateUI();}
@@ -692,8 +804,9 @@ function tick(){
   stepTransition(dt);stepOverride(dt);stepStage(dt);
   street.visible=model.architecture.visible&&stage.k<1;
   stepHold(dt);
-  if((mode==='overview'||mode==='room')&&!camHold)controls.update();
+  if((mode==='overview'||mode==='room')&&!camHold&&!filming.locked&&!filming.active&&!capture.open)controls.update();
   walker.update(dt);
+  if(filming.active&&capture.recording){filming.elapsed+=dt;const p=applyTourPose(filming.elapsed);capture.tourProgress(p.progress,p.stop,p.floor===-1?ct('街角启程','Arrival'):p.localStop!=null?ct(...filming.route.chapters[p.floor].route.stops[p.localStop].name):'');}
   // 进入房间后才出现正立面内侧与天花（相机穿过立面那一刻在身后出现，看不到跳变）
   if(selected>=0&&selected<FLOORS){
     const p=camera.position,inside=p.z<ROOM.z1-.02&&p.y<ROOM.wallH&&p.x>ROOM.x0&&p.x<ROOM.x1;
@@ -703,7 +816,7 @@ function tick(){
     const p=camera.position,dx=p.x-ATTIC.cx,inside=p.z<ATTIC.z1-.02&&Math.abs(dx)<ATTIC.hw&&p.y<ATTIC.headroom(dx)-.02;
     if(atticShell.visible!==inside)atticGlow(inside);atticShell.visible=inside;atticPanes.forEach(m=>m.visible=!inside);
   }
-  const touchWalk=mode==='walk'&&(coarse||params.get('stick')==='1');
+  const touchWalk=mode==='walk'&&!filming.active&&!filming.locked&&!capture.open&&(coarse||params.get('stick')==='1');
   if($('stick').hidden===touchWalk)$('stick').hidden=!touchWalk;
   // 深度精度：近平面跟随与目标的距离，避免长焦下贴面文字闪烁
   const focus=mode==='walk'?6:camera.position.distanceTo(controls.target);
@@ -731,7 +844,7 @@ function tick(){
   {const want=vOn||stage.wide?SHADOW.street:SHADOW.desk;if(sun.shadow.camera.left!==want.left){Object.assign(sun.shadow.camera,want);sun.shadow.camera.updateProjectionMatrix();}}
   step201(dt);
   design.update(dt,timer.getElapsed(),{camera,active:selected===DES&&model.rooms[DES].visible,mobile:mobile()});
-  game.update(dt,timer.getElapsed(),{active:model.rooms[GAME].visible,walk:mode==='walk'&&selected===GAME,walker,mobile:mobile()});
+   game.update(dt,timer.getElapsed(),{active:model.rooms[GAME].visible,walk:mode==='walk'&&selected===GAME&&!filming.active&&!filming.locked,walker,mobile:mobile()});
   music.update(dt,timer.getElapsed(),{active:model.rooms[MUS].visible,solo:selected===MUS});
   director.update(dt,timer.getElapsed(),{active:model.rooms[DIR].visible,solo:selected===DIR,walk:selected===DIR&&(mode==='walk'||mode==='enter'||mode==='exit')});
   arch701.update(dt);
@@ -740,18 +853,19 @@ function tick(){
   attic.update(dt,timer.getElapsed(),{active:model.rooms[ATT].visible,pinScale:coarse||mobile()?1.6:1});
   if(selected===ATT&&mode==='room'&&!$('attic-cta').hidden)attic.bake(renderer,2,atticMenu.thumb);
   pixel401();
-  capture.show(mode==='room'&&selected>=0&&(selected!==ATT||attic.built)||mode==='walk');   // 每间房都能拍照 / 录像（顶楼等家具库建好）
+   capture.show(mode==='overview'||mode==='room'&&selected>=0&&(selected!==ATT||attic.built)||mode==='walk');
   if(prRestore){prRestore=false;resize();Q.cool=1.5;Q.win.length=0;}
   capture.before();
   post.render(scene,camera,focus);
   capture.after();
+  if(filming.active&&filming.elapsed>=filming.route.duration)capture.stop();
 }
 // 自适应清晰度：取最近 90 帧的中位数（不被单帧卡顿/切房间的编译带偏），持续慢于 ~45fps 就把像素比上限降 0.25，最低 1。
 // 页面在后台、刚切房间 1.5s 内不计。#pr=<上限> 可手动固定（便于对比）
 const PR_FIXED=params.has('pr')?Number(params.get('pr')):null;
 if(PR_FIXED)Q.cap=PR_FIXED;
 function govern(raw){
-  if(PR_FIXED||document.hidden||raw>.25){Q.win.length=0;return;}
+   if(PR_FIXED||capture.busy||document.hidden||raw>.25){Q.win.length=0;return;}
   if(Q.cool>0){Q.cool-=raw;return;}
   Q.win.push(raw);if(Q.win.length<90)return;
   const m=[...Q.win].sort((a,b)=>a-b)[45];Q.win.length=0;
@@ -817,9 +931,11 @@ addEventListener('hashchange',()=>applyHash());
 // 转屏 / 改窗口：家具库跨过小屏界线时重设折叠；手机与宽屏的全景看向点不同（办公桌世界），跨界时换看向点
 let wasMobile=mobile();
 addEventListener('resize',()=>{
+  if(capture.busy)capture.stop();
   resize();
   const refold=atticMenu.refit(),mFlip=wasMobile!==mobile();wasMobile=mobile();
-  if(mode!=='overview'&&mode!=='room')return;
+    if(filming.locked&&filming.station!=null){selectStation(filming.station);return;}
+    if(mode!=='overview'&&mode!=='room')return;
   if(camHold)return;   // 共创镜头接管中：stepHold 每帧按新画幅重算，播完回到 camHold（下面会被它覆盖）
   const dir=camera.position.clone().sub(controls.target);
   if(mode==='room'&&(selected===ATT||compact())&&!trans){const r=roomPose(selected,dir);frame(r.target,r.dir,r.half);}   // 顶楼 / 紧凑布局：画面位置也随视口变
@@ -828,7 +944,7 @@ addEventListener('resize',()=>{
   if(refold)atticReframe();
 });
 resize();
-window.sketch={vista,capture,atticShell,atticPanes,scene,camera,model,controls,renderer,post,walker,colliders,street,compile,design,game,music,director,arch701,writer101,science801,attic,playScience,playWriter,playGame,playDirector,playCompile,home,goHome,selectRoom,startEnter,startExit,playOverride,setOverride,toggleWorld,setStage,
+window.sketch={vista,capture,filming,prepareTour,selectStation,atticShell,atticPanes,scene,camera,model,controls,renderer,post,walker,colliders,street,compile,design,game,music,director,arch701,writer101,science801,attic,playScience,playWriter,playGame,playDirector,playCompile,home,goHome,selectRoom,startEnter,startExit,playOverride,setOverride,toggleWorld,setStage,
   get state(){return{mode,selected,open,fov:camera.fov,facadeAngle:model.facade.rotation.y,camera:camera.position.toArray().map(v=>+v.toFixed(2)),walk:walker.pose,override:{...override,anim:!!override.anim},world:stage.world,stageK:+stage.k.toFixed(3),clip:+STAGE.uClip.value.toFixed(2),revealed:stage.revealed,seen:[...seen].sort((a,b)=>a-b).map(i=>i+1)};}};
 renderer.setAnimationLoop(tick);
 $('loading').hidden=true;

@@ -138,7 +138,8 @@ let atticCache = null;
 export function atticTextures() {
   if (atticCache) return atticCache;
   atticCache = {
-    floor: make(1024, 512, [3.2, 1.12], 79, 2.4, (cg, hg, W, H, r) => {
+    floor: make(2048, 1024, [3.2, 1.12], 79, 2.4, (cg, hg, W, H, r) => {
+      cg.scale(2,2);hg.scale(2,2);W/=2;H/=2;
       const rows = 8, rh = H / rows, ppm = W / 3.2;
       for (let i = 0; i < rows; i++) {
         const y = i * rh; let x = -r() * ppm;
@@ -164,6 +165,37 @@ export function atticTextures() {
         hg.fillStyle = gray(0); hg.fillRect(0, y, W, 2);
       }
       speckle(cg, W, H, r, 1200, 0.04, 2);
+    }),
+    // 1422 px/metre: the attic is a close-up promotional space. Repeat cells are
+    // small enough to stay crisp near the camera without a giant whole-wall bitmap.
+    wallpaper: make(2048,2048,[1.44,1.44],149,.22,(cg,hg,W,H,r)=>{
+      cg.fillStyle='#9fc6ba';cg.fillRect(0,0,W,H);hg.fillStyle='#808080';hg.fillRect(0,0,W,H);
+      const cols=3,rows=2,cw=W/cols,rh=H/rows;
+      function motif(g,x,y,height=false){
+        g.save();g.translate(x,y);g.scale(cw/240,rh/340);
+        g.strokeStyle=height?'#949494':'#d6e4cb';g.fillStyle=height?'#8e8e8e':'#c4d9c0';g.lineWidth=1.5;g.lineCap='round';
+        // A continuous S-stem with mirrored acanthus scrolls, not isolated icons.
+        g.beginPath();g.moveTo(120,315);g.bezierCurveTo(63,245,164,202,120,160);g.bezierCurveTo(74,121,167,77,120,24);g.stroke();
+        for(const [yy,s]of [[65,1],[112,-1],[197,1],[260,-1]]){
+          g.save();g.translate(120,yy);g.scale(s,1);
+          g.beginPath();g.moveTo(0,12);g.bezierCurveTo(18,-8,53,-3,53,-28);g.bezierCurveTo(53,-51,24,-50,29,-29);g.bezierCurveTo(35,-17,44,-32,36,-33);g.stroke();
+          for(const [xx,y0,a]of [[15,2,-.4],[28,-5,-.7],[40,-15,-.9]]){
+            g.save();g.translate(xx,y0);g.rotate(a);g.beginPath();g.moveTo(0,0);g.bezierCurveTo(9,-16,25,-15,29,-7);g.bezierCurveTo(21,-6,16,4,0,0);g.fill();
+            g.strokeStyle=height?'#a2a2a2':'#80aa99';g.lineWidth=.65;g.beginPath();g.moveTo(2,-1);g.quadraticCurveTo(13,-8,25,-8);g.stroke();g.restore();
+          }
+          g.restore();
+        }
+        // Small ivory buds add detail without making the repeat visually heavy.
+        g.fillStyle=height?'#999':'#dfebd5';for(const yy of [28,164,310]){g.beginPath();g.ellipse(120,yy,3.2,6.5,-.4,0,Math.PI*2);g.fill();}
+        g.restore();
+      }
+      for(let j=-1;j<=rows;j++)for(let i=-1;i<=cols;i++){const x=i*cw+(j%2)*cw/2,y=j*rh;motif(cg,x,y);motif(hg,x,y,true);}
+      speckle(cg,W,H,r,16000,.022,1.5);speckle(hg,W,H,r,10000,.04,1);
+      cg.fillStyle='rgba(255,255,255,.018)';for(let x=0;x<W;x+=6)cg.fillRect(x,0,1,W);
+    }),
+    beam:make(1024,256,[1.4,.24],153,.35,(cg,hg,W,H,r)=>{
+      for(let i=0;i<120;i++){const y=r()*H;cg.strokeStyle=gray(120,.025+r()*.055);cg.lineWidth=.5+r();cg.beginPath();cg.moveTo(0,y);for(let x=0;x<=W;x+=32)cg.lineTo(x,y+Math.sin(x/W*Math.PI*2+i)*2);cg.stroke();}
+      speckle(hg,W,H,r,1400,.03,1);
     }),
   };
   return atticCache;

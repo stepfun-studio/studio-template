@@ -26,6 +26,34 @@ body[data-solo] :is(aside,#seg,#home,#world,#override,#recompile,#reveal-hint,.f
 .cap[data-rec] #cap-rec{background:#c0453a;color:#fff;font-variant-numeric:tabular-nums}
 .cap[data-rec] .dot{background:#fff;border-radius:2px;width:10px;height:10px;box-shadow:none;animation:rec-blink 1s steps(2) infinite}
 .cap[data-rec] #cap-photo{display:none}
+:root{--capture-surface:var(--white);--capture-radius:14px;--recording:#b93930;--capture-target:40px}
+.cap button{min-height:var(--capture-target);white-space:nowrap}
+.cap-options{position:fixed;z-index:5;right:var(--s7);top:90px;width:320px;max-height:calc(100dvh - 180px);overflow-y:auto;padding:var(--s4);border:1px solid var(--line);border-radius:var(--capture-radius);background:var(--capture-surface);box-shadow:0 12px 36px color-mix(in srgb,var(--ink) 16%,transparent)}
+.cap-panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s3)}
+.cap-panel-head h2{margin:0;font-size:var(--body);font-weight:600;letter-spacing:.03em}
+.cap-options button{font:inherit;font-size:var(--small);border:1px solid var(--line);background:transparent;min-height:var(--capture-target);padding:var(--s2) var(--s3);border-radius:var(--radius);text-align:left;transition:background .15s,color .15s}
+.cap-options button:hover{background:var(--paper)}
+.cap-options button:disabled{opacity:.5;cursor:default}
+.cap-options .cap-dismiss{border:0;padding:var(--s1) var(--s2);color:var(--muted)}
+body[data-capture-options=photo] #attic-cta{visibility:hidden;pointer-events:none}
+.cap-stations{display:grid;gap:var(--s2)}
+.cap-stations button[aria-pressed=true]{border-color:var(--ink);background:var(--paper);font-weight:600}
+.cap-copy{font-size:var(--small);color:var(--muted);line-height:1.7;margin:var(--s3) 0}
+.cap-options .cap-primary{display:block;position:sticky;bottom:0;width:100%;text-align:center;background:var(--ink);color:var(--white);border-color:var(--ink);font-weight:600}
+.cap-options .cap-primary:hover{background:var(--accent)}
+.cap-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);padding:var(--s1);background:var(--paper);border-radius:var(--radius)}
+.cap-modes button{border:0;text-align:center}.cap-modes button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.cap-route svg{display:block;width:100%;height:150px}.route-room{fill:var(--paper);stroke:var(--line)}.route-furniture{fill:var(--line);opacity:.6}.route-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.route-stop{fill:var(--ink);stroke:var(--white);stroke-width:2}.route-number{fill:var(--white);font:600 10px var(--font)}
+.cap-route-stops{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2) var(--s5);padding-left:var(--s5);margin:var(--s3) 0;font-size:var(--small);color:var(--ink)}
+.cap-scopes{margin-bottom:var(--s3)}.cap-building-map svg{height:230px}.building-floor-label{fill:var(--ink);font:500 11px var(--font)}
+#tour-transition{position:fixed;inset:0;background:var(--paper);opacity:0;pointer-events:none;z-index:2}
+.cap-progress{position:fixed;z-index:4;left:50%;top:var(--s5);transform:translateX(-50%);width:260px;padding:var(--s3) var(--s4);border:1px solid var(--line);border-radius:var(--capture-radius);background:var(--capture-surface);font-size:var(--small)}
+.cap-progress strong{display:block;margin-bottom:var(--s1)}.cap-progress span{color:var(--muted)}.cap-progress progress{display:block;width:100%;height:var(--s1);margin-top:var(--s3);accent-color:var(--accent)}
+.cap-status{position:fixed;z-index:8;top:var(--s5);left:50%;transform:translateX(-50%);max-width:min(480px,calc(100vw - 32px));padding:var(--s3) var(--s4);background:var(--ink);color:var(--white);border-radius:var(--radius);font-size:var(--small);line-height:1.6}
+[data-recording] :is(header,aside,.note,.folio,#attic-cta,footer){opacity:0;pointer-events:none}
+.hidden-ui :is(.cap-options,.cap-progress){display:none}.hidden-ui .cap[data-rec]{display:flex}
+@media(max-width:600px){.cap-options{top:84px;right:var(--s3);width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 164px)}.cap-progress{top:84px;width:calc(100vw - 48px)}body[data-mode=room]:has(.cap:not([hidden])) header{max-width:calc(100vw - 24px)}body[data-mode=room] .cap{top:92px}.cap-options{top:150px}}
+@media(orientation:landscape) and (max-height:500px){.cap-options{top:64px;right:var(--s3);width:300px;max-height:calc(100dvh - 84px)}.cap-progress{left:var(--s5);top:var(--s3);transform:none;width:230px}}
 @keyframes rec-blink{50%{opacity:.35}}
 #flash{position:fixed;inset:0;z-index:6;background:#fff;opacity:0;pointer-events:none}
 #flash.go{animation:flash .45s ease-out}
@@ -96,6 +124,12 @@ body #hud401 .l{left:12px;top:12px;width:220px;height:70px}body #hud401 .m{right
 @media(min-width:1800px) and (min-height:1000px){header,aside,.note,footer,.folio,.cap,.attic-cta,#stick,.reveal-hint{zoom:1.2}}
 @media(min-width:2400px) and (min-height:1300px){header,aside,.note,footer,.folio,.cap,.attic-cta,#stick,.reveal-hint{zoom:1.45}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){
+body[data-capture-options] :is(aside,.note,#attic-cta,footer,header p,.eyebrow,.lang){visibility:hidden;pointer-events:none}
+body[data-capture-options] header{top:var(--s6);left:var(--s5)}body[data-capture-options] h1{font-size:20px;margin:0;letter-spacing:0}
+body[data-capture-options] .cap{top:var(--s5);bottom:auto}
+body[data-capture-options] .cap-options{top:auto;bottom:var(--s5);right:var(--s3);width:calc(100vw - 24px);max-height:60dvh}
+}
 </style></head>
 <body>
 <canvas id="scene" tabindex="0" aria-label="可拖动旋转与缩放的开发者公寓三维概念模型"></canvas>
@@ -107,7 +141,11 @@ body #hud401 .l{left:12px;top:12px;width:220px;height:70px}body #hud401 .m{right
 <footer><div class="views"><div class="seg" id="seg" role="group" aria-label="整栋楼怎么看"><button id="cutaway" aria-pressed="true" title="把外墙剖开，看见每一层的房间">剖开看</button><button id="exterior" aria-pressed="false" title="合上外墙，看整栋楼的外观">看外观</button></div><button id="home" class="tl back" hidden title="回到整栋楼（Esc）"><i aria-hidden="true">←</i>整栋楼</button><button id="walk" class="go" hidden><span class="t">走进房间</span><i aria-hidden="true">→</i></button><button id="recompile" class="tl" hidden title="201：一行代码，编译整个房间（R）"><i aria-hidden="true">↻</i>重播<span class="rc-no">201</span></button><button id="override" class="tl" aria-pressed="false" title="一条铅笔线扫过画面，把整栋楼重画成漫画速写">漫画速写</button><button id="world" class="tl" hidden>放回桌面</button><a id="attic-solo" class="tl" href="attic.html" hidden title="把顶楼单独开成一页，带着现在的布置">单独打开顶楼<i aria-hidden="true">↗</i></a><button id="attic-share" class="tl" type="button" hidden title="链接里带着你的布置，别人打开就是这间房">复制分享链接</button></div><span class="help" id="help">拖动旋转 · 滚轮缩放 · H 隐藏标注</span><span class="status">空间 / 镜头与画风技术验证 &nbsp; · &nbsp; v0.2</span></footer>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
 <div class="cap" id="cap" hidden><button type="button" id="cap-photo" title="拍一张照片（界面不入画）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>拍照</span></button><button type="button" id="cap-rec" aria-pressed="false"><i class="dot" aria-hidden="true"></i><span id="cap-rec-t">录像</span></button></div>
+<section class="cap-options" id="cap-options" aria-label="拍摄设置" hidden></section>
+<div class="cap-progress" id="cap-progress" hidden><strong>正在自动巡游</strong><span></span><progress max="1" value="0" aria-label="巡游进度"></progress></div>
+<div class="cap-status" id="cap-status" role="status" hidden></div>
 <div id="flash" aria-hidden="true"></div>
+<div id="tour-transition" aria-hidden="true"></div>
 <div class="shot" id="shot" role="dialog" aria-modal="true" aria-label="拍摄预览" hidden><div class="shot-card"><div class="shot-media" id="shot-media"></div><div class="shot-side"><p class="shot-tip" id="shot-tip"></p><div class="shot-acts"><button type="button" id="shot-share" class="primary">保存到手机</button><a id="shot-dl" href="#" download>下载</a><button type="button" id="shot-close">关闭</button></div></div></div></div>
 <div id="loading">正在搭建微缩公寓…</div><div id="error" hidden>当前浏览器无法启用 WebGL，请使用支持三维加速的 Chrome、Edge 或 Safari。</div>
 <script>window.sketchErrors=[];addEventListener('error',e=>{window.sketchErrors.push(e.message);document.getElementById('loading').hidden=true;document.getElementById('error').hidden=false;document.getElementById('error').textContent='草图加载遇到问题，请重新打开页面。'+e.message;});</script>
