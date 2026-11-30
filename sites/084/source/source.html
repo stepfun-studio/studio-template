@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142a25">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23183a31'/%3E%3Cpath d='M18 15h28v34l-5-4-4 4-5-4-5 4-4-4-5 4z' fill='%23f3ecdc'/%3E%3Cpath d='M25 25h14M25 33h14M25 41h8' stroke='%23183a31' stroke-width='3'/%3E%3C/svg%3E">
+  <title>今天的小事，结个账</title>
+  <style>
+    :root {
+      --ivory: #f3ecdc;
+      --paper: #fbf6e9;
+      --ink: #183a31;
+      --ink-soft: #496158;
+      --green: #1f5a47;
+      --green-bright: #72c79b;
+      --orange: #dc714d;
+      --red: #d84b45;
+      --line: rgba(243, 236, 220, .18);
+      --glass: rgba(16, 39, 33, .72);
+      --shadow: 0 18px 50px rgba(3, 14, 11, .24);
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background: #142a25;
+      color: var(--ivory);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 2px solid #f3b27d; outline-offset: 4px; }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 54% 46%, transparent 38%, rgba(4, 16, 13, .34) 100%);
+    }
+    .ui { position: fixed; inset: 0; pointer-events: none; }
+    .ui button, .ui a { pointer-events: auto; }
+    .topbar {
+      position: absolute; top: max(26px, env(safe-area-inset-top)); left: 38px; right: 38px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 35px; height: 35px; border: 1px solid rgba(243,236,220,.5); border-radius: 50%;
+      display: grid; place-items: center; font-size: 11px; letter-spacing: .04em; color: #f4d8a6;
+    }
+    .brand-copy { font-size: 10px; line-height: 1.55; letter-spacing: .22em; color: rgba(243,236,220,.7); }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .open-pill {
+      height: 38px; padding: 0 15px; display: flex; align-items: center; gap: 8px;
+      border: 1px solid var(--line); border-radius: 99px; background: rgba(13,34,28,.38);
+      backdrop-filter: blur(12px); font-size: 11px; letter-spacing: .08em; color: rgba(243,236,220,.82);
+    }
+    .open-dot { width: 6px; height: 6px; border-radius: 50%; background: #8dd5a7; box-shadow: 0 0 10px #8dd5a7; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line);
+      background: rgba(13,34,28,.38); color: var(--ivory); display: grid; place-items: center;
+      cursor: pointer; backdrop-filter: blur(12px); transition: background .2s, transform .2s;
+    }
+    .icon-btn:hover { background: rgba(53,86,72,.7); transform: translateY(-1px); }
+    .icon-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .hero { position: absolute; left: 40px; top: 104px; width: 292px; }
+    .eyebrow { color: #e6b784; font-size: 10px; letter-spacing: .26em; margin-bottom: 15px; }
+    h1 { margin: 0; font-family: "Songti SC", "STSong", "Noto Serif CJK SC", serif; font-size: 43px; line-height: 1.24; font-weight: 600; letter-spacing: -.03em; }
+    h1 em { color: #f0c28f; font-style: normal; }
+    .hero p { margin: 15px 0 0; color: rgba(243,236,220,.62); font-size: 12px; line-height: 1.9; letter-spacing: .03em; }
+    .ledger {
+      position: absolute; left: 40px; top: 348px; width: 268px; padding: 17px 18px 15px;
+      border: 1px solid var(--line); border-radius: 16px; background: rgba(12,32,26,.42);
+      backdrop-filter: blur(16px); box-shadow: 0 12px 34px rgba(3,15,11,.1);
+    }
+    .ledger-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 13px; }
+    .ledger-head span { font-size: 11px; letter-spacing: .16em; color: rgba(243,236,220,.65); }
+    .ledger-head b { font-family: Georgia, serif; font-size: 23px; font-weight: 400; color: #f5d4a4; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .slot {
+      height: 49px; border-radius: 9px; border: 1px dashed rgba(243,236,220,.22);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      color: rgba(243,236,220,.28); font-size: 9px; transition: all .35s;
+    }
+    .slot .num { font-family: Georgia, serif; font-size: 14px; }
+    .slot.filled { border-style: solid; border-color: rgba(240,194,143,.42); background: rgba(240,194,143,.09); color: #f4d7b1; }
+    .ledger-hint { margin: 12px 0 0; font-size: 10px; line-height: 1.7; color: rgba(243,236,220,.45); }
+    .scene-label {
+      position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px;
+      padding: 7px 11px; border-radius: 99px; background: rgba(10,29,23,.76); border: 1px solid rgba(243,236,220,.2);
+      color: rgba(255,247,230,.9); font-size: 10px; letter-spacing: .1em; white-space: nowrap;
+      transform: translate(-50%, -50%); backdrop-filter: blur(8px); transition: opacity .25s;
+      box-shadow: 0 7px 20px rgba(0,0,0,.18);
+    }
+    .scene-label::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 15px; background: rgba(243,236,220,.32); }
+    .scene-label .pulse { width: 5px; height: 5px; border-radius: 50%; background: #f06d5f; box-shadow: 0 0 0 0 rgba(240,109,95,.5); animation: pulse 2s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 7px rgba(240,109,95,0); } 100% { box-shadow: 0 0 0 0 rgba(240,109,95,0); } }
+    .detail {
+      position: absolute; left: 40px; bottom: 36px; width: 292px; padding: 16px 18px;
+      border-radius: 14px; background: rgba(249,243,228,.95); color: var(--ink);
+      box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); transition: opacity .3s, transform .3s;
+    }
+    .detail.show { opacity: 1; transform: translateY(0); }
+    .detail-tag { font-size: 9px; letter-spacing: .18em; color: #9a6548; margin-bottom: 7px; }
+    .detail-title { font-family: "Songti SC", "STSong", serif; font-size: 21px; font-weight: 600; margin-bottom: 6px; }
+    .detail-text { font-size: 12px; line-height: 1.8; color: #50645b; }
+    .bottom-ui { position: absolute; left: 38px; right: 38px; bottom: max(28px, env(safe-area-inset-bottom)); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+    .dock-wrap { width: min(620px, 56vw); }
+    .dock-caption { margin: 0 0 9px 4px; font-size: 9px; letter-spacing: .14em; color: rgba(243,236,220,.46); }
+    .item-dock {
+      display: flex; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 15px;
+      background: rgba(11,30,24,.56); backdrop-filter: blur(16px); box-shadow: 0 10px 30px rgba(0,0,0,.14);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .item-dock::-webkit-scrollbar { display: none; }
+    .item-chip {
+      flex: 1 0 76px; min-width: 0; border: 0; border-radius: 10px; padding: 9px 5px 8px; cursor: pointer;
+      background: transparent; color: rgba(243,236,220,.72); transition: background .2s, color .2s, transform .2s;
+      display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 10px; white-space: nowrap;
+    }
+    .item-chip:hover:not(:disabled) { background: rgba(243,236,220,.1); color: #fff8e9; transform: translateY(-2px); }
+    .item-chip:disabled { cursor: default; }
+    .item-chip.selected { color: #f6d0a0; background: rgba(240,194,143,.1); }
+    .item-chip .chip-icon { width: 18px; height: 18px; display: grid; place-items: center; font-size: 15px; filter: saturate(.75); }
+    .item-chip.selected .chip-icon::after { content: "✓"; position: absolute; margin: -22px 0 0 22px; font-size: 9px; color: #9fe0b6; }
+    .action-area { display: flex; flex-direction: column; align-items: flex-end; gap: 9px; min-width: 210px; }
+    .action-note { font-size: 9px; letter-spacing: .1em; color: rgba(243,236,220,.48); padding-right: 4px; }
+    .print-btn {
+      position: relative; min-width: 210px; height: 54px; padding: 0 25px; border: 1px solid rgba(243,236,220,.2); border-radius: 14px;
+      background: rgba(243,236,220,.1); color: rgba(243,236,220,.4); cursor: not-allowed;
+      display: flex; align-items: center; justify-content: space-between; gap: 25px; font-size: 13px; letter-spacing: .1em;
+      transition: all .3s;
+    }
+    .print-btn .price { font-family: Georgia, serif; font-size: 18px; letter-spacing: 0; }
+    .print-btn.ready { background: #eed3a5; color: #183a31; border-color: #f7e1bb; cursor: pointer; box-shadow: 0 9px 28px rgba(238,211,165,.2); animation: readyGlow 2.4s infinite; }
+    .print-btn.ready:hover { transform: translateY(-2px); background: #f8e1b8; }
+    @keyframes readyGlow { 50% { box-shadow: 0 9px 34px rgba(238,211,165,.38); } }
+    .final-card {
+      position: absolute; left: 40px; bottom: 36px; width: 310px; padding: 24px;
+      border-radius: 18px; background: rgba(249,243,228,.96); color: var(--ink); box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .5s .15s, transform .5s .15s, visibility 0s .65s; pointer-events: none;
+    }
+    .final-card.show { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity .5s .15s, transform .5s .15s, visibility 0s; pointer-events: auto; }
+    .final-kicker { font-size: 9px; letter-spacing: .2em; color: #a36d4d; margin-bottom: 10px; }
+    .final-card h2 { font-family: "Songti SC", "STSong", serif; font-size: 28px; line-height: 1.35; margin: 0 0 9px; font-weight: 600; }
+    .final-card p { font-size: 11px; line-height: 1.8; color: #607168; margin: 0 0 19px; }
+    .final-actions { display: flex; gap: 8px; }
+    .final-actions button { height: 43px; border-radius: 10px; cursor: pointer; font-size: 11px; letter-spacing: .04em; transition: transform .2s, background .2s; }
+    .final-actions button:hover { transform: translateY(-1px); }
+    .save-btn { flex: 1; border: 1px solid var(--green); background: var(--green); color: #fbf5e6; }
+    .again-btn { flex: 1; border: 1px solid rgba(24,58,49,.25); background: transparent; color: var(--ink); }
+    .toast {
+      position: absolute; left: 50%; top: 82px; transform: translate(-50%, -10px); padding: 10px 16px;
+      background: rgba(249,243,228,.94); color: var(--ink); border-radius: 99px; font-size: 11px;
+      box-shadow: var(--shadow); opacity: 0; transition: opacity .25s, transform .25s; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .loading {
+      position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: #142a25; transition: opacity .7s; color: var(--ivory);
+    }
+    .loading.done { opacity: 0; pointer-events: none; }
+    .loading-receipt { width: 52px; height: 70px; background: #f4eddd; border-radius: 3px 3px 0 0; position: relative; animation: loadPaper 1.6s ease-in-out infinite; clip-path: polygon(0 0,100% 0,100% 92%,88% 100%,76% 92%,64% 100%,52% 92%,40% 100%,28% 92%,16% 100%,0 92%); }
+    .loading-receipt::before, .loading-receipt::after { content: ""; position: absolute; left: 10px; right: 10px; height: 2px; background: #91a096; top: 20px; box-shadow: 0 9px 0 #b4bcae, 0 18px 0 #b4bcae; }
+    .loading-receipt::after { top: 50px; left: 27px; right: 27px; background: #cf714f; box-shadow: none; }
+    @keyframes loadPaper { 50% { transform: translateY(7px); } }
+    .loading p { margin: 20px 0 0; font-family: "Songti SC", "STSong", serif; font-size: 16px; letter-spacing: .12em; }
+    .loading small { margin-top: 9px; color: rgba(243,236,220,.4); font-size: 10px; letter-spacing: .08em; }
+    body[data-phase="done"] .bottom-ui, body[data-phase="peeling"] .bottom-ui { opacity: 0; pointer-events: none; transition: opacity .3s; }
+    body[data-phase="done"] .ledger, body[data-phase="peeling"] .ledger { opacity: .32; transition: opacity .3s; }
+    body[data-phase="done"] .detail, body[data-phase="peeling"] .detail { opacity: 0; }
+    @media (max-width: 760px) {
+      .topbar { top: max(16px, env(safe-area-inset-top)); left: 18px; right: 18px; }
+      .brand-mark { width: 30px; height: 30px; font-size: 9px; }
+      .brand-copy { font-size: 8px; letter-spacing: .16em; }
+      .open-pill { display: none; }
+      .icon-btn { width: 34px; height: 34px; }
+      .hero { left: 20px; top: 76px; width: 260px; }
+      .eyebrow { font-size: 8px; margin-bottom: 9px; }
+      h1 { font-size: 30px; line-height: 1.22; }
+      .hero p { display: none; }
+      .ledger { left: 18px; right: 18px; top: 166px; width: auto; padding: 11px 13px 10px; border-radius: 13px; }
+      .ledger-head { margin-bottom: 8px; }
+      .ledger-head span { font-size: 9px; }
+      .ledger-head b { font-size: 18px; }
+      .slots { gap: 6px; }
+      .slot { height: 31px; flex-direction: row; gap: 6px; font-size: 8px; }
+      .slot .num { font-size: 11px; }
+      .ledger-hint { display: none; }
+      .scene-label { font-size: 9px; padding: 6px 9px; }
+      .bottom-ui { left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 10px; }
+      .dock-wrap { width: 100%; }
+      .dock-caption { margin-bottom: 6px; font-size: 8px; }
+      .item-dock { border-radius: 13px; gap: 3px; padding: 5px; }
+      .item-chip { flex: 0 0 62px; padding: 7px 3px 6px; font-size: 9px; gap: 3px; }
+      .item-chip .chip-icon { font-size: 13px; }
+      .action-area { min-width: 0; width: 100%; gap: 0; }
+      .action-note { display: none; }
+      .print-btn { width: 100%; min-width: 0; height: 47px; border-radius: 12px; font-size: 12px; }
+      .detail { left: 14px; right: 14px; bottom: 142px; width: auto; padding: 12px 14px; border-radius: 12px; }
+      .detail-tag { font-size: 8px; margin-bottom: 4px; }
+      .detail-title { font-size: 17px; margin-bottom: 3px; }
+      .detail-text { font-size: 11px; line-height: 1.65; }
+      .final-card { left: 14px; right: 14px; bottom: max(16px, env(safe-area-inset-bottom)); width: auto; padding: 18px; }
+      .final-card h2 { font-size: 24px; }
+      .final-card p { margin-bottom: 14px; }
+      .toast { top: 268px; font-size: 10px; max-width: calc(100vw - 30px); overflow: hidden; text-overflow: ellipsis; }
+    }
+    @media (max-height: 700px) and (min-width: 761px) {
+      .hero { top: 84px; }
+      h1 { font-size: 35px; }
+      .ledger { top: 282px; }
+      .detail { bottom: 22px; }
+      .bottom-ui { bottom: 20px; }
+    }
+    @media (max-height: 340px) and (min-width: 560px) {
+      .hero { top: 44px; }
+      h1 { font-size: 23px; }
+      .ledger { top: 108px; width: 190px; padding: 7px 9px; }
+      .ledger-head { margin: 0; }
+      .ledger-head b { font-size: 16px; }
+      .slots { display: flex; gap: 3px; margin-top: 5px; }
+      .slot { height: 22px; padding: 0 3px; border-radius: 5px; }
+      .slot .num, .slot.filled .slot-name::after, .ledger-hint { display: none; }
+      .slot-name { font-size: 7px; }
+      .bottom-ui { bottom: 10px; width: 190px; gap: 6px; }
+      .item-chip { min-height: 34px; }
+      .print-btn { height: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+    /* === 优化版：查看、撕票、章面与四视口 === */
+    .hero p, .ledger-hint { font-size: 14px; }
+    .ledger-hint { color: rgba(243,236,220,.62); }
+    .slot { cursor: pointer; font-family: inherit; background: transparent; }
+    .slot.filled { cursor: pointer; }
+    .slot.filled:hover { border-color: #f0c28f; background: rgba(240,194,143,.16); }
+    .slot.filled .slot-name::after { content: " · 移除"; font-size: 8px; opacity: .6; }
+    .inspect {
+      z-index: 6; width: 330px; padding: 20px; opacity: 0; visibility: hidden; transform: translateY(14px);
+      transition: opacity .25s, transform .25s, visibility 0s .25s; pointer-events: none;
+    }
+    .inspect.show { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity .25s, transform .25s, visibility 0s; pointer-events: auto; }
+    .inspect-close { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; border: 0; background: transparent; color: #6d7c71; font-size: 24px; cursor: pointer; }
+    .detail-tag { font-size: 10px; }
+    .detail-title { font-size: 25px; }
+    .detail-text { font-size: 14px; line-height: 1.75; }
+    .action-block { margin-top: 15px; padding-top: 13px; border-top: 1px solid rgba(24,58,49,.12); }
+    .action-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #435b50; }
+    .action-head button { min-height: 44px; border: 1px solid rgba(24,58,49,.2); border-radius: 9px; background: transparent; color: var(--ink); padding: 0 13px; cursor: pointer; }
+    .action-pad { position: relative; height: 44px; margin-top: 9px; border-radius: 10px; background: rgba(24,58,49,.07); touch-action: none; cursor: ew-resize; overflow: hidden; }
+    .action-pad.vertical { cursor: ns-resize; }
+    .action-track { position: absolute; left: 18px; right: 18px; top: 21px; height: 2px; background: rgba(24,58,49,.18); }
+    .action-pad.vertical .action-track { left: 21px; right: auto; top: 9px; bottom: 9px; width: 2px; height: auto; }
+    .action-fill { position: absolute; left: 18px; top: 21px; height: 2px; width: 0; background: #c37350; }
+    .action-pad.vertical .action-fill { left: 21px; top: auto; bottom: 9px; width: 2px; height: 0; }
+    .action-knob { position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #f9f2e3; border: 2px solid #b96d4d; box-shadow: 0 2px 5px rgba(24,58,49,.15); }
+    .action-pad.vertical .action-knob { left: 12px; top: auto; bottom: 2px; }
+    .action-status { min-height: 18px; margin: 7px 0 0; font-size: 11px; color: #7b877e; }
+    .detail-found { margin: 7px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(200,115,80,.1); color: #9a5d40; font-size: 12px; line-height: 1.6; }
+    .inspect-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .inspect-actions button { min-height: 46px; border-radius: 10px; cursor: pointer; font-size: 13px; }
+    .collect-btn { flex: 1.35; border: 1px solid var(--green); background: var(--green); color: #fbf5e6; }
+    .back-btn { flex: 1; border: 1px solid rgba(24,58,49,.22); background: transparent; color: var(--ink); }
+    .tear-btn { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); min-height: 50px; padding: 0 22px; border: 1px solid #f1d3a4; border-radius: 99px; background: #f3e3c2; color: #183a31; box-shadow: 0 12px 34px rgba(0,0,0,.24); cursor: pointer; font-size: 14px; letter-spacing: .04em; animation: tearPulse 1.8s infinite; }
+    .tear-btn span { margin-left: 12px; }
+    @keyframes tearPulse { 50% { box-shadow: 0 12px 38px rgba(243,227,194,.35); } }
+    body[data-phase="tear"] .bottom-ui { opacity: 0; pointer-events: none; }
+    body[data-phase="tear"] .detail { opacity: 0; pointer-events: none; }
+    .receipt-view { position: fixed; inset: 0; z-index: 12; display: flex; flex-direction: column; align-items: center; padding: max(18px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom)); background: rgba(9,25,21,.82); backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; color: var(--ivory); }
+    .receipt-view.show { opacity: 1; visibility: visible; transition: opacity .35s, visibility 0s; }
+    .receipt-view-head { width: min(480px, 100%); display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px 12px; }
+    .receipt-view-head span { font-family: "Songti SC", "STSong", serif; font-size: 20px; letter-spacing: .12em; }
+    .receipt-view-head small { font-size: 10px; color: rgba(243,236,220,.48); letter-spacing: .08em; }
+    .receipt-scroll { width: min(480px, 100%); flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: 5px; box-shadow: 0 24px 70px rgba(0,0,0,.38); scrollbar-width: thin; }
+    .receipt-paper { position: relative; min-height: 100%; padding: 42px 38px 34px; background: #f8f2e4; color: #26382f; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; clip-path: polygon(0 0,100% 0,100% 98%,96% 100%,92% 98%,88% 100%,84% 98%,80% 100%,76% 98%,72% 100%,68% 98%,64% 100%,60% 98%,56% 100%,52% 98%,48% 100%,44% 98%,40% 100%,36% 98%,32% 100%,28% 98%,24% 100%,20% 98%,16% 100%,12% 98%,8% 100%,4% 98%,0 100%); }
+    .receipt-paper::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .25; background-image: radial-gradient(rgba(93,78,53,.18) .5px, transparent .6px); background-size: 5px 5px; }
+    .rp-store { text-align: center; font-family: "Songti SC", "STSong", serif; font-size: 25px; font-weight: 600; letter-spacing: .18em; }
+    .rp-title { margin-top: 9px; text-align: center; font-family: "Songti SC", "STSong", serif; font-size: 23px; }
+    .rp-meta { margin-top: 12px; text-align: center; font-size: 11px; color: #758073; line-height: 1.7; }
+    .rp-rule { height: 1px; margin: 22px 0; background: repeating-linear-gradient(90deg,#9b9e8e 0 7px,transparent 7px 13px); }
+    .rp-kicker { margin-bottom: 20px; color: #8b654d; font-size: 11px; letter-spacing: .08em; }
+    .rp-item { margin-bottom: 23px; }
+    .rp-item-head { display: flex; align-items: baseline; gap: 12px; font-size: 18px; font-weight: 600; }
+    .rp-item-no { color: #b07151; font-family: Georgia, serif; font-style: italic; font-weight: 400; }
+    .rp-sentence { margin: 8px 0 0 31px; color: #526056; font-size: 14px; line-height: 1.75; }
+    .rp-detail { margin: 7px 0 0 31px; color: #a05f43; font-size: 13px; line-height: 1.65; }
+    .rp-total-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 4px; color: #526056; font-size: 14px; }
+    .rp-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 16px; font-size: 20px; font-weight: 600; }
+    .rp-total strong { font-family: Georgia, serif; font-size: 52px; font-weight: 500; }
+    .rp-thanks { margin-top: 27px; text-align: center; font-family: "Songti SC", "STSong", serif; font-size: 15px; color: #526056; }
+    .rp-barcode { height: 52px; margin: 24px auto 8px; background: repeating-linear-gradient(90deg,#2d3c32 0 2px,transparent 2px 5px,#2d3c32 5px 6px,transparent 6px 9px,#2d3c32 9px 12px,transparent 12px 15px); }
+    .rp-barcode-note { text-align: center; font-size: 9px; letter-spacing: .14em; color: #7a8275; }
+    .rp-stamp { position: absolute; right: 42px; top: 58%; width: 82px; height: 82px; display: grid; place-items: center; border: 4px double #b84e3f; border-radius: 7px; color: #b84e3f; font-family: "Songti SC", "STSong", serif; font-size: 22px; font-weight: 700; transform: rotate(-9deg); opacity: .86; }
+    .rp-stamp.drop { animation: stampDrop .42s cubic-bezier(.2,.8,.2,1); }
+    @keyframes stampDrop { 0% { transform: translateY(-45px) rotate(-16deg) scale(1.35); opacity: 0; } 65% { transform: translateY(3px) rotate(-7deg) scale(.96); opacity: .95; } 100% { transform: translateY(0) rotate(-9deg) scale(1); opacity: .86; } }
+    .stamp-bar { width: min(480px, 100%); display: flex; align-items: center; gap: 7px; padding: 13px 0 10px; overflow-x: auto; scrollbar-width: none; }
+    .stamp-bar::-webkit-scrollbar { display: none; }
+    .stamp-bar > span { flex: 0 0 auto; margin-right: 3px; font-size: 11px; color: rgba(243,236,220,.55); }
+    .stamp-bar button { flex: 0 0 auto; min-height: 44px; padding: 0 13px; border: 1px solid rgba(243,236,220,.22); border-radius: 99px; background: transparent; color: rgba(243,236,220,.75); font-size: 12px; cursor: pointer; }
+    .stamp-bar button.active { border-color: #d98468; background: rgba(217,132,104,.16); color: #f1c2a9; }
+    .stamp-bar .clear-stamp { margin-left: auto; border-color: transparent; color: rgba(243,236,220,.42); }
+    .receipt-actions { width: min(480px, 100%); display: flex; gap: 9px; padding-top: 2px; }
+    .receipt-actions button { min-height: 50px; border-radius: 12px; cursor: pointer; font-size: 14px; }
+    .receipt-actions .save-btn { flex: 1.45; border: 1px solid #f1d3a4; background: #f1d3a4; color: #183a31; }
+    .receipt-actions .again-btn { flex: 1; border: 1px solid rgba(243,236,220,.24); background: transparent; color: var(--ivory); }
+    @media (max-width: 760px) {
+      .hero p { display: none; }
+      .ledger-hint { display: none; }
+      .item-dock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; overflow: visible; }
+      .item-chip { min-height: 44px; flex: initial; flex-direction: row; justify-content: center; gap: 6px; padding: 6px 3px; font-size: 11px; }
+      .item-chip .chip-icon { width: 16px; height: 16px; font-size: 14px; }
+      .bottom-ui { gap: 8px; }
+      .dock-caption { display: none; }
+      .inspect { left: 12px; right: 12px; bottom: 151px; width: auto; padding: 15px 16px; max-height: 48vh; overflow-y: auto; }
+      .detail-title { font-size: 21px; }
+      .detail-text { font-size: 13px; }
+      .action-block { margin-top: 10px; padding-top: 9px; }
+      .action-head { font-size: 11px; }
+      .action-status { font-size: 10px; }
+      .inspect-actions { position: sticky; bottom: -15px; z-index: 2; margin: 10px 0 -15px; padding: 8px 0 15px; background: #f9f3e6; }
+      .inspect-actions button { min-height: 44px; font-size: 12px; }
+      .tear-btn { bottom: 18%; font-size: 13px; }
+      .receipt-view { padding-left: 14px; padding-right: 14px; }
+      .receipt-paper { padding: 34px 25px 30px; }
+      .rp-store { font-size: 23px; }
+      .rp-title { font-size: 21px; }
+      .rp-item-head { font-size: 17px; }
+      .rp-sentence { font-size: 13px; }
+      .rp-detail { font-size: 12px; }
+      .rp-total strong { font-size: 46px; }
+      .rp-stamp { right: 25px; width: 72px; height: 72px; font-size: 19px; }
+      .stamp-bar button { padding: 0 11px; font-size: 11px; }
+    }
+    @media (max-width: 360px) {
+      .hero { top: 68px; }
+      h1 { font-size: 26px; }
+      .ledger { top: 148px; }
+      .slot { height: 29px; }
+      .item-chip { font-size: 10px; gap: 4px; }
+      .inspect { bottom: 145px; max-height: 45vh; }
+      .action-head { align-items: flex-start; }
+      .action-head button { padding: 0 10px; }
+      .receipt-paper { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-height: 560px) and (min-width: 560px) {
+      .topbar { top: 12px; left: 18px; right: 18px; }
+      .toast { top: 10px; left: 62%; max-width: 36vw; }
+      .brand-copy, .open-pill { display: none; }
+      .hero { left: 20px; top: 62px; width: 225px; }
+      .eyebrow { font-size: 8px; margin-bottom: 7px; }
+      h1 { font-size: 27px; }
+      .hero p { display: none; }
+      .ledger { left: 20px; top: 160px; width: 220px; padding: 11px 12px; }
+      .ledger-head { margin-bottom: 7px; }
+      .slot { height: 32px; }
+      .ledger-hint { display: none; }
+      .bottom-ui { left: 20px; right: auto; bottom: 14px; width: 235px; flex-direction: column; align-items: stretch; gap: 7px; }
+      .dock-wrap { width: 100%; }
+      .dock-caption { display: none; }
+      .item-dock { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; overflow: visible; }
+      .item-chip { min-height: 38px; flex: initial; flex-direction: row; justify-content: center; gap: 4px; padding: 4px 2px; font-size: 9px; }
+      .item-chip .chip-icon { font-size: 12px; }
+      .action-area { width: 100%; min-width: 0; }
+      .action-note { display: none; }
+      .print-btn { width: 100%; min-width: 0; height: 42px; border-radius: 10px; font-size: 11px; }
+      .detail, .inspect { left: 20px; bottom: 14px; width: 250px; max-height: 52vh; overflow-y: auto; padding: 14px; }
+      .detail-title { font-size: 20px; }
+      .detail-text { font-size: 12px; }
+      .action-block { margin-top: 8px; padding-top: 7px; }
+      .action-pad { height: 38px; margin-top: 5px; }
+      .action-track, .action-fill { top: 18px; }
+      .action-knob { top: 9px; }
+      .action-status { margin-top: 4px; }
+      .inspect-actions { position: sticky; bottom: -14px; z-index: 2; margin: 8px -14px -14px; padding: 8px 14px 14px; background: #f9f3e6; }
+      .inspect-actions button { min-height: 40px; }
+      body[data-phase="idle"] .detail.show ~ .bottom-ui, body[data-phase="ready"] .detail.show ~ .bottom-ui { opacity: 0; pointer-events: none; }
+      .tear-btn { left: 66%; bottom: 12%; }
+      .receipt-view { padding: 10px 16px; }
+      .receipt-view-head { width: min(430px, 100%); padding-bottom: 6px; }
+      .receipt-view-head span { font-size: 16px; }
+      .receipt-scroll { width: min(430px, 100%); }
+      .receipt-paper { padding: 24px 30px; }
+      .rp-store { font-size: 20px; }
+      .rp-title { font-size: 18px; }
+      .rp-rule { margin: 13px 0; }
+      .rp-item { margin-bottom: 14px; }
+      .rp-sentence { font-size: 12px; line-height: 1.55; }
+      .rp-detail { font-size: 11px; }
+      .rp-total strong { font-size: 38px; }
+      .rp-thanks { margin-top: 15px; }
+      .rp-barcode { margin-top: 14px; height: 38px; }
+      .stamp-bar { width: min(430px, 100%); padding: 7px 0 5px; }
+      .stamp-bar button { min-height: 38px; }
+      .receipt-actions { width: min(430px, 100%); }
+      .receipt-actions button { min-height: 42px; }
+    }
+    @media (max-height: 340px) and (min-width: 560px) {
+      .hero { top: 44px; }
+      h1 { font-size: 23px; }
+      .ledger { top: 108px; width: 190px; padding: 7px 9px; }
+      .ledger-head { margin: 0; }
+      .ledger-head b { font-size: 16px; }
+      .slots { display: flex; gap: 3px; margin-top: 5px; }
+      .slot { height: 22px; padding: 0 3px; border-radius: 5px; }
+      .slot .num, .slot.filled .slot-name::after, .ledger-hint { display: none; }
+      .slot-name { font-size: 7px; }
+      .bottom-ui { bottom: 10px; width: 190px; gap: 6px; }
+      .item-chip { min-height: 34px; }
+      .print-btn { height: 38px; }
+    }
+    /* === 每日记录版 === */
+    .daily-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .daily-stat { min-height: 48px; padding: 7px 8px; border: 1px solid rgba(243,236,220,.12); border-radius: 9px; background: rgba(243,236,220,.04); }
+    .daily-stat span { display: block; color: rgba(243,236,220,.48); font-size: 9px; margin-bottom: 3px; }
+    .daily-stat b { color: #f3d6a7; font-family: Georgia, "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 500; }
+    .entry-list { max-height: 164px; margin-top: 10px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(243,236,220,.2) transparent; }
+    .entry-empty { padding: 12px 2px 3px; color: rgba(243,236,220,.35); font-size: 11px; line-height: 1.7; }
+    .entry-row { display: flex; align-items: center; gap: 8px; padding: 8px 1px; border-top: 1px solid rgba(243,236,220,.09); }
+    .entry-icon { flex: 0 0 25px; height: 25px; display: grid; place-items: center; border-radius: 7px; background: rgba(243,236,220,.08); font-size: 13px; }
+    .entry-copy { flex: 1; min-width: 0; }
+    .entry-copy b { display: block; color: rgba(243,236,220,.86); font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .entry-copy small { display: block; margin-top: 2px; color: rgba(243,236,220,.38); font-size: 9px; }
+    .entry-delete { flex: 0 0 32px; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: rgba(243,236,220,.35); cursor: pointer; font-size: 16px; }
+    .entry-delete:hover { color: #f0a28c; background: rgba(240,162,140,.08); }
+    .entry-form { margin-top: 14px; }
+    .field-label { display: block; margin: 0 0 7px; color: #50645b; font-size: 12px; }
+    .meal-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+    .meal-options button { min-height: 40px; border: 1px solid rgba(24,58,49,.16); border-radius: 9px; background: transparent; color: #50645b; font-size: 12px; cursor: pointer; }
+    .meal-options button.active { border-color: #2b654f; background: rgba(43,101,79,.1); color: #214d3d; }
+    .entry-input, .entry-textarea { width: 100%; border: 1px solid rgba(24,58,49,.18); border-radius: 10px; background: rgba(255,255,255,.45); color: #26382f; font: inherit; font-size: 14px; padding: 11px 12px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .entry-input:focus, .entry-textarea:focus { border-color: #6a927c; box-shadow: 0 0 0 3px rgba(66,120,91,.12); }
+    .entry-textarea { min-height: 86px; resize: vertical; line-height: 1.65; }
+    .input-unit { position: relative; }
+    .input-unit .entry-input { padding-right: 52px; }
+    .input-unit span { position: absolute; right: 13px; top: 50%; transform: translateY(-50%); color: #7b877e; font-size: 13px; }
+    .quick-values { display: flex; gap: 5px; margin-top: 7px; }
+    .quick-values button { min-height: 36px; padding: 0 10px; border: 1px solid rgba(24,58,49,.13); border-radius: 8px; background: transparent; color: #64766b; font-size: 11px; cursor: pointer; }
+    .form-error { margin: 9px 0 0; color: #b35142; font-size: 12px; }
+    .receipt-paper { --paper-bg: #f8f2e4; --ink: #26382f; background: var(--paper-bg); color: var(--ink); transition: background .2s, color .2s; }
+    .receipt-paper .rp-store, .receipt-paper .rp-title, .receipt-paper .rp-item-head, .receipt-paper .rp-total, .receipt-paper .rp-total strong { color: var(--ink); }
+    .receipt-paper .rp-sentence, .receipt-paper .rp-detail, .receipt-paper .rp-meta, .receipt-paper .rp-thanks, .receipt-paper .rp-total-row { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+    .rp-summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 4px 0 26px; }
+    .rp-summary div { padding: 9px 3px; text-align: center; background: color-mix(in srgb, var(--ink) 7%, transparent); border-radius: 4px; }
+    .rp-summary span { display: block; font-size: 9px; opacity: .58; margin-bottom: 4px; }
+    .rp-summary b { font-size: 12px; font-weight: 600; }
+    .rp-section { margin: 0 0 22px; }
+    .rp-section-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+    .rp-section-head b { font-size: 18px; }
+    .rp-section-head span { font-size: 12px; opacity: .68; }
+    .rp-entry { margin: 0 0 13px; padding-left: 12px; border-left: 2px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+    .rp-entry-meta { font-size: 11px; opacity: .62; margin-bottom: 4px; }
+    .rp-entry-text { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+    .decor-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .rp-decor { position: absolute; width: 42px; height: 42px; transform: translate(-50%, -50%); color: var(--ink); opacity: .78; pointer-events: auto; cursor: grab; touch-action: none; filter: drop-shadow(0 1px 0 rgba(255,255,255,.4)); }
+    .rp-decor:active { cursor: grabbing; }
+    .rp-decor svg { width: 100%; height: 100%; fill: currentColor; }
+    .customize-bar { width: min(480px, 100%); padding: 10px 0 8px; }
+    .customize-row { display: flex; align-items: center; gap: 8px; min-height: 38px; overflow-x: auto; scrollbar-width: none; }
+    .customize-row::-webkit-scrollbar { display: none; }
+    .customize-row > span { flex: 0 0 auto; color: rgba(243,236,220,.5); font-size: 10px; }
+    .swatches { display: flex; gap: 6px; }
+    .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(243,236,220,.2); cursor: pointer; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); }
+    .swatch.active { outline: 2px solid #f1d3a4; outline-offset: 2px; }
+    .sticker-row { gap: 6px; }
+    #stickerChoices { display: flex; gap: 5px; }
+    .sticker-btn { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(243,236,220,.16); border-radius: 10px; background: rgba(243,236,220,.05); color: rgba(243,236,220,.78); cursor: pointer; }
+    .sticker-btn svg { width: 21px; height: 21px; fill: currentColor; }
+    .customize-bar .clear-stamp { flex: 0 0 auto; min-height: 38px; border: 0; background: transparent; color: rgba(243,236,220,.42); font-size: 10px; cursor: pointer; }
+    .customize-tip { display: block; margin: 3px 0 0; color: rgba(243,236,220,.3); font-size: 9px; }
+    @media (max-width: 760px) {
+      .daily-summary { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+      .daily-stat { min-height: 38px; padding: 5px 4px; text-align: center; }
+      .daily-stat span { font-size: 8px; }
+      .daily-stat b { font-size: 12px; }
+      .entry-list { display: none; }
+      .entry-form { margin-top: 10px; }
+      .field-label { font-size: 11px; }
+      .entry-input, .entry-textarea { font-size: 13px; }
+      .customize-bar { padding-top: 7px; }
+      .customize-row { min-height: 34px; }
+      .swatch { width: 27px; height: 27px; }
+      .sticker-btn { width: 34px; height: 34px; }
+      .rp-decor { width: 34px; height: 34px; }
+    }
+    @media (max-height: 560px) and (min-width: 560px) {
+      .daily-summary { grid-template-columns: repeat(5, 1fr); gap: 3px; }
+      .daily-stat { min-height: 34px; padding: 4px; text-align: center; }
+      .daily-stat span { font-size: 7px; }
+      .daily-stat b { font-size: 10px; }
+      .entry-list { display: none; }
+      .customize-tip { display: none; }
+    }
+    .choice-options, .case-options { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .choice-options button, .case-options button { min-height: 38px; padding: 0 12px; border: 1px solid rgba(24,58,49,.16); border-radius: 99px; background: transparent; color: #566a5f; font-size: 12px; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+    .choice-options button.active, .case-options button:hover { border-color: #2b654f; background: rgba(43,101,79,.1); color: #214d3d; }
+    .case-options button { min-height: 36px; padding: 0 10px; font-size: 11px; }
+    .orbit-tip { color: rgba(243,236,220,.4); font-size: 9px; letter-spacing: .04em; }
+    @media (max-width: 760px) { .choice-options button, .case-options button { min-height: 36px; padding: 0 9px; font-size: 10px; } .orbit-tip { display: none; } }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-phase="idle">
+  <canvas id="scene" aria-label="深夜便利店 3D 收银台，可拖动或点击六件小事进行扫码"></canvas>
+  <div class="vignette"></div>
+  <div class="ui">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">24</div>
+        <div class="brand-copy">MIDNIGHT MART<br>深夜便利店</div>
+      </div>
+      <div class="top-actions">
+        <div class="open-pill"><span class="open-dot"></span>营业中 · 23:47</div>
+        <button class="icon-btn" id="muteBtn" aria-label="关闭音效" title="音效开关（M）">
+          <svg id="soundOnIcon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
+          <svg id="soundOffIcon" viewBox="0 0 24 24" style="display:none"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+        <button class="icon-btn" id="resetBtn" aria-label="重新开始" title="重新开始（R）">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8"/><path d="M4 4v6h6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">A LITTLE RECEIPT FOR TODAY</div>
+      <h1>今天的小事，<br><em>慢慢记。</em></h1>
+      <p>吃过什么，喝过多少，<br>花在哪里，又因为什么开心或难过。</p>
+    </section>
+
+    <aside class="ledger" aria-label="今日记录">
+      <div class="ledger-head"><span>今日记录</span><b id="countText">0 条</b></div>
+      <div class="daily-summary" id="dailySummary"></div>
+      <div class="entry-list" id="entryList" aria-live="polite"></div>
+      <p class="ledger-hint" id="ledgerHint">每个物件都能反复扫描。<br>扫一次，记下一件今天的小事。</p>
+    </aside>
+
+    <div class="scene-label" id="scanLabel"><span class="pulse"></span>点物件看看 · 拖到这里扫码</div>
+    <div class="scene-label" id="printerLabel">出票口</div>
+
+    <section class="detail inspect" id="detail" aria-live="polite" aria-hidden="true">
+      <button class="inspect-close" id="closeDetail" aria-label="关闭记录">×</button>
+      <div class="detail-tag">扫码记录 · <span id="detailIndex">TODAY</span></div>
+      <div class="detail-title" id="detailTitle"></div>
+      <div class="detail-text" id="detailText"></div>
+      <form class="entry-form" id="entryForm" novalidate>
+        <div id="entryFields"></div>
+        <p class="form-error" id="formError" hidden></p>
+        <div class="inspect-actions">
+          <button type="submit" class="collect-btn" id="collectBtn">记入今天</button>
+          <button type="button" class="back-btn" id="backBtn">先不记了</button>
+        </div>
+      </form>
+    </section>
+
+    <button class="tear-btn" id="tearBtn" hidden>向外拉，撕下小票 <span>↓</span></button>
+
+    <div class="bottom-ui">
+      <div class="dock-wrap">
+        <p class="dock-caption">每日物件 · 可反复扫描 <span class="orbit-tip">｜拖动空白处转动台面，滚轮缩放</span></p>
+        <div class="item-dock" id="itemDock" aria-label="五件每日记录物件"></div>
+      </div>
+      <div class="action-area">
+        <div class="action-note" id="actionNote">还没有记录</div>
+        <button class="print-btn" id="printBtn" disabled><span>打印今日小票</span><span class="price" id="printCount">0 条</span></button>
+      </div>
+    </div>
+
+    <section class="receipt-view" id="receiptView" aria-hidden="true" aria-label="今日小票预览">
+      <header class="receipt-view-head"><span>今日小票</span><small>今天的小事，结个账</small></header>
+      <main class="receipt-scroll"><article class="receipt-paper" id="receiptPaper"></article></main>
+      <div class="customize-bar" aria-label="装饰小票">
+        <div class="customize-row"><span>纸色</span><div class="swatches" id="paperSwatches"></div><span>墨色</span><div class="swatches" id="inkSwatches"></div></div>
+        <div class="customize-row sticker-row"><span>装饰</span><div id="stickerChoices"></div><button id="clearDecor" class="clear-stamp">清除装饰</button></div>
+        <small class="customize-tip">点选粘贴，可拖动位置；点一下装饰可移除</small>
+      </div>
+      <div class="receipt-actions">
+        <button class="save-btn" id="saveBtn">保存小票</button>
+        <button class="again-btn" id="againBtn">再结一次</button>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+
+  <div class="loading" id="loading">
+    <div class="loading-receipt"></div>
+    <p>正在打开深夜便利店</p>
+    <small>灯光、物件与一台小小的收银机</small>
+  </div>
+
+  <script>
+    window.setTimeout(function () {
+      if (!window.__receiptApp) {
+        var small = document.querySelector('#loading small');
+        if (small) small.textContent = '无法启动 3D。请使用支持 WebGL 的现代浏览器，或开启硬件加速后刷新。';
+      }
+    }, 15000);
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+    // === 基础数据 ===
+    const $ = (id) => document.getElementById(id);
+    const canvas = $('scene');
+    const mobileQuery = window.matchMedia('(max-width: 760px)');
+    const shortQuery = window.matchMedia('(max-height: 560px) and (min-width: 560px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const SCANNER = new THREE.Vector3(-1.55, .88, .12);
+    const SLOT = new THREE.Vector3(2.60, .84, .18);
+    const PAPER_WIDTH = 1.08;
+    const PAPER_LENGTH = 1.92;
+    const items = [
+      { id: 'rice', name: '米饭', icon: '饭', color: 0xe8dfc8, home: [-3.72, .09, 1.30], rotation: -.18, hint: '今天吃了什么？选一个时段，再记下这一餐。' },
+      { id: 'cup', name: '水杯', icon: '杯', color: 0x82b9c2, home: [-1.88, .09, 1.86], rotation: .12, hint: '今天喝了多少水？每一次都可以单独记。' },
+      { id: 'coin', name: '金币', icon: '¥', color: 0xd9a83f, home: [.02, .09, 2.02], rotation: -.22, hint: '今天把钱花在了哪里？记下金额和原因。' },
+      { id: 'sun', name: '太阳', icon: '☀', color: 0xefbd58, home: [1.88, .09, 1.78], rotation: .16, hint: '今天遇到了什么开心的事情？' },
+      { id: 'cloud', name: '乌云', icon: '云', color: 0x71838e, home: [3.62, .09, 1.22], rotation: -.14, hint: '今天有什么难过的事情？也可以只写给自己看。' }
+    ];
+    const itemById = Object.fromEntries(items.map((item) => [item.id, item]));
+    const spendCategories = ['交通', '餐饮', '购物', '电影', '娱乐', '居住', '医疗', '其他'];
+    const happyCases = ['看到好看的晚霞', '吃到喜欢的东西', '收到朋友的消息', '今天很顺利', '被人夸奖了', '完成了一件事'];
+    const sadCases = ['今天有点累', '外面下大雨了', '计划被取消了', '和人闹了别扭', '晚上睡不好', '今天有点孤独'];
+    const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+    const storageKey = `midnight-daily-receipt:${todayKey()}`;
+    const trayStorageKey = `midnight-daily-tray:${todayKey()}`;
+    function loadEntries() { try { const raw = JSON.parse(localStorage.getItem(storageKey) || '[]'); return Array.isArray(raw) ? raw.filter((e) => e && itemById[e.category] && typeof e.text === 'string') : []; } catch (e) { return []; } }
+    function loadTray(entries) {
+      let stored = []; try { const raw = JSON.parse(localStorage.getItem(trayStorageKey) || '[]'); if (Array.isArray(raw)) stored = raw.filter((id) => itemById[id]); } catch (e) {}
+      return [...new Set([...stored, ...entries.map((e) => e.category)])].slice(0, 5);
+    }
+    function persistEntries() { try { localStorage.setItem(storageKey, JSON.stringify(state.entries)); } catch (e) {} }
+    function persistTray() { try { localStorage.setItem(trayStorageKey, JSON.stringify(state.tray)); } catch (e) {} }
+    const initialEntries = loadEntries();
+    const state = { phase: 'idle', entries: initialEntries, tray: loadTray(initialEntries), inspected: null, draft: null, paperColor: '#f8f2e4', inkColor: '#26382f', decorations: [], muted: false, drag: null, orbit: null, tearDrag: null, receiptSerial: 1 };
+    const tweens = [];
+    const clock = new THREE.Clock();
+    let toastTimer = 0;
+    let pointerParallax = new THREE.Vector2();
+    let cameraTween = null;
+
+    // === 渲染器与相机 ===
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x142a25);
+    scene.fog = new THREE.Fog(0x142a25, 17, 34);
+
+    const camera = new THREE.PerspectiveCamera(37, window.innerWidth / window.innerHeight, .1, 80);
+    const cameraHome = new THREE.Vector3();
+    const targetHome = new THREE.Vector3(0, .35, .05);
+    function setCameraHome() {
+      if (shortQuery.matches) {
+        cameraHome.set(9.4, 10.2, 16.4);
+        targetHome.set(-1.65, .25, .15);
+        camera.fov = 40;
+      } else if (mobileQuery.matches) {
+        cameraHome.set(8.8, 11.8, 17.8);
+        targetHome.set(.15, .15, .15);
+        camera.fov = 40;
+      } else {
+        cameraHome.set(7.15, 7.25, 11.15);
+        targetHome.set(.35, .38, .05);
+        camera.fov = 37;
+      }
+      camera.position.copy(cameraHome);
+      camera.lookAt(targetHome);
+      camera.updateProjectionMatrix();
+    }
+    setCameraHome();
+
+    // === 程序纹理 ===
+    function seeded(seed) {
+      let s = seed >>> 0;
+      return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    }
+    function makeNoiseTexture(base, fleck, size = 256) {
+      const c = document.createElement('canvas'); c.width = c.height = size;
+      const ctx = c.getContext('2d'); ctx.fillStyle = base; ctx.fillRect(0, 0, size, size);
+      const rand = seeded(8271);
+      for (let i = 0; i < size * 13; i++) {
+        ctx.fillStyle = `rgba(${fleck},${rand() * .11})`;
+        const r = rand() * 1.6 + .25;
+        ctx.fillRect(rand() * size, rand() * size, r, r);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return tex;
+    }
+    function makeFabricTexture() {
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#234f40'; ctx.fillRect(0, 0, 256, 256);
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 256; i += 4) {
+        ctx.strokeStyle = i % 8 ? 'rgba(180,205,175,.045)' : 'rgba(0,0,0,.08)';
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(5, 2.5);
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return tex;
+    }
+    function makeFloorTexture() {
+      const c = document.createElement('canvas'); c.width = c.height = 512;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#b8b29e'; ctx.fillRect(0, 0, 512, 512);
+      const rand = seeded(44);
+      for (let y = 0; y < 512; y += 128) for (let x = 0; x < 512; x += 128) {
+        const v = 166 + Math.floor(rand() * 18);
+        ctx.fillStyle = `rgb(${v + 10},${v + 6},${v - 7})`; ctx.fillRect(x + 2, y + 2, 124, 124);
+      }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(5, 5);
+      return tex;
+    }
+    function canvasLabel(text, options = {}) {
+      const { w = 512, h = 160, bg = 'transparent', color = '#f3ecdc', font = '600 52px "Microsoft YaHei", sans-serif', sub = '' } = options;
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const ctx = c.getContext('2d');
+      if (bg !== 'transparent') { ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h); }
+      ctx.fillStyle = color; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(text, w / 2, sub ? h * .40 : h / 2);
+      if (sub) { ctx.font = '400 20px "Microsoft YaHei", sans-serif'; ctx.globalAlpha = .65; ctx.fillText(sub, w / 2, h * .73); }
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return tex;
+    }
+
+    const plasticTex = makeNoiseTexture('#ded8c6', '80,67,45');
+    const fabricTex = makeFabricTexture();
+    const floorTex = makeFloorTexture();
+    const mats = {
+      ivory: new THREE.MeshStandardMaterial({ color: 0xe5decb, map: plasticTex, bumpMap: plasticTex, bumpScale: .012, roughness: .72 }),
+      ivoryLight: new THREE.MeshStandardMaterial({ color: 0xf0e9d7, map: plasticTex, roughness: .66 }),
+      ivoryDark: new THREE.MeshStandardMaterial({ color: 0xbab29e, map: plasticTex, roughness: .82 }),
+      green: new THREE.MeshStandardMaterial({ color: 0x245442, roughness: .72 }),
+      darkGreen: new THREE.MeshStandardMaterial({ color: 0x143c31, roughness: .66 }),
+      mat: new THREE.MeshStandardMaterial({ color: 0xffffff, map: fabricTex, bumpMap: fabricTex, bumpScale: .018, roughness: .96 }),
+      metal: new THREE.MeshStandardMaterial({ color: 0x9b9e91, metalness: .65, roughness: .36 }),
+      dark: new THREE.MeshStandardMaterial({ color: 0x17231f, roughness: .62 }),
+      black: new THREE.MeshStandardMaterial({ color: 0x0c1310, roughness: .45 }),
+      paper: new THREE.MeshStandardMaterial({ color: 0xf8f1df, roughness: .96 }),
+      glass: new THREE.MeshPhysicalMaterial({ color: 0x263f37, metalness: .12, roughness: .24, clearcoat: .8, clearcoatRoughness: .2 }),
+      smoke: new THREE.MeshPhysicalMaterial({ color: 0x324a40, transparent: true, opacity: .46, roughness: .18, metalness: .05, clearcoat: .6, side: THREE.DoubleSide }),
+      red: new THREE.MeshStandardMaterial({ color: 0xd94c42, emissive: 0xd94c42, emissiveIntensity: .35, roughness: .45 })
+    };
+
+    // === 几何 helpers ===
+    function mesh(geometry, material, parent = scene, position = [0, 0, 0]) {
+      const m = new THREE.Mesh(geometry, material);
+      m.position.set(...position); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+    }
+    function rounded(w, h, d, radius, material, parent = scene, position = [0, 0, 0]) {
+      return mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(radius, w / 2, h / 2, d / 2)), material, parent, position);
+    }
+    function box(w, h, d, material, parent = scene, position = [0, 0, 0]) {
+      return mesh(new THREE.BoxGeometry(w, h, d), material, parent, position);
+    }
+    function cyl(rt, rb, h, material, parent = scene, position = [0, 0, 0], segments = 32) {
+      return mesh(new THREE.CylinderGeometry(rt, rb, h, segments), material, parent, position);
+    }
+    function plane(w, h, material, parent = scene, position = [0, 0, 0]) {
+      const m = mesh(new THREE.PlaneGeometry(w, h), material, parent, position); m.castShadow = false; return m;
+    }
+    function makeGlowTexture() {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const ctx = c.getContext('2d'); const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, 'rgba(255,255,255,.85)'); g.addColorStop(.22, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+    }
+    const glowTex = makeGlowTexture();
+    function glowSprite(color, size, parent, position, opacity = .5) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending }));
+      s.scale.set(size, size, 1); s.position.set(...position); parent.add(s); return s;
+    }
+
+    // === 场景：深夜便利店 ===
+    const world = new THREE.Group(); scene.add(world);
+    const floor = plane(60, 60, new THREE.MeshStandardMaterial({ color: 0xaaa592, map: floorTex, roughness: .9 }), world, [0, -3.15, 0]);
+    floor.rotation.x = -Math.PI / 2;
+
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x607166, roughness: .94 });
+    box(24, 11, .25, wallMat, world, [0, 1.8, -5.2]);
+    box(24, 3.2, .12, new THREE.MeshStandardMaterial({ color: 0x9b9d88, roughness: .82 }), world, [0, -1.5, -5.02]);
+    for (let x = -12; x <= 12; x += 1.2) box(.018, 3.2, .02, mats.ivoryDark, world, [x, -1.5, -4.94]);
+    for (let y = -2.8; y <= -.2; y += .62) box(24, .016, .02, mats.ivoryDark, world, [0, y, -4.94]);
+
+    const windowGroup = new THREE.Group(); windowGroup.position.set(4.3, 1.9, -4.98); world.add(windowGroup);
+    rounded(4.1, 3.5, .12, .08, mats.darkGreen, windowGroup);
+    const nightMat = new THREE.MeshBasicMaterial({ color: 0x193747 });
+    plane(3.75, 3.14, nightMat, windowGroup, [0, 0, .075]);
+    const rainPositions = [];
+    const rainRand = seeded(98);
+    for (let i = 0; i < 70; i++) {
+      const x = (rainRand() - .5) * 3.5, y = (rainRand() - .5) * 2.9, len = .08 + rainRand() * .24;
+      rainPositions.push(x, y, .09, x - .025, y - len, .09);
+    }
+    const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.Float32BufferAttribute(rainPositions, 3));
+    const rainLines = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xa6c6c7, transparent: true, opacity: .28 }));
+    windowGroup.add(rainLines);
+    box(.075, 3.2, .08, mats.darkGreen, windowGroup, [0, 0, .11]);
+    box(3.8, .075, .08, mats.darkGreen, windowGroup, [0, .1, .11]);
+    const blind = new THREE.Group(); windowGroup.add(blind);
+    for (let i = 0; i < 7; i++) box(3.78, .045, .06, mats.ivoryDark, blind, [0, 1.42 - i * .12, .15]);
+
+    const shelf = new THREE.Group(); shelf.position.set(-4.8, .8, -4.55); world.add(shelf);
+    for (let row = 0; row < 3; row++) {
+      box(4.3, .10, .65, mats.ivoryDark, shelf, [0, row * 1.05 - .9, 0]);
+      box(4.3, .10, .06, mats.ivoryLight, shelf, [0, row * 1.05 - .84, .31]);
+      for (let i = 0; i < 8; i++) {
+        const colors = [0xb5694e, 0xd1b05e, 0x5d8871, 0xd7d2b8, 0x708b9a];
+        const productMat = new THREE.MeshStandardMaterial({ color: colors[(i + row * 2) % colors.length], roughness: .75 });
+        const ph = .34 + ((i * 7 + row) % 4) * .07;
+        rounded(.28, ph, .26, .025, productMat, shelf, [-1.75 + i * .5, row * 1.05 - .85 + ph / 2, .02]);
+        box(.19, .08, .012, mats.ivoryLight, shelf, [-1.75 + i * .5, row * 1.05 - .85 + ph * .58, .154]);
+      }
+    }
+
+    const signTex = canvasLabel('OPEN 24H', { w: 640, h: 220, color: '#f2c18b', font: '500 76px "Trebuchet MS", sans-serif', sub: 'GOOD THINGS, EVEN LATE' });
+    const sign = plane(2.8, .96, new THREE.MeshBasicMaterial({ map: signTex, transparent: true, toneMapped: false }), world, [-.1, 3.45, -4.98]);
+    glowSprite(0xf0ad6c, 4.2, world, [-.1, 3.45, -4.75], .12);
+
+    const counter = new THREE.Group(); world.add(counter);
+    rounded(11.2, .36, 5.8, .12, mats.ivory, counter, [0, -.18, 0]);
+    rounded(11.0, 2.8, 5.55, .08, mats.green, counter, [0, -1.72, -.02]);
+    rounded(10.55, 2.3, .12, .035, mats.darkGreen, counter, [0, -1.7, 2.78]);
+    for (let x = -4.8; x <= 4.8; x += 1.2) box(.018, 2.28, .015, mats.green, counter, [x, -1.7, 2.848]);
+    rounded(10.8, .11, .16, .03, mats.ivoryDark, counter, [0, -.40, 2.86]);
+    rounded(9.45, .045, 4.10, .055, mats.mat, counter, [-.18, .035, .26]);
+    const stitchPts = [
+      new THREE.Vector3(-4.83, .064, -1.55), new THREE.Vector3(4.47, .064, -1.55),
+      new THREE.Vector3(4.47, .064, 2.07), new THREE.Vector3(-4.83, .064, 2.07), new THREE.Vector3(-4.83, .064, -1.55)
+    ];
+    counter.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(stitchPts), new THREE.LineBasicMaterial({ color: 0x809078, transparent: true, opacity: .5 })));
+
+    // 台面小物：杯子和植物
+    const cup = new THREE.Group(); cup.position.set(-4.65, .06, -.95); counter.add(cup);
+    cyl(.18, .14, .38, mats.ivoryLight, cup, [0, .19, 0]);
+    cyl(.145, .145, .01, new THREE.MeshStandardMaterial({ color: 0x4c3022, roughness: .3 }), cup, [0, .385, 0]);
+    const cupBand = cyl(.182, .17, .12, new THREE.MeshStandardMaterial({ color: 0xb86d4d, roughness: .8 }), cup, [0, .2, 0]);
+    const plant = new THREE.Group(); plant.position.set(-4.65, .06, -1.72); counter.add(plant);
+    cyl(.24, .18, .34, new THREE.MeshStandardMaterial({ color: 0xa76447, roughness: .9 }), plant, [0, .17, 0]);
+    for (let i = 0; i < 7; i++) {
+      const leaf = mesh(new THREE.SphereGeometry(.13, 10, 8), new THREE.MeshStandardMaterial({ color: i % 2 ? 0x3d7255 : 0x2c5b45, roughness: .8 }), plant);
+      leaf.scale.set(.55, 1.8, .35); leaf.position.set(Math.sin(i * 2.4) * .12, .48 + (i % 3) * .08, Math.cos(i * 2.4) * .12); leaf.rotation.z = Math.sin(i * 2.4) * .65;
+    }
+
+    // === 收银机：屏幕、按钮、扫码灯属于同一设备 ===
+    const register = new THREE.Group(); register.position.set(-.5, .06, -.46); counter.add(register);
+    rounded(4.45, .52, 2.34, .14, mats.ivory, register, [0, .26, 0]);
+    rounded(4.12, .16, 2.05, .08, mats.ivoryLight, register, [0, .57, -.02]);
+    rounded(4.0, .06, 1.95, .04, mats.ivoryDark, register, [0, .11, 0]);
+
+    // 扫码台
+    const scanner = new THREE.Group(); scanner.position.set(-1.05, .64, .58); register.add(scanner);
+    rounded(1.56, .22, 1.30, .09, mats.ivoryLight, scanner);
+    rounded(1.34, .055, 1.09, .035, mats.black, scanner, [0, .125, 0]);
+    const scannerGlassMat = mats.glass.clone();
+    const scannerGlass = rounded(1.20, .028, .95, .025, scannerGlassMat, scanner, [0, .16, 0]);
+    const scanBorder = new THREE.LineSegments(new THREE.EdgesGeometry(new RoundedBoxGeometry(1.29, .035, 1.04, 2, .025)), new THREE.LineBasicMaterial({ color: 0xb65448, transparent: true, opacity: .65 }));
+    scanBorder.position.y = .158; scanner.add(scanBorder);
+    const scanLaserMat = new THREE.MeshBasicMaterial({ color: 0xff3e32, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+    const scanLaser = plane(1.08, .045, scanLaserMat, scanner, [0, .184, 0]); scanLaser.rotation.x = -Math.PI / 2; scanLaser.visible = false;
+    glowSprite(0xff3d31, 1.7, scanner, [0, .22, 0], 0).name = 'scanGlow';
+    const scanLightMat = new THREE.MeshStandardMaterial({ color: 0x7fae8d, emissive: 0x55c17d, emissiveIntensity: .7, roughness: .3 });
+    const scanLight = mesh(new THREE.SphereGeometry(.045, 14, 10), scanLightMat, scanner, [.66, .20, .51]);
+    const scannerLabelTex = canvasLabel('SCAN', { w: 256, h: 80, color: '#5b675c', font: '600 32px "Trebuchet MS", sans-serif' });
+    const scannerLabel = plane(.43, .135, new THREE.MeshBasicMaterial({ map: scannerLabelTex, transparent: true }), scanner, [0, .15, .59]); scannerLabel.rotation.x = -Math.PI / 2;
+
+    // 屏幕
+    const screenRoot = new THREE.Group(); screenRoot.position.set(1.02, .80, -.50); screenRoot.rotation.x = -.16; register.add(screenRoot);
+    rounded(1.82, 1.13, .24, .10, mats.ivoryDark, screenRoot);
+    rounded(1.69, 1.01, .10, .07, mats.dark, screenRoot, [0, 0, .14]);
+    const screenCanvas = document.createElement('canvas'); screenCanvas.width = 640; screenCanvas.height = 380;
+    const screenCtx = screenCanvas.getContext('2d');
+    const screenTexture = new THREE.CanvasTexture(screenCanvas); screenTexture.colorSpace = THREE.SRGBColorSpace;
+    screenTexture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    const screenMat = new THREE.MeshStandardMaterial({ map: screenTexture, emissiveMap: screenTexture, emissive: 0xffffff, emissiveIntensity: .52, roughness: .32 });
+    plane(1.48, .82, screenMat, screenRoot, [0, 0, .198]);
+    rounded(.62, .08, .40, .03, mats.ivoryDark, register, [1.02, .64, -.48]);
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 3) {
+      let line = '', lines = [];
+      for (const ch of text) {
+        if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; } else line += ch;
+      }
+      if (line) lines.push(line);
+      lines = lines.slice(0, maxLines);
+      lines.forEach((ln, i) => ctx.fillText(ln, x, y + i * lineHeight));
+      return lines.length;
+    }
+    function updateScreen(mode = 'idle', item = null) {
+      const ctx = screenCtx, w = screenCanvas.width, h = screenCanvas.height;
+      ctx.fillStyle = '#10281f'; ctx.fillRect(0, 0, w, h);
+      const grad = ctx.createLinearGradient(0, 0, w, h); grad.addColorStop(0, 'rgba(105,176,128,.12)'); grad.addColorStop(1, 'rgba(0,0,0,.18)');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#9bc8a5'; ctx.font = '500 23px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('深夜便利店', 35, 43); ctx.textAlign = 'right'; ctx.fillStyle = '#71937c'; ctx.font = '18px "Trebuchet MS", sans-serif'; ctx.fillText('23:47', w - 35, 43);
+      ctx.strokeStyle = 'rgba(155,200,165,.24)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(35, 63); ctx.lineTo(w - 35, 63); ctx.stroke();
+      ctx.textAlign = 'center';
+      if (mode === 'scan') {
+        ctx.fillStyle = '#f2c18b'; ctx.font = '600 38px "Microsoft YaHei", sans-serif'; ctx.fillText(`滴 — ${item.name}`, w / 2, 130);
+        ctx.fillStyle = '#d9e7d8'; ctx.font = '25px "Microsoft YaHei", sans-serif'; wrapCanvasText(ctx, item.hint, w / 2, 184, 530, 37, 3);
+        ctx.fillStyle = '#779b81'; ctx.font = '20px "Microsoft YaHei", sans-serif'; ctx.fillText('可反复扫描记录', w / 2, 330);
+      } else if (mode === 'printing') {
+        ctx.fillStyle = '#f2c18b'; ctx.font = '600 38px "Microsoft YaHei", sans-serif'; ctx.fillText('正在出票…', w / 2, 155);
+        ctx.fillStyle = '#a6c4aa'; ctx.font = '23px "Microsoft YaHei", sans-serif'; ctx.fillText(`今天留下了 ${state.entries.length} 条记录`, w / 2, 213);
+        for (let i = 0; i < 5; i++) { ctx.fillStyle = i < Math.min(5, state.entries.length) ? '#9bc8a5' : '#3b5948'; ctx.fillRect(190 + i * 54, 266, 36, 6); }
+      } else if (mode === 'done') {
+        const spend = state.entries.filter((e) => e.category === 'coin').reduce((s, e) => s + Number(e.amount || 0), 0);
+        ctx.fillStyle = '#f2c18b'; ctx.font = '600 35px "Microsoft YaHei", sans-serif'; ctx.fillText('今日小票已生成', w / 2, 132);
+        ctx.fillStyle = '#e7efe3'; ctx.font = '500 58px Georgia, serif'; ctx.fillText(`¥${spend.toFixed(2)}`, w / 2, 232);
+        ctx.fillStyle = '#8fb198'; ctx.font = '21px "Microsoft YaHei", sans-serif'; ctx.fillText(`${state.entries.length} 条记录 · 可装饰后保存`, w / 2, 304);
+      } else {
+        ctx.fillStyle = '#d9e7d8'; ctx.font = '500 30px "Microsoft YaHei", sans-serif'; ctx.fillText('今天，想记下什么？', w / 2, 127);
+        ctx.fillStyle = '#8fb198'; ctx.font = '22px "Microsoft YaHei", sans-serif'; ctx.fillText(state.entries.length ? `已记录 ${state.entries.length} 条 · 还能继续扫描` : '扫描物件，开始记录', w / 2, 184);
+        for (let i = 0; i < 5; i++) { ctx.strokeStyle = i < Math.min(5, state.entries.length) ? '#9bc8a5' : '#3b5948'; ctx.lineWidth = 2; ctx.strokeRect(190 + i * 54, 230, 36, 36); }
+        ctx.fillStyle = state.entries.length ? '#f2c18b' : '#6e8d77'; ctx.font = '20px "Microsoft YaHei", sans-serif'; ctx.fillText(state.entries.length ? '随时可以打印今日小票' : '五个物件，不限扫描次数', w / 2, 333);
+      }
+      screenTexture.needsUpdate = true;
+    }
+
+    // 实体按键
+    const keypad = new THREE.Group(); keypad.position.set(.72, .66, .58); register.add(keypad);
+    const keyMats = [];
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+      const km = new THREE.MeshStandardMaterial({ color: row === 2 && col === 2 ? 0xb8644b : 0xd7d0bd, roughness: .68 });
+      keyMats.push(km); rounded(.19, .07, .16, .025, km, keypad, [(col - 1) * .25, 0, (row - 1) * .21]);
+    }
+    const printButtonMat = new THREE.MeshStandardMaterial({ color: 0x829183, emissive: 0x2d7a51, emissiveIntensity: .05, roughness: .55 });
+    const printButton3D = rounded(.50, .10, .28, .05, printButtonMat, register, [1.67, .69, .61]);
+    printButton3D.userData.action = 'print';
+    const printBtnTex = canvasLabel('打印', { w: 256, h: 100, color: '#f3ecdc', font: '600 40px "Microsoft YaHei", sans-serif' });
+    const printBtnLabel = plane(.34, .13, new THREE.MeshBasicMaterial({ map: printBtnTex, transparent: true }), register, [1.67, .746, .61]); printBtnLabel.rotation.x = -Math.PI / 2;
+
+    // === 热敏打印机与纸卷 ===
+    const printer = new THREE.Group(); printer.position.set(2.60, .06, -.66); counter.add(printer);
+    rounded(1.68, .52, 1.72, .09, mats.ivory, printer, [0, .26, 0]);
+    rounded(1.68, .18, 1.72, .07, mats.ivoryLight, printer, [0, 1.22, 0]);
+    rounded(1.68, .88, .22, .06, mats.ivory, printer, [0, .76, -.75]);
+    rounded(.20, .84, 1.72, .05, mats.ivory, printer, [-.74, .76, 0]);
+    rounded(1.68, .32, .18, .04, mats.ivory, printer, [0, .40, .77]);
+    rounded(1.68, .22, .18, .04, mats.ivoryLight, printer, [0, 1.04, .77]);
+    box(1.20, .07, .08, mats.black, printer, [0, .81, .85]);
+    rounded(1.30, .055, .14, .02, mats.metal, printer, [0, .87, .84]);
+    rounded(1.20, .035, .11, .015, mats.ivoryDark, printer, [0, .75, .85]);
+    // 侧面留窗，让纸卷真正可见
+    rounded(.10, .25, 1.55, .025, mats.ivory, printer, [.79, .52, 0]);
+    rounded(.10, .20, 1.55, .025, mats.ivoryLight, printer, [.79, 1.13, 0]);
+    rounded(.10, .72, .18, .025, mats.ivory, printer, [.79, .82, -.69]);
+    rounded(.10, .72, .18, .025, mats.ivory, printer, [.79, .82, .69]);
+    const sideWindow = plane(1.27, .58, mats.smoke, printer, [.847, .82, 0]); sideWindow.rotation.y = Math.PI / 2;
+    const rollGroup = new THREE.Group(); rollGroup.position.set(0, .84, -.08); printer.add(rollGroup);
+    const roll = cyl(.35, .35, 1.12, mats.paper, rollGroup, [0, 0, 0], 48); roll.rotation.z = Math.PI / 2;
+    const coreMat = new THREE.MeshStandardMaterial({ color: 0x9d7755, roughness: .9 });
+    const core1 = cyl(.10, .10, 1.15, coreMat, rollGroup, [0, 0, 0], 24); core1.rotation.z = Math.PI / 2;
+    for (const x of [-.575, .575]) { const ring = mesh(new THREE.TorusGeometry(.23, .008, 8, 40), mats.ivoryDark, rollGroup, [x, 0, 0]); ring.rotation.y = Math.PI / 2; }
+    // 打印头与状态灯
+    rounded(1.04, .09, .16, .02, mats.dark, printer, [0, .93, .66]);
+    const printerLedMat = new THREE.MeshStandardMaterial({ color: 0x82b18e, emissive: 0x63c789, emissiveIntensity: .8 });
+    const printerLed = mesh(new THREE.SphereGeometry(.035, 12, 8), printerLedMat, printer, [.60, 1.10, .87]);
+    for (let i = 0; i < 7; i++) rounded(.045, .16, .018, .008, mats.ivoryDark, printer, [-.54 + i * .11, .50, .872]);
+    const printerLabelTex = canvasLabel('THERMAL', { w: 384, h: 96, color: '#697064', font: '500 30px "Trebuchet MS", sans-serif' });
+    const printerLabel = plane(.64, .16, new THREE.MeshBasicMaterial({ map: printerLabelTex, transparent: true }), printer, [0, .43, .872]);
+    const printerGlow = glowSprite(0xffb56f, 1.4, printer, [0, .84, .92], 0);
+
+    // === 五格今日托盘 ===
+    const tray = new THREE.Group(); tray.position.set(4.22, .06, .18); counter.add(tray);
+    rounded(1.46, .10, 2.62, .10, mats.ivoryDark, tray, [0, .05, 0]);
+    rounded(1.30, .045, 2.44, .07, mats.darkGreen, tray, [0, .12, 0]);
+    for (let i = 0; i < 5; i++) {
+      const z = -1.00 + i * .50;
+      rounded(.98, .018, .40, .04, new THREE.MeshStandardMaterial({ color: 0x355e4b, roughness: .9 }), tray, [0, .15, z]);
+      const trayNumTex = canvasLabel(`0${i + 1}`, { w: 128, h: 80, color: '#93aa92', font: '400 30px Georgia, serif' });
+      const trayNum = plane(.16, .10, new THREE.MeshBasicMaterial({ map: trayNumTex, transparent: true }), tray, [.47, .165, z]); trayNum.rotation.x = -Math.PI / 2;
+    }
+    const trayLabelTex = canvasLabel('今日', { w: 160, h: 70, color: '#d7d3bd', font: '500 28px "Microsoft YaHei", sans-serif' });
+    const trayLabel = plane(.45, .19, new THREE.MeshBasicMaterial({ map: trayLabelTex, transparent: true }), tray, [0, .12, 1.36]); trayLabel.rotation.x = -Math.PI / 2;
+    const trayDisplay = new Map();
+
+    // 打印机旁的小印章，作为可装饰小票的视觉提示
+    const stamp3D = new THREE.Group(); stamp3D.position.set(3.72, .08, -.78); stamp3D.rotation.y = -.25; counter.add(stamp3D);
+    cyl(.19, .21, .08, new THREE.MeshStandardMaterial({ color: 0xa84f3d, roughness: .78 }), stamp3D, [0, .05, 0]);
+    const stampWood = new THREE.MeshStandardMaterial({ color: 0xb76648, roughness: .62 });
+    cyl(.075, .11, .25, stampWood, stamp3D, [0, .21, 0]);
+    mesh(new THREE.SphereGeometry(.12, 18, 12), stampWood, stamp3D, [0, .39, 0]).scale.y = .65;
+
+    // === 六件立体小事 ===
+    function makeUmbrella() {
+      const g = new THREE.Group();
+      const canopyMat = new THREE.MeshStandardMaterial({ color: 0x315f50, roughness: .68, side: THREE.DoubleSide });
+      const closed = mesh(new THREE.ConeGeometry(.24, .80, 8, 1), canopyMat, g, [0, .65, 0]); closed.scale.z = .68;
+      const open = mesh(new THREE.SphereGeometry(.56, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), canopyMat, g, [0, .91, 0]); open.scale.y = .42; open.visible = false;
+      cyl(.025, .025, 1.02, mats.metal, g, [0, .53, 0], 12);
+      mesh(new THREE.ConeGeometry(.035, .12, 10), mats.metal, g, [0, 1.10, 0]);
+      const handle = mesh(new THREE.TorusGeometry(.105, .024, 8, 22, Math.PI * 1.55), mats.darkGreen, g, [.09, .14, 0]); handle.rotation.z = -.3;
+      rounded(.34, .055, .18, .015, mats.ivoryDark, g, [0, .54, 0]);
+      const rainGeo = new THREE.BufferGeometry(), rainPos = new Float32Array(54 * 3);
+      for (let i = 0; i < 54; i++) { rainPos[i * 3] = (Math.random() - .5) * .95; rainPos[i * 3 + 1] = Math.random() * .9; rainPos[i * 3 + 2] = (Math.random() - .5) * .95; }
+      rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+      const rain = new THREE.Points(rainGeo, new THREE.PointsMaterial({ color: 0xb8d9d5, size: .028, transparent: true, opacity: .75 })); rain.visible = false; g.add(rain);
+      g.userData.closedCanopy = closed; g.userData.openCanopy = open; g.userData.rain = rain; g.userData.rainUntil = 0;
+      return g;
+    }
+    function makeBus() {
+      const g = new THREE.Group();
+      const yellow = new THREE.MeshStandardMaterial({ color: 0xe3ad45, roughness: .55 });
+      rounded(.78, .43, .40, .07, yellow, g, [0, .32, 0]);
+      rounded(.69, .08, .37, .03, mats.ivoryLight, g, [0, .56, 0]);
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x35535a, roughness: .25, metalness: .15 });
+      for (const z of [-.204, .204]) for (let i = 0; i < 3; i++) rounded(.16, .16, .012, .018, glassMat, g, [-.23 + i * .22, .39, z]);
+      rounded(.018, .14, .29, .015, glassMat, g, [.396, .39, 0]);
+      const wheels = [];
+      for (const x of [-.24, .24]) for (const z of [-.205, .205]) {
+        const wg = new THREE.Group(); wg.position.set(x, .12, z); g.add(wg); wheels.push(wg);
+        const wheel = cyl(.105, .105, .045, mats.black, wg, [0, 0, 0], 20); wheel.rotation.x = Math.PI / 2;
+        const hub = cyl(.043, .043, .049, mats.metal, wg, [0, 0, 0], 16); hub.rotation.x = Math.PI / 2;
+        box(.012, .075, .052, mats.ivoryLight, wg, [0, 0, 0]);
+      }
+      const door = rounded(.16, .25, .018, .018, glassMat, g, [.13, .34, .211]);
+      const lampMat = new THREE.MeshStandardMaterial({ color: 0xffe4a3, emissive: 0xffc76b, emissiveIntensity: .45 });
+      const lamps = [];
+      for (const z of [-.12, .12]) lamps.push(mesh(new THREE.SphereGeometry(.028, 10, 8), lampMat, g, [.399, .25, z]));
+      g.userData.wheels = wheels; g.userData.door = door; g.userData.lampMat = lampMat; g.userData.lamps = lamps;
+      return g;
+    }
+    function makePaw() {
+      const g = new THREE.Group();
+      const cardMat = new THREE.MeshStandardMaterial({ color: 0xd9937d, roughness: .74 });
+      rounded(.58, .68, .075, .075, cardMat, g, [0, .40, 0]);
+      const pawMat = new THREE.MeshStandardMaterial({ color: 0xf7e8d4, roughness: .85 });
+      const pad = mesh(new THREE.SphereGeometry(.115, 20, 14), pawMat, g, [0, .34, .053]); pad.scale.set(1, .83, .22);
+      for (const [x, y, r] of [[-.16,.51,.052],[-.055,.58,.056],[.06,.58,.056],[.165,.50,.05]]) {
+        const toe = mesh(new THREE.SphereGeometry(r, 16, 12), pawMat, g, [x, y, .055]); toe.scale.z = .25;
+      }
+      mesh(new THREE.TorusGeometry(.032, .009, 8, 18), mats.ivoryDark, g, [0, .665, .047]);
+      const printCanvas = document.createElement('canvas'); printCanvas.width = printCanvas.height = 128;
+      const pc = printCanvas.getContext('2d'); pc.fillStyle = 'rgba(202,125,113,.55)';
+      pc.beginPath(); pc.ellipse(64,78,25,20,0,0,Math.PI*2); pc.fill();
+      for (const [x,y] of [[34,48],[51,32],[72,30],[90,46]]) { pc.beginPath(); pc.ellipse(x,y,10,13,0,0,Math.PI*2); pc.fill(); }
+      const printTex = new THREE.CanvasTexture(printCanvas);
+      const imprint = plane(.34, .34, new THREE.MeshBasicMaterial({ map: printTex, transparent: true, depthWrite: false }), g, [.34, .06, .28]); imprint.rotation.x = -Math.PI / 2; imprint.visible = false;
+      g.userData.pad = pad; g.userData.imprint = imprint;
+      return g;
+    }
+    function makeLight() {
+      const g = new THREE.Group();
+      cyl(.22, .24, .08, mats.darkGreen, g, [0, .06, 0]);
+      cyl(.032, .032, .36, mats.metal, g, [0, .26, 0], 12);
+      rounded(.30, .48, .24, .07, mats.darkGreen, g, [0, .50, 0]);
+      const redMat = new THREE.MeshStandardMaterial({ color: 0x8e4037, emissive: 0xe14b3e, emissiveIntensity: 1.25, roughness: .22 });
+      const greenMat = new THREE.MeshStandardMaterial({ color: 0x3d6c4d, emissive: 0x39c46b, emissiveIntensity: .08, roughness: .22 });
+      mesh(new THREE.SphereGeometry(.085, 20, 14), redMat, g, [0, .61, .13]);
+      mesh(new THREE.SphereGeometry(.085, 20, 14), greenMat, g, [0, .43, .13]);
+      cyl(.20, .24, .07, mats.darkGreen, g, [0, .75, 0]);
+      const glow = glowSprite(0x55e58a, .85, g, [0, .43, .18], 0);
+      const arrow = mesh(new THREE.ConeGeometry(.045, .13, 3), new THREE.MeshBasicMaterial({ color: 0xdceacb }), g, [0, .22, .16]); arrow.rotation.z = -Math.PI / 2; arrow.visible = false;
+      g.userData.redMat = redMat; g.userData.greenMat = greenMat; g.userData.glow = glow; g.userData.arrow = arrow;
+      return g;
+    }
+    function makeSun() {
+      const g = new THREE.Group();
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0xb8894e, roughness: .62 });
+      const frame = new THREE.Group(); g.add(frame);
+      rounded(.66, .70, .07, .035, frameMat, frame, [0, .42, 0]);
+      const paneMat = new THREE.MeshStandardMaterial({ color: 0xf3d58e, emissive: 0xf1bd5f, emissiveIntensity: .55, roughness: .5 });
+      rounded(.53, .57, .025, .012, paneMat, frame, [0, .42, .047]);
+      box(.035, .58, .035, frameMat, frame, [0, .42, .068]);
+      box(.54, .035, .035, frameMat, frame, [0, .42, .068]);
+      for (let i = 0; i < 5; i++) {
+        const ray = mesh(new THREE.ConeGeometry(.026, .30, 3), new THREE.MeshBasicMaterial({ color: 0xf0ca7d, transparent: true, opacity: .6 }), frame, [-.38 + i * .19, .92 + (i % 2) * .06, -.03]);
+        ray.rotation.z = Math.PI; ray.rotation.x = -.35;
+      }
+      const patches = [];
+      for (let i = 0; i < 4; i++) {
+        const patch = plane(.19, .19, new THREE.MeshBasicMaterial({ color: 0xf5cf7b, transparent: true, opacity: .28, depthWrite: false, blending: THREE.AdditiveBlending }), g, [-.24 + (i % 2) * .25, .018, -.18 + Math.floor(i / 2) * .25]);
+        patch.rotation.x = -Math.PI / 2; patches.push(patch);
+      }
+      const target = mesh(new THREE.TorusGeometry(.27, .012, 8, 32), new THREE.MeshBasicMaterial({ color: 0xe7bd6d, transparent: true, opacity: .55 }), g, [.42, .02, .12]); target.rotation.x = -Math.PI / 2;
+      g.userData.frame = frame; g.userData.patches = patches; g.userData.target = target;
+      return g;
+    }
+    function makeMilk() {
+      const g = new THREE.Group();
+      rounded(.40, .53, .40, .025, new THREE.MeshStandardMaterial({ color: 0xe4ebe3, roughness: .72 }), g, [0, .30, 0]);
+      const roof = mesh(new THREE.CylinderGeometry(.283, .283, .18, 4), mats.ivoryLight, g, [0, .655, 0]); roof.rotation.y = Math.PI / 4;
+      rounded(.31, .18, .012, .01, new THREE.MeshStandardMaterial({ color: 0x6c98a2, roughness: .7 }), g, [0, .33, .207]);
+      cyl(.045, .045, .035, new THREE.MeshStandardMaterial({ color: 0xc98d5f, roughness: .6 }), g, [.10, .76, 0], 16);
+      const milkTex = canvasLabel('MILK', { w: 256, h: 96, color: '#f4f2e7', font: '600 34px "Trebuchet MS", sans-serif' });
+      plane(.24, .09, new THREE.MeshBasicMaterial({ map: milkTex, transparent: true }), g, [0, .33, .216]);
+      const steam = new THREE.Group(); g.add(steam); steam.visible = false;
+      for (let i = 0; i < 3; i++) { const s = glowSprite(0xfff3da, .20, steam, [(i - 1) * .07, .86 + i * .05, 0], .22); s.userData.phase = i * 1.7; }
+      g.userData.steam = steam;
+      return g;
+    }
+    function makeRice() {
+      const g = new THREE.Group();
+      const ceramic = new THREE.MeshStandardMaterial({ color: 0xe9e2d0, roughness: .58 });
+      const profile = [new THREE.Vector2(.10, 0), new THREE.Vector2(.22, .02), new THREE.Vector2(.33, .12), new THREE.Vector2(.39, .28), new THREE.Vector2(.40, .32)];
+      mesh(new THREE.LatheGeometry(profile, 32), ceramic, g, [0, .05, 0]);
+      const riceMat = new THREE.MeshStandardMaterial({ color: 0xfaf6e9, roughness: .92 });
+      const mound = mesh(new THREE.SphereGeometry(.31, 24, 16), riceMat, g, [0, .35, 0]); mound.scale.y = .52;
+      for (let i = 0; i < 26; i++) {
+        const a = i * 2.399, r = .05 + (i % 7) * .032, grain = mesh(new THREE.SphereGeometry(.018, 7, 5), riceMat, g, [Math.cos(a) * r, .46 - r * .22, Math.sin(a) * r]);
+        grain.scale.set(1.7, .7, .8); grain.rotation.y = a;
+      }
+      const chopMat = new THREE.MeshStandardMaterial({ color: 0x8b5f3f, roughness: .65 });
+      for (const z of [-.035, .035]) { const stick = cyl(.012, .017, .78, chopMat, g, [.24, .48, z], 8); stick.rotation.z = -.28; }
+      return g;
+    }
+    function makeCup() {
+      const g = new THREE.Group();
+      const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xcfe7e5, transparent: true, opacity: .38, roughness: .12, metalness: .05, clearcoat: 1, side: THREE.DoubleSide });
+      mesh(new THREE.CylinderGeometry(.23, .19, .56, 32, 1, true), glassMat, g, [0, .31, 0]);
+      const waterMat = new THREE.MeshPhysicalMaterial({ color: 0x6fb3c4, transparent: true, opacity: .58, roughness: .18, metalness: .02 });
+      mesh(new THREE.CylinderGeometry(.205, .175, .34, 28), waterMat, g, [0, .22, 0]);
+      cyl(.23, .23, .025, glassMat, g, [0, .59, 0]);
+      cyl(.195, .195, .018, glassMat, g, [0, .055, 0]);
+      for (let i = 0; i < 4; i++) rounded(.08, .012, .012, .004, mats.ivoryLight, g, [.08, .18 + i * .09, .192]);
+      return g;
+    }
+    function makeCoin() {
+      const g = new THREE.Group();
+      const gold = new THREE.MeshStandardMaterial({ color: 0xe0af45, metalness: .78, roughness: .26 });
+      const edge = new THREE.MeshStandardMaterial({ color: 0xb8842d, metalness: .7, roughness: .34 });
+      const coin = cyl(.32, .32, .105, gold, g, [0, .38, 0], 56); coin.rotation.x = Math.PI / 2;
+      for (let i = 0; i < 28; i++) {
+        const a = i / 28 * Math.PI * 2, ridge = box(.018, .040, .108, edge, g, [Math.cos(a) * .315, .38 + Math.sin(a) * .315, 0]); ridge.rotation.z = a;
+      }
+      for (const z of [-.056, .056]) { const rim = mesh(new THREE.TorusGeometry(.274, .014, 10, 48), edge, g, [0, .38, z]); }
+      const inner = mesh(new THREE.TorusGeometry(.215, .006, 8, 42), gold, g, [0, .38, .058]);
+      const yTex = canvasLabel('¥', { w: 192, h: 192, color: '#936820', font: '700 112px Georgia, serif' });
+      plane(.31, .31, new THREE.MeshBasicMaterial({ map: yTex, transparent: true }), g, [0, .38, .060]);
+      g.rotation.y = -.22;
+      return g;
+    }
+    function makeDailySun() {
+      const g = new THREE.Group();
+      const sunMat = new THREE.MeshStandardMaterial({ color: 0xefbd58, emissive: 0xe9a934, emissiveIntensity: .38, roughness: .5 });
+      mesh(new THREE.SphereGeometry(.27, 28, 20), sunMat, g, [0, .48, 0]);
+      for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; const ray = mesh(new THREE.ConeGeometry(.045, .20, 4), sunMat, g, [Math.cos(a) * .39, .48 + Math.sin(a) * .39, 0]); ray.rotation.z = a - Math.PI / 2; }
+      glowSprite(0xffcf68, 1.35, g, [0, .48, 0], .20);
+      return g;
+    }
+    function makeDailyCloud() {
+      const g = new THREE.Group();
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0x71838e, roughness: .86 });
+      for (const [x, y, r] of [[-.22,.42,.20],[0,.52,.26],[.24,.43,.19],[0,.37,.24]]) { const puff = mesh(new THREE.SphereGeometry(r, 20, 14), cloudMat, g, [x, y, 0]); puff.scale.z = .72; }
+      const dropMat = new THREE.MeshStandardMaterial({ color: 0x6fa9bb, roughness: .4, transparent: true, opacity: .8 });
+      for (const x of [-.17, .03, .20]) { const drop = mesh(new THREE.SphereGeometry(.035, 10, 8), dropMat, g, [x, .18, .02]); drop.scale.y = 1.6; }
+      return g;
+    }
+    const makers = { rice: makeRice, cup: makeCup, coin: makeCoin, sun: makeDailySun, cloud: makeDailyCloud };
+    const barcodeCanvas = document.createElement('canvas'); barcodeCanvas.width = 256; barcodeCanvas.height = 96;
+    const barcodeCtx = barcodeCanvas.getContext('2d'); barcodeCtx.fillStyle = '#f4edda'; barcodeCtx.fillRect(0, 0, 256, 96); barcodeCtx.fillStyle = '#26382f';
+    for (let x = 14; x < 242; x += 5 + (x % 4)) barcodeCtx.fillRect(x, 12, 2 + (x % 3), 58);
+    const barcodeTexture = new THREE.CanvasTexture(barcodeCanvas); barcodeTexture.colorSpace = THREE.SRGBColorSpace;
+    const objectRoots = new Map();
+    const pickables = [];
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      const root = makers[item.id](); root.position.set(...item.home); root.rotation.y = item.rotation;
+      const underside = plane(.30, .112, new THREE.MeshBasicMaterial({ map: barcodeTexture }), root, [0, .006, 0]); underside.rotation.x = Math.PI / 2;
+      root.userData.itemId = item.id; root.userData.home = new THREE.Vector3(...item.home); root.userData.homeRotation = item.rotation;
+      root.scale.setScalar(i === 3 ? .92 : 1);
+      root.userData.baseScale = root.scale.x;
+      counter.add(root); objectRoots.set(item.id, root);
+      root.traverse((o) => { if (o.isMesh) { o.userData.itemId = item.id; pickables.push(o); } });
+      const discMat = new THREE.MeshStandardMaterial({ color: item.color, transparent: true, opacity: .22, roughness: .9 });
+      const disc = cyl(.39, .39, .012, discMat, counter, [item.home[0], .071, item.home[2]], 36);
+      disc.userData.itemId = item.id; disc.castShadow = false;
+      const numTex = canvasLabel(`0${i + 1}`, { w: 128, h: 80, color: '#c9d1b8', font: '400 30px Georgia, serif' });
+      const num = plane(.19, .12, new THREE.MeshBasicMaterial({ map: numTex, transparent: true, opacity: .72 }), counter, [item.home[0], .081, item.home[2] + .39]); num.rotation.x = -Math.PI / 2;
+    }
+
+    function syncTrayDisplay() {
+      state.tray = state.tray.filter((id) => itemById[id]).slice(0, 5);
+      state.tray.forEach((id, index) => {
+        let clone = trayDisplay.get(id);
+        if (!clone) {
+          const source = objectRoots.get(id); if (!source) return;
+          clone = source.clone(true); clone.position.set(4.22, .23, .18 - 1.00 + index * .50); clone.scale.setScalar(.02); clone.rotation.set(0, itemById[id].rotation, 0);
+          clone.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.userData = {}; } });
+          counter.add(clone); trayDisplay.set(id, clone);
+          tween(.38, (p) => clone.scale.setScalar(THREE.MathUtils.lerp(.02, .38, p)), () => {}, easeOutBack);
+        } else {
+          clone.position.set(4.22, .23, .18 - 1.00 + index * .50);
+        }
+      });
+    }
+
+    // === 小票：同一份数据驱动纸面、DOM 预览与 PNG ===
+    const receiptCanvas = document.createElement('canvas'); receiptCanvas.width = 768; receiptCanvas.height = 1280;
+    const paperPalette = [
+      { name: '米白', value: '#f8f2e4' }, { name: '浅粉', value: '#f4dfdf' }, { name: '浅蓝', value: '#dfeef2' }, { name: '浅绿', value: '#e4eddc' }
+    ];
+    const inkPalette = [
+      { name: '松绿', value: '#26382f' }, { name: '墨黑', value: '#25292b' }, { name: '深蓝', value: '#27465c' }, { name: '酒红', value: '#7a3f42' }
+    ];
+    const decorTypes = ['star', 'heart', 'flower', 'cloud', 'moon', 'leaf'];
+    const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const formatTime = (ts) => { const d = new Date(ts); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+    function buildReceiptModel() {
+      const now = new Date();
+      const groups = items.map((item) => ({ ...item, entries: state.entries.filter((e) => e.category === item.id) }));
+      const water = state.entries.filter((e) => e.category === 'cup').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const spend = state.entries.filter((e) => e.category === 'coin').reduce((s, e) => s + Number(e.amount || 0), 0);
+      return {
+        store: '深夜便利店', title: '今天的小事，结个账',
+        date: `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`,
+        serial: String(state.receiptSerial).padStart(4, '0'), groups,
+        summary: { meals: groups[0].entries.length, water, spend, happy: groups[3].entries.length, sad: groups[4].entries.length },
+        totalSpend: spend, paperColor: state.paperColor, inkColor: state.inkColor, decorations: state.decorations
+      };
+    }
+    function decorSvg(type) {
+      const common = 'viewBox="0 0 48 48" aria-hidden="true"';
+      if (type === 'star') return `<svg ${common}><path d="m24 3 5.8 12.2L43 17l-9.5 9.2 2.2 13L24 33.5 12.3 39l2.2-13L5 17l13.2-1.8Z"/></svg>`;
+      if (type === 'heart') return `<svg ${common}><path d="M24 41S5 30 5 16.5C5 8 15 5 21 11l3 3 3-3c6-6 16-3 16 5.5C43 30 24 41 24 41Z"/></svg>`;
+      if (type === 'flower') return `<svg ${common}><g><circle cx="24" cy="13" r="7"/><circle cx="34" cy="19" r="7"/><circle cx="34" cy="30" r="7"/><circle cx="24" cy="36" r="7"/><circle cx="14" cy="30" r="7"/><circle cx="14" cy="19" r="7"/></g><circle cx="24" cy="24.5" r="6" fill="#f8f2e4"/></svg>`;
+      if (type === 'cloud') return `<svg ${common}><path d="M14 36a9 9 0 0 1-1-18 12 12 0 0 1 23-2 10 10 0 0 1-1 20Z"/></svg>`;
+      if (type === 'moon') return `<svg ${common}><path d="M31 4a20 20 0 1 0 13 33A22 22 0 0 1 31 4Z"/></svg>`;
+      return `<svg ${common}><path d="M40 6C20 6 7 17 8 33c14 3 30-8 32-27Z"/><path d="M10 39 31 17" fill="none" stroke="#f8f2e4" stroke-width="2"/></svg>`;
+    }
+    function wrapLines(ctx, text, maxWidth) {
+      const lines = []; let line = '';
+      for (const ch of text) { if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; } else line += ch; }
+      if (line) lines.push(line); return lines;
+    }
+    function drawDecor(ctx, type, x, y, size, rotation, color) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rotation); ctx.fillStyle = color; ctx.globalAlpha = .78; ctx.strokeStyle = color;
+      if (type === 'star') { ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? size * .22 : size * .5; const px = Math.cos(a) * r, py = Math.sin(a) * r; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath(); ctx.fill(); }
+      else if (type === 'heart') { ctx.beginPath(); ctx.moveTo(0, size * .42); ctx.bezierCurveTo(-size * .7, 0, -size * .38, -size * .5, 0, -size * .18); ctx.bezierCurveTo(size * .38, -size * .5, size * .7, 0, 0, size * .42); ctx.fill(); }
+      else if (type === 'flower') { for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; ctx.beginPath(); ctx.arc(Math.cos(a) * size * .22, Math.sin(a) * size * .22, size * .18, 0, Math.PI * 2); ctx.fill(); } ctx.fillStyle = state.paperColor; ctx.beginPath(); ctx.arc(0, 0, size * .13, 0, Math.PI * 2); ctx.fill(); }
+      else if (type === 'cloud') { ctx.beginPath(); ctx.arc(-size * .2, 0, size * .2, 0, Math.PI * 2); ctx.arc(0, -size * .12, size * .26, 0, Math.PI * 2); ctx.arc(size * .23, 0, size * .2, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(-size * .35, 0, size * .75, size * .18); }
+      else if (type === 'moon') { ctx.beginPath(); ctx.arc(0, 0, size * .42, .35 * Math.PI, 1.65 * Math.PI); ctx.bezierCurveTo(-size * .05, -size * .08, -size * .05, size * .08, size * .18, size * .36); ctx.fill(); }
+      else { ctx.beginPath(); ctx.ellipse(0, 0, size * .22, size * .45, -.6, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = state.paperColor; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-size * .18, size * .32); ctx.lineTo(size * .18, -size * .3); ctx.stroke(); }
+      ctx.restore();
+    }
+    function drawReceipt() {
+      const model = buildReceiptModel(), ctx = receiptCanvas.getContext('2d'), w = receiptCanvas.width;
+      const estimate = 520 + model.groups.reduce((sum, g) => sum + (g.entries.length ? 70 + g.entries.reduce((s, e) => s + 66 + Math.ceil(e.text.length / 24) * 30, 0) : 0), 0);
+      const h = receiptCanvas.height = Math.min(8192, Math.max(1180, estimate));
+      const rand = seeded(20261129 + state.entries.length * 97 + state.decorations.length);
+      ctx.fillStyle = model.paperColor; ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < Math.min(60000, h * 9); i++) { ctx.fillStyle = `rgba(93,78,53,${rand() * .04})`; ctx.fillRect(rand() * w, rand() * h, rand() * 1.7 + .3, rand() * 1.2 + .3); }
+      ctx.fillStyle = model.inkColor; ctx.textAlign = 'center';
+      ctx.font = '600 30px "Microsoft YaHei", sans-serif'; ctx.fillText('深 夜 便 利 店', w / 2, 82);
+      ctx.font = '500 42px "Songti SC", "STSong", serif'; ctx.fillText(model.title, w / 2, 146);
+      ctx.globalAlpha = .68; ctx.font = '20px "Trebuchet MS", "Microsoft YaHei", sans-serif'; ctx.fillText(`${model.date}  ·  DAILY RECEIPT`, w / 2, 193); ctx.fillText(`NO. ${model.serial}`, w / 2, 226); ctx.globalAlpha = 1;
+      ctx.strokeStyle = model.inkColor; ctx.globalAlpha = .45; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(58, 263); ctx.lineTo(w - 58, 263); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      const stats = [['餐次', `${model.summary.meals} 餐`], ['饮水', `${model.summary.water} ml`], ['消费', `¥${model.summary.spend.toFixed(2)}`], ['开心', `${model.summary.happy} 件`], ['难过', `${model.summary.sad} 件`]];
+      stats.forEach(([label, value], i) => { const x = 58 + i * 132; ctx.globalAlpha = .08; ctx.fillRect(x, 296, 120, 82); ctx.globalAlpha = .62; ctx.font = '18px "Microsoft YaHei", sans-serif'; ctx.fillText(label, x + 60, 326); ctx.globalAlpha = 1; ctx.fillStyle = model.inkColor; ctx.font = '600 22px "Microsoft YaHei", sans-serif'; ctx.fillText(value, x + 60, 360); });
+      let y = 438;
+      model.groups.forEach((group) => {
+        if (!group.entries.length) return;
+        ctx.textAlign = 'left'; ctx.fillStyle = model.inkColor; ctx.font = '600 28px "Microsoft YaHei", sans-serif'; ctx.fillText(group.name, 62, y);
+        const note = group.id === 'rice' ? `${group.entries.length} 餐` : group.id === 'cup' ? `共 ${group.entries.reduce((s, e) => s + Number(e.amount || 0), 0)} ml` : group.id === 'coin' ? `共 ¥${group.entries.reduce((s, e) => s + Number(e.amount || 0), 0).toFixed(2)}` : `${group.entries.length} 件`;
+        ctx.textAlign = 'right'; ctx.globalAlpha = .6; ctx.font = '20px "Microsoft YaHei", sans-serif'; ctx.fillText(note, w - 62, y); ctx.globalAlpha = 1; y += 24;
+        ctx.strokeStyle = model.inkColor; ctx.globalAlpha = .22; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(62, y); ctx.lineTo(w - 62, y); ctx.stroke(); ctx.globalAlpha = 1; y += 34;
+        group.entries.forEach((entry) => {
+          const meta = entry.category === 'rice' ? `${entry.meal} · ${formatTime(entry.time)}` : entry.category === 'cup' ? `${entry.amount} ml · ${formatTime(entry.time)}` : entry.category === 'coin' ? `${entry.spendCategory || '其他'} · ¥${Number(entry.amount).toFixed(2)} · ${formatTime(entry.time)}` : formatTime(entry.time);
+          ctx.textAlign = 'left'; ctx.globalAlpha = .58; ctx.font = '18px "Microsoft YaHei", sans-serif'; ctx.fillText(meta, 76, y); ctx.globalAlpha = 1;
+          ctx.fillStyle = model.inkColor; ctx.font = '23px "Microsoft YaHei", sans-serif'; const lines = wrapLines(ctx, entry.text, 610);
+          lines.forEach((line, i) => ctx.fillText(line, 76, y + 32 + i * 32)); y += 52 + lines.length * 32;
+        });
+        y += 24;
+      });
+      ctx.strokeStyle = model.inkColor; ctx.globalAlpha = .5; ctx.lineWidth = 2; ctx.setLineDash([9, 8]); ctx.beginPath(); ctx.moveTo(58, y); ctx.lineTo(w - 58, y); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.textAlign = 'left'; ctx.fillStyle = model.inkColor; ctx.font = '600 30px "Microsoft YaHei", sans-serif'; ctx.fillText('今日消费合计', 62, y + 62);
+      ctx.textAlign = 'right'; ctx.font = '600 58px Georgia, serif'; ctx.fillText(`¥${model.totalSpend.toFixed(2)}`, w - 62, y + 68);
+      ctx.textAlign = 'center'; ctx.globalAlpha = .68; ctx.font = '22px "Songti SC", "STSong", serif'; ctx.fillText('普通的一天，也值得好好留一张。', w / 2, y + 126); ctx.globalAlpha = 1;
+      const seed = state.entries.reduce((s, e) => s + e.text.length * 7 + Number(e.amount || 0), 0); let bx = 188; const by = y + 166;
+      while (bx < w - 188) { const bw = 2 + ((seed + bx * 7) % 5); ctx.fillStyle = model.inkColor; ctx.fillRect(bx, by, bw, 50); bx += bw + 3 + ((seed + bx) % 4); }
+      ctx.globalAlpha = .55; ctx.font = '15px "Trebuchet MS", sans-serif'; ctx.fillText('TODAY · KEPT WITH CARE', w / 2, y + 246); ctx.globalAlpha = 1;
+      model.decorations.forEach((d) => drawDecor(ctx, d.type, d.x / 100 * w, d.y / 100 * h, d.size || 54, d.rotation || 0, model.inkColor));
+      return receiptCanvas;
+    }
+    function renderReceiptPreview() {
+      const model = buildReceiptModel(), paper = $('receiptPaper');
+      paper.style.setProperty('--paper-bg', model.paperColor); paper.style.setProperty('--ink', model.inkColor);
+      paper.innerHTML = `
+        <div class="rp-store">${model.store}</div><div class="rp-title">${model.title}</div>
+        <div class="rp-meta">${model.date} · DAILY RECEIPT<br>NO. ${model.serial}</div><div class="rp-rule"></div>
+        <div class="rp-summary">${[['餐次', `${model.summary.meals} 餐`], ['饮水', `${model.summary.water} ml`], ['消费', `¥${model.summary.spend.toFixed(2)}`], ['开心', `${model.summary.happy} 件`], ['难过', `${model.summary.sad} 件`]].map(([a,b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+        ${model.groups.filter((g) => g.entries.length).map((group) => `<section class="rp-section"><div class="rp-section-head"><b>${group.name}</b><span>${group.id === 'rice' ? `${group.entries.length} 餐` : group.id === 'cup' ? `共 ${group.entries.reduce((s,e)=>s+Number(e.amount||0),0)} ml` : group.id === 'coin' ? `共 ¥${group.entries.reduce((s,e)=>s+Number(e.amount||0),0).toFixed(2)}` : `${group.entries.length} 件`}</span></div>${group.entries.map((entry) => `<div class="rp-entry"><div class="rp-entry-meta">${entry.category === 'rice' ? `${entry.meal} · ${formatTime(entry.time)}` : entry.category === 'cup' ? `${entry.amount} ml · ${formatTime(entry.time)}` : entry.category === 'coin' ? `${entry.spendCategory || '其他'} · ¥${Number(entry.amount).toFixed(2)} · ${formatTime(entry.time)}` : formatTime(entry.time)}</div><div class="rp-entry-text">${escapeHtml(entry.text)}</div></div>`).join('')}</section>`).join('')}
+        <div class="rp-rule"></div><div class="rp-total"><span>今日消费合计</span><strong>¥${model.totalSpend.toFixed(2)}</strong></div>
+        <div class="rp-thanks">普通的一天，也值得好好留一张。</div><div class="rp-barcode"></div><div class="rp-barcode-note">TODAY · KEPT WITH CARE</div>
+        <div class="decor-layer">${model.decorations.map((d, i) => `<div class="rp-decor" data-decor-index="${i}" style="left:${d.x}%;top:${d.y}%;width:${d.size || 54}px;height:${d.size || 54}px;transform:translate(-50%,-50%) rotate(${d.rotation || 0}deg)">${decorSvg(d.type)}</div>`).join('')}</div>`;
+      bindDecorations();
+    }
+    const receiptTexture = new THREE.CanvasTexture(receiptCanvas); receiptTexture.colorSpace = THREE.SRGBColorSpace;
+    receiptTexture.anisotropy = Math.min(12, renderer.capabilities.getMaxAnisotropy());
+    const receiptMat = new THREE.MeshStandardMaterial({ map: receiptTexture, roughness: .96, side: THREE.DoubleSide });
+    const paperGeo = new THREE.BufferGeometry();
+    const paperMesh = mesh(paperGeo, receiptMat, counter); paperMesh.visible = false; paperMesh.castShadow = true;
+    const paperEdgeMat = new THREE.MeshStandardMaterial({ color: 0xd8cdb4, roughness: .9 });
+    const paperEdge = rounded(PAPER_WIDTH, .014, .018, .006, paperEdgeMat, counter); paperEdge.visible = false;
+    let paperLength = 0, peelT = 0, paperGroupOffset = new THREE.Vector3();
+    function updatePaperGeometry(length, peel) {
+      const segs = 42, positions = [], uvs = [], indices = [];
+      for (let i = 0; i <= segs; i++) {
+        const u = i / segs, s = u * length;
+        const drapeY = SLOT.y - .36 * s + .09 * Math.exp(-u * 10);
+        const drapeZ = SLOT.z + s + .06 * Math.sin(u * Math.PI);
+        const uprightY = SLOT.y - s;
+        const uprightZ = SLOT.z + .055 * Math.sin(u * Math.PI);
+        const y = THREE.MathUtils.lerp(drapeY, uprightY, peel);
+        const z = THREE.MathUtils.lerp(drapeZ, uprightZ, peel);
+        const edgeWave = Math.sin(u * 36) * .004 * u;
+        for (let j = 0; j < 2; j++) {
+          positions.push(SLOT.x + (j ? 1 : -1) * PAPER_WIDTH * .5 + edgeWave, y, z);
+          uvs.push(j, 1 - u * (length / PAPER_LENGTH));
+        }
+        if (i < segs) { const a = i * 2; indices.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+      }
+      paperGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      paperGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      paperGeo.setIndex(indices); paperGeo.computeVertexNormals(); paperGeo.computeBoundingSphere();
+      const endU = 1, endS = length;
+      const dy = THREE.MathUtils.lerp(-.36, -1, peel), dz = THREE.MathUtils.lerp(1, 0, peel);
+      paperEdge.position.set(SLOT.x, THREE.MathUtils.lerp(SLOT.y - .36 * endS + .09 * Math.exp(-endU * 10), SLOT.y - endS, peel), THREE.MathUtils.lerp(SLOT.z + endS, SLOT.z, peel));
+      paperEdge.rotation.x = Math.atan2(dy, dz);
+      paperEdge.visible = length > .025 && peel < .98;
+    }
+
+    // === 灯光 ===
+    scene.add(new THREE.HemisphereLight(0xffe5bd, 0x18352d, 1.35));
+    const keyLight = new THREE.SpotLight(0xffd4a0, 115, 24, .72, .72, 1.6);
+    keyLight.position.set(-1.2, 8.6, 4.2); keyLight.target.position.set(0, 0, 0); keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024); keyLight.shadow.bias = -.0005; keyLight.shadow.normalBias = .025;
+    scene.add(keyLight, keyLight.target);
+    const coolFill = new THREE.DirectionalLight(0x8fb9c2, 1.05); coolFill.position.set(6, 4, -4); scene.add(coolFill);
+    const warmFill = new THREE.PointLight(0xffb877, 16, 11, 2); warmFill.position.set(-4, 3.6, 1.4); scene.add(warmFill);
+    const screenLight = new THREE.PointLight(0x83c49c, .65, 2.8, 2); screenLight.position.set(.5, 1.35, -.1); scene.add(screenLight);
+    for (const x of [-3.7, 0, 3.7]) {
+      const shade = new THREE.Group(); shade.position.set(x, 5.3, -.15); world.add(shade);
+      cyl(.055, .055, 2.2, mats.dark, shade, [0, 1.1, 0], 12);
+      cyl(.16, .46, .34, new THREE.MeshStandardMaterial({ color: 0x294d3f, roughness: .62, side: THREE.DoubleSide }), shade, [0, -.08, 0]);
+      const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffdfaa });
+      mesh(new THREE.SphereGeometry(.10, 14, 10), bulbMat, shade, [0, -.20, 0]);
+      glowSprite(0xffc47f, 1.4, shade, [0, -.25, 0], .18);
+    }
+
+    // === 音效：全部由 Web Audio 生成 ===
+    const audio = {
+      ctx: null, master: null, motor: null,
+      init() {
+        if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        this.ctx = new AC(); this.master = this.ctx.createGain(); this.master.gain.value = state.muted ? 0 : .32; this.master.connect(this.ctx.destination);
+      },
+      beep() {
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        [1180, 1760].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.type = i ? 'sine' : 'triangle'; osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(i ? .10 : .20, t + .006); gain.gain.exponentialRampToValueAtTime(.001, t + .105);
+          osc.connect(gain); gain.connect(this.master); osc.start(t); osc.stop(t + .12);
+        });
+      },
+      click() {
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime, osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(420, t); osc.frequency.exponentialRampToValueAtTime(250, t + .05);
+        gain.gain.setValueAtTime(.08, t); gain.gain.exponentialRampToValueAtTime(.001, t + .06);
+        osc.connect(gain); gain.connect(this.master); osc.start(t); osc.stop(t + .07);
+      },
+      startMotor() {
+        this.init(); if (!this.ctx || this.motor) return;
+        const len = this.ctx.sampleRate * 2, buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate), data = buffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (.55 + .15 * Math.sin(i / this.ctx.sampleRate * 90));
+        const src = this.ctx.createBufferSource(); src.buffer = buffer; src.loop = true;
+        const filter = this.ctx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 720; filter.Q.value = .7;
+        const gain = this.ctx.createGain(); gain.gain.value = .12;
+        src.connect(filter); filter.connect(gain); gain.connect(this.master); src.start(); this.motor = { src, gain };
+      },
+      stopMotor() {
+        if (!this.motor || !this.ctx) return;
+        const { src, gain } = this.motor, t = this.ctx.currentTime;
+        gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(0, t + .12);
+        setTimeout(() => { try { src.stop(); } catch (e) {} }, 160); this.motor = null;
+      },
+      tear() {
+        this.init(); if (!this.ctx) return;
+        const t = this.ctx.currentTime, len = this.ctx.sampleRate * .42, buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate), data = buffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
+        const src = this.ctx.createBufferSource(); src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter(); filter.type = 'highpass'; filter.frequency.value = 1400;
+        const gain = this.ctx.createGain(); gain.gain.value = .2;
+        src.connect(filter); filter.connect(gain); gain.connect(this.master); src.start(t);
+      },
+      setMuted(muted) { state.muted = muted; if (this.master) this.master.gain.setTargetAtTime(muted ? 0 : .32, this.ctx.currentTime, .02); }
+    };
+
+    // === 动效与 UI ===
+    function easeInOut(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function easeOutBack(t) { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+    function tween(duration, update, complete, easing = easeInOut) {
+      tweens.push({ duration: reducedMotion ? Math.min(duration, .18) : duration, elapsed: 0, update, complete, easing });
+    }
+    function toast(text) {
+      $('toast').textContent = text; $('toast').classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200);
+    }
+    function setPhase(phase) { state.phase = phase; document.body.dataset.phase = phase; }
+    function updateUI() {
+      const n = state.entries.length, stable = state.phase === 'idle';
+      $('countText').textContent = `${n} 条`;
+      const water = state.entries.filter((e) => e.category === 'cup').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const spend = state.entries.filter((e) => e.category === 'coin').reduce((s, e) => s + Number(e.amount || 0), 0);
+      const stats = [['米饭', `${state.entries.filter((e) => e.category === 'rice').length} 餐`], ['水杯', `${water} ml`], ['金币', `¥${spend.toFixed(2)}`], ['太阳', `${state.entries.filter((e) => e.category === 'sun').length} 件`], ['乌云', `${state.entries.filter((e) => e.category === 'cloud').length} 件`]];
+      $('dailySummary').innerHTML = stats.map(([label, value]) => `<div class="daily-stat"><span>${label}</span><b>${value}</b></div>`).join('');
+      $('entryList').innerHTML = n ? [...state.entries].reverse().map((entry) => `<div class="entry-row"><div class="entry-icon">${itemById[entry.category].icon}</div><div class="entry-copy"><b>${escapeHtml(entry.text || (entry.category === 'cup' ? `喝水 ${entry.amount} ml` : `消费 ¥${Number(entry.amount).toFixed(2)}`))}</b><small>${itemById[entry.category].name} · ${formatTime(entry.time)}</small></div><button class="entry-delete" data-delete-entry="${entry.id}" aria-label="删除这条记录">×</button></div>`).join('') : '<div class="entry-empty">还没有记录。<br>扫一个物件，开始记下今天。</div>';
+      document.querySelectorAll('.item-chip').forEach((btn) => { btn.disabled = !stable; });
+      const canPrint = n > 0 && stable;
+      $('printBtn').disabled = !canPrint; $('printBtn').classList.toggle('ready', canPrint); $('printCount').textContent = `${n} 条`;
+      $('actionNote').textContent = n ? `今天已记 ${n} 件小事` : '还没有记录';
+      $('ledgerHint').innerHTML = n ? '记录会自动留在这台设备。<br>想打印时，随时按下打印。' : '每个物件都能反复扫描。<br>扫一次，记下一件今天的小事。';
+      $('tearBtn').hidden = state.phase !== 'tear';
+      printButtonMat.color.setHex(canPrint ? 0xd5aa6b : 0x829183); printButtonMat.emissiveIntensity = canPrint ? .65 : .05;
+      updateScreen(state.phase === 'printing' || state.phase === 'tear' ? 'printing' : state.phase === 'done' ? 'done' : 'idle');
+    }
+    items.forEach((item) => {
+      const btn = document.createElement('button'); btn.className = 'item-chip'; btn.dataset.item = item.id;
+      btn.setAttribute('aria-label', `扫描${item.name}记录今天`);
+      btn.innerHTML = `<span class="chip-icon">${item.icon}</span><span>${item.name}</span>`;
+      btn.addEventListener('click', () => inspectItem(item.id)); $('itemDock').appendChild(btn);
+    });
+    $('entryList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-delete-entry]'); if (!btn || state.phase !== 'idle') return;
+      state.entries = state.entries.filter((entry) => String(entry.id) !== btn.dataset.deleteEntry); persistEntries(); updateUI(); audio.click(); toast('已删除这条记录');
+    });
+    function resetObjectVisual(id) {
+      const root = objectRoots.get(id); if (!root) return;
+      root.position.copy(root.userData.home); root.rotation.set(0, root.userData.homeRotation, 0); root.scale.setScalar(root.userData.baseScale);
+    }
+    function defaultMeal() { const h = new Date().getHours(); return h < 10 ? '早餐' : h < 15 ? '午餐' : '晚餐'; }
+    function applyMealPrefix(meal) {
+      const draft = state.draft; if (!draft) return;
+      const tags = []; let body = draft.text;
+      while (true) {
+        const match = body.match(/^(早餐|午餐|晚餐|加餐)[：:]\s*/);
+        if (!match) break;
+        tags.push(match[1]); body = body.slice(match[0].length);
+      }
+      draft.meal = meal;
+      if (tags.includes(meal)) return;
+      tags.push(meal);
+      draft.text = tags.map((tag) => `${tag}：`).join('') + body;
+      renderEntryFields();
+      setTimeout(() => { const el = $('entryText'); if (el) { el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); } }, 0);
+    }
+    function appendCase(text) {
+      const draft = state.draft; if (!draft) return;
+      const parts = draft.text.split(/[；;]/).map((s) => s.trim()).filter(Boolean);
+      if (parts.includes(text)) return;
+      draft.text = parts.length ? `${parts.join('；')}；${text}` : text;
+      renderEntryFields();
+      setTimeout(() => { const el = $('entryText'); if (el) { el.focus({ preventScroll: true }); el.setSelectionRange(el.value.length, el.value.length); } }, 0);
+    }
+    function inspectItem(id) {
+      if (state.phase !== 'idle') return;
+      const item = itemById[id]; if (!item) return;
+      audio.init(); audio.click(); state.inspected = id; state.draft = { category: id, meal: defaultMeal(), amount: '', spendCategory: '其他', text: '' }; setPhase('entry');
+      $('detailIndex').textContent = 'TODAY'; $('detailTitle').textContent = item.name; $('detailText').textContent = item.hint;
+      $('formError').hidden = true; renderEntryFields(); $('detail').classList.add('show'); $('detail').setAttribute('aria-hidden', 'false'); updateUI();
+      setTimeout(() => $('entryFields').querySelector('input, textarea, button')?.focus({ preventScroll: true }), 60);
+    }
+    function renderEntryFields() {
+      const id = state.inspected, draft = state.draft, fields = $('entryFields');
+      if (id === 'rice') fields.innerHTML = `<label class="field-label">哪一餐？</label><div class="meal-options">${['早餐','午餐','晚餐','加餐'].map((m) => `<button type="button" data-meal="${m}" class="${draft.meal === m ? 'active' : ''}">${m}</button>`).join('')}</div><label class="field-label" for="entryText">吃了什么</label><textarea class="entry-textarea" id="entryText" maxlength="120" placeholder="例如：一碗番茄鸡蛋面，加了个蛋。">${escapeHtml(draft.text)}</textarea>`;
+      else if (id === 'cup') fields.innerHTML = `<label class="field-label" for="entryAmount">喝了多少水</label><div class="input-unit"><input class="entry-input" id="entryAmount" type="number" min="1" step="1" inputmode="numeric" value="${escapeHtml(draft.amount)}" placeholder="250"><span>ml</span></div><div class="quick-values">${[200,250,500].map((v) => `<button type="button" data-quick="${v}">+${v} ml</button>`).join('')}</div><label class="field-label" for="entryText" style="margin-top:12px">补充一句（可选）</label><input class="entry-input" id="entryText" maxlength="80" value="${escapeHtml(draft.text)}" placeholder="例如：下午喝了一杯温水">`;
+      else if (id === 'coin') fields.innerHTML = `<label class="field-label">消费分类</label><div class="choice-options">${spendCategories.map((c) => `<button type="button" data-spend-category="${c}" class="${draft.spendCategory === c ? 'active' : ''}">${c}</button>`).join('')}</div><label class="field-label" for="entryAmount">消费金额</label><div class="input-unit"><input class="entry-input" id="entryAmount" type="number" min="0" step="0.01" inputmode="decimal" value="${escapeHtml(draft.amount)}" placeholder="12.50"><span>元</span></div><div class="quick-values">${[5,10,20,50].map((v) => `<button type="button" data-quick="${v}">¥${v}</button>`).join('')}</div><label class="field-label" for="entryText" style="margin-top:12px">补充一句（可选）</label><input class="entry-input" id="entryText" maxlength="80" value="${escapeHtml(draft.text)}" placeholder="例如：地铁交通卡充值">`;
+      else {
+        const cases = id === 'sun' ? happyCases : sadCases;
+        fields.innerHTML = `<label class="field-label">点选也可以快速记录</label><div class="case-options">${cases.map((c) => `<button type="button" data-case="${c}">${c}</button>`).join('')}</div><label class="field-label" for="entryText">${id === 'sun' ? '发生了什么开心的事？' : '发生了什么难过的事？'}</label><textarea class="entry-textarea" id="entryText" maxlength="160" placeholder="${id === 'sun' ? '例如：下班路上看到了很好看的晚霞。' : '例如：今天有点累，想早点睡。'}">${escapeHtml(draft.text)}</textarea>`;
+      }
+      fields.querySelectorAll('[data-meal]').forEach((btn) => btn.addEventListener('click', () => applyMealPrefix(btn.dataset.meal)));
+      fields.querySelectorAll('[data-spend-category]').forEach((btn) => btn.addEventListener('click', () => { draft.spendCategory = btn.dataset.spendCategory; renderEntryFields(); }));
+      fields.querySelectorAll('[data-case]').forEach((btn) => btn.addEventListener('click', () => appendCase(btn.dataset.case)));
+      fields.querySelectorAll('[data-quick]').forEach((btn) => btn.addEventListener('click', () => { draft.amount = btn.dataset.quick; renderEntryFields(); }));
+      fields.querySelector('#entryAmount')?.addEventListener('input', (e) => draft.amount = e.target.value);
+      fields.querySelector('#entryText')?.addEventListener('input', (e) => draft.text = e.target.value);
+    }
+    function closeInspect() {
+      const id = state.inspected; state.inspected = null; state.draft = null;
+      $('detail').classList.remove('show'); $('detail').setAttribute('aria-hidden', 'true'); if (id) resetObjectVisual(id);
+      setPhase('idle'); updateUI();
+    }
+    $('entryForm').addEventListener('submit', (e) => {
+      e.preventDefault(); if (!state.inspected || !state.draft) return;
+      const draft = state.draft, id = draft.category, text = draft.text.trim(), amount = Number(draft.amount);
+      let error = '';
+      if (['rice','sun','cloud'].includes(id) && !text) error = '写一句再记入今天吧。';
+      if (id === 'cup' && (!Number.isFinite(amount) || amount <= 0)) error = '请输入大于 0 的饮水量。';
+      if (id === 'coin' && (!Number.isFinite(amount) || amount < 0)) error = '请输入正确的消费金额。';
+      if (error) { $('formError').textContent = error; $('formError').hidden = false; return; }
+      state.entries.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, category: id, text, meal: draft.meal, spendCategory: draft.spendCategory, amount: ['cup','coin'].includes(id) ? amount : null, time: Date.now() });
+      persistEntries(); audio.click(); closeInspect(); toast(`已记下：${itemById[id].name}`);
+    });
+    function scannerHot(active) {
+      scanBorder.material.color.setHex(active ? 0xff6254 : 0xb65448); scanBorder.material.opacity = active ? 1 : .65;
+      scanLightMat.color.setHex(active ? 0xff6a58 : 0x7fae8d); scanLightMat.emissive.setHex(active ? 0xff3f32 : 0x55c17d); scanLightMat.emissiveIntensity = active ? 2.2 : .7;
+      scanner.getObjectByName('scanGlow').material.opacity = active ? .23 : 0;
+    }
+    function scanItem(id) {
+      if (state.phase !== 'idle') return;
+      const item = itemById[id], root = objectRoots.get(id); if (!item || !root) return;
+      audio.init(); setPhase('scanning'); scannerHot(true); updateUI();
+      const from = root.position.clone(), fromScale = root.scale.x, fromRot = root.rotation.y;
+      tween(.22, (p) => {
+        root.position.lerpVectors(from, new THREE.Vector3(SCANNER.x, SCANNER.y + .16, SCANNER.z), p); root.position.y += Math.sin(p * Math.PI) * .35;
+        root.scale.setScalar(THREE.MathUtils.lerp(fromScale, .82, p)); root.rotation.y = fromRot + p * Math.PI * .65; root.rotation.x = -Math.sin(p * Math.PI) * 1.05;
+      }, () => {
+        root.rotation.x = 0; scanLaser.visible = true; audio.beep(); updateScreen('scan', item);
+        tween(.34, (p) => {
+          scanLaser.position.z = -.41 + p * .82; scanLaser.material.opacity = .55 + Math.sin(p * Math.PI) * .4;
+          root.position.y = SCANNER.y + .16 + Math.sin(p * Math.PI * 4) * .025; root.rotation.y += .045;
+        }, () => {
+          scanLaser.visible = false; scannerHot(false); setPhase('transfer'); updateUI();
+          const start = root.position.clone(), startScale = root.scale.x, alreadyDisplayed = trayDisplay.has(id);
+          if (!state.tray.includes(id)) state.tray.push(id);
+          persistTray(); syncTrayDisplay();
+          if (alreadyDisplayed) { const clone = trayDisplay.get(id); tween(.32, (p) => clone.scale.setScalar(.38 + Math.sin(p * Math.PI) * .10), () => clone.scale.setScalar(.38)); }
+          tween(.34, (p) => {
+            root.position.lerpVectors(start, root.userData.home, p); root.position.y += Math.sin(p * Math.PI) * .40;
+            root.scale.setScalar(THREE.MathUtils.lerp(startScale, root.userData.baseScale, p)); root.rotation.y = THREE.MathUtils.lerp(root.rotation.y, root.userData.homeRotation, p);
+          }, () => { resetObjectVisual(id); setPhase('idle'); updateUI(); inspectItem(id); });
+        });
+      });
+    }
+    function returnObject(root) {
+      const id = root.userData.itemId, from = root.position.clone(), scale = root.scale.x, rot = root.rotation.y;
+      tween(.32, (p) => {
+        root.position.lerpVectors(from, root.userData.home, p); root.position.y += Math.sin(p * Math.PI) * .22;
+        root.scale.setScalar(THREE.MathUtils.lerp(scale, root.userData.baseScale, p)); root.rotation.y = THREE.MathUtils.lerp(rot, root.userData.homeRotation, p);
+      }, () => { resetObjectVisual(id); scannerHot(false); setPhase('idle'); updateUI(); });
+    }
+
+    // === 打印、走纸与亲手撕票 ===
+    function printReceipt() {
+      if (!state.entries.length || state.phase !== 'idle') return;
+      audio.init(); setPhase('printing'); updateUI();
+      drawReceipt(); receiptTexture.needsUpdate = true;
+      paperLength = 0; peelT = 0; paperGroupOffset.set(0, 0, 0); paperMesh.position.set(0, 0, 0);
+      paperMesh.visible = true; paperMesh.scale.setScalar(1); updatePaperGeometry(.001, 0);
+      printerLedMat.emissive.setHex(0xffb15e); printerLedMat.color.setHex(0xffbe70); printerGlow.material.opacity = .2; audio.startMotor();
+      tween(1.05, (p) => { paperLength = Math.max(.001, p * PAPER_LENGTH); updatePaperGeometry(paperLength, 0); }, () => {
+        audio.stopMotor(); printerLedMat.emissive.setHex(0x63c789); printerLedMat.color.setHex(0x82b18e); printerGlow.material.opacity = 0;
+        setPhase('tear'); updateUI(); toast('纸停住了：向外拉，或点“取下小票”');
+        const pos = shortQuery.matches ? new THREE.Vector3(7.4, 7.8, 12.4) : mobileQuery.matches ? new THREE.Vector3(5.6, 7.4, 12.8) : new THREE.Vector3(5.4, 5.7, 9.2);
+        const look = new THREE.Vector3(1.75, .55, .85);
+        tween(.4, (p) => { camera.position.lerpVectors(cameraHome.clone(), pos, p); camera.lookAt(targetHome.clone().lerp(look, p)); }, () => {}, (t) => t);
+      }, (t) => t);
+    }
+    function detachReceipt() {
+      if (state.phase !== 'tear') return;
+      state.tearDrag = null; setPhase('peeling'); updateUI(); audio.tear();
+      const offsetTarget = shortQuery.matches ? new THREE.Vector3(-1.15, 1.75, 1.05) : mobileQuery.matches ? new THREE.Vector3(-1.60, 1.78, 1.15) : new THREE.Vector3(-1.38, 2.03, 1.15);
+      const finalScale = mobileQuery.matches ? .82 : 1;
+      tween(.95, (p) => {
+        peelT = p; paperGroupOffset.lerpVectors(new THREE.Vector3(), offsetTarget, p); updatePaperGeometry(PAPER_LENGTH, peelT);
+        paperMesh.position.copy(paperGroupOffset); paperMesh.scale.setScalar(THREE.MathUtils.lerp(1, finalScale, p)); paperEdge.position.add(paperGroupOffset);
+      }, () => {
+        setPhase('done'); updateUI(); renderReceiptPreview(false); $('receiptView').classList.add('show'); $('receiptView').setAttribute('aria-hidden', 'false'); $('saveBtn').focus({ preventScroll: true });
+      });
+      const look = new THREE.Vector3(1.0, 1.75, 1.25), pos = mobileQuery.matches ? new THREE.Vector3(2.0, 3.15, 6.8) : new THREE.Vector3(3.15, 3.55, 6.75);
+      tween(.9, (p) => { camera.position.lerpVectors(camera.position.clone(), pos, p); camera.lookAt(look); }, () => {}, (t) => t);
+    }
+    function refreshReceiptStyle() { drawReceipt(); receiptTexture.needsUpdate = true; renderReceiptPreview(); }
+    function saveReceipt() {
+      if (state.phase !== 'done') return;
+      drawReceipt();
+      receiptCanvas.toBlob((blob) => {
+        if (!blob) { toast('保存失败，请再试一次'); return; }
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = `今日小票-${todayKey()}.png`;
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); toast('小票已保存到本地');
+      }, 'image/png');
+    }
+    function resetAll() {
+      audio.stopMotor(); tweens.length = 0; state.entries = []; state.tray = []; state.inspected = null; state.draft = null; state.tearDrag = null; state.receiptSerial++;
+      trayDisplay.forEach((clone) => counter.remove(clone)); trayDisplay.clear();
+      state.paperColor = paperPalette[0].value; state.inkColor = inkPalette[0].value; state.decorations = []; persistEntries(); persistTray();
+      paperLength = 0; peelT = 0; paperGroupOffset.set(0, 0, 0); paperMesh.position.set(0, 0, 0); paperMesh.scale.setScalar(1);
+      try { if (state.drag) canvas.releasePointerCapture(state.drag.pointerId); } catch (e) {}
+      try { if (state.orbit) canvas.releasePointerCapture(state.orbit.pointerId); } catch (e) {}
+      state.drag = null; state.orbit = null;
+      objectRoots.forEach((root) => resetObjectVisual(root.userData.itemId));
+      scanLaser.visible = false; scannerHot(false); paperMesh.visible = false; paperEdge.visible = false;
+      printerGlow.material.opacity = 0; printerLedMat.emissive.setHex(0x63c789); printerLedMat.color.setHex(0x82b18e);
+      $('detail').classList.remove('show'); $('detail').setAttribute('aria-hidden', 'true'); $('receiptView').classList.remove('show'); $('receiptView').setAttribute('aria-hidden', 'true');
+      setPhase('idle'); setCameraHome(); updateUI(); buildCustomizeControls(); toast('今天的台面已经整理好');
+    }
+
+    // === 点选、拖拽与射线检测 ===
+    const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+    const dragPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -.72);
+    const hitPoint = new THREE.Vector3();
+    function setPointer(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      pointerParallax.set(pointer.x, pointer.y); raycaster.setFromCamera(pointer, camera);
+    }
+    function findItemHit() {
+      const hits = raycaster.intersectObjects(pickables, false);
+      return hits.length ? hits[0].object.userData.itemId : null;
+    }
+    function scannerScreenDistance(e) {
+      const p = SCANNER.clone().project(camera), rect = canvas.getBoundingClientRect();
+      const x = rect.left + (p.x * .5 + .5) * rect.width, y = rect.top + (-p.y * .5 + .5) * rect.height;
+      return Math.hypot(e.clientX - x, e.clientY - y);
+    }
+    canvas.addEventListener('pointerdown', (e) => {
+      setPointer(e);
+      if (state.phase === 'tear') {
+        const hit = raycaster.intersectObject(paperMesh, false).length > 0;
+        if (!hit) return;
+        e.preventDefault(); canvas.setPointerCapture(e.pointerId); state.tearDrag = { x: e.clientX, y: e.clientY, pull: 0, pointerId: e.pointerId }; canvas.style.cursor = 'grabbing'; return;
+      }
+      if (state.phase !== 'idle') return;
+      const actionHits = raycaster.intersectObject(printButton3D, false);
+      if (actionHits.length && state.entries.length) { printReceipt(); return; }
+      const id = findItemHit();
+      if (!id) {
+        e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+        state.orbit = { x: e.clientX, y: e.clientY, pointerId: e.pointerId, offset: camera.position.clone().sub(targetHome) };
+        canvas.style.cursor = 'grabbing'; return;
+      }
+      e.preventDefault(); canvas.setPointerCapture(e.pointerId); audio.init();
+      state.drag = { id, root: objectRoots.get(id), x: e.clientX, y: e.clientY, moved: false, pointerId: e.pointerId }; canvas.style.cursor = 'grabbing';
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      setPointer(e);
+      if (state.orbit) {
+        const o = state.orbit, spherical = new THREE.Spherical().setFromVector3(o.offset);
+        spherical.theta -= (e.clientX - o.x) * .006;
+        spherical.phi = THREE.MathUtils.clamp(spherical.phi - (e.clientY - o.y) * .005, .38, 1.32);
+        camera.position.copy(targetHome).add(new THREE.Vector3().setFromSpherical(spherical)); camera.lookAt(targetHome); cameraHome.copy(camera.position);
+        return;
+      }
+      if (state.tearDrag) {
+        const d = state.tearDrag; d.pull = Math.hypot(e.clientX - d.x, e.clientY - d.y);
+        updatePaperGeometry(PAPER_LENGTH, Math.min(.30, d.pull / 260)); paperMesh.position.set(d.pull * .0012, -d.pull * .0004, d.pull * .0006); return;
+      }
+      if (state.drag) {
+        const d = state.drag;
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 5) d.moved = true;
+        if (d.moved) {
+          if (state.phase !== 'dragging') setPhase('dragging');
+          if (raycaster.ray.intersectPlane(dragPlane, hitPoint)) { d.root.position.set(THREE.MathUtils.clamp(hitPoint.x, -4.7, 4.7), .86, THREE.MathUtils.clamp(hitPoint.z, -.9, 2.35)); d.root.rotation.y += .025; }
+          scannerHot(scannerScreenDistance(e) < (mobileQuery.matches ? 92 : 115));
+        }
+      } else if (state.phase === 'tear') {
+        canvas.style.cursor = raycaster.intersectObject(paperMesh, false).length ? 'grab' : 'default';
+      } else if (state.phase === 'idle') {
+        canvas.style.cursor = findItemHit() ? 'grab' : 'default';
+      }
+    });
+    function endDrag(e) {
+      if (state.orbit) {
+        const o = state.orbit; state.orbit = null; canvas.style.cursor = 'default';
+        try { canvas.releasePointerCapture(o.pointerId); } catch (err) {}
+        return;
+      }
+      if (state.tearDrag) {
+        const d = state.tearDrag; state.tearDrag = null; canvas.style.cursor = 'default';
+        try { canvas.releasePointerCapture(d.pointerId); } catch (err) {}
+        if (d.pull > (mobileQuery.matches ? 78 : 105)) detachReceipt();
+        else tween(.25, (p) => { updatePaperGeometry(PAPER_LENGTH, (1 - p) * Math.min(.30, d.pull / 260)); paperMesh.position.set(d.pull * .0012 * (1 - p), -d.pull * .0004 * (1 - p), d.pull * .0006 * (1 - p)); });
+        return;
+      }
+      const d = state.drag; if (!d) return;
+      state.drag = null; canvas.style.cursor = 'default';
+      try { canvas.releasePointerCapture(d.pointerId); } catch (err) {}
+      if (!d.moved) inspectItem(d.id);
+      else if (scannerScreenDistance(e) < (mobileQuery.matches ? 105 : 130)) {
+        setPhase('idle'); scanItem(d.id);
+      } else returnObject(d.root);
+    }
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', () => {
+      state.orbit = null;
+      if (state.tearDrag) { state.tearDrag = null; updatePaperGeometry(PAPER_LENGTH, 0); paperMesh.position.set(0, 0, 0); }
+      if (state.drag) { const root = state.drag.root; state.drag = null; returnObject(root); }
+    });
+    canvas.addEventListener('pointerleave', () => { if (!state.drag && !state.tearDrag && !state.orbit) pointerParallax.set(0, 0); });
+    canvas.addEventListener('wheel', (e) => {
+      if (state.phase !== 'idle') return;
+      e.preventDefault(); const spherical = new THREE.Spherical().setFromVector3(camera.position.clone().sub(targetHome));
+      spherical.radius = THREE.MathUtils.clamp(spherical.radius + e.deltaY * .006, 7.5, 22);
+      camera.position.copy(targetHome).add(new THREE.Vector3().setFromSpherical(spherical)); camera.lookAt(targetHome); cameraHome.copy(camera.position);
+    }, { passive: false });
+    canvas.addEventListener('dblclick', () => { if (state.phase === 'idle') { setCameraHome(); toast('视角已回到收银台'); } });
+
+    $('printBtn').addEventListener('click', printReceipt);
+    $('saveBtn').addEventListener('click', saveReceipt);
+    $('againBtn').addEventListener('click', resetAll);
+    $('resetBtn').addEventListener('click', resetAll);
+    $('tearBtn').addEventListener('click', detachReceipt);
+    $('closeDetail').addEventListener('click', () => closeInspect());
+    $('backBtn').addEventListener('click', () => closeInspect());
+    function buildCustomizeControls() {
+      $('paperSwatches').innerHTML = paperPalette.map((c) => `<button class="swatch ${state.paperColor === c.value ? 'active' : ''}" data-paper="${c.value}" style="background:${c.value}" aria-label="纸色 ${c.name}"></button>`).join('');
+      $('inkSwatches').innerHTML = inkPalette.map((c) => `<button class="swatch ${state.inkColor === c.value ? 'active' : ''}" data-ink="${c.value}" style="background:${c.value}" aria-label="墨色 ${c.name}"></button>`).join('');
+      $('stickerChoices').innerHTML = decorTypes.map((type) => `<button class="sticker-btn" data-add-decor="${type}" aria-label="粘贴${type}">${decorSvg(type)}</button>`).join('');
+    }
+    $('paperSwatches').addEventListener('click', (e) => { const btn = e.target.closest('[data-paper]'); if (!btn) return; state.paperColor = btn.dataset.paper; buildCustomizeControls(); refreshReceiptStyle(); audio.click(); });
+    $('inkSwatches').addEventListener('click', (e) => { const btn = e.target.closest('[data-ink]'); if (!btn) return; state.inkColor = btn.dataset.ink; buildCustomizeControls(); refreshReceiptStyle(); audio.click(); });
+    $('stickerChoices').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-add-decor]'); if (!btn || state.phase !== 'done') return;
+      const presets = [[13,17],[86,13],[89,43],[11,66],[84,82],[22,90],[72,92]];
+      const p = presets[state.decorations.length % presets.length];
+      state.decorations.push({ type: btn.dataset.addDecor, x: p[0], y: p[1], size: 54, rotation: (state.decorations.length % 3 - 1) * 9 });
+      refreshReceiptStyle(); audio.click();
+    });
+    $('clearDecor').addEventListener('click', () => { if (state.phase !== 'done') return; state.decorations = []; refreshReceiptStyle(); audio.click(); });
+    function bindDecorations() {
+      document.querySelectorAll('.rp-decor').forEach((el) => {
+        let drag = null;
+        el.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); e.stopPropagation(); el.setPointerCapture(e.pointerId);
+          const index = Number(el.dataset.decorIndex), rect = $('receiptPaper').getBoundingClientRect();
+          drag = { index, x: e.clientX, y: e.clientY, startX: state.decorations[index].x, startY: state.decorations[index].y, rect, moved: false };
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 4) drag.moved = true;
+          const d = state.decorations[drag.index]; d.x = THREE.MathUtils.clamp(drag.startX + dx / drag.rect.width * 100, 5, 95); d.y = THREE.MathUtils.clamp(drag.startY + dy / drag.rect.height * 100, 4, 96);
+          el.style.left = `${d.x}%`; el.style.top = `${d.y}%`;
+        });
+        el.addEventListener('pointerup', () => {
+          if (!drag) return;
+          if (!drag.moved) { state.decorations.splice(drag.index, 1); refreshReceiptStyle(); }
+          else { drawReceipt(); receiptTexture.needsUpdate = true; }
+          drag = null; audio.click();
+        });
+        el.addEventListener('pointercancel', () => { drag = null; });
+      });
+    }
+    function updateMuteUI() {
+      $('soundOnIcon').style.display = state.muted ? 'none' : ''; $('soundOffIcon').style.display = state.muted ? '' : 'none';
+      $('muteBtn').setAttribute('aria-label', state.muted ? '打开音效' : '关闭音效');
+    }
+    $('muteBtn').addEventListener('click', () => { audio.init(); audio.setMuted(!state.muted); updateMuteUI(); if (!state.muted) audio.click(); toast(state.muted ? '音效已关闭' : '音效已打开'); });
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'm') $('muteBtn').click();
+      if (e.key.toLowerCase() === 'r') resetAll();
+      if (e.key.toLowerCase() === 'p') printReceipt();
+    });
+
+    // === 标签投影与自适应 ===
+    const scanLabelPoint = new THREE.Vector3(-1.55, 1.18, .12);
+    const printerLabelPoint = new THREE.Vector3(2.60, 1.35, .18);
+    function placeLabel(el, point, visible) {
+      const p = point.clone().project(camera), rect = canvas.getBoundingClientRect();
+      const x = (p.x * .5 + .5) * rect.width, y = (-p.y * .5 + .5) * rect.height;
+      const onScreen = p.z < 1 && x > 20 && x < rect.width - 20 && y > 20 && y < rect.height - 20;
+      const shift = shortQuery.matches && window.innerWidth < 700 ? -30 : mobileQuery.matches ? 28 : 34;
+      el.style.opacity = visible && onScreen ? '1' : '0'; el.style.left = `${x}px`; el.style.top = `${y - shift}px`;
+    }
+    function resize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      if (['idle', 'entry'].includes(state.phase)) setCameraHome();
+      sign.visible = !mobileQuery.matches && !shortQuery.matches;
+      camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    }
+    window.addEventListener('resize', resize);
+    mobileQuery.addEventListener?.('change', resize); shortQuery.addEventListener?.('change', resize);
+    sign.visible = !mobileQuery.matches && !shortQuery.matches;
+
+    // === 动画循环 ===
+    let firstFrame = true;
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), .08), t = clock.elapsedTime;
+      for (let i = tweens.length - 1; i >= 0; i--) {
+        const tw = tweens[i]; tw.elapsed += dt;
+        const raw = Math.min(1, tw.elapsed / tw.duration), p = tw.easing(raw); tw.update(p);
+        if (raw >= 1) { tweens.splice(i, 1); tw.complete?.(); }
+      }
+      if (state.phase === 'printing') rollGroup.rotation.x -= dt * 4.2;
+      if (!state.drag && !state.orbit && !state.tearDrag && !reducedMotion && ['idle', 'scanning', 'transfer'].includes(state.phase)) {
+        const base = cameraHome;
+        camera.position.x += (base.x + pointerParallax.x * .16 - camera.position.x) * .025;
+        camera.position.y += (base.y - pointerParallax.y * .08 - camera.position.y) * .025;
+        camera.position.z += (base.z - camera.position.z) * .025;
+        camera.lookAt(targetHome);
+      }
+      if (state.phase === 'idle' && !reducedMotion) { const sun = objectRoots.get('sun'); if (sun) sun.rotation.y = sun.userData.homeRotation + Math.sin(t * .7) * .045; }
+      const rainPos = rainGeo.attributes.position;
+      for (let i = 0; i < rainPos.count; i += 2) {
+        const fall = dt * (1.15 + (i % 7) * .09); let y0 = rainPos.getY(i) - fall, y1 = rainPos.getY(i + 1) - fall;
+        if (y1 < -1.55) { y0 += 3.1; y1 += 3.1; }
+        rainPos.setY(i, y0); rainPos.setY(i + 1, y1);
+      }
+      rainPos.needsUpdate = true;
+      warmFill.intensity = 16 + Math.sin(t * .65) * .5;
+      placeLabel($('scanLabel'), scanLabelPoint, ['idle', 'dragging'].includes(state.phase));
+      placeLabel($('printerLabel'), printerLabelPoint, ['idle', 'scanning', 'transfer', 'printing', 'tear'].includes(state.phase));
+      renderer.render(scene, camera);
+      if (firstFrame) {
+        firstFrame = false;
+        requestAnimationFrame(() => $('loading').classList.add('done'));
+      }
+    }
+    updateUI(); updateMuteUI(); buildCustomizeControls(); syncTrayDisplay();
+
+    // 测试与无障碍辅助接口
+    window.__receiptApp = {
+      getState: () => ({ phase: state.phase, entryCount: state.entries.length, entries: [...state.entries], tray: [...state.tray], inspected: state.inspected, paperColor: state.paperColor, inkColor: state.inkColor, decorationCount: state.decorations.length, muted: state.muted, serial: state.receiptSerial, dragging: !!state.drag, orbiting: !!state.orbit, tearDrag: !!state.tearDrag, tweens: tweens.length, laser: scanLaser.visible, paperLength }),
+      getCameraPosition: () => ({ x: camera.position.x, y: camera.position.y, z: camera.position.z }),
+      getRainSample: () => Array.from({ length: 6 }, (_, i) => rainGeo.attributes.position.getY(i * 2)),
+      inspect: inspectItem, select: scanItem, print: printReceipt, detach: detachReceipt, reset: resetAll, save: saveReceipt,
+      getReceiptData: () => buildReceiptModel(),
+      projectItem: (id) => {
+        const root = objectRoots.get(id), p = root.position.clone(); p.y += .38; p.project(camera);
+        const r = canvas.getBoundingClientRect(); return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height };
+      },
+      getObjectPosition: (id) => { const p = objectRoots.get(id)?.position; return p ? { x: p.x, y: p.y, z: p.z, scale: objectRoots.get(id).scale.x } : null; },
+      projectScanner: () => {
+        const p = SCANNER.clone().project(camera), r = canvas.getBoundingClientRect();
+        return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height };
+      },
+      projectPaper: () => {
+        const p = new THREE.Vector3(SLOT.x, SLOT.y - .36 * PAPER_LENGTH * .78, SLOT.z + PAPER_LENGTH * .78).add(paperMesh.position).project(camera), r = canvas.getBoundingClientRect();
+        return { x: r.left + (p.x * .5 + .5) * r.width, y: r.top + (-p.y * .5 + .5) * r.height };
+      },
+      rendererInfo: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, width: canvas.width, height: canvas.height }),
+      receiptCanvas
+    };
+    animate();
+  </script>
+</body>
+</html>
