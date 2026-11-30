@@ -271,22 +271,6 @@
       "previewVideo": "sites/003/preview/video.mp4"
     },
     {
-      "id": "developer-apartment",
-      "scene": "games",
-      "title": {
-        "zh": "开发者公寓 · 九个房间的共创时刻",
-        "en": "Developer Apartment · Nine Rooms of Creation"
-      },
-      "description": {
-        "zh": "制作一栋可交互的巴黎奥斯曼公寓三维剖面微缩模型，让作家、工程师、设计师、游戏制作人、音乐制作人、导演、建筑师和科学家各住一层，每间房拥有独立画风与共创动画。支持拖动旋转、缩放、点楼层聚焦、剖面与立面切换，以及第一人称走进房间。把精装顶楼留给观众：浅青绿卷草纹墙纸、嵌墙圆窗与晚霞窗景，通过分类家具库按真实尺寸布置空间，支持收起、推荐布置与带布局的分享链接。提供自由角度拍照、推荐摄影机位、手动录像、整栋九层自动巡游和单层四站路线。看完九间房后，让巴黎街角收进办公桌上的微缩模型。采用暖纸色背景、克制的标注与程序化几何和贴图，适配桌面及手机布局，提供中文与英文两版页面并可一键切换，交付可在子目录中独立运行的前端页面。",
-        "en": "Create an interactive cutaway miniature of a Parisian Haussmann apartment building. Give a writer, engineer, designer, game maker, musician, director, architect and scientist one floor each, with a distinct visual style and creative animation. Support orbiting, zooming, selecting floors, switching between cutaway and facade, and first-person room exploration. Leave a finished attic for visitors: seafoam botanical wallpaper, recessed round windows and sunset views, with a categorized furniture catalog, size-aware placement, removal, a recommended arrangement and layout-bearing share links. Offer free-angle photos, recommended camera spots, manual recording, a guided nine-floor building tour and four-stop room routes. After all nine rooms have been visited, reveal the Paris street as a miniature on an office desk. Use warm paper backgrounds, restrained annotations and procedural geometry and textures, with desktop and mobile layouts, Chinese and English versions with a one-click language switch, and self-contained frontend pages that support subdirectory deployment."
-      },
-      "dir": "sites/developer-apartment",
-      "tone": "sand",
-      "cover": "sites/developer-apartment/preview/cover.png",
-      "previewVideo": "sites/developer-apartment/preview/video.mp4"
-    },
-    {
       "id": "miniature-playground",
       "scene": "games",
       "title": {
@@ -333,22 +317,6 @@
       "tone": "forest",
       "cover": "sites/super-salad/preview/cover.png",
       "previewVideo": "sites/super-salad/preview/video.mp4"
-    },
-    {
-      "id": "muse-wardrobe",
-      "scene": "tools",
-      "title": {
-        "zh": "女神衣橱 · 沉浸式试衣室",
-        "en": "Goddess Wardrobe · Immersive Fitting Room"
-      },
-      "description": {
-        "zh": "请制作一个名为「女神衣橱」的 AI 虚拟试衣与智能穿搭网站，让用户把自己的衣服整理成数字衣橱，并直观看到穿在自己身上的效果。整体采用轻盈、精致、有时尚感的视觉风格，以人物试穿效果和服饰图片为视觉重点，操作简单直观。\n用户可以上传自己的全身照，以及多张衣服的平铺图。将上传的服饰整理为可浏览、可选择的衣橱，支持按上衣、下装、连衣裙、外套等类别查看。用户选好单品或一套搭配后，点击「一键换装」生成试穿效果：尽量保持人物的面部特征、体型和姿态一致，准确还原衣服的颜色、图案与版型，呈现自然的穿着比例、褶皱和光影。\n提供「AI 智能搭配」功能，综合用户的心情、穿着场景和天气条件，从已有衣橱中推荐完整穿搭。例如轻松愉快的晴天出游、需要利落形象的工作日通勤，或微凉雨天的朋友聚会。每套推荐展示所选单品、简短搭配理由，并支持一键试穿、替换单品和重新推荐。\n页面包含人物照片上传区、数字衣橱、搭配条件选择区和试穿效果展示区。清楚呈现上传、生成中、生成成功及失败重试状态，支持查看换装前后对比、保存搭配和下载效果图，适配电脑与手机。试穿和推荐应接入实际 AI 能力。",
-        "en": "Create an AI virtual try-on and smart styling website called MUSE Wardrobe, allowing users to organize their clothes into a digital wardrobe and see how they look wearing them. Use a light, refined, fashion-forward visual style focused on try-on results and garment imagery, with simple, intuitive controls.\nUsers can upload a full-body photo and multiple flat-lay garment images. Organize uploaded clothes into a browsable, selectable wardrobe with categories such as tops, bottoms, dresses and outerwear. After selecting an item or outfit, users click One-click Try-on to generate a preview: preserve facial features, body shape and pose as closely as possible, accurately reproduce garment colors, patterns and cuts, and render natural proportions, folds, lighting and shadows.\nProvide AI Styling that recommends complete outfits from the existing wardrobe based on the user's mood, occasion and weather. Examples include a relaxed outing on a sunny day, a weekday commute requiring a polished look, or meeting friends on a cool, rainy day. Each recommendation shows the selected items and a brief styling rationale, with one-click try-on, item replacement and fresh recommendations.\nInclude a personal photo upload area, digital wardrobe, styling-condition controls and a try-on results area. Clearly show upload, generation-in-progress, success, failure and retry states. Support before-and-after comparisons, saving outfits and downloading result images, with desktop and mobile layouts. Try-on and recommendations should integrate real AI capabilities."
-      },
-      "dir": "sites/muse-wardrobe",
-      "tone": "sand",
-      "cover": "sites/muse-wardrobe/preview/cover.png",
-      "previewVideo": "sites/muse-wardrobe/preview/video.mp4"
     },
     {
       "id": "shanghai-on-foot",
@@ -445,22 +413,6 @@
       "tone": "sea",
       "cover": "sites/roam-outdoor/preview/cover.png",
       "previewVideo": "sites/roam-outdoor/preview/video.mp4"
-    },
-    {
-      "id": "autumn-letter",
-      "scene": "games",
-      "title": {
-        "zh": "秋日来信 · 3D 八音盒",
-        "en": "Letters from Autumn · 3D Music Box"
-      },
-      "description": {
-        "zh": "请制作一个以「秋日山林」为主题的可交互 3D 八音盒网页，参考金色兴安落叶松林、红枫、蓝色河流、小车站与沿闭合轨道行驶的火车的画面：胡桃木车削底座带程序化木纹与黄铜饰边、铭牌和可见的联动齿轮，林中错落布置落叶松、白桦与红枫，坡下有河岸、浅滩、草地、落叶、卵石与一条小径，林边一座带木墙、瓦顶、钟与长廊的小车站，闭合轨道上跑着一节机车和一节车厢，过两座小桥，林后还有几只羊。整体放在暖白背景上，让模型居中成为主角，不放侧栏或大段介绍，下方只放精简播放器，统一线性图标。交互上支持拖动旋转、滚轮缩放与「初见视角」复位，点击底部播放按钮或模型右侧的黄铜发条开始播放，音乐与火车、齿轮同步启停；播放器支持播放/暂停、音量调节、静音与恢复音量，火车暂停时保留在原位，音乐从保留位置继续；键盘可聚焦画面后用方向键旋转、加减号缩放、Home 复位。音乐须在用户操作后开始，尊重减少动态效果与页面隐藏暂停；先检查灰模比例，再做材质和细节，适配手机并实测交互。交付可离线双击打开的 HTML 和可编辑源码，主题、季节与场景元素可替换。",
-        "en": "Create an interactive 3D music-box webpage themed around an autumn mountain forest, inspired by golden Dahurian larches, red maples, a blue river, a small station and a train on a closed-loop track. Use a turned walnut base with procedural wood grain, brass trim, a nameplate and visible interconnected gears. Arrange larches, birches and red maples throughout the forest; below the slope include riverbanks, shallows, grass, fallen leaves, pebbles and a path. Place a small station at the forest edge with wooden walls, a tiled roof, a clock and a long veranda. Run one locomotive and one carriage around the loop, crossing two small bridges, with a few sheep behind the forest. Set the scene against a warm-white background and center the model as the main focus, without a sidebar or lengthy introduction. Place only a compact player below it, using consistent line icons. Support drag-to-orbit, wheel zoom and a reset to the initial view. Start playback using the bottom play button or the brass winding key on the model's right side; synchronize music, train and gears when starting and stopping. The player supports play/pause, volume adjustment, mute and volume restoration. The train stays in place when paused, and music resumes from its saved position. When the scene has keyboard focus, arrow keys rotate, plus/minus zoom and Home resets the view. Music starts only after user interaction; respect reduced-motion preferences and pause when the page is hidden. Validate graybox proportions before adding materials and detail, adapt to mobile and test interactions. Deliver HTML that opens offline by double-clicking and editable source, with replaceable themes, seasons and scene elements."
-      },
-      "dir": "sites/autumn-letter",
-      "tone": "sand",
-      "cover": "sites/autumn-letter/preview/cover.png",
-      "previewVideo": "sites/autumn-letter/preview/video.mp4"
     },
     {
       "id": "upward-climbing",
