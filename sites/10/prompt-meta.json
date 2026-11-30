@@ -1,0 +1,12 @@
+{
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "provider": "DeepSeek Harness"
+  },
+  "temperature": null,
+  "seed": null,
+  "iterationRounds": 5,
+  "generationDate": "2026-11-30",
+  "timeZone": "Asia/Shanghai",
+  "notes": "运行时不暴露温度与 seed，因此记录为 null；未设置确定性随机种子。迭代轮次包括 V2 数据修复、UI 回退、全量字库扩展、默认字与学习辅助、交付包压缩适配。"
+}

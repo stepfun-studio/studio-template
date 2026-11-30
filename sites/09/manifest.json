@@ -1,0 +1,24 @@
+{
+  "id": "09",
+  "title": {
+    "zh": "流动情绪粒子",
+    "en": "Fluid Emotional Particles"
+  },
+  "domain": "艺术与美学",
+  "themeCluster": "情绪可视化／生成艺术",
+  "interactionType": "情绪切换＋参数调节＋指针交互＋摄影机视角",
+  "description": {
+    "zh": "将抽象情绪转化为动态生成艺术。用户通过选择情绪、调整强度和色彩，让屏幕中的粒子形成不同的流动、扩散、旋转和聚合形态。",
+    "en": "Transform abstract emotions into dynamically generated art. By selecting an emotion and adjusting its intensity and color, users can cause particles on the screen to form various patterns—flowing, diffusing, rotating, or coalescing."
+  },
+  "keywords": [
+    "情绪可视化",
+    "粒子艺术",
+    "生成艺术",
+    "Canvas 2D",
+    "交互设计",
+    "实时动画"
+  ],
+  "author": "查娜",
+  "createdAt": "2026-11-28"
+}

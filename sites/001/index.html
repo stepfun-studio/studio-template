@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e7">
+<title>撕一幅风景画 · 纸艺工作台</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--bg:#f6f1e7;--surface:#fffaf0;--ink:#25352c;--muted:#555e4e;--line:#ded7c6;--red:#9d361e;--dark:#28433a;--heading:"Songti SC","Noto Serif CJK SC",SimSun,serif;--body:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.52;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #af472a;outline-offset:3px}button,input,select{touch-action:manipulation}[hidden]{display:none!important}
+.site-header{border-bottom:1px solid var(--line)}.mast{max-width:1280px;margin:auto;min-height:66px;padding:9px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:720;letter-spacing:.05em}.brand-mark{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;background:#a43b25;color:#fff9ed}.brand-mark svg{width:21px}.mast-note{color:var(--muted);font-size:14px}.wrap{max-width:1280px;margin:auto;padding:0 26px 32px}.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:34px 0 24px}.gallery-head h1,.work-head h1{font-family:var(--heading);line-height:1.08;margin:0;font-weight:800}.gallery-head h1{font-size:clamp(33px,5vw,58px);letter-spacing:.025em}.gallery-head p{margin:10px 0 0;color:var(--muted)}
+.custom-entry{display:flex;align-items:center;gap:13px;text-align:left;padding:9px 14px;border:1px solid #d6c8ae;border-radius:12px;background:#f0e7d4;min-height:60px;flex:none}.custom-entry:hover{background:#eadcc0}.custom-entry svg{width:34px;flex:none}.custom-entry strong,.custom-entry small{display:block}.custom-entry small{font-size:13px;color:#555d48}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.case-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;padding:0;min-width:0;box-shadow:0 3px 10px #4e38200c;transition:transform .15s,border-color .15s}.case-card:hover{transform:translateY(-3px);border-color:#b78e69}.case-card .art-svg{display:block;width:100%;height:auto;aspect-ratio:720/390}.case-copy{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:11px 14px 12px}.case-copy strong{font-family:var(--heading);font-size:21px}.case-copy small{color:var(--muted);font-size:13px;white-space:nowrap}.case-colors{display:flex;gap:3px}.case-colors i{width:11px;height:11px;border:1px solid #332e2926;border-radius:50%}
+.work-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 14px}.work-head h1{font-size:clamp(25px,4vw,37px)}.work-head p{margin:6px 0 0;color:var(--muted);font-size:14px}.work-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,285px);gap:16px;align-items:start}.main-panel,.side-panel{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden}.side-panel{padding:14px}.side-panel h2{font-size:15px;margin:0 0 8px}.side-panel p{margin:0 0 9px;color:var(--muted);font-size:14px}.art-window{border:1px solid #cbbca5;border-radius:8px;overflow:hidden;background:#e6dac4}.art-window svg{display:block;width:100%;height:auto}.reference-toggle{display:flex;gap:4px;margin-top:11px}.reference-toggle button{flex:1}
+.toolbar,.panel-foot,.art-actions{display:flex;align-items:center;gap:7px;padding:9px 12px;flex-wrap:wrap}.toolbar{justify-content:space-between}.tool-group,.swatch-row,.actions,.sheet-options{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.sheet-options{gap:5px}.sheet-options select{max-width:108px}.toolbar button,.panel-foot button,.art-actions button,.ref-button,.outline,.reference-toggle button,.edit-tools button{min-height:44px;border:1px solid #d8cfbc;border-radius:8px;background:#fffaf0;padding:5px 10px;white-space:nowrap;font-weight:650}.toolbar button:hover,.panel-foot button:hover,.art-actions button:hover,.ref-button:hover,.outline:hover,.reference-toggle button:hover,.edit-tools button:hover{border-color:#b29472}.toolbar button[aria-pressed=true],.reference-toggle button[aria-pressed=true]{background:#e5ece1;border-color:#869e87;color:#244832}.toolbar select{min-height:44px;border:1px solid #d8cfbc;border-radius:8px;background:#fffaf0;padding:4px 7px}.color-well{position:relative;display:flex;min-height:44px;align-items:center;gap:6px;border:1px solid #d8cfbc;border-radius:8px;padding:4px 7px;background:#fffaf0;font-size:14px}.color-well input{width:28px;height:30px;padding:2px;border:0;background:transparent;cursor:pointer}.primary,.panel-foot .primary,.art-actions .primary{color:#fff9ef;background:#9d361e;border-color:#9d361e}.primary:hover,.panel-foot .primary:hover,.art-actions .primary:hover{background:#852c18;border-color:#852c18}.material{font-size:14px;color:var(--muted)}
+.mat{background-color:#28433a;background-image:radial-gradient(circle,#f2edcf26 1px,transparent 1.2px);background-size:17px 17px;display:grid;place-items:center;min-width:0}.mat svg{display:block;width:100%;height:clamp(290px,57vh,575px);max-height:calc(100vw*.76);touch-action:none;user-select:none;cursor:crosshair}.mat[data-phase=result] svg{cursor:pointer}.mat[data-phase=drawing] svg{cursor:crosshair}.mat svg path,.mat svg rect,.mat svg circle{pointer-events:none}.paper-mark{stroke-linecap:round;stroke-linejoin:round}.panel-foot{justify-content:space-between;min-height:64px}.status{color:#495447;font-size:14px;flex:1;min-width:min(210px,100%);margin:0}.status[data-error=true]{color:#982c1b;font-weight:700}.step-list{list-style:none;display:grid;gap:4px;padding:0;margin:14px 0 0}.step-list li{display:grid;grid-template-columns:19px 1fr auto;align-items:center;gap:6px;border-radius:7px;padding:4px 7px;color:var(--muted);font-size:14px}.step-list li[aria-current=step]{color:#244532;background:#e5ece1;font-weight:750}.step-dot{width:12px;height:12px;border-radius:50%;border:1px solid #2228}.step-list em{font-size:12px;font-style:normal}.custom-fields{display:grid;gap:9px;margin:12px 0 0}.custom-fields label{display:flex;align-items:center;justify-content:space-between;gap:7px;color:var(--muted);font-size:14px}.custom-fields input[type=text]{width:min(150px,65%);min-height:44px;border:1px solid var(--line);border-radius:7px;background:#fffaf0;padding:5px 7px}.custom-fields input[type=color]{width:48px;height:44px;border:1px solid var(--line);border-radius:7px;background:#fffaf0;padding:3px;cursor:pointer}.swatch-row{margin:11px 0}.swatch-row button{padding:5px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}.swatch-row i{width:100%;height:100%;display:block;border-radius:6px;border:1px solid #2223}.swatch-row button[aria-pressed=true]{border:2px solid #455d47;padding:4px}
+.board-mat{background:#e8deca;padding:clamp(8px,2vw,24px);display:grid;place-items:center;min-width:0;container-type:inline-size}.board-frame{width:min(100%,82vh,720px);padding:7px;background:#976e4c;border:1px solid #79593f;border-radius:4px;box-shadow:0 8px 18px #51391f30}.board-frame svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}.board-frame [data-piece]{cursor:grab}.board-frame [data-piece]:active{cursor:grabbing}.art-actions{justify-content:space-between}.art-actions p{flex:1;margin:0;min-width:min(200px,100%);color:var(--muted);font-size:14px}.edit-tools{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 10px}.edit-tools button{font-size:14px}.edit-tools .delete{color:#972e1d}.toast{position:fixed;inset:auto 12px 13px auto;z-index:2;max-width:min(370px,calc(100vw - 24px));padding:8px 14px;background:#254337;color:#fffaf0;border-radius:9px;font-size:14px;box-shadow:0 4px 16px #293c3555}.toast:empty{display:none}
+@media(max-width:920px){.work-grid{grid-template-columns:minmax(0,1fr) 220px}.case-copy{align-items:start}.case-colors{display:none}}
+@media(max-width:700px){.mast{min-height:54px;padding:5px 12px}.brand-mark{width:31px;height:31px}.brand{font-size:15px;letter-spacing:0}.mast-note{font-size:12px}.wrap{padding:0 12px 21px}.gallery-head{margin:22px 0 14px;align-items:stretch;gap:11px;flex-direction:column}.custom-entry{align-self:start;min-height:49px;padding:5px 9px}.custom-entry svg{width:29px}.cards{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}.case-copy{padding:6px 8px;display:block}.case-copy strong{font-size:17px;display:block}.case-copy small{font-size:12px}.work-head{margin:10px 0 9px;align-items:center}.work-head p{margin-top:2px;font-size:13px}.work-grid{grid-template-columns:minmax(0,1fr);gap:9px}.toolbar,.panel-foot,.art-actions{padding:6px 8px}.toolbar{gap:5px}.tool-group,.sheet-options,.actions{gap:4px}.toolbar button,.panel-foot button,.art-actions button,.outline{padding-inline:7px;font-size:14px}.mat svg{height:min(51vh,calc((100vw - 26px)*.72));max-height:none}.side-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:9px}.step-list,.custom-fields{margin:0}.step-list li{padding:1px 3px;font-size:13px}.step-list em{font-size:11px}.side-panel p{font-size:13px}.side-panel h2{margin-bottom:5px}.reference-toggle{margin-top:5px}.reference-toggle button{padding-inline:5px;font-size:13px}.board-frame{width:min(100%,76vh,720px)}.status{min-width:120px}}
+@media(max-height:500px) and (min-width:500px){.mast{min-height:42px;padding-block:3px}.brand-mark{width:29px;height:29px}.work-head{margin:4px 0 5px}.work-head h1{font-size:22px}.work-head p{margin:0}.work-grid{grid-template-columns:minmax(0,1fr) minmax(138px,24%);gap:8px}.toolbar,.panel-foot{padding:3px 7px;gap:3px}.panel-foot{min-height:48px}.mat svg{height:clamp(140px,calc(100dvh - 184px),290px);max-height:none}.side-panel{display:block}.step-list{margin-top:6px}.board-mat{padding:4px}.board-frame{width:min(100%,63vh,720px)}.gallery-head{margin:10px 0 9px}.gallery-head h1{font-size:34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+h1[tabindex="-1"]:focus{outline:none}.case-card .art-svg{aspect-ratio:3/2}.paper-mark{vector-effect:non-scaling-stroke}.mark-halo{stroke-width:7px}.mark-guide{stroke-width:3px}.mark-cut{stroke-width:4px}
+@media(max-height:500px) and (min-width:500px){.wrap{padding-inline:9px}.work-grid{grid-template-columns:minmax(0,1fr) minmax(128px,23%)}.mat svg{height:clamp(128px,calc(100dvh - 202px),280px)}.toolbar button,.toolbar select,.color-well{padding-inline:6px}.side-panel{padding:7px}.panel-foot .actions{justify-content:end}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="mast"><div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M4 3h12l4 4v14H4Z M16 3v5h4 M4 16l4-5 4 3 3-2 5 5"/></svg></span>撕一幅风景画</div><span class="mast-note">纸艺工作台</span></div></header>
+<main class="wrap">
+  <section id="gallery">
+    <div class="gallery-head"><div><h1>选一幅风景</h1><p>沿着纸上的引导剪出轮廓，一片片拼成风景。</p></div>
+      <button class="custom-entry" id="custom-entry" type="button"><svg viewBox="0 0 38 38" aria-hidden="true"><rect x="3" y="4" width="31" height="30" rx="3" fill="#fffaf0" stroke="#8a6549" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M12 19h13m-6.5-6.5v13" stroke="#96381f" stroke-width="2" stroke-linecap="round"/></svg><span><strong>自定义拼贴</strong><small>从空白画框开始</small></span></button>
+    </div>
+    <div id="cards" class="cards"></div>
+  </section>
+  <section id="work" hidden>
+    <div class="work-head"><div><h1 id="work-title"></h1><p id="work-sub"></p></div><button class="outline" id="back" type="button">选风景</button></div>
+    <div class="work-grid">
+      <section id="cut-panel" class="main-panel" aria-label="整纸裁剪台">
+        <div class="toolbar">
+          <div class="tool-group" aria-label="裁剪方式"><button type="button" id="loop-mode">闭合剪</button><button type="button" id="edge-mode">边到边剪</button><button type="button" id="guide-toggle">引导线</button></div>
+          <div class="sheet-options"><label class="color-well">纸色 <input id="paper-color" aria-label="纸色" type="color" value="#e6b973"></label><select id="paper-stock" aria-label="纸张材质"></select></div>
+        </div>
+        <div class="mat" id="mat" data-phase="ready"><svg id="sheet" viewBox="-32 -30 664 460" role="img" aria-label="从正上方看到完整彩纸，拖动画出裁剪轮廓"></svg></div>
+        <div class="panel-foot"><p class="status" id="cut-status" role="status"></p><div class="actions"><button type="button" id="show-board">看画框</button><button type="button" id="retry-cut" hidden>重剪</button><button type="button" id="swap-cut" hidden>换另一片</button><button type="button" class="primary" id="use-cut" hidden>保留纸片</button></div></div>
+      </section>
+      <section id="board-panel" class="main-panel" aria-label="拼贴画框" hidden>
+        <div class="board-mat"><div class="board-frame" id="board-frame"></div></div>
+        <div class="art-actions"><p id="board-status" role="status"></p><div class="actions"><button type="button" id="undo">撤销</button><button type="button" id="more-paper">回裁剪台</button><button type="button" class="primary" id="commit" hidden>贴上</button><button type="button" id="preview">预览</button><button type="button" id="save-png" hidden>保存 PNG</button><button type="button" id="save-svg" hidden>保存 SVG</button></div></div>
+        <div class="edit-tools" id="edit-tools" hidden><button type="button" data-edit="rotate-left">左转</button><button type="button" data-edit="rotate-right">右转</button><button type="button" data-edit="flip">翻转</button><button type="button" data-edit="shrink">缩小</button><button type="button" data-edit="grow">放大</button><button type="button" data-edit="backward">后移</button><button type="button" data-edit="forward">前移</button><button type="button" data-edit="delete" class="delete">移除</button></div>
+      </section>
+      <aside class="side-panel" id="side" aria-label="案例和作品设置"></aside>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const PAPER_W = 600, PAPER_H = 400, ART_W = 720, ART_H = 480;
+const SHEET_CORNERS = [[0,0],[PAPER_W,0],[PAPER_W,PAPER_H],[0,PAPER_H]];
+const STOCKS = {card:'卡纸',rice:'宣纸',corrugated:'瓦楞纸',vellum:'硫酸纸',kraft:'牛皮纸',embossed:'压纹纸'};
+const SWATCHES = ['#e6b973','#f6edd7','#c66445','#a8c2a2','#3a6752','#78aebb','#47758e','#353f4e'];
+const coordinates = value => value.split(' ').map(pair => pair.split(',').map(Number));
+const layer = (name, stock, color, outline) => ({name,stock,color,points:coordinates(outline)});
+const tree = (x,y,s) => [[0,-75],[11,-56],[7,-56],[23,-34],[15,-35],[32,-13],[20,-16],[38,3],[6,0],[5,19],[-4,19],[-6,0],[-37,4],[-20,-16],[-31,-13],[-14,-35],[-22,-33],[-7,-56],[-11,-55]].map(([a,b]) => `${x+a*s},${y+b*s}`).join(' ');
+const disk = (x,y,r) => Array.from({length:29},(_,i) => { const a=i/29*2*Math.PI, d=r*(1+.017*Math.sin(i*3)); return `${Math.round(x+Math.cos(a)*d)},${Math.round(y+Math.sin(a)*d)}`; }).join(' ');
+const CASES = [
+  {id:'hillside',name:'山坡',tag:'远山与薄雾',paper:'#e8e3ce',layers:[
+    layer('晨光','card','#c8dad0','-22,-22 742,-22 742,319 582,298 372,320 163,298 -22,317'),
+    layer('远山','card','#8ba79f','-22,263 48,225 115,171 157,154 203,109 222,121 248,157 294,180 339,214 399,185 447,164 485,153 519,120 544,136 570,161 614,174 667,222 742,241 742,502 -22,502'),
+    layer('中山','card','#537c6d','-22,315 91,274 152,244 203,210 262,223 295,251 359,264 399,304 459,278 488,274 524,250 593,231 659,246 742,288 742,502 -22,502'),
+    layer('山雾','rice','#f3eed9','-18,313 62,296 131,296 214,308 307,317 399,300 503,282 616,296 732,294 732,314 616,323 517,312 402,335 289,350 208,330 109,323 -18,340'),
+    layer('小松','corrugated','#244c40',tree(167,403,1.44)),
+    layer('近坡','embossed','#9caf69','-22,407 53,404 102,392 181,386 252,396 308,410 366,420 431,409 491,379 543,370 597,365 662,382 742,407 742,502 -22,502')]},
+  {id:'meadow',name:'草原',tag:'日光与野花',paper:'#efe8cf',layers:[
+    layer('浅蓝天空','card','#bfdad6','-22,-22 742,-22 742,310 486,300 318,320 136,306 -22,331'),
+    layer('太阳','card','#eca951',disk(546,128,43)),
+    layer('远草','embossed','#bac880','-22,285 36,271 111,266 193,271 267,286 333,288 402,275 477,244 519,237 584,235 664,255 742,274 742,502 -22,502'),
+    layer('近草','embossed','#7c9e5e','-22,356 74,320 125,313 188,311 235,321 322,350 409,353 479,338 538,320 602,322 672,338 742,361 742,502 -22,502'),
+    layer('小路','kraft','#edcb86','397,299 411,302 382,328 359,351 356,365 379,378 447,389 480,415 470,435 428,462 390,502 289,502 318,469 362,450 414,423 423,414 405,406 363,397 329,382 322,365 335,344 383,310'),
+    layer('野花','rice','#fff0c2','158,463 155,433 141,420 130,419 123,413 127,406 120,400 131,395 139,397 145,390 151,400 148,411 161,424 169,426 169,403 162,398 157,389 164,384 162,376 172,378 179,372 184,380 192,381 187,391 176,402 174,437 186,426 194,411 189,403 200,400 203,390 211,397 220,397 216,406 221,413 205,418 197,428 183,445 176,467')]},
+  {id:'valley',name:'河谷',tag:'折岸与流水',paper:'#e2e7d6',layers:[
+    layer('浅天','card','#c6dddd','-22,-22 742,-22 742,343 475,307 260,288 -22,351'),
+    layer('左岸山','card','#7d9c8f','-22,231 34,203 83,165 151,116 183,127 231,193 269,213 307,246 360,250 422,285 378,341 349,388 309,502 -22,502'),
+    layer('右岸山','card','#557c73','742,149 684,141 615,160 566,185 515,211 485,231 446,240 393,274 367,303 421,345 463,387 469,502 742,502'),
+    layer('水道','rice','#78bbcc','403,254 418,252 407,263 379,277 365,291 372,304 401,315 449,334 468,353 454,376 410,399 403,412 426,429 490,448 535,478 543,502 280,502 279,482 296,454 320,435 324,417 314,397 325,376 370,355 395,339 384,331 338,313 329,297 343,279 369,267'),
+    layer('近岸','embossed','#809a57','-22,354 48,341 101,360 154,365 222,390 285,382 317,399 307,425 277,442 266,470 272,502 -22,502'),
+    layer('岸边树','corrugated','#2b5b52',tree(572,429,1.48))]},
+  {id:'waterfall',name:'瀑布',tag:'山崖与水潭',paper:'#d8e0d4',layers:[
+    layer('山涧天光','card','#c2d3cb','-22,-22 742,-22 742,423 533,441 325,408 -22,426'),
+    layer('左山崖','corrugated','#637e6a','-22,100 40,95 94,110 129,145 174,144 199,158 252,149 293,121 324,139 300,179 289,209 261,241 265,275 248,311 253,342 227,369 242,408 214,451 222,502 -22,502'),
+    layer('右山崖','corrugated','#405e55','742,41 695,56 643,53 605,77 574,86 530,109 474,103 444,126 435,163 399,187 397,224 410,256 390,290 407,319 391,345 424,380 415,407 443,449 427,502 742,502'),
+    layer('瀑布','rice','#eef4e9','293,154 335,158 379,147 438,150 413,167 396,187 381,211 379,247 369,271 376,310 363,338 381,379 399,418 325,449 266,429 286,392 293,365 292,336 313,310 312,270 326,247 329,209 346,187 342,175 313,173 279,181'),
+    layer('水潭','vellum','#78afaf','72,442 98,424 148,417 189,398 249,408 311,405 365,403 434,413 471,421 545,420 590,439 625,468 588,494 505,504 219,502 160,493 95,473'),
+    layer('水花','vellum','#f4f2db','225,424 253,415 269,408 266,396 255,385 260,379 282,389 292,403 309,399 320,384 332,383 327,403 354,411 380,400 402,401 393,412 424,423 455,429 472,440 449,449 408,445 370,438 335,445 300,438 270,444 228,439 207,432')]},
+  {id:'wheat',name:'麦浪',tag:'暖阳与田埂',paper:'#f1e3c4',layers:[
+    layer('暖色天空','card','#f0d5ae','-22,-22 742,-22 742,346 516,318 268,332 -22,353'),
+    layer('暖阳','card','#cc6c4b',disk(176,124,49)),
+    layer('远田','embossed','#e3b969','-22,274 69,239 143,231 243,252 321,258 406,240 475,216 542,212 617,230 686,258 742,255 742,502 -22,502'),
+    layer('金色麦浪','embossed','#c49042','-22,345 54,317 138,316 214,332 280,356 365,349 444,316 514,304 594,315 663,340 742,348 742,502 -22,502'),
+    layer('斜田埂','kraft','#8c674b','-22,473 56,441 121,422 185,409 278,385 376,348 451,319 528,291 577,274 591,278 538,300 472,330 414,362 349,397 264,424 197,446 103,476 49,502 -22,502'),
+    layer('前景麦穗','rice','#f8dfa0','549,485 563,431 551,410 532,401 524,384 543,387 557,399 569,415 576,394 566,377 554,359 555,342 569,353 579,376 587,353 582,337 590,316 600,330 598,351 588,377 605,360 621,353 615,370 594,390 582,405 601,393 620,392 611,409 591,415 576,435 564,485')]},
+  {id:'forest',name:'森林',tag:'树影与空地',paper:'#dce4ca',layers:[
+    layer('天光','vellum','#d2dfbf','-22,-22 742,-22 742,360 551,368 399,347 226,360 -22,376'),
+    layer('远树线','card','#96ae88','-22,244 25,213 52,220 89,170 117,205 150,187 186,148 210,182 233,171 269,218 303,208 330,178 353,201 393,163 420,194 443,182 483,223 509,209 544,169 578,208 609,176 648,209 684,192 742,230 742,502 -22,502'),
+    layer('左林','corrugated','#5d886c','-22,199 20,172 50,185 80,130 107,176 145,155 173,198 186,199 212,239 234,210 255,245 270,241 303,297 274,295 292,321 251,329 219,367 222,502 -22,502'),
+    layer('右林','corrugated','#3d6a5b','742,164 699,174 673,129 649,154 624,115 594,173 578,169 564,201 541,179 514,232 487,215 457,275 477,269 444,321 483,335 458,380 477,502 742,502'),
+    layer('林中空地','embossed','#d4bb78','238,502 207,469 231,431 282,416 309,390 353,381 377,349 433,316 473,307 485,319 434,344 408,373 418,396 476,422 507,459 488,502'),
+    layer('近处松树','corrugated','#254e42',tree(133,409,3.55))]}
+];
+
+const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
+const clamp = (n,a,b) => Math.max(a,Math.min(n,b));
+const round = n => Math.round(n*100)/100;
+const svgPath = (points,closed=true) => points.length ? `M${points.map(p=>p.map(round).join(',')).join('L')}${closed?'Z':''}` : '';
+const box = points => {
+  const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
+  const x=Math.min(...xs),y=Math.min(...ys);
+  return {x,y,w:Math.max(...xs)-x,h:Math.max(...ys)-y};
+};
+const area = points => Math.abs(points.reduce((sum,p,i) => {
+  const next=points[(i+1)%points.length];
+  return sum+p[0]*next[1]-p[1]*next[0];
+},0))/2;
+const insideSheet = ([x,y]) => x>=0 && x<=PAPER_W && y>=0 && y<=PAPER_H;
+const pointIn = (point,polygon) => polygon.reduce((inside,a,i) => {
+  const b=polygon[(i+1)%polygon.length];
+  return (a[1]>point[1])!==(b[1]>point[1]) && point[0]<(b[0]-a[0])*(point[1]-a[1])/(b[1]-a[1])+a[0] ? !inside : inside;
+},false);
+function distanceFromSegment(p,a,b){
+  const x=b[0]-a[0],y=b[1]-a[1];
+  const t=clamp(((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1),0,1);
+  return distance(p,[a[0]+x*t,a[1]+y*t]);
+}
+function reducePoints(points){
+  if(points.length<3)return points;
+  const last=points.length-1;
+  let mark=0,error=1.15;
+  for(let i=1;i<last;i++){
+    const d=distanceFromSegment(points[i],points[0],points[last]);
+    if(d>error){error=d;mark=i;}
+  }
+  return mark ? [...reducePoints(points.slice(0,mark+1)).slice(0,-1),...reducePoints(points.slice(mark))] : [points[0],points[last]];
+}
+function intersects(a,b,c,d){
+  const cross=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+  const overlaps=(p,q,r)=>r.every((n,i)=>n>=Math.min(p[i],q[i])-.001&&n<=Math.max(p[i],q[i])+.001);
+  const s=Math.sign(cross(a,b,c)),t=Math.sign(cross(a,b,d)),u=Math.sign(cross(c,d,a)),v=Math.sign(cross(c,d,b));
+  return (s*t<0&&u*v<0)||(!s&&overlaps(a,b,c))||(!t&&overlaps(a,b,d))||(!u&&overlaps(c,d,a))||(!v&&overlaps(c,d,b));
+}
+function crossesItself(points,closed){
+  const end=points.length-Number(!closed);
+  for(let i=0;i<end;i++){
+    for(let j=i+2;j<end;j++){
+      if(closed&&i===0&&j===end-1)continue;
+      if(intersects(points[i],points[(i+1)%points.length],points[j],points[(j+1)%points.length]))return true;
+    }
+  }
+  return false;
+}
+function reduceClosed(points,error=1.25){
+  if(points.length<4)return points;
+  let far=1,best=0;
+  for(let i=1;i<points.length;i++){
+    const d=distance(points[i],points[0]);
+    if(d>best){best=d;far=i;}
+  }
+  const a=reducePoints(points.slice(0,far+1),error);
+  const b=reducePoints(points.slice(far).concat([points[0]]),error);
+  return a.slice(0,-1).concat(b.slice(0,-1));
+}
+function trimClosureTail(input){
+  if(input.length<6)return input;
+  const first=input[0],total=area(input);
+  let best=input,bestArea=0;
+  const start=Math.max(1,Math.floor(input.length*.55));
+  for(let i=start;i<input.length-1;i++){
+    const tail=[first,...input.slice(i)];
+    const a=area(tail),d=distance(input[i],first);
+    if(a>1&&a<total*.045&&d<PAPER_W*.24&&a>bestArea){
+      bestArea=a;best=input.slice(0,i+1);
+    }
+  }
+  return best;
+}
+function trimSpikes(input){
+  let points=input.map(p=>[...p]);
+  if(points.length<4)return points;
+  const total=area(points);
+  for(let pass=0;pass<24;pass++){
+    let target=-1,best=0;
+    for(let i=0;i<points.length;i++){
+      const prev=points[(i+points.length-1)%points.length],vertex=points[i],next=points[(i+1)%points.length];
+      const a=distance(prev,vertex),b=distance(vertex,next),c=distance(prev,next);
+      if(c<3)continue;
+      const ratio=(a+b)/c;
+      const triangle=area([prev,vertex,next]);
+      if(ratio>1.72&&triangle<total*.028){
+        const score=ratio*Math.min(1,triangle/Math.max(1,total*.004));
+        if(score>best){best=score;target=i;}
+      }
+    }
+    if(target<0)break;
+    points.splice(target,1);
+  }
+  return points;
+}
+function largestInteriorPolygon(points){
+  const cell=2,cols=Math.ceil(PAPER_W/cell),rows=Math.ceil(PAPER_H/cell);
+  const inside=new Uint8Array(cols*rows);
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+    if(pointIn([(x+.5)*cell,(y+.5)*cell],points))inside[y*cols+x]=1;
+  }
+  const seen=new Uint8Array(inside.length);
+  let largest=[];
+  for(let i=0;i<inside.length;i++){
+    if(!inside[i]||seen[i])continue;
+    const queue=[i];seen[i]=1;const component=[];
+    for(let q=0;q<queue.length;q++){
+      const at=queue[q],x=at%cols,y=Math.floor(at/cols);component.push(at);
+      const neighbours=[];
+      if(x>0)neighbours.push(at-1);
+      if(x<cols-1)neighbours.push(at+1);
+      if(y>0)neighbours.push(at-cols);
+      if(y<rows-1)neighbours.push(at+cols);
+      for(const n of neighbours)if(inside[n]&&!seen[n]){seen[n]=1;queue.push(n);}
+    }
+    if(component.length>largest.length)largest=component;
+  }
+  if(!largest.length)return null;
+  const edges=new Map();
+  const addEdge=(ax,ay,bx,by)=>{
+    const key=`${ax},${ay}`;
+    if(!edges.has(key))edges.set(key,[]);
+    edges.get(key).push({x:bx,y:by,used:false});
+  };
+  for(const at of largest){
+    const x=at%cols,y=Math.floor(at/cols);
+    if(y===0||!inside[at-cols])addEdge(x,y,x+1,y);
+    if(x===cols-1||!inside[at+1])addEdge(x+1,y,x+1,y+1);
+    if(y===rows-1||!inside[at+cols])addEdge(x+1,y+1,x,y+1);
+    if(x===0||!inside[at-1])addEdge(x,y+1,x,y);
+  }
+  let bestLoop=[],bestArea=0;
+  for(const [startKey,list] of edges){
+    for(const first of list){
+      if(first.used)continue;
+      const loop=[];let key=startKey,edge=first,prev=null;
+      while(edge&&!edge.used&&loop.length<20000){
+        edge.used=true;loop.push(key.split(',').map(Number));
+        const dx=edge.x-Number(key.split(',')[0]),dy=edge.y-Number(key.split(',')[1]);
+        const options=(edges.get(`${edge.x},${edge.y}`)||[]).filter(e=>!e.used);
+        options.sort((a,b)=>{
+          const aa=Math.atan2(a.y-edge.y,a.x-edge.x),bb=Math.atan2(b.y-edge.y,b.x-edge.x);
+          const turnA=Math.atan2(Math.sin(aa-Math.atan2(dy,dx)),Math.cos(aa-Math.atan2(dy,dx)));
+          const turnB=Math.atan2(Math.sin(bb-Math.atan2(dy,dx)),Math.cos(bb-Math.atan2(dy,dx)));
+          return turnB-turnA;
+        });
+        key=`${edge.x},${edge.y}`;prev=edge;edge=options[0];
+        if(key===startKey)break;
+      }
+      const polygon=loop.map(([x,y])=>[x*cell,y*cell]);
+      const a=area(polygon);
+      if(polygon.length>=3&&a>bestArea){bestArea=a;bestLoop=polygon;}
+    }
+  }
+  return bestLoop.length?reduceClosed(bestLoop,2.1):null;
+}
+const PERIMETER=2*(PAPER_W+PAPER_H);
+const CORNER_STOPS=[0,PAPER_W,PAPER_W+PAPER_H,2*PAPER_W+PAPER_H];
+function nearestEdge(p){
+  const x=clamp(p[0],0,PAPER_W),y=clamp(p[1],0,PAPER_H);
+  const edges=[[[x,0],x],[[PAPER_W,y],PAPER_W+y],[[x,PAPER_H],2*PAPER_W+PAPER_H-x],[[0,y],PERIMETER-y]];
+  return edges.map(([point,t])=>({point,t:t%PERIMETER,d:distance(point,p)})).sort((a,b)=>a.d-b.d)[0];
+}
+function cornersBetween(a,b){
+  const end=b.t<a.t ? b.t+PERIMETER : b.t;
+  return [...CORNER_STOPS,...CORNER_STOPS.map(n=>n+PERIMETER)]
+    .filter(n=>n>a.t+.001&&n<end-.001)
+    .map(n=>SHEET_CORNERS[CORNER_STOPS.indexOf(n%PERIMETER)]);
+}
+function classify(points,mode,leftPaper){
+  if(points.length<(mode==='loop'?3:2))return {error:'这条线太短了，再剪一遍。'};
+  if(mode==='loop'){
+    if(leftPaper)return {error:'闭合剪需要在整张纸的内部完成。'};
+    let end=points.length;
+    while(end>2&&distance(points[end-1],points[0])<=1)end--;
+    const closed=points.slice(0,end);
+    if(closed.length<3)return {error:'这条线太短了，再剪一遍。'};
+    const cleaned=trimClosureTail(closed);
+    let outline;
+    if(crossesItself(cleaned,true)){
+      outline=largestInteriorPolygon(cleaned);
+      if(!outline)return {error:'没有找到清楚的内部区域，请再剪一次。'};
+    }else{
+      outline=reducePoints(cleaned);
+    }
+    outline=trimSpikes(outline);
+    if(outline.length<3||area(outline)<320)return {error:'纸片太小了，试着剪一个大一点的轮廓。'};
+    return {points:[...closed,closed[0]],options:[outline]};
+  }
+  const first=nearestEdge(points[0]),last=nearestEdge(points.at(-1));
+  if(last.d>25)return {error:'剪到纸边再松手，才能分成两片。'};
+  if(distance(first.point,last.point)<18)return {error:'换一个相隔更远的出纸点再试。'};
+  const interior=points.slice(1,-1).map(([x,y])=>[clamp(x,1,PAPER_W-1),clamp(y,1,PAPER_H-1)]);
+  const cut=reducePoints([first.point,...interior.filter((p,i)=>distance(p,i?interior[i-1]:first.point)>1.2),last.point]);
+  if(crossesItself(cut,false))return {error:'剪线交叉了，请画一条连续的剪线。'};
+  const options=[[...cut,...cornersBetween(last,first)],[...cut.slice().reverse(),...cornersBetween(first,last)]];
+  if(options.some(p=>area(p)<320))return {error:'有一片太窄了，把剪线往纸张中央移一点。'};
+  return {points:cut,options};
+}
+
+function patterns(prefix){
+  const lines={card:'M3 7l12 -1m15 13l6 -2m-22 14l8 -1', rice:'M1 8l9 4m-4 15l16 -8m4 -13l12 4m-6 24l8 -5', corrugated:'M4 0v40m10 -40v40m10 -40v40m10 -40v40', vellum:'M2 16q12 -5 28 -3m-16 15q16 -4 24 0', kraft:'M4 5l6 2m15 7l7 -1m-17 19l4 -2m7 8l12 -5', embossed:'M2 10q9 -6 18 0m2 16q8 -6 16 0m-32 8q5 -3 11 0'};
+  return Object.entries(lines).map(([id,d])=>`<pattern id="${prefix}-${id}" width="40" height="40" patternUnits="userSpaceOnUse"><path d="${d}" fill="none" stroke="#fffaf0" stroke-opacity="${id==='rice'?'.32':id==='corrugated'?'.16':'.21'}" stroke-width="${id==='corrugated'?3:1.5}" stroke-linecap="round"/><path d="${d}" transform="translate(3 2)" fill="none" stroke="#332d20" stroke-width="1.2" stroke-opacity=".09"/></pattern>`).join('');
+}
+function paintedPath(d,color,stock,prefix){
+  return `<path d="${d}" fill="${color}" stroke="#322919" stroke-width="2.6" stroke-opacity=".17" stroke-linejoin="round"/><path d="${d}" fill="url(#${prefix}-${stock})" pointer-events="none"/>`;
+}
+function artSvg(paper,pieces,prefix,{selected=null,pending=null,interactive=false}={}){
+  const shape=piece=>`<g ${interactive?`data-piece="${piece.id}"`:''} transform="${transform(piece)}">${paintedPath(svgPath(piece.points),piece.color,piece.stock,prefix)}</g>`;
+  const selectedPiece=interactive&&(pending?.id===selected?pending:pieces.find(p=>p.id===selected));
+  const wrapper=`<svg class="art-svg" ${interactive?'id="board-svg"':''} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" aria-hidden="${!interactive}">`;
+  return `${wrapper}<defs>${patterns(prefix)}<clipPath id="${prefix}-art"><rect width="720" height="480"/></clipPath></defs><g clip-path="url(#${prefix}-art)"><rect width="720" height="480" fill="${paper}"/><rect width="720" height="480" fill="url(#${prefix}-card)"/>${pieces.map(shape).join('')}${pending?shape(pending):''}${selectedPiece?`<path d="${svgPath(selectedPiece.points)}" transform="${transform(selectedPiece)}" fill="none" stroke="#fff9e9" stroke-width="4" paint-order="stroke" vector-effect="non-scaling-stroke" stroke-dasharray="6 4" pointer-events="none"/><path d="${svgPath(selectedPiece.points)}" transform="${transform(selectedPiece)}" fill="none" stroke="#a2311a" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="6 4" pointer-events="none"/>`:''}</g></svg>`;
+}
+function transform(piece){
+  if(!piece.center)return '';
+  const [x,y]=piece.center;
+  return `translate(${round(x+piece.dx)} ${round(y+piece.dy)}) rotate(${piece.rotation}) scale(${piece.flip?-piece.scale:piece.scale} ${piece.scale}) translate(${-x} ${-y})`;
+}
+function setupGallery(){
+  $('paper-stock').innerHTML=Object.entries(STOCKS).map(([key,name])=>`<option value="${key}">${name}</option>`).join('');
+  $('cards').innerHTML=CASES.map(c=>`<button class="case-card" type="button" data-case="${c.id}">${artSvg(c.paper,c.layers,`card-${c.id}`)}<span class="case-copy"><strong>${c.name}</strong><small>${c.tag}</small><span class="case-colors" aria-hidden="true">${c.layers.slice(1,5).map(s=>`<i style="background:${s.color}"></i>`).join('')}</span></span></button>`).join('');
+}
+
+const drafts=new Map();
+let session=null,view='gallery',stroke=null,drag=null,toastTimer,serial=0;
+const step = () => session.case?.layers[session.step];
+const currentPiece = () => session.pending?.id===session.selected ? session.pending : session.pieces.find(p=>p.id===session.selected);
+function guideFor(entry){
+  const b=box(entry.points);
+  const scale=Math.min(495/b.w,305/b.h);
+  const left=(PAPER_W-b.w*scale)/2,top=(PAPER_H-b.h*scale)/2;
+  return {points:entry.points.map(([x,y])=>[left+(x-b.x)*scale,top+(y-b.y)*scale]),restore:([x,y])=>[b.x+(x-left)/scale,b.y+(y-top)/scale]};
+}
+function freshSession(id){
+  const preset=CASES.find(c=>c.id===id);
+  return {id,case:preset,title:preset?.name||'自定义拼贴',paper:preset?.paper||'#ebdec4',color:preset?.layers[0].color||SWATCHES[0],stock:preset?.layers[0].stock||'card',step:0,pieces:[],history:[],cutMode:'loop',guide:!!preset,finishedCut:null,pending:null,selected:null,shown:'reference',message:'',view:'cut'};
+}
+function changeView(next,focus=true){
+  if(stroke)cancelStroke();
+  if(drag)finishDrag(true);
+  view=next;
+  if(next!=='gallery')session.view=next;
+  $('gallery').hidden=next!=='gallery';
+  $('work').hidden=next==='gallery';
+  if(next!=='gallery'){
+    $('cut-panel').hidden=next!=='cut';
+    $('board-panel').hidden=next==='cut';
+    renderWork();
+  }
+  if(focus){window.scrollTo(0,0);document.querySelector(next==='gallery'?'#gallery h1':'#work-title').focus({preventScroll:true});}
+}
+function openSession(id){
+  if(!drafts.has(id))drafts.set(id,freshSession(id));
+  session=drafts.get(id);
+  clearTimeout(toastTimer);$('toast').textContent='';
+  changeView(session.view);
+}
+function renderWork(){
+  $('work-title').textContent=session.title.trim()||'自定义拼贴';
+  const active=step();
+  $('work-sub').textContent=active?`第 ${session.step+1} / ${session.case.layers.length} 步 · ${active.name} · ${STOCKS[session.stock]}`:session.case?`案例完成 · ${session.pieces.length} 片纸`:`自由拼贴 · ${session.pieces.length} 片纸`;
+  if(view==='cut')renderSheet();
+  else renderBoard();
+  renderSide();
+}
+function renderSide(){
+  const side=$('side');
+  const preset=session.case;
+  if(!preset){
+    if(!side.querySelector('#art-title'))side.innerHTML='<div><h2>作品设置</h2><p>自己选纸色和材质，剪好后摆进画框。</p><div class="art-window" id="custom-thumb"></div></div><div class="custom-fields"><label>作品名<input type="text" id="art-title" maxlength="32"></label><label>底纸色<input type="color" id="background-color"></label><div class="swatch-row" aria-label="常用纸色"></div></div>';
+    $('custom-thumb').innerHTML=artSvg(session.paper,session.pieces,'custom-thumb');
+    if(document.activeElement!==$('art-title'))$('art-title').value=session.title;
+    $('background-color').value=session.paper;
+    side.querySelector('.swatch-row').innerHTML=SWATCHES.map((color,i)=>`<button type="button" data-swatch="${color}" aria-label="${['麦芽黄','宣纸白','砖红','浅柳绿','墨绿','水蓝','深湖蓝','夜墨'][i]}" aria-pressed="${session.color===color}" ${session.finishedCut||session.pending?'disabled':''}><i style="background:${color}"></i></button>`).join('');
+    return;
+  }
+  const showOwn=session.shown==='own';
+  const img=showOwn?artSvg(session.paper,session.pieces,'aside-own'):artSvg(preset.paper,preset.layers,'aside-case');
+  side.innerHTML=`<div><h2>${showOwn?'我的拼贴':'案例成品'}</h2><div class="art-window">${img}</div><div class="reference-toggle"><button type="button" data-thumb="reference" aria-pressed="${!showOwn}">看案例</button><button type="button" data-thumb="own" aria-pressed="${showOwn}">看进度</button></div></div><ol class="step-list">${preset.layers.map((entry,i)=>`<li ${i===session.step?'aria-current="step"':''}><i class="step-dot" style="background:${entry.color}" aria-hidden="true"></i><span>${entry.name}</span><em>${i<session.step?'已剪好':i===session.step?'当前':STOCKS[entry.stock]}</em></li>`).join('')}</ol>`;
+}
+const sheet=$('sheet');
+function renderSheet(){
+  const result=session.finishedCut;
+  const guide=step()&&session.guide&&session.cutMode==='loop' ? guideFor(step()).points : null;
+  $('mat').dataset.phase=result?'result':stroke?'drawing':'ready';
+  let overlays='';
+  if(result){
+    const kept=result.options[result.selected];
+    const rect=svgPath(SHEET_CORNERS);
+    const scrap=result.options.length===1?rect+svgPath(kept):svgPath(result.options[1-result.selected]);
+    const d=svgPath(result.points,result.options.length===1);
+    overlays=`<path d="${scrap}" fill="#253c33" opacity=".52" fill-rule="evenodd"/><path d="${svgPath(kept)}" fill="#fdf1ce" fill-opacity=".11" stroke="#fff8e4" stroke-width="3" stroke-dasharray="5 4"/><path class="paper-mark mark-halo" d="${d}" fill="none" stroke="#fff9e8"/><path class="paper-mark mark-cut" d="${d}" fill="none" stroke="#a92f18"/>`;
+  }else if(guide){
+    const d=svgPath(guide);
+    overlays=`<path class="paper-mark mark-halo" d="${d}" fill="none" stroke="#fff9e8"/><path class="paper-mark mark-guide" d="${d}" fill="none" stroke="#a92f18" stroke-dasharray="8 5"/><circle cx="${guide[0][0]}" cy="${guide[0][1]}" r="9" fill="#fff9e8" stroke="#a92f18" stroke-width="4"/>`;
+  }
+  sheet.innerHTML=`<defs>${patterns('sheet')}</defs><rect x="5" y="9" width="600" height="400" fill="#132c2480"/><rect width="600" height="400" fill="${session.color}" stroke="#fbf1da" stroke-width="2.4"/><rect width="600" height="400" fill="url(#sheet-${session.stock})"/>${overlays}<g id="live-lines" visibility="hidden"><path class="paper-mark mark-halo" fill="none" stroke="#fff9e8"/><path class="paper-mark mark-cut" fill="none" stroke="#a92f18"/><circle r="6.5" fill="#a92f18" stroke="#fff9e8" stroke-width="3"/></g><rect x="-32" y="-30" width="664" height="460" fill="transparent" style="pointer-events:all"/>`;
+  $('paper-color').value=session.color;
+  $('paper-stock').value=session.stock;
+  $('paper-color').disabled=$('paper-stock').disabled=!!result;
+  $('loop-mode').setAttribute('aria-pressed',session.cutMode==='loop');
+  $('edge-mode').setAttribute('aria-pressed',session.cutMode==='edge');
+  $('guide-toggle').hidden=!step();
+  $('guide-toggle').disabled=!!result||session.cutMode==='edge';
+  $('guide-toggle').setAttribute('aria-pressed',!!guide);
+  $('loop-mode').disabled=$('edge-mode').disabled=!!result;
+  $('retry-cut').hidden=$('use-cut').hidden=!result;
+  $('swap-cut').hidden=result?.options.length!==2;
+  $('show-board').hidden=!!result;
+  if(result)$('use-cut').textContent=result.options.length>1?`保留${result.selected+1===1?'第一片':'第二片'}`:'保留纸片';
+  updateCutStatus();
+  if(stroke)drawLive();
+}
+function updateCutStatus(){
+  const result=session.finishedCut;
+  const status=$('cut-status');
+  status.dataset.error=!!session.message;
+  status.textContent=session.message||(result ? result.options.length===1?'亮色区域是剪好的纸片。':'点纸面换一片，亮色区域会放进画框。' : session.cutMode==='edge'?'从一侧纸边拖到另一处纸边，松手分成两片。':step()&&session.guide?'沿朱红虚线剪，松手后会自动连接起点和终点。':'在纸内拖出轮廓，松手后会自动连接起点和终点。');
+}
+function drawLive(){
+  const group=$('live-lines');
+  const d=svgPath(stroke.points,false);
+  group.setAttribute('visibility','visible');
+  group.children[0].setAttribute('d',d);
+  group.children[1].setAttribute('d',d);
+  const tip=group.children[2];
+  const p=stroke.points.at(-1);
+  tip.setAttribute('cx',p[0]);tip.setAttribute('cy',p[1]);
+  tip.setAttribute('r',stroke.mode==='loop'&&stroke.points.length>8&&distance(stroke.points[0],p)<26?10:6.5);
+}
+function svgPoint(svg,event){
+  const point=svg.createSVGPoint();
+  point.x=event.clientX;point.y=event.clientY;
+  const mapped=point.matrixTransform(svg.getScreenCTM().inverse());
+  return [mapped.x,mapped.y];
+}
+function beginStroke(event){
+  if(view!=='cut'||stroke||!event.isPrimary||event.button!==0)return;
+  const p=svgPoint(sheet,event);
+  if(session.finishedCut){
+    const result=session.finishedCut;
+    const index=result.options.findIndex(polygon=>pointIn(p,polygon));
+    if(index>=0){result.selected=index;renderSheet();}
+    return;
+  }
+  const mode=session.cutMode;
+  const edge=nearestEdge(p);
+  if(mode==='edge'?edge.d>25:!insideSheet(p)){
+    if(mode==='edge'){session.message='先从纸边开始剪。';updateCutStatus();}
+    return;
+  }
+  event.preventDefault();
+  session.message='';
+  stroke={id:event.pointerId,mode,points:[mode==='edge'?edge.point:p],leftPaper:false};
+  sheet.setPointerCapture(event.pointerId);
+  $('mat').dataset.phase='drawing';
+  updateCutStatus();drawLive();
+}
+function extendStroke(event,final=false){
+  if(!stroke||stroke.id!==event.pointerId)return;
+  const events=final?[event]:event.getCoalescedEvents?.();
+  for(const item of events?.length?events:[event]){
+    const p=svgPoint(sheet,item);
+    if(stroke.mode==='loop'&&!insideSheet(p)&&nearestEdge(p).d>4)stroke.leftPaper=true;
+    const point=final&&stroke.mode==='edge' ? p : [clamp(p[0],0,PAPER_W),clamp(p[1],0,PAPER_H)];
+    if(distance(point,stroke.points.at(-1))>1.6||(final&&stroke.mode==='edge'))stroke.points.push(point);
+  }
+  drawLive();
+}
+function endStroke(event){
+  if(!stroke||stroke.id!==event.pointerId)return;
+  extendStroke(event,true);
+  const record=stroke;
+  stroke=null;
+  if(record.mode==='loop'){
+    const first=record.points[0],last=record.points.at(-1);
+    if(distance(first,last)>1)record.points.push([...first]);
+  }
+  const result=classify(record.points,record.mode,record.leftPaper);
+  session.message=result.error||'';
+  if(!result.error){
+    result.selected=result.options.length===2&&area(result.options[1])<area(result.options[0])?1:0;
+    result.guided=!!step()&&record.mode==='loop'&&session.guide;
+    session.finishedCut=result;
+  }
+  renderWork();
+}
+function cancelStroke(){
+  if(!stroke)return;
+  const id=stroke.id;
+  stroke=null;
+  if(sheet.hasPointerCapture(id))sheet.releasePointerCapture(id);
+  renderSheet();
+}
+
+function mountFragment(){
+  const result=session.finishedCut;
+  if(!result||session.pending)return;
+  const fragment=result.options[result.selected];
+  const entry=step();
+  let points;
+  if(result.guided){
+    points=fragment.map(guideFor(entry).restore);
+  }else{
+    const target=entry?box(entry.points):{x:ART_W*.23,y:ART_H*.19,w:ART_W*.54,h:ART_H*.62};
+    const b=box(fragment);
+    const scale=Math.min(target.w/b.w,target.h/b.h);
+    const left=target.x+(target.w-b.w*scale)/2,top=target.y+(target.h-b.h*scale)/2;
+    points=fragment.map(([x,y])=>[left+(x-b.x)*scale,top+(y-b.y)*scale]);
+  }
+  const b=box(points);
+  session.pending={id:++serial,points,color:session.color,stock:session.stock,center:[b.x+b.w/2,b.y+b.h/2],dx:0,dy:0,scale:1,rotation:0,flip:false};
+  session.selected=session.pending.id;
+  session.finishedCut=null;
+  session.message='';
+  changeView('board');
+}
+function remember(){
+  const old={step:session.step,stock:session.stock,color:session.color,cutMode:session.cutMode,paper:session.paper,pieces:session.pieces.map(p=>({...p}))};
+  session.history.push(old);
+  if(session.history.length>80)session.history.shift();
+}
+function commit(){
+  if(!session.pending)return;
+  remember();
+  session.pieces.push(session.pending);
+  session.pending=null;
+  session.selected=null;
+  if(step()){
+    session.step++;
+    const next=step();
+    if(next){session.color=next.color;session.stock=next.stock;session.cutMode='loop';}
+    else{changeView('preview');toast('案例已拼好。');return;}
+  }
+  changeView('cut');
+}
+function undo(){
+  if(session.pending){session.pending=null;session.selected=null;}
+  else if(session.history.length){
+    Object.assign(session,session.history.pop());
+    session.selected=null;
+    session.finishedCut=null;
+    session.message='';
+  }else return;
+  if(view==='preview')changeView('board');
+  else renderWork();
+  toast('已撤销上一步。');
+}
+function renderBoard(){
+  const preview=view==='preview';
+  $('board-frame').innerHTML=artSvg(session.paper,session.pieces,'board',{interactive:!preview,selected:session.selected,pending:preview?null:session.pending});
+  $('board-status').textContent=preview?'保存画框内的拼贴作品。':session.pending?'拖动纸片摆放，确认后贴上。':session.pieces.length?'点选纸片可移动、旋转和调整层级。':'画框还是空的。剪好一片纸，再把它放进来。';
+  const selected=currentPiece();
+  $('edit-tools').hidden=preview||!selected;
+  $('commit').hidden=preview||!session.pending;
+  $('undo').hidden=$('preview').hidden=preview;
+  $('more-paper').disabled=!preview&&!!session.pending;
+  $('more-paper').textContent=preview?'返回编辑':'回裁剪台';
+  $('preview').disabled=!session.pieces.length||!!session.pending;
+  $('undo').disabled=!session.history.length&&!session.pending;
+  $('save-svg').hidden=$('save-png').hidden=!preview;
+  const at=session.pieces.indexOf(selected);
+  document.querySelector('[data-edit=backward]').disabled=at<=0;
+  document.querySelector('[data-edit=forward]').disabled=at<0||at===session.pieces.length-1;
+}
+function edit(action){
+  const piece=currentPiece();
+  if(!piece||view!=='board')return;
+  const index=session.pieces.indexOf(piece);
+  const shift=action==='forward'?1:action==='backward'?-1:0;
+  if(shift&&(index<0||!session.pieces[index+shift]))return;
+  if(index>=0)remember();
+  switch(action){
+    case 'rotate-left':piece.rotation-=15;break;
+    case 'rotate-right':piece.rotation+=15;break;
+    case 'flip':piece.flip=!piece.flip;break;
+    case 'shrink':piece.scale=clamp(piece.scale/1.14,.25,3);break;
+    case 'grow':piece.scale=clamp(piece.scale*1.14,.25,3);break;
+    case 'backward':case 'forward':
+      session.pieces.splice(index,1);session.pieces.splice(index+shift,0,piece);break;
+    case 'delete':
+      if(index<0)session.pending=null;
+      else session.pieces.splice(index,1);
+      session.selected=null;
+      break;
+  }
+  renderWork();
+}
+function movePiece(event){
+  if(drag?.id!==event.pointerId)return;
+  const p=svgPoint($('board-svg'),event);
+  const piece=drag.piece;
+  if(!drag.moved&&distance(p,drag.point)<2)return;
+  if(!drag.moved&&!session.pending)remember();
+  drag.moved=true;
+  piece.dx=clamp(drag.x+p[0]-drag.point[0],16-piece.center[0],ART_W-16-piece.center[0]);
+  piece.dy=clamp(drag.y+p[1]-drag.point[1],16-piece.center[1],ART_H-16-piece.center[1]);
+  const svg=$('board-svg');
+  svg.querySelector(`[data-piece="${piece.id}"]`).setAttribute('transform',transform(piece));
+  svg.querySelectorAll('path[vector-effect]').forEach(path=>path.setAttribute('transform',transform(piece)));
+}
+const boardFrame=$('board-frame');
+function finishDrag(cancel=false){
+  const previous=drag;
+  if(!previous)return;
+  drag=null;
+  if(boardFrame.hasPointerCapture(previous.id))boardFrame.releasePointerCapture(previous.id);
+  if(cancel&&previous.moved){
+    previous.piece.dx=previous.x;
+    previous.piece.dy=previous.y;
+    if(!session.pending)session.history.pop();
+  }
+  if(previous.moved)renderWork();
+}
+function toast(message){
+  clearTimeout(toastTimer);
+  $('toast').textContent=message;
+  toastTimer=setTimeout(()=>$('toast').textContent='',2500);
+}
+function download(blob,filename){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(blob);
+  a.href=url;
+  a.download=filename;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function save(ext){
+  if(!session.pieces.length)return;
+  const svg=artSvg(session.paper,session.pieces,'export');
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const filename=`${(session.title.trim()||'撕一幅风景画').replace(/[\\/:*?"<>|]/g,'-')}.${ext}`;
+  if(ext==='svg'){download(blob,filename);return;}
+  const url=URL.createObjectURL(blob);
+  const image=new Image();
+  image.onload=()=>{
+    URL.revokeObjectURL(url);
+    const canvas=document.createElement('canvas');
+    canvas.width=ART_W*2;canvas.height=ART_H*2;
+    canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+    canvas.toBlob(png=>png?download(png,filename):toast('PNG 保存失败，可以保存 SVG。'),'image/png');
+  };
+  image.onerror=()=>{URL.revokeObjectURL(url);toast('PNG 保存失败，可以保存 SVG。');};
+  image.src=url;
+}
+
+$('gallery').querySelector('h1').tabIndex=-1;
+$('work-title').tabIndex=-1;
+$('cards').addEventListener('click',event=>{
+  const card=event.target.closest('button[data-case]');
+  if(card)openSession(card.dataset.case);
+});
+$('custom-entry').onclick=()=>openSession('custom');
+$('back').onclick=()=>changeView('gallery');
+for(const mode of ['loop','edge'])$(`${mode}-mode`).onclick=()=>{cancelStroke();session.cutMode=mode;session.message='';renderSheet();};
+$('guide-toggle').onclick=()=>{cancelStroke();session.guide=!session.guide;renderSheet();};
+$('paper-color').addEventListener('input',event=>{session.color=event.target.value;renderWork();});
+$('paper-stock').onchange=event=>{session.stock=event.target.value;renderWork();};
+$('retry-cut').onclick=()=>{session.finishedCut=null;session.message='';renderWork();};
+$('swap-cut').onclick=()=>{const result=session.finishedCut;if(result?.options.length===2){result.selected=1-result.selected;renderSheet();}};
+$('use-cut').onclick=mountFragment;
+$('show-board').onclick=()=>changeView('board');
+$('more-paper').onclick=()=>changeView(view==='preview'?'board':'cut');
+$('commit').onclick=commit;
+$('undo').onclick=undo;
+$('preview').onclick=()=>changeView('preview');
+$('save-svg').onclick=()=>save('svg');
+$('save-png').onclick=()=>save('png');
+$('side').addEventListener('click',event=>{
+  const button=event.target.closest('button');
+  if(!button)return;
+  if(button.dataset.thumb)session.shown=button.dataset.thumb;
+  if(button.dataset.swatch)session.color=button.dataset.swatch;
+  renderWork();
+});
+$('side').addEventListener('input',event=>{
+  if(event.target.id==='art-title'){
+    session.title=event.target.value;
+    $('work-title').textContent=session.title.trim()||'自定义拼贴';
+  }
+  if(event.target.id==='background-color'){
+    session.paper=event.target.value;
+    renderWork();
+  }
+});
+$('side').addEventListener('focusin',event=>{
+  if(event.target.id==='background-color')event.target.dataset.previous=session.paper;
+});
+$('side').addEventListener('change',event=>{
+  if(event.target.id!=='background-color')return;
+  const old=event.target.dataset.previous;
+  if(!old||old===session.paper)return;
+  remember();session.history.at(-1).paper=old;
+  event.target.dataset.previous=session.paper;
+  if(view==='board')renderBoard();
+});
+$('edit-tools').addEventListener('click',event=>{if(event.target.dataset.edit)edit(event.target.dataset.edit);});
+sheet.addEventListener('pointerdown',beginStroke);
+sheet.addEventListener('pointermove',event=>extendStroke(event));
+sheet.addEventListener('pointerup',endStroke);
+sheet.addEventListener('pointercancel',event=>{if(stroke?.id===event.pointerId)cancelStroke();});
+sheet.addEventListener('lostpointercapture',event=>{if(stroke?.id===event.pointerId)cancelStroke();});
+boardFrame.addEventListener('pointerdown',event=>{
+  if(view!=='board'||!event.isPrimary||event.button!==0||drag)return;
+  const item=event.target.closest('[data-piece]');
+  if(session.pending&&Number(item?.dataset.piece)!==session.pending.id)return;
+  session.selected=item?Number(item.dataset.piece):null;
+  const piece=currentPiece();
+  const point=piece?svgPoint($('board-svg'),event):null;
+  renderBoard();
+  if(!piece)return;
+  drag={id:event.pointerId,piece,point,x:piece.dx,y:piece.dy,moved:false};
+  boardFrame.setPointerCapture(event.pointerId);
+});
+boardFrame.addEventListener('pointermove',movePiece);
+boardFrame.addEventListener('pointerup',event=>{if(drag?.id===event.pointerId)finishDrag();});
+for(const name of ['pointercancel','lostpointercapture'])boardFrame.addEventListener(name,event=>{if(drag?.id===event.pointerId)finishDrag(true);});
+document.addEventListener('keydown',event=>{
+  if(view==='gallery'||event.target.matches('input,select'))return;
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'&&view!=='cut'){event.preventDefault();undo();}
+  if(event.key==='Escape'){
+    if(stroke)cancelStroke();
+    else if(drag)finishDrag(true);
+    else if(view==='cut'&&session.finishedCut)$('retry-cut').click();
+    else if(view==='preview')changeView('board');
+  }
+});
+setupGallery();
+</script>
+</body>
+</html>

@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#03040A">
+  <title>COSMOS ENGINE — Generate Your Own Universe</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #03040A;
+      --panel: rgba(8, 11, 22, 0.78);
+      --panel-strong: rgba(8, 11, 22, 0.94);
+      --line: rgba(151, 178, 255, 0.14);
+      --line-bright: rgba(102, 207, 255, 0.38);
+      --cyan: #66CFFF;
+      --purple: #9D79FF;
+      --pink: #EC73CF;
+      --white: #F4F8FF;
+      --muted: #7F89A8;
+      --muted-2: #4E5875;
+      --green: #71E2B3;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--white); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; }
+    button, input, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .icon { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .mono { font-family: var(--mono); }
+    #glCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; background: #03040A; }
+    #glCanvas.dragging { cursor: grabbing; }
+    .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 42%, rgba(1, 2, 7, .28) 78%, rgba(1, 2, 7, .72) 100%); z-index: 1; }
+    .ui { transition: opacity .35s ease, transform .35s ease; }
+    body.ui-hidden .ui { opacity: 0 !important; pointer-events: none !important; }
+
+    .topbar {
+      position: fixed; z-index: 10; top: 0; left: 0; right: 0; height: 74px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+      padding: 0 22px; border-bottom: 1px solid rgba(151, 178, 255, .1);
+      background: linear-gradient(180deg, rgba(3, 4, 10, .92), rgba(3, 4, 10, .48) 70%, transparent);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(102, 207, 255, .24); border-radius: 12px; color: var(--cyan); background: rgba(102, 207, 255, .04); box-shadow: 0 0 24px rgba(102, 207, 255, .06); }
+    .brand-mark .icon { width: 24px; height: 24px; stroke-width: 1.3; }
+    .brand-name { font-size: 14px; font-weight: 650; letter-spacing: .18em; white-space: nowrap; }
+    .brand-sub { margin-top: 4px; color: var(--muted); font: 8px/1 var(--mono); letter-spacing: .22em; white-space: nowrap; }
+    .universe-id { display: flex; align-items: center; gap: 12px; padding: 8px 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(8, 11, 22, .45); font-family: var(--mono); }
+    .universe-id span { color: var(--muted); font-size: 8px; letter-spacing: .16em; }
+    .universe-id strong { font-size: 10px; font-weight: 500; letter-spacing: .12em; color: #cfd9f4; }
+    .top-actions { display: flex; justify-content: flex-end; align-items: center; gap: 7px; }
+    .btn {
+      height: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      border: 1px solid var(--line); border-radius: 10px; background: rgba(10, 14, 27, .62); color: #c7d0e8;
+      font-size: 10px; font-weight: 550; letter-spacing: .05em; white-space: nowrap;
+      transition: background .2s, border-color .2s, color .2s, transform .15s;
+      backdrop-filter: blur(12px);
+    }
+    .btn:hover { background: rgba(102, 207, 255, .08); border-color: rgba(102, 207, 255, .3); color: var(--white); }
+    .btn:active { transform: translateY(1px); }
+    .btn .icon { width: 15px; height: 15px; }
+    .btn-primary { color: #031018; border-color: transparent; background: linear-gradient(135deg, #8FE6FF, #66CFFF 58%, #A58BFF); box-shadow: 0 0 22px rgba(102, 207, 255, .14); }
+    .btn-primary:hover { color: #031018; background: linear-gradient(135deg, #b0efff, #79d8ff 58%, #b8a3ff); }
+    .btn-icon { width: 38px; padding: 0; }
+    .btn.active { color: var(--cyan); border-color: rgba(102, 207, 255, .38); background: rgba(102, 207, 255, .09); }
+
+    .hero {
+      position: fixed; z-index: 2; top: 13%; left: 50%; transform: translateX(-50%); text-align: center; pointer-events: none;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .hero h1 { margin: 0; font-size: clamp(22px, 3.2vw, 44px); line-height: 1; font-weight: 520; letter-spacing: .28em; text-indent: .28em; text-shadow: 0 0 36px rgba(102, 207, 255, .18); }
+    .hero p { margin: 12px 0 0; color: #8f9ab9; font: 9px/1 var(--mono); letter-spacing: .34em; text-indent: .34em; }
+    .hero.hidden { opacity: 0; transform: translate(-50%, -8px); }
+
+    .panel-tab {
+      position: fixed; z-index: 9; left: 0; top: 50%; transform: translateY(-50%); width: 34px; height: 132px;
+      display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--line); border-left: 0;
+      border-radius: 0 10px 10px 0; background: rgba(8, 11, 22, .72); color: #8e99b8; backdrop-filter: blur(14px);
+      font: 8px/1 var(--mono); letter-spacing: .18em; writing-mode: vertical-rl;
+    }
+    .panel-tab .icon { width: 14px; height: 14px; transform: rotate(90deg); }
+    .panel-tab:hover { color: var(--cyan); border-color: rgba(102, 207, 255, .28); }
+
+    .left-panel {
+      position: fixed; z-index: 9; left: 12px; top: 86px; bottom: 94px; width: 306px;
+      border: 1px solid var(--line); border-radius: 15px; background: var(--panel); backdrop-filter: blur(22px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .34); display: flex; flex-direction: column; overflow: hidden;
+      transform: translateX(-120%); opacity: 0;
+    }
+    .left-panel.open { transform: translateX(0); opacity: 1; }
+    .panel-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 15px 16px 13px; border-bottom: 1px solid var(--line); }
+    .panel-head h2 { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; }
+    .panel-head span { color: var(--muted-2); font: 8px/1 var(--mono); letter-spacing: .12em; }
+    .close-btn { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 7px; background: transparent; color: var(--muted); }
+    .close-btn:hover { color: var(--white); background: rgba(255, 255, 255, .05); }
+    .close-btn .icon { width: 14px; height: 14px; }
+    .panel-scroll { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(102, 207, 255, .18) transparent; padding: 4px 15px 16px; }
+    .panel-scroll::-webkit-scrollbar { width: 5px; }
+    .panel-scroll::-webkit-scrollbar-thumb { background: rgba(102, 207, 255, .16); border-radius: 99px; }
+    .section { border-bottom: 1px solid rgba(151, 178, 255, .09); }
+    .section:last-child { border-bottom: 0; }
+    .section summary { list-style: none; cursor: pointer; padding: 13px 1px 12px; display: flex; align-items: center; justify-content: space-between; color: #c4cce2; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .section summary::-webkit-details-marker { display: none; }
+    .section summary .icon { width: 13px; height: 13px; color: var(--muted-2); transition: transform .2s; }
+    .section[open] summary .icon { transform: rotate(180deg); }
+    .section-content { padding: 0 0 14px; display: grid; gap: 12px; }
+    .field { display: grid; gap: 7px; }
+    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .field label, .field .label { color: #8994b4; font-size: 9px; letter-spacing: .04em; }
+    .field output { min-width: 44px; color: var(--cyan); font: 9px/1 var(--mono); text-align: right; }
+    .select, .text-input {
+      width: 100%; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: rgba(2, 4, 12, .55);
+      color: #d9e2f7; padding: 0 10px; font-size: 10px; letter-spacing: .03em;
+    }
+    .select:focus, .text-input:focus { outline: none; border-color: rgba(102, 207, 255, .42); }
+    .seed-row { display: grid; grid-template-columns: 1fr 34px; gap: 6px; }
+    .seed-row .text-input { font-family: var(--mono); letter-spacing: .08em; }
+    .mini-btn { height: 34px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, .025); display: grid; place-items: center; color: #9aa6c7; }
+    .mini-btn:hover { color: var(--cyan); border-color: rgba(102, 207, 255, .3); }
+    .mini-btn .icon { width: 14px; height: 14px; }
+    input[type="range"] { --fill: 50%; width: 100%; height: 14px; margin: 0; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; touch-action: none; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 3px; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--purple) var(--fill), rgba(255,255,255,.09) var(--fill)); }
+    input[type="range"]::-moz-range-track { height: 3px; border-radius: 99px; background: linear-gradient(90deg, var(--cyan), var(--purple) var(--fill), rgba(255,255,255,.09) var(--fill)); }
+    input[type="range"]::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: 11px; height: 11px; margin-top: -4px; border: 2px solid #091020; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 1px rgba(102,207,255,.4), 0 0 10px rgba(102,207,255,.3); }
+    input[type="range"]::-moz-range-thumb { width: 8px; height: 8px; border: 2px solid #091020; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 1px rgba(102,207,255,.4); }
+    .color-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .color-field { display: grid; gap: 5px; }
+    .color-field span { color: #737e9e; font: 8px/1 var(--mono); letter-spacing: .06em; }
+    input[type="color"] { width: 100%; height: 30px; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: rgba(2,4,12,.5); cursor: pointer; }
+    .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .preset-btn { height: 29px; border: 1px solid var(--line); border-radius: 7px; background: rgba(255,255,255,.02); color: #8e99b8; font: 8px/1 var(--mono); letter-spacing: .06em; }
+    .preset-btn:hover, .preset-btn.active { color: var(--cyan); border-color: rgba(102,207,255,.32); background: rgba(102,207,255,.06); }
+    .image-status { padding: 10px; border: 1px solid rgba(157,121,255,.18); border-radius: 9px; background: rgba(157,121,255,.04); color: #a9a1ca; font-size: 9px; line-height: 1.5; }
+    .image-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .info-panel {
+      position: fixed; z-index: 8; right: 14px; top: 88px; width: 224px; padding: 15px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(8, 11, 22, .62); backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.22);
+    }
+    .info-panel.hidden { transform: translateX(120%); opacity: 0; pointer-events: none; }
+    .info-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+    .info-head span { color: #9da8c6; font: 8px/1 var(--mono); letter-spacing: .16em; }
+    .info-type { margin-bottom: 14px; color: var(--cyan); font-size: 15px; font-weight: 550; letter-spacing: .05em; }
+    .info-grid { display: grid; gap: 9px; }
+    .info-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #69748f; font: 8px/1 var(--mono); letter-spacing: .05em; }
+    .info-line strong { color: #b8c3dd; font-weight: 500; text-align: right; }
+    .status-line { display: flex; align-items: center; gap: 7px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); color: #8e9ab8; font: 8px/1 var(--mono); letter-spacing: .08em; }
+    .status-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px rgba(113,226,179,.6); }
+    .status-dot.paused { background: var(--pink); box-shadow: 0 0 8px rgba(236,115,207,.6); }
+
+    .bottom-toolbar {
+      position: fixed; z-index: 10; left: 50%; bottom: 18px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 28px); padding: 7px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(8, 11, 22, .8); backdrop-filter: blur(22px);
+      box-shadow: 0 18px 60px rgba(0,0,0,.38); overflow-x: auto; scrollbar-width: none;
+    }
+    .bottom-toolbar::-webkit-scrollbar { display: none; }
+    .tool-btn { height: 36px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 9px; background: transparent; color: #9aa6c5; font-size: 9px; letter-spacing: .05em; white-space: nowrap; }
+    .tool-btn:hover { color: var(--white); background: rgba(255,255,255,.05); }
+    .tool-btn .icon { width: 15px; height: 15px; }
+    .tool-btn.primary { color: #031018; background: linear-gradient(135deg, #8FE6FF, #66CFFF 60%, #A58BFF); }
+    .tool-btn.active { color: var(--cyan); background: rgba(102,207,255,.08); }
+    .tool-seed { width: 118px; height: 30px; border: 1px solid var(--line); border-radius: 8px; background: rgba(2,4,12,.5); color: #aeb9d4; padding: 0 9px; font: 9px/1 var(--mono); letter-spacing: .08em; }
+    .toolbar-divider { width: 1px; height: 22px; margin: 0 2px; background: var(--line); }
+
+    .view-presets { position: fixed; z-index: 7; right: 16px; bottom: 86px; display: flex; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 10px; background: rgba(8,11,22,.62); backdrop-filter: blur(14px); }
+    .view-presets button { height: 26px; padding: 0 7px; border-radius: 6px; background: transparent; color: #7883a1; font: 7px/1 var(--mono); letter-spacing: .06em; }
+    .view-presets button:hover, .view-presets button.active { color: var(--cyan); background: rgba(102,207,255,.07); }
+
+    .travel-hud { position: fixed; z-index: 6; left: 50%; top: 92px; transform: translate(-50%, -10px); display: flex; align-items: center; gap: 10px; padding: 9px 13px; border: 1px solid rgba(236,115,207,.24); border-radius: 999px; background: rgba(15,8,24,.68); backdrop-filter: blur(14px); color: #e7b9df; font: 8px/1 var(--mono); letter-spacing: .14em; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+    .travel-hud.visible { opacity: 1; transform: translate(-50%, 0); }
+    .travel-hud .icon { width: 13px; height: 13px; }
+
+    .drop-overlay { position: fixed; z-index: 30; inset: 12px; display: grid; place-items: center; border: 1px dashed rgba(102,207,255,.5); border-radius: 20px; background: rgba(3,4,10,.82); backdrop-filter: blur(16px); opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .drop-overlay.visible { opacity: 1; pointer-events: auto; }
+    .drop-content { text-align: center; }
+    .drop-content .icon { width: 42px; height: 42px; margin: 0 auto 16px; color: var(--cyan); stroke-width: 1.2; }
+    .drop-content h3 { margin: 0 0 8px; font-size: 18px; font-weight: 550; letter-spacing: .08em; }
+    .drop-content p { margin: 0; color: var(--muted); font: 9px/1.6 var(--mono); letter-spacing: .08em; }
+
+    .modal-backdrop { position: fixed; z-index: 25; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(1,2,7,.72); backdrop-filter: blur(14px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal { width: min(720px, 100%); max-height: calc(100dvh - 40px); overflow-y: auto; border: 1px solid rgba(151,178,255,.18); border-radius: 18px; background: linear-gradient(180deg, rgba(13,17,32,.98), rgba(7,9,19,.98)); box-shadow: 0 30px 100px rgba(0,0,0,.55); padding: 20px; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    .modal-head h2 { margin: 0; font-size: 17px; font-weight: 550; letter-spacing: .08em; }
+    .modal-head p { margin: 6px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .image-workspace { display: grid; grid-template-columns: 220px 1fr; gap: 18px; }
+    .image-preview { position: relative; min-height: 220px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #05060d; display: grid; place-items: center; }
+    .image-preview img { max-width: 100%; max-height: 280px; display: block; }
+    .image-preview .preview-label { position: absolute; left: 9px; bottom: 9px; padding: 5px 7px; border-radius: 5px; background: rgba(3,4,10,.7); color: #9faac6; font: 7px/1 var(--mono); letter-spacing: .08em; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .mode-card { min-height: 58px; padding: 10px; text-align: left; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.02); color: #aab4cf; }
+    .mode-card strong { display: block; margin-bottom: 5px; font-size: 9px; font-weight: 600; letter-spacing: .07em; }
+    .mode-card span { color: #657090; font-size: 8px; line-height: 1.35; }
+    .mode-card:hover, .mode-card.active { border-color: rgba(102,207,255,.36); background: rgba(102,207,255,.06); color: var(--cyan); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+    .toast { position: fixed; z-index: 40; left: 50%; bottom: 86px; transform: translate(-50%, 10px); padding: 10px 14px; border: 1px solid rgba(102,207,255,.22); border-radius: 10px; background: rgba(8,11,22,.94); box-shadow: 0 14px 40px rgba(0,0,0,.4); color: #d7e5fa; font-size: 10px; letter-spacing: .04em; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .show-ui { position: fixed; z-index: 15; right: 16px; top: 16px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: 9px; background: rgba(8,11,22,.7); color: #8e99b8; font: 8px/1 var(--mono); letter-spacing: .1em; opacity: 0; pointer-events: none; }
+    body.ui-hidden .show-ui { opacity: 1; pointer-events: auto; }
+    .loading { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; background: #03040A; transition: opacity .8s; }
+    .loading.hidden { opacity: 0; pointer-events: none; }
+    .loading-inner { text-align: center; }
+    .loading-orbit { width: 46px; height: 46px; margin: 0 auto 18px; border: 1px solid rgba(102,207,255,.16); border-top-color: var(--cyan); border-radius: 50%; animation: spin 1.2s linear infinite; }
+    .loading span { color: #7f8aa8; font: 8px/1 var(--mono); letter-spacing: .22em; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 980px) {
+      .topbar { grid-template-columns: 1fr auto; height: 66px; padding: 0 14px; }
+      .universe-id { display: none; }
+      .info-panel { display: none; }
+      .view-presets { display: none; }
+      .left-panel { top: 76px; bottom: 82px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { height: 62px; padding: 0 10px; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 33px; height: 33px; border-radius: 10px; }
+      .brand-mark .icon { width: 20px; height: 20px; }
+      .brand-name { font-size: 11px; letter-spacing: .12em; }
+      .brand-sub { font-size: 6px; letter-spacing: .12em; }
+      .top-actions { gap: 5px; }
+      .top-actions .btn { width: 34px; height: 34px; padding: 0; }
+      .top-actions .btn span { display: none; }
+      #saveTopBtn, #fullscreenBtn { display: none; }
+      .hero { top: 11%; }
+      .hero h1 { font-size: 20px; letter-spacing: .2em; text-indent: .2em; }
+      .hero p { font-size: 7px; letter-spacing: .22em; }
+      .left-panel { left: 8px; right: 8px; top: auto; bottom: 78px; width: auto; max-height: 64dvh; transform: translateY(120%); }
+      .left-panel.open { transform: translateY(0); }
+      .panel-tab { left: 50%; top: auto; bottom: 78px; width: 92px; height: 28px; transform: translateX(-50%); writing-mode: horizontal-tb; border: 1px solid var(--line); border-radius: 9px 9px 0 0; }
+      .panel-tab .icon { transform: rotate(0); }
+      .bottom-toolbar { bottom: 10px; width: calc(100vw - 16px); justify-content: flex-start; border-radius: 12px; }
+      .tool-btn { padding: 0 9px; }
+      .tool-btn span { display: none; }
+      .tool-seed { width: 104px; }
+      .modal { padding: 15px; }
+      .image-workspace { grid-template-columns: 1fr; }
+      .image-preview { min-height: 150px; }
+      .image-preview img { max-height: 190px; }
+      .travel-hud { top: 74px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* Apple-inspired quiet glass and dreamlike ambience */
+    :root {
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      --bg: #05060c;
+      --panel: rgba(20, 23, 38, 0.58);
+      --panel-strong: rgba(18, 21, 34, 0.9);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-bright: rgba(190, 224, 255, 0.28);
+      --cyan: #9ad9ff;
+      --purple: #b7a4ff;
+      --pink: #f0a8df;
+      --muted: #9aa3bd;
+      --muted-2: #656f8d;
+    }
+    .ambient { position: fixed; inset: -20%; z-index: 1; pointer-events: none; opacity: .32; mix-blend-mode: screen; background: radial-gradient(circle at 22% 28%, rgba(83, 151, 255, .16), transparent 28%), radial-gradient(circle at 76% 22%, rgba(201, 126, 255, .13), transparent 26%), radial-gradient(circle at 62% 78%, rgba(255, 133, 207, .09), transparent 30%); filter: blur(50px); animation: ambientDrift 24s ease-in-out infinite alternate; }
+    @keyframes ambientDrift { from { transform: translate3d(-1.5%, -1%, 0) scale(1); } to { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); } }
+    .topbar { background: linear-gradient(180deg, rgba(5,6,12,.76), rgba(5,6,12,.18) 78%, transparent); border-bottom-color: rgba(255,255,255,.055); }
+    .brand-mark { position: relative; border-radius: 14px; border-color: rgba(255,255,255,.14); background: radial-gradient(circle at 32% 24%, rgba(255,255,255,.22), transparent 34%), linear-gradient(145deg, rgba(115,196,255,.2), rgba(157,121,255,.12)); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 30px rgba(120,180,255,.12); color: #d9f2ff; }
+    .brand-mark::after { content: ""; position: absolute; inset: -5px; border-radius: 18px; background: conic-gradient(from 120deg, transparent, rgba(102,207,255,.22), transparent 42%, rgba(236,115,207,.16), transparent 72%); filter: blur(8px); z-index: -1; }
+    .brand-name { font-weight: 600; letter-spacing: .16em; }
+    .btn { border-radius: 12px; border-color: rgba(255,255,255,.1); background: rgba(255,255,255,.045); box-shadow: inset 0 1px 0 rgba(255,255,255,.045); backdrop-filter: blur(20px) saturate(1.25); }
+    .btn:hover { background: rgba(255,255,255,.085); border-color: rgba(255,255,255,.18); }
+    .btn-primary { color: #07111d; background: linear-gradient(135deg, #eef8ff, #b8e3ff 58%, #d4c8ff); box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 28px rgba(126,190,255,.14); }
+    .btn-primary:hover { color: #07111d; background: linear-gradient(135deg, #fff, #cdeeff 58%, #e0d7ff); }
+    .left-panel, .info-panel, .bottom-toolbar { border-radius: 20px; border-color: rgba(255,255,255,.085); background: linear-gradient(180deg, rgba(24,28,45,.66), rgba(10,13,24,.7)); box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 24px 80px rgba(0,0,0,.28); backdrop-filter: blur(30px) saturate(1.35); }
+    .section summary { font-weight: 550; letter-spacing: .08em; }
+    .field label, .field .label { color: #a3adc7; }
+    .select, .text-input { border-radius: 10px; background: rgba(255,255,255,.035); }
+    .bottom-toolbar { border-radius: 18px; }
+    .tool-btn { border-radius: 11px; }
+    .tool-btn.primary, .tool-btn.primary:hover { color: #07111d; background: linear-gradient(135deg, #eef8ff, #b8e3ff 60%, #d4c8ff); box-shadow: inset 0 1px 0 rgba(255,255,255,.7); }
+    .view-presets { right: 104px; opacity: .58; transition: opacity .25s; }
+    .view-presets:hover { opacity: 1; }
+    .star-dial { position: fixed; z-index: 12; right: 22px; bottom: 92px; width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); background: radial-gradient(circle at 36% 28%, rgba(255,255,255,.2), transparent 30%), rgba(16,20,35,.56); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 40px rgba(0,0,0,.3), 0 0 34px rgba(126,196,255,.1); color: #e7f6ff; backdrop-filter: blur(20px); touch-action: none; cursor: grab; }
+    .star-dial:active { cursor: grabbing; }
+    .star-dial .icon { width: 31px; height: 31px; filter: drop-shadow(0 0 8px rgba(154,217,255,.8)); transition: transform .2s; }
+    .star-dial:hover .icon { transform: rotate(18deg) scale(1.06); }
+    .star-dial small { position: absolute; bottom: -17px; left: 50%; transform: translateX(-50%); color: #7f8aa8; font: 6px/1 var(--mono); letter-spacing: .14em; white-space: nowrap; }
+    .star-dial-glow { position: absolute; inset: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(190,232,255,.34), rgba(154,217,255,.08) 48%, transparent 72%); filter: blur(5px); animation: starDialPulse 3.8s ease-in-out infinite; pointer-events: none; }
+    @keyframes starDialPulse { 0%,100% { transform: scale(.9); opacity: .55; } 50% { transform: scale(1.12); opacity: 1; } }
+    @media (max-width: 980px) { .star-dial { right: 16px; bottom: 86px; } }
+    @media (max-width: 640px) {
+      .star-dial { width: 54px; height: 54px; right: 13px; bottom: 84px; }
+      .star-dial .icon { width: 25px; height: 25px; }
+      .star-dial small { display: none; }
+      .top-actions { gap: 4px; }
+      .brand-sub { display: none; }
+      .left-panel, .info-panel, .bottom-toolbar { border-radius: 17px; }
+    }
+    /* Apple-inspired system typography: compact, calm, and highly legible */
+    html { font-size: 16px; }
+    body { font-size: 14px; font-synthesis: none; text-rendering: optimizeLegibility; }
+    button, input, select { font-family: var(--sans); }
+    .topbar { height: 76px; }
+    .brand { gap: 10px; }
+    .brand-mark { width: 44px; height: 44px; border: 0; border-radius: 0; background: none; box-shadow: none; color: #F5F5F7; }
+    .brand-mark::after { display: none; }
+    .brand-mark .icon { width: 38px; height: 38px; stroke: none; filter: drop-shadow(0 0 10px rgba(154,217,255,.26)); }
+    .brand-name { font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.1; font-weight: 600; letter-spacing: .07em; color: #F5F5F7; text-shadow: 0 0 22px rgba(154,217,255,.1); }
+    .brand-name span { font-weight: 600; }
+    .brand-sub { margin-top: 5px; color: #98A2BA; font-size: 9px; font-weight: 400; letter-spacing: .12em; }
+    .universe-id { padding: 8px 15px; }
+    .universe-id span { font-size: 9px; }
+    .universe-id strong { font-size: 11px; }
+    .top-actions { gap: 7px; }
+    .btn { height: 40px; padding: 0 13px; gap: 7px; font-size: 11px; font-weight: 500; letter-spacing: .015em; }
+    .btn .icon { width: 16px; height: 16px; }
+    .btn-icon { width: 40px; padding: 0; }
+    .upload-wrap { position: relative; }
+    .upload-chevron { width: 11px !important; height: 11px !important; margin-left: 1px; transition: transform .2s; }
+    .upload-btn[aria-expanded="true"] .upload-chevron { transform: rotate(180deg); }
+    .upload-menu { position: absolute; z-index: 30; top: calc(100% + 8px); right: 0; width: 210px; padding: 5px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(18,22,37,.96); box-shadow: 0 22px 60px rgba(0,0,0,.46), inset 0 1px 0 rgba(255,255,255,.06); backdrop-filter: blur(26px) saturate(1.3); }
+    .upload-menu[hidden] { display: none; }
+    .upload-menu button { width: 100%; min-height: 42px; padding: 0 10px; display: flex; align-items: center; gap: 9px; border-radius: 8px; background: transparent; color: #d6e2f7; font-size: 12px; font-weight: 500; letter-spacing: .01em; text-align: left; }
+    .upload-menu button:hover, .upload-menu button:focus-visible { background: rgba(154,217,255,.1); color: #fff; }
+    .upload-menu .icon { width: 17px; height: 17px; color: #9ad9ff; }
+    .hero h1 { font-size: clamp(26px, 3.4vw, 46px); font-weight: 500; letter-spacing: .2em; }
+    .hero p { font-size: 10px; }
+    .panel-tab { width: 36px; font-size: 9px; }
+    .panel-tab .icon { width: 15px; height: 15px; }
+    .left-panel { width: 320px; }
+    .panel-head { padding: 15px 16px 13px; }
+    .panel-head h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+    .panel-head span { font-size: 9px; }
+    .panel-scroll { padding: 4px 15px 16px; }
+    .section summary { padding: 14px 1px 13px; font-size: 11.5px; font-weight: 600; letter-spacing: .035em; }
+    .section summary .icon { width: 14px; height: 14px; }
+    .section-content { gap: 13px; }
+    .field { gap: 7px; }
+    .field label, .field .label { font-size: 10.5px; font-weight: 400; letter-spacing: .01em; }
+    .field output { font-size: 10.5px; }
+    .select, .text-input { height: 38px; font-size: 11.5px; font-weight: 400; letter-spacing: .01em; padding: 0 10px; background-color: rgba(6,9,18,.92); color: #EAF0FF; border-color: rgba(255,255,255,.12); }
+    .select option { background: #0B1020; color: #EAF0FF; }
+    .select option:checked { background: #1A2745; color: #FFFFFF; }
+    .select:hover { background-color: rgba(9,13,26,.98); }
+    .seed-row { grid-template-columns: 1fr 38px; }
+    .mini-btn { height: 38px; }
+    .mini-btn .icon { width: 15px; height: 15px; }
+    input[type="range"] { height: 17px; }
+    input[type="range"]::-webkit-slider-thumb { width: 13px; height: 13px; margin-top: -5px; }
+    input[type="range"]::-moz-range-thumb { width: 10px; height: 10px; }
+    .color-field span { font-size: 9px; }
+    input[type="color"] { height: 32px; }
+    .preset-btn { height: 32px; font-size: 9px; }
+    .image-status { padding: 10px; font-size: 11px; }
+    .info-panel { width: 240px; padding: 15px; }
+    .info-head span { font-size: 10px; }
+    .info-type { font-size: 16px; font-weight: 500; letter-spacing: .02em; }
+    .info-grid { gap: 10px; }
+    .info-line { font-size: 9.5px; }
+    .status-line { font-size: 9px; }
+    .bottom-toolbar { padding: 7px; gap: 6px; }
+    .tool-btn { height: 39px; padding: 0 12px; font-size: 10.5px; font-weight: 500; letter-spacing: .015em; }
+    .tool-btn .icon { width: 16px; height: 16px; }
+    .tool-seed { width: 124px; height: 33px; font-size: 10px; }
+    .view-presets { right: 106px; bottom: 90px; padding: 5px; gap: 4px; }
+    .view-presets button { height: 30px; padding: 0 8px; font-size: 9px; }
+    .travel-hud { padding: 10px 14px; font-size: 10px; }
+    .travel-hud .icon { width: 14px; height: 14px; }
+    .drop-content h3 { font-size: 20px; font-weight: 500; }
+    .drop-content p { font-size: 10px; }
+    .modal { padding: 21px; }
+    .modal-head h2 { font-size: 18px; font-weight: 500; letter-spacing: .03em; }
+    .modal-head p { font-size: 12px; }
+    .image-preview .preview-label { font-size: 8px; }
+    .mode-card { min-height: 62px; padding: 10px; }
+    .mode-card strong { font-size: 11px; font-weight: 600; letter-spacing: .025em; }
+    .mode-card span { font-size: 10px; }
+    .toast { padding: 11px 15px; font-size: 12px; }
+    .show-ui { height: 36px; font-size: 9px; }
+    .loading span { font-size: 9px; }
+    .star-dial { width: 68px; height: 68px; }
+    .star-dial .icon { width: 33px; height: 33px; }
+    .star-dial small { bottom: -19px; font-size: 8px; letter-spacing: .06em; }
+    @media (max-width: 980px) {
+      .topbar { height: 70px; }
+      .left-panel { top: 80px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { height: 64px; }
+      .brand { gap: 7px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand-mark .icon { width: 32px; height: 32px; }
+      .brand-name { font-size: 13px; letter-spacing: .06em; }
+      .brand-sub { font-size: 7px; letter-spacing: .08em; }
+      .top-actions { gap: 5px; }
+      .top-actions .btn { width: 37px; height: 37px; padding: 0; }
+      .top-actions .btn span { display: none; }
+      .upload-chevron { display: none; }
+      .upload-menu { right: -42px; width: 205px; }
+      .left-panel { width: min(320px, calc(100vw - 20px)); top: 74px; }
+      .bottom-toolbar { bottom: 12px; }
+      .tool-btn { height: 39px; font-size: 11px; }
+      .star-dial { width: 56px; height: 56px; right: 13px; bottom: 82px; }
+      .star-dial .icon { width: 29px; height: 29px; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.3"/><ellipse cx="12" cy="12" rx="10" ry="4.6" transform="rotate(-32 12 12)"/><path d="M7.3 5.1c2.6-1.5 6.7-.4 9.8 2.7s4.5 7.2 3.1 9.8M16.7 18.9c-2.6 1.5-6.7.4-9.8-2.7S2.4 9 3.8 6.4"/></symbol>
+    <symbol id="i-cosmos" viewBox="0 0 32 32"><polygon points="16.00,1.00 18.69,10.41 27.73,6.65 22.04,14.62 30.62,19.34 20.85,19.87 22.51,29.51 16.00,22.20 9.49,29.51 11.15,19.87 1.38,19.34 9.96,14.62 4.27,6.65 13.31,10.41" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4Z"/><path d="m4 7.4 8 4.6 8-4.6M12 12v9.2M8 5.1l8 4.6"/></symbol>
+    <symbol id="i-cluster-save" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/><circle cx="6" cy="6" r="1"/><circle cx="18" cy="6" r="1"/><circle cx="12" cy="9" r="1"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3Z"/><path d="M3 7V4h7l2 3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-random" viewBox="0 0 24 24"><path d="M3 7h3.2c4.6 0 6.9 10 11.6 10H21M17 13l4 4-4 4M3 17h3.2c1.8 0 3.2-1.4 4.5-3.3M13.4 9.8C14.7 8.1 16 7 17.2 7H21M17 3l4 4-4 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h8m4 0h4M4 17h3m4 0h9"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.8 7.2M4 4v6h6"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7Z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v13H4Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="M16 8c1.6 1.1 1.6 6.9 0 8M19 5c3.3 2.4 3.3 11.6 0 14"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path d="m17 9 5 6m0-6-5 6"/></symbol>
+  </svg>
+
+  <canvas id="glCanvas" aria-label="Interactive three-dimensional universe"></canvas>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="vignette"></div>
+
+  <header class="topbar ui">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icon"><use href="#i-cosmos"/></svg></div>
+      <div><div class="brand-name"><span>COSMOS</span> ENGINE</div><div class="brand-sub">GENERATE YOUR OWN UNIVERSE</div></div>
+    </div>
+    <div class="universe-id"><span>UNIVERSE</span><strong id="universeName">ANDROMEDA-0001</strong></div>
+    <div class="top-actions">
+      <div class="upload-wrap">
+        <button class="btn btn-primary upload-btn" id="uploadBtn" type="button" title="Upload image or 3D model" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-upload"/></svg><span>UPLOAD</span><svg class="icon upload-chevron"><use href="#i-chevron"/></svg></button>
+        <div class="upload-menu" id="uploadMenu" role="menu" hidden>
+          <button id="uploadImageOption" type="button" role="menuitem"><svg class="icon"><use href="#i-image"/></svg><span>UPLOAD IMAGE</span></button>
+          <button id="upload3DOption" type="button" role="menuitem"><svg class="icon"><use href="#i-cube"/></svg><span>UPLOAD 3D MODEL</span></button>
+        </div>
+      </div>
+      <button class="btn" id="randomBtn" type="button" title="Random universe"><svg class="icon"><use href="#i-random"/></svg><span>RANDOM</span></button>
+      <button class="btn btn-icon" id="saveTopBtn" type="button" title="Save PNG" aria-label="Save PNG"><svg class="icon"><use href="#i-download"/></svg></button>
+      <button class="btn btn-icon" id="fullscreenBtn" type="button" title="Fullscreen" aria-label="Fullscreen"><svg class="icon"><use href="#i-fullscreen"/></svg></button>
+      <button class="btn" id="soundBtn" type="button" title="Enable generative sound" aria-label="Enable generative sound" aria-pressed="false"><svg class="icon"><use id="soundIcon" href="#i-mute"/></svg><span>SOUND</span></button>
+      <button class="btn" id="languageBtn" type="button" title="Switch language">中文</button>
+      <button class="btn btn-icon" id="hideUiBtn" type="button" title="Hide interface" aria-label="Hide interface"><svg class="icon"><use href="#i-eye"/></svg></button>
+    </div>
+  </header>
+
+  <div class="hero ui" id="hero"><h1>COSMOS ENGINE</h1><p>CREATE YOUR OWN UNIVERSE</p></div>
+
+  <button class="panel-tab ui" id="leftTab" type="button"><svg class="icon"><use href="#i-sliders"/></svg>CONTROLS</button>
+  <aside class="left-panel ui" id="leftPanel" aria-label="Universe controls">
+    <div class="panel-head"><div><h2>CONTROL DECK</h2><span>LIVE PARAMETERS</span></div><button class="close-btn" id="closePanelBtn" type="button" aria-label="Close controls"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="panel-scroll">
+      <details class="section" open>
+        <summary>Universe <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="field"><div class="field-row"><label for="modeSelect">Structure algorithm</label></div><select class="select" id="modeSelect">
+            <option value="spiral">GALAXY · Spiral</option><option value="globular">GLOBULAR · Cluster</option><option value="nebula" selected>NEBULA · Volumetric</option><option value="double">DOUBLE SPIRAL</option><option value="web">COSMIC WEB</option><option value="ring">RING CLUSTER</option><option value="stream">STAR STREAM</option><option value="supernova">SUPERNOVA</option><option value="blackhole">BLACK HOLE</option><option value="fractal">FRACTAL</option><option value="filament">FILAMENT</option><option value="organic">ORGANIC</option><option value="barred">BARRED SPIRAL</option><option value="lattice">CRYSTAL LATTICE</option><option value="wave">GRAVITY WAVE</option><option value="tree">COSMIC TREE</option><option value="shell">STELLAR SHELL</option><option value="swarm">INTELLIGENT SWARM</option><option value="image" id="imageModeOption" disabled hidden>IMAGE UNIVERSE</option><option value="model" id="modelModeOption" disabled hidden>3D STAR CLUSTER</option><option value="cluster" id="clusterModeOption" disabled hidden>SAVED CLUSTER</option>
+          </select></div>
+          <div class="field"><div class="field-row"><label for="seedInput">Random seed</label></div><div class="seed-row"><input class="text-input" id="seedInput" value="COSMOS-7X2A" maxlength="24" spellcheck="false"><button class="mini-btn" id="seedRandomBtn" type="button" title="Random seed"><svg class="icon"><use href="#i-random"/></svg></button></div></div>
+          <div class="image-actions"><button class="btn" id="loadClusterBtn" type="button"><svg class="icon"><use href="#i-folder"/></svg>LOAD CLUSTER</button><button class="btn" id="saveClusterPanelBtn" type="button"><svg class="icon"><use href="#i-cluster-save"/></svg>SAVE CLUSTER</button></div>
+          <div class="field"><div class="field-row"><label for="particleCount">Star count</label><output id="particleCountValue">90,000</output></div><input id="particleCount" type="range" min="10000" max="200000" step="5000" value="90000"></div>
+        </div>
+      </details>
+      <details class="section">
+        <summary>Density <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="field"><div class="field-row"><label for="coreDensity">Core density</label><output id="coreDensityValue">1.00</output></div><input id="coreDensity" type="range" min="0" max="2" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="outerDensity">Outer density</label><output id="outerDensityValue">1.00</output></div><input id="outerDensity" type="range" min="0" max="2" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="dustAmount">Dust concentration</label><output id="dustAmountValue">1.00</output></div><input id="dustAmount" type="range" min="0" max="2" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="thickness">Space thickness</label><output id="thicknessValue">1.00</output></div><input id="thickness" type="range" min="0.1" max="2.5" step="0.05" value="1"></div>
+        </div>
+      </details>
+      <details class="section">
+        <summary>Structure <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="field"><div class="field-row"><label for="clusterSize">Cluster size</label><output id="clusterSizeValue">1.00</output></div><input id="clusterSize" type="range" min="0.5" max="1.8" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="arms">Spiral arms</label><output id="armsValue">4</output></div><input id="arms" type="range" min="2" max="8" step="1" value="4"></div>
+          <div class="field"><div class="field-row"><label for="twist">Twist</label><output id="twistValue">1.00</output></div><input id="twist" type="range" min="0.2" max="2.5" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="gravity">Gravity / clustering</label><output id="gravityValue">1.00</output></div><input id="gravity" type="range" min="0" max="2" step="0.05" value="1"></div>
+        </div>
+      </details>
+      <details class="section">
+        <summary>Appearance <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="color-grid">
+            <label class="color-field"><span>PRIMARY</span><input type="color" id="primaryColor" value="#66CFFF"></label>
+            <label class="color-field"><span>SECONDARY</span><input type="color" id="secondaryColor" value="#9D79FF"></label>
+            <label class="color-field"><span>NEBULA</span><input type="color" id="nebulaColor" value="#EC73CF"></label>
+          </div>
+          <div class="field"><div class="field-row"><label for="brightness">Starlight</label><output id="brightnessValue">1.00</output></div><input id="brightness" type="range" min="0.2" max="2.2" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="glow">Glow</label><output id="glowValue">1.00</output></div><input id="glow" type="range" min="0" max="2.2" step="0.05" value="1"></div>
+        </div>
+      </details>
+      <details class="section">
+        <summary>Physics <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="field"><div class="field-row"><label for="rotationSpeed">Self rotation</label><output id="rotationSpeedValue">0.35</output></div><input id="rotationSpeed" type="range" min="0" max="2" step="0.05" value="0.35"></div>
+          <div class="field"><div class="field-row"><label for="cruiseDirection">Cruise direction</label></div><select class="select" id="cruiseDirection"><option value="1">CLOCKWISE</option><option value="-1">COUNTER-CLOCKWISE</option></select></div>
+          <div class="field"><div class="field-row"><label for="soundVolume">Sound volume</label><output id="soundVolumeValue">0.65</output></div><input id="soundVolume" type="range" min="0" max="1" step="0.02" value="0.65"></div>
+          <div class="field"><div class="field-row"><label for="motionSpeed">Particle motion</label><output id="motionSpeedValue">0.60</output></div><input id="motionSpeed" type="range" min="0" max="2" step="0.05" value="0.6"></div>
+          <div class="field"><div class="field-row"><label for="diffusion">Diffusion</label><output id="diffusionValue">0.15</output></div><input id="diffusion" type="range" min="0" max="1" step="0.02" value="0.15"></div>
+          <div class="field"><div class="field-row"><label for="turbulence">Turbulence</label><output id="turbulenceValue">0.25</output></div><input id="turbulence" type="range" min="0" max="1" step="0.02" value="0.25"></div>
+        </div>
+      </details>
+      <details class="section">
+        <summary>Camera · XYZ <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="field"><div class="field-row"><label for="rotX">Rotation X</label><output id="rotXValue">18°</output></div><input id="rotX" type="range" min="-180" max="180" step="1" value="18"></div>
+          <div class="field"><div class="field-row"><label for="rotY">Rotation Y</label><output id="rotYValue">32°</output></div><input id="rotY" type="range" min="-180" max="180" step="1" value="32"></div>
+          <div class="field"><div class="field-row"><label for="rotZ">Rotation Z</label><output id="rotZValue">0°</output></div><input id="rotZ" type="range" min="-180" max="180" step="1" value="0"></div>
+          <div class="field"><div class="field-row"><label for="camX">Camera X</label><output id="camXValue">0.00</output></div><input id="camX" type="range" min="-6" max="6" step="0.1" value="0"></div>
+          <div class="field"><div class="field-row"><label for="camY">Camera Y</label><output id="camYValue">0.00</output></div><input id="camY" type="range" min="-6" max="6" step="0.1" value="0"></div>
+          <div class="field"><div class="field-row"><label for="camZ">Camera Z</label><output id="camZValue">0.00</output></div><input id="camZ" type="range" min="-6" max="6" step="0.1" value="0"></div>
+          <div class="field"><div class="field-row"><label for="cameraDistance">Distance</label><output id="cameraDistanceValue">13.0</output></div><input id="cameraDistance" type="range" min="2.5" max="40" step="0.1" value="13"></div>
+          <div class="field"><div class="field-row"><label for="fov">FOV</label><output id="fovValue">52°</output></div><input id="fov" type="range" min="30" max="100" step="1" value="52"></div>
+          <div class="preset-grid" id="cameraPresets"><button class="preset-btn" data-view="front">FRONT</button><button class="preset-btn" data-view="top">TOP</button><button class="preset-btn" data-view="side">SIDE</button><button class="preset-btn" data-view="back">BACK</button><button class="preset-btn" data-view="iso">ISO</button><button class="preset-btn" data-view="free">FREE</button></div>
+        </div>
+      </details>
+      <details class="section" id="imageSection" hidden>
+        <summary>Image universe <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="image-status" id="imageStatus">No image loaded.</div>
+          <div class="field"><div class="field-row"><label for="imageModeSelect">Image algorithm</label></div><select class="select" id="imageModeSelect"><option value="portrait">STAR PORTRAIT</option><option value="nebula">NEBULA FORM</option><option value="galaxy">GALAXY MAP</option><option value="dust">COSMIC DUST</option><option value="crystal">CRYSTAL CLUSTER</option><option value="abstract">ABSTRACT UNIVERSE</option></select></div>
+          <div class="field"><div class="field-row"><label for="imageDensity">Image density</label><output id="imageDensityValue">90,000</output></div><input id="imageDensity" type="range" min="10000" max="200000" step="5000" value="90000"></div>
+          <div class="field"><div class="field-row"><label for="imageDetail">Detail sampling</label><output id="imageDetailValue">1.20</output></div><input id="imageDetail" type="range" min="0.4" max="2.5" step="0.05" value="1.2"></div>
+          <div class="field"><div class="field-row"><label for="imageEdge">Edge clarity</label><output id="imageEdgeValue">1.00</output></div><input id="imageEdge" type="range" min="0" max="2.5" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="imageThickness">Depth thickness</label><output id="imageThicknessValue">1.00</output></div><input id="imageThickness" type="range" min="0.1" max="3" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="imageDiffusion">Dust diffusion</label><output id="imageDiffusionValue">0.18</output></div><input id="imageDiffusion" type="range" min="0" max="1" step="0.02" value="0.18"></div>
+          <div class="field"><div class="field-row"><label for="imageColor">Original color</label><output id="imageColorValue">0.85</output></div><input id="imageColor" type="range" min="0" max="1" step="0.02" value="0.85"></div>
+          <div class="field"><div class="field-row"><label for="imageBrightness">Star brightness</label><output id="imageBrightnessValue">1.00</output></div><input id="imageBrightness" type="range" min="0.2" max="2.2" step="0.05" value="1"></div>
+          <div class="image-actions"><button class="btn" id="imageDefaultsBtn" type="button">DEFAULTS</button><button class="btn" id="removeImageBtn" type="button"><svg class="icon"><use href="#i-trash"/></svg>REMOVE</button></div>
+        </div>
+      </details>
+      <details class="section" id="modelSection" hidden>
+        <summary>3D model universe <svg class="icon"><use href="#i-chevron"/></svg></summary>
+        <div class="section-content">
+          <div class="image-status" id="modelStatus">No 3D model loaded.</div>
+          <div class="field"><div class="field-row"><label for="modelDensity">Model density</label><output id="modelDensityValue">90,000</output></div><input id="modelDensity" type="range" min="10000" max="200000" step="5000" value="90000"></div>
+          <div class="field"><div class="field-row"><label for="modelThickness">Surface thickness</label><output id="modelThicknessValue">1.00</output></div><input id="modelThickness" type="range" min="0.1" max="3" step="0.05" value="1"></div>
+          <div class="field"><div class="field-row"><label for="modelDiffusion">Dust diffusion</label><output id="modelDiffusionValue">0.18</output></div><input id="modelDiffusion" type="range" min="0" max="1" step="0.02" value="0.18"></div>
+          <div class="field"><div class="field-row"><label for="modelBrightness">Star brightness</label><output id="modelBrightnessValue">1.00</output></div><input id="modelBrightness" type="range" min="0.2" max="2.2" step="0.05" value="1"></div>
+          <div class="image-actions"><button class="btn" id="modelDefaultsBtn" type="button">DEFAULTS</button><button class="btn" id="removeModelBtn" type="button"><svg class="icon"><use href="#i-trash"/></svg>REMOVE</button></div>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <aside class="info-panel ui" id="infoPanel">
+    <div class="info-head"><span>TELEMETRY</span><button class="close-btn" id="closeInfoBtn" type="button" aria-label="Hide telemetry"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div class="info-type" id="infoType">SPIRAL GALAXY</div>
+    <div class="info-grid">
+      <div class="info-line"><span>PARTICLES</span><strong id="infoParticles">28,000</strong></div>
+      <div class="info-line"><span>SPACE</span><strong id="infoSpace">12 × 8 × 4</strong></div>
+      <div class="info-line"><span>CAMERA XYZ</span><strong id="infoCamera">0.0 / 0.0 / 13.0</strong></div>
+      <div class="info-line"><span>ROTATION</span><strong id="infoRotation">18° / 32° / 0°</strong></div>
+      <div class="info-line"><span>FOV</span><strong id="infoFov">52°</strong></div>
+      <div class="info-line"><span>RENDER</span><strong id="infoFps">60 FPS</strong></div>
+    </div>
+    <div class="status-line"><i class="status-dot" id="statusDot"></i><span id="statusText">STABLE · WEBGL</span></div>
+  </aside>
+
+  <div class="view-presets ui"><button data-view="front">FRONT</button><button data-view="top">TOP</button><button data-view="side">SIDE</button><button data-view="iso">ISO</button></div>
+
+  <div class="bottom-toolbar ui">
+    <button class="tool-btn primary" id="generateBtn" type="button"><svg class="icon"><use href="#i-bolt"/></svg><span>GENERATE</span></button>
+    <button class="tool-btn" id="pauseBtn" type="button" title="Pause"><svg class="icon"><use id="pauseIcon" href="#i-pause"/></svg><span>PAUSE</span></button>
+    <button class="tool-btn" id="resetBtn" type="button" title="Reset all"><svg class="icon"><use href="#i-reset"/></svg><span>RESET</span></button>
+    <div class="toolbar-divider"></div>
+    <input class="tool-seed" id="toolSeed" value="COSMOS-7X2A" maxlength="24" spellcheck="false" aria-label="Random seed">
+    <button class="tool-btn" id="autoRotateBtn" type="button" title="Auto cruise"><svg class="icon"><use href="#i-orbit"/></svg><span>AUTO</span></button>
+    <button class="tool-btn" id="travelBtn" type="button" title="Enter universe"><svg class="icon"><use href="#i-camera"/></svg><span>ENTER UNIVERSE</span></button>
+    <button class="tool-btn" id="saveBtn" type="button" title="Save PNG"><svg class="icon"><use href="#i-download"/></svg><span>PNG</span></button>
+    <button class="tool-btn" id="saveClusterBtn" type="button" title="Save cluster file"><svg class="icon"><use href="#i-cluster-save"/></svg><span>CLUSTER</span></button>
+  </div>
+
+  <button class="star-dial ui" id="starDial" type="button" title="Drag to orbit · click for auto rotate" aria-label="Drag to orbit the universe"><span class="star-dial-glow"></span><svg class="icon"><use href="#i-cosmos"/></svg><small>DRAG TO ORBIT</small></button>
+
+  <div class="travel-hud" id="travelHud"><svg class="icon"><use href="#i-camera"/></svg>INSIDE UNIVERSE · CLICK EXIT TO RETURN</div>
+  <div class="drop-overlay" id="dropOverlay"><div class="drop-content"><svg class="icon"><use href="#i-cosmos"/></svg><h3>DROP IMAGE, 3D MODEL OR CLUSTER</h3><p>JPG · PNG · WEBP · OBJ · STL · PLY · GLB · GLTF · COSMOS<br>Processed locally in your browser</p></div></div>
+
+  <div class="modal-backdrop" id="imageModal" role="dialog" aria-modal="true" aria-label="Image to universe">
+    <div class="modal">
+      <div class="modal-head"><div><h2>IMAGE → UNIVERSE</h2><p>Your image stays on this device. Choose how its light becomes a three-dimensional star sculpture.</p></div><button class="close-btn" id="closeModalBtn" type="button" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div class="image-workspace">
+        <div class="image-preview"><img id="imagePreview" alt="Uploaded source"><span class="preview-label" id="imagePreviewLabel">LOCAL SOURCE</span></div>
+        <div class="mode-grid" id="imageModeGrid">
+          <button class="mode-card active" data-image-mode="portrait"><strong>STAR PORTRAIT</strong><span>Luminance depth · facial light sculpture</span></button>
+          <button class="mode-card" data-image-mode="nebula"><strong>NEBULA FORM</strong><span>Soft volumetric silhouette</span></button>
+          <button class="mode-card" data-image-mode="galaxy"><strong>GALAXY MAP</strong><span>Warped galactic image plane</span></button>
+          <button class="mode-card" data-image-mode="dust"><strong>COSMIC DUST</strong><span>Diffuse drifting particle cloud</span></button>
+          <button class="mode-card" data-image-mode="crystal"><strong>CRYSTAL CLUSTER</strong><span>Quantized facets and depth layers</span></button>
+          <button class="mode-card" data-image-mode="abstract"><strong>ABSTRACT UNIVERSE</strong><span>Color-driven spatial distortion</span></button>
+        </div>
+      </div>
+      <div class="modal-actions"><button class="btn" id="cancelImageBtn" type="button">CANCEL</button><button class="btn btn-primary" id="generateImageBtn" type="button"><svg class="icon"><use href="#i-bolt"/></svg>GENERATE UNIVERSE</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="show-ui" id="showUiBtn" type="button">SHOW UI</button>
+  <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+  <input type="file" id="fileInput3D" accept=".obj,.stl,.ply,.glb,.gltf" hidden>
+  <input type="file" id="clusterInput" accept=".cosmos,.json" hidden>
+  <div class="loading" id="loading"><div class="loading-inner"><div class="loading-orbit"></div><span>INITIALIZING COSMOS ENGINE</span></div></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const $ = (id) => document.getElementById(id);
+    const TAU = Math.PI * 2;
+    const DEG = Math.PI / 180;
+    const MAX_PARTICLES = 240000;
+    const STRIDE = 12;
+    const MOBILE = matchMedia('(max-width: 700px)').matches;
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MODE_NAMES = {
+      spiral: 'SPIRAL GALAXY', globular: 'GLOBULAR CLUSTER', nebula: 'VOLUMETRIC NEBULA',
+      double: 'DOUBLE SPIRAL', web: 'COSMIC WEB', ring: 'RING CLUSTER',
+      stream: 'STAR STREAM', supernova: 'SUPERNOVA', blackhole: 'BLACK HOLE',
+      fractal: 'FRACTAL CLUSTER', filament: 'FILAMENT NEBULA', organic: 'ORGANIC UNIVERSE',
+      barred: 'BARRED SPIRAL', lattice: 'CRYSTAL LATTICE', wave: 'GRAVITY WAVE',
+      tree: 'COSMIC TREE', shell: 'STELLAR SHELL', swarm: 'INTELLIGENT SWARM',
+      image: 'IMAGE UNIVERSE', model: '3D STAR CLUSTER', cluster: 'SAVED CLUSTER'
+    };
+    const MODE_NAMES_ZH = {
+      spiral: '螺旋星系', globular: '球状星团', nebula: '体积星云',
+      double: '双螺旋星系', web: '宇宙网', ring: '环形星团',
+      stream: '星流', supernova: '超新星', blackhole: '黑洞吸积盘',
+      fractal: '分形星团', filament: '丝状星云', organic: '有机宇宙',
+      barred: '棒旋星系', lattice: '晶体晶格', wave: '引力波',
+      tree: '宇宙生命树', shell: '恒星遗壳', swarm: '智慧星群',
+      image: '图片宇宙', model: '三维星团', cluster: '已保存星团'
+    };
+    const IMAGE_NAMES = {
+      portrait: 'STAR PORTRAIT', nebula: 'NEBULA FORM', galaxy: 'GALAXY MAP',
+      dust: 'COSMIC DUST', crystal: 'CRYSTAL CLUSTER', abstract: 'ABSTRACT UNIVERSE'
+    };
+    const IMAGE_NAMES_ZH = {
+      portrait: '星辰人像', nebula: '星云轮廓', galaxy: '星系分布',
+      dust: '宇宙尘埃', crystal: '晶体星团', abstract: '抽象宇宙'
+    };
+    const I18N = {
+      en: {
+        brandSub: 'GENERATE YOUR OWN UNIVERSE', upload: 'UPLOAD IMAGE', random: 'RANDOM', save: 'SAVE', fullscreen: 'FULLSCREEN', hideUi: 'HIDE UI', showUi: 'SHOW UI',
+        controls: 'CONTROLS', controlDeck: 'CONTROL DECK', liveParameters: 'LIVE PARAMETERS', universe: 'Universe', structureAlgorithm: 'Structure algorithm', randomSeed: 'Random seed', starCount: 'Star count', upload: 'UPLOAD', uploadImage: 'UPLOAD IMAGE', upload3D: 'UPLOAD 3D MODEL', loadCluster: 'LOAD CLUSTER', saveCluster: 'SAVE CLUSTER', detailSampling: 'Detail sampling', soundVolume: 'Sound volume',
+        density: 'Density', coreDensity: 'Core density', outerDensity: 'Outer density', dustConcentration: 'Dust concentration', spaceThickness: 'Space thickness',
+        structure: 'Structure', clusterSize: 'Cluster size', spiralArms: 'Spiral arms', twist: 'Twist', gravity: 'Gravity / clustering',
+        appearance: 'Appearance', primary: 'PRIMARY', secondary: 'SECONDARY', nebula: 'NEBULA', starlight: 'Starlight', glow: 'Glow',
+        physics: 'Physics', selfRotation: 'Self rotation', cruiseDirection: 'Cruise direction', clockwise: 'CLOCKWISE', counterClockwise: 'COUNTER-CLOCKWISE', particleMotion: 'Particle motion', diffusion: 'Diffusion', turbulence: 'Turbulence',
+        cameraXYZ: 'Camera · XYZ', rotationX: 'Rotation X', rotationY: 'Rotation Y', rotationZ: 'Rotation Z', cameraX: 'Camera X', cameraY: 'Camera Y', cameraZ: 'Camera Z', distance: 'Distance', fov: 'FOV',
+        imageUniverse: 'Image universe', noImage: 'No image loaded.', imageAlgorithm: 'Image algorithm', imageDensity: 'Image density', detailSampling: 'Detail sampling', edgeClarity: 'Edge clarity', depthThickness: 'Depth thickness', dustDiffusion: 'Dust diffusion', originalColor: 'Original color', starBrightness: 'Star brightness', defaults: 'DEFAULTS', remove: 'REMOVE',
+        modelUniverse: '3D model universe', noModel: 'No 3D model loaded.', modelDensity: 'Model density', surfaceThickness: 'Surface thickness', modelDiffusion: 'Dust diffusion', modelBrightness: 'Star brightness', dragToOrbit: 'DRAG TO ORBIT',
+        telemetry: 'TELEMETRY', particles: 'PARTICLES', space: 'SPACE', rotation: 'ROTATION', render: 'RENDER', generate: 'GENERATE', pause: 'PAUSE', resume: 'RESUME', reset: 'RESET', auto: 'AUTO', enterUniverse: 'ENTER UNIVERSE', exitUniverse: 'EXIT UNIVERSE',
+        insideUniverse: 'INSIDE UNIVERSE · CLICK EXIT TO RETURN', dropTitle: 'DROP IMAGE, 3D MODEL OR CLUSTER', dropText: 'JPG · PNG · WEBP · OBJ · STL · PLY · GLB · GLTF · COSMOS · Processed locally in your browser',
+        imageToUniverse: 'IMAGE → UNIVERSE', imageModalDesc: 'Your image stays on this device. Choose how its light becomes a three-dimensional star sculpture.', localSource: 'LOCAL SOURCE', cancel: 'CANCEL', generateUniverse: 'GENERATE UNIVERSE',
+        loading: 'INITIALIZING COSMOS ENGINE', webglUnavailable: 'WEBGL IS NOT AVAILABLE ON THIS DEVICE', soundOn: 'SOUND ON', soundOff: 'SOUND OFF',
+        stable: 'STABLE · WEBGL', paused: 'PAUSED · WEBGL', assembling: 'ASSEMBLING · GPU', traveling: 'TRAVERSING · INTERIOR',
+        resetToast: 'All systems reset', randomToast: 'New universe generated', savedToast: 'Universe saved as PNG', imageGeneratedToast: 'generated', imageRemovedToast: 'Image removed', imageDefaultsToast: 'Image defaults restored',
+        unsupportedToast: 'Unsupported format. Use JPG, PNG or WEBP.', tooLargeToast: 'Image is too large. Maximum size is 25 MB.', decodeToast: 'Could not decode this image', readToast: 'Could not read this image', fullscreenToast: 'Fullscreen is not available', audioToast: 'Web Audio is not available',
+        modelLoadedToast: '3D model converted to a star cluster', modelRemovedToast: '3D model removed', modelErrorToast: 'Could not parse this 3D file', clusterSavedToast: 'Cluster file saved', clusterLoadedToast: 'Cluster file loaded', invalidClusterToast: 'Invalid COSMOS cluster file'
+      },
+      zh: {
+        brandSub: '创造属于你的宇宙', upload: '上传图片', random: '随机生成', save: '保存', fullscreen: '全屏', hideUi: '隐藏界面', showUi: '显示界面',
+        controls: '控制台', controlDeck: '宇宙控制台', liveParameters: '实时参数', universe: '宇宙', structureAlgorithm: '结构算法', randomSeed: '随机种子', starCount: '星星数量', upload: '上传', uploadImage: '上传图片', upload3D: '上传 3D 模型', loadCluster: '加载星团', saveCluster: '保存星团', detailSampling: '细节采样', soundVolume: '音量',
+        density: '密度', coreDensity: '核心密度', outerDensity: '外围密度', dustConcentration: '星尘浓度', spaceThickness: '空间厚度',
+        structure: '结构', clusterSize: '星团尺寸', spiralArms: '旋臂数量', twist: '扭曲程度', gravity: '引力 / 聚集强度',
+        appearance: '外观', primary: '主色', secondary: '辅助色', nebula: '星云色', starlight: '星光亮度', glow: '辉光强度',
+        physics: '物理', selfRotation: '自转速度', cruiseDirection: '巡航方向', clockwise: '顺时针', counterClockwise: '逆时针', particleMotion: '粒子运动', diffusion: '扩散程度', turbulence: '随机扰动',
+        cameraXYZ: '摄像机 · XYZ', rotationX: 'X 轴旋转', rotationY: 'Y 轴旋转', rotationZ: 'Z 轴旋转', cameraX: '摄像机 X', cameraY: '摄像机 Y', cameraZ: '摄像机 Z', distance: '距离', fov: '视野角',
+        imageUniverse: '图片宇宙', noImage: '尚未加载图片。', imageAlgorithm: '图片算法', imageDensity: '图片粒子密度', detailSampling: '细节采样', edgeClarity: '轮廓清晰度', depthThickness: '空间厚度', dustDiffusion: '星尘扩散', originalColor: '原色保留', starBrightness: '星光亮度', defaults: '恢复默认', remove: '删除图片',
+        modelUniverse: '3D 模型宇宙', noModel: '尚未加载 3D 模型。', modelDensity: '模型粒子密度', surfaceThickness: '表面厚度', modelDiffusion: '星尘扩散', modelBrightness: '星光亮度', dragToOrbit: '拖动旋转',
+        telemetry: '实时遥测', particles: '粒子数量', space: '空间尺寸', rotation: '旋转角度', render: '渲染', generate: '生成', pause: '暂停', resume: '继续', reset: '重置', auto: '自动巡航', enterUniverse: '进入宇宙', exitUniverse: '退出宇宙',
+        insideUniverse: '已进入宇宙内部 · 点击退出返回', dropTitle: '拖入图片、3D 模型或星团文件', dropText: '支持 JPG · PNG · WEBP · OBJ · STL · PLY · GLB · GLTF · COSMOS · 所有处理均在本地完成',
+        imageToUniverse: '图片 → 宇宙', imageModalDesc: '图片只会保留在当前设备。选择一种算法，让图像光线变成三维星团雕塑。', localSource: '本地图片', cancel: '取消', generateUniverse: '生成宇宙',
+        loading: '正在启动 COSMOS ENGINE', webglUnavailable: '当前设备不支持 WEBGL', soundOn: '声音开启', soundOff: '声音关闭',
+        stable: '稳定 · WEBGL', paused: '已暂停 · WEBGL', assembling: '粒子聚合中 · GPU', traveling: '正在穿越 · 宇宙内部',
+        resetToast: '所有系统已重置', randomToast: '已生成新的宇宙', savedToast: '宇宙已保存为 PNG', imageGeneratedToast: '已生成', imageRemovedToast: '图片已删除', imageDefaultsToast: '图片参数已恢复默认',
+        unsupportedToast: '不支持的格式，请使用 JPG、PNG 或 WEBP。', tooLargeToast: '图片过大，最大支持 25 MB。', decodeToast: '无法解析这张图片', readToast: '无法读取这张图片', fullscreenToast: '当前环境不支持全屏', audioToast: '当前浏览器不支持 Web Audio',
+        modelLoadedToast: '3D 模型已转化为星团', modelRemovedToast: '3D 模型已删除', modelErrorToast: '无法解析这个 3D 文件', clusterSavedToast: '星团文件已保存', clusterLoadedToast: '星团文件已加载', invalidClusterToast: '无效的 COSMOS 星团文件'
+      }
+    };
+    const savedLanguage = (() => { try { return localStorage.getItem('cosmos-language'); } catch { return null; } })();
+    const DEFAULTS = {
+      mode: 'nebula', seed: 'COSMOS-7X2A', count: MOBILE ? 40000 : 90000,
+      coreDensity: 1, outerDensity: 1, dustAmount: 1, thickness: 1,
+      clusterSize: 1, arms: 4, twist: 1, gravity: 1,
+      primaryColor: '#66CFFF', secondaryColor: '#9D79FF', nebulaColor: '#EC73CF',
+      brightness: 1, glow: 1, rotationSpeed: 0.35, cruiseDirection: 1, motionSpeed: 0.6, soundVolume: 0.65,
+      diffusion: 0.15, turbulence: 0.25,
+      rotX: 18, rotY: 32, rotZ: 0, camX: 0, camY: 0, camZ: 0,
+      cameraDistance: 13, fov: 52,
+      imageDensity: MOBILE ? 40000 : 90000, imageEdge: 1, imageDetail: 1.2, imageThickness: 1,
+      imageDiffusion: 0.18, imageColor: 0.85, imageBrightness: 1,
+      modelDensity: MOBILE ? 40000 : 90000, modelThickness: 1, modelDiffusion: 0.18, modelBrightness: 1,
+      imageMode: 'portrait', language: savedLanguage === 'zh' ? 'zh' : 'en', sound: false
+    };
+    const state = {
+      ...DEFAULTS, source: 'procedural', image: null, model: null, cluster: null, paused: false,
+      autoRotate: !REDUCED, travel: false, workNo: 1, qualityCap: MOBILE ? 50000 : 160000,
+      actualCount: 0, fps: 60, status: 'STABLE · WEBGL'
+    };
+    function t(key) { return I18N[state.language][key] || I18N.en[key] || key; }
+    const camera = { yaw: state.rotY * DEG, pitch: state.rotX * DEG, roll: state.rotZ * DEG, distance: state.cameraDistance, panX: state.camX, panY: state.camY, panZ: state.camZ, fov: state.fov };
+    const cameraTarget = { ...camera };
+    let travelReturn = null;
+    let simTime = 0;
+    let lastTime = performance.now();
+    let morphStart = 0;
+    let morphDuration = REDUCED ? 0.01 : 1.65;
+    let morphActive = false;
+    let currentCount = 0;
+    let currentPositions = new Float32Array(MAX_PARTICLES * 3);
+    let snapshotPositions = new Float32Array(MAX_PARTICLES * 3);
+    let particleData = new Float32Array(MAX_PARTICLES * STRIDE);
+    let backgroundData = new Float32Array(20000 * STRIDE);
+    let backgroundCount = 0;
+    let generateTimer = 0;
+    let toastTimer = 0;
+    let infoTimer = 0;
+    let fpsFrames = 0;
+    let fpsTime = 0;
+    let slowChecks = 0;
+    let fastChecks = 0;
+    let dragDepth = 0;
+
+    const canvas = $('glCanvas');
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    if (!gl) {
+      $('loading').innerHTML = '<div class="loading-inner"><span>WEBGL IS NOT AVAILABLE ON THIS DEVICE</span></div>';
+      throw new Error('WebGL unavailable');
+    }
+
+    function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function smoothstep(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+    function formatNumber(value) { return Math.round(value).toLocaleString('en-US'); }
+    function hashSeed(text) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function random() {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function gaussian(rng) {
+      let u = 0, v = 0;
+      while (u === 0) u = rng();
+      while (v === 0) v = rng();
+      return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v);
+    }
+    function hexToRgb(hex) {
+      const value = hex.replace('#', '');
+      return [parseInt(value.slice(0, 2), 16) / 255, parseInt(value.slice(2, 4), 16) / 255, parseInt(value.slice(4, 6), 16) / 255];
+    }
+    function mixRgb(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+    function randomSeed() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      for (let i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return `COS-${out.slice(0, 4)}-${out.slice(4)}`;
+    }
+    function toast(message) {
+      $('toast').textContent = message;
+      $('toast').classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2600);
+    }
+    function hideHero() { $('hero').classList.add('hidden'); }
+    function updateDynamicLanguage() {
+      $('pauseBtn').querySelector('span').textContent = t(state.paused ? 'resume' : 'pause');
+      $('travelBtn').querySelector('span').textContent = t(state.travel ? 'exitUniverse' : 'enterUniverse');
+      $('soundBtn').querySelector('span').textContent = t(state.sound ? 'soundOn' : 'soundOff');
+      $('soundIcon').setAttribute('href', state.sound ? '#i-volume' : '#i-mute');
+      $('soundBtn').setAttribute('aria-pressed', String(state.sound));
+      $('soundBtn').title = t(state.sound ? 'soundOn' : 'soundOff');
+      $('travelHud').lastChild.nodeValue = ` ${t('insideUniverse')}`;
+    }
+    function applyLanguage() {
+      document.documentElement.lang = state.language === 'zh' ? 'zh-CN' : 'en';
+      document.title = state.language === 'zh' ? 'COSMOS ENGINE — 创造你的宇宙' : 'COSMOS ENGINE — Generate Your Own Universe';
+      $('languageBtn').textContent = state.language === 'en' ? '中文' : 'EN';
+      $('languageBtn').title = state.language === 'en' ? 'Switch language' : '切换语言';
+      document.querySelector('.brand-sub').textContent = t('brandSub');
+      document.querySelector('.hero p').textContent = state.language === 'zh' ? '创造属于你的宇宙' : 'CREATE YOUR OWN UNIVERSE';
+      $('uploadBtn').querySelector('span').textContent = t('upload');
+      $('uploadBtn').title = `${t('uploadImage')} / ${t('upload3D')}`;
+      $('uploadImageOption').querySelector('span').textContent = t('uploadImage');
+      $('upload3DOption').querySelector('span').textContent = t('upload3D');
+      $('randomBtn').querySelector('span').textContent = t('random');
+      $('soundBtn').querySelector('span').textContent = t(state.sound ? 'soundOn' : 'soundOff');
+      $('uploadBtn').title = t('upload'); $('randomBtn').title = t('random');
+      $('saveTopBtn').title = t('save'); $('fullscreenBtn').title = t('fullscreen'); $('hideUiBtn').title = t('hideUi');
+      $('showUiBtn').textContent = t('showUi'); $('leftTab').lastChild.nodeValue = t('controls');
+      document.querySelector('.panel-head h2').textContent = t('controlDeck');
+      document.querySelector('.panel-head span').textContent = t('liveParameters');
+      const summaryKeys = ['universe','density','structure','appearance','physics','cameraXYZ','imageUniverse','modelUniverse'];
+      document.querySelectorAll('.section summary').forEach((summary, index) => { if (summaryKeys[index]) summary.firstChild.nodeValue = ` ${t(summaryKeys[index])} `; });
+      const labelKeys = {
+        modeSelect: 'structureAlgorithm', seedInput: 'randomSeed', particleCount: 'starCount', coreDensity: 'coreDensity', outerDensity: 'outerDensity', dustAmount: 'dustConcentration', thickness: 'spaceThickness',
+        clusterSize: 'clusterSize', arms: 'spiralArms', twist: 'twist', gravity: 'gravity', brightness: 'starlight', glow: 'glow', rotationSpeed: 'selfRotation', cruiseDirection: 'cruiseDirection', soundVolume: 'soundVolume', motionSpeed: 'particleMotion', diffusion: 'diffusion', turbulence: 'turbulence',
+        rotX: 'rotationX', rotY: 'rotationY', rotZ: 'rotationZ', camX: 'cameraX', camY: 'cameraY', camZ: 'cameraZ', cameraDistance: 'distance', fov: 'fov',
+        imageModeSelect: 'imageAlgorithm', imageDensity: 'imageDensity', imageDetail: 'detailSampling', imageEdge: 'edgeClarity', imageThickness: 'depthThickness', imageDiffusion: 'dustDiffusion', imageColor: 'originalColor', imageBrightness: 'starBrightness',
+        modelDensity: 'modelDensity', modelThickness: 'surfaceThickness', modelDiffusion: 'modelDiffusion', modelBrightness: 'modelBrightness'
+      };
+      Object.entries(labelKeys).forEach(([id, key]) => { const label = document.querySelector(`label[for="${id}"]`); if (label) label.textContent = t(key); });
+      document.querySelectorAll('.color-field span').forEach((span, index) => { span.textContent = t(['primary','secondary','nebula'][index]); });
+      document.querySelector('.info-head span').textContent = t('telemetry');
+      document.querySelectorAll('.info-line span').forEach((span, index) => { span.textContent = t(['particles','space','cameraXYZ','rotation','fov','render'][index]); });
+      $('generateBtn').querySelector('span').textContent = t('generate');
+      $('resetBtn').querySelector('span').textContent = t('reset');
+      $('autoRotateBtn').querySelector('span').textContent = t('auto');
+      $('saveBtn').querySelector('span').textContent = 'PNG';
+      $('pauseBtn').title = t(state.paused ? 'resume' : 'pause'); $('resetBtn').title = t('reset'); $('autoRotateBtn').title = t('cruiseDirection'); $('travelBtn').title = t(state.travel ? 'exitUniverse' : 'enterUniverse'); $('saveBtn').title = t('save');
+      const viewKeys = { front: state.language === 'zh' ? '正面' : 'FRONT', top: state.language === 'zh' ? '俯视' : 'TOP', side: state.language === 'zh' ? '侧面' : 'SIDE', back: state.language === 'zh' ? '背面' : 'BACK', iso: state.language === 'zh' ? '等距' : 'ISO', free: state.language === 'zh' ? '自由' : 'FREE' };
+      document.querySelectorAll('[data-view]').forEach((button) => { button.textContent = viewKeys[button.dataset.view]; });
+      const names = state.language === 'zh' ? MODE_NAMES_ZH : MODE_NAMES;
+      [...$('modeSelect').options].forEach((option) => { option.textContent = option.value === 'image' ? t('imageUniverse') : names[option.value]; });
+      const imageNames = state.language === 'zh' ? IMAGE_NAMES_ZH : IMAGE_NAMES;
+      [...$('imageModeSelect').options].forEach((option) => { option.textContent = imageNames[option.value]; });
+      $('cruiseDirection').options[0].textContent = t('clockwise'); $('cruiseDirection').options[1].textContent = t('counterClockwise');
+      $('loadClusterBtn').lastChild.nodeValue = ` ${t('loadCluster')}`;
+      $('saveClusterPanelBtn').lastChild.nodeValue = ` ${t('saveCluster')}`;
+      $('saveClusterBtn').querySelector('span').textContent = t('saveCluster');
+      $('starDial').querySelector('small').textContent = t('dragToOrbit');
+      $('imageDefaultsBtn').textContent = t('defaults'); $('removeImageBtn').lastChild.nodeValue = t('remove');
+      $('modelDefaultsBtn').textContent = t('defaults'); $('removeModelBtn').lastChild.nodeValue = t('remove');
+      if (!state.image) $('imageStatus').textContent = t('noImage');
+      else $('imageStatus').textContent = `${state.image.sourceWidth} × ${state.image.sourceHeight} · ${formatNumber(state.imageDensity)} ${t('particles').toLowerCase()} · ${state.language === 'zh' ? '本地处理' : 'processed locally'}`;
+      if (!state.model) $('modelStatus').textContent = t('noModel');
+      else $('modelStatus').textContent = `${state.model.name} · ${formatNumber(state.model.vertexCount)} ${state.language === 'zh' ? '顶点' : 'vertices'} · ${formatNumber(state.model.triangleCount)} ${state.language === 'zh' ? '三角面' : 'triangles'}`;
+      document.querySelector('.drop-content h3').textContent = t('dropTitle');
+      document.querySelector('.drop-content p').textContent = t('dropText');
+      document.querySelector('.modal-head h2').textContent = t('imageToUniverse');
+      document.querySelector('.modal-head p').textContent = t('imageModalDesc');
+      $('imagePreviewLabel').textContent = t('localSource');
+      $('cancelImageBtn').textContent = t('cancel'); $('generateImageBtn').lastChild.nodeValue = ` ${t('generateUniverse')}`;
+      const imageDescriptions = state.language === 'zh'
+        ? ['亮度深度 · 面部星光雕塑','柔和体积轮廓','扭曲的星系图像平面','弥散漂浮粒子云','量化切面与深度层','色彩驱动的空间扭曲']
+        : ['Luminance depth · facial light sculpture','Soft volumetric silhouette','Warped galactic image plane','Diffuse drifting particle cloud','Quantized facets and depth layers','Color-driven spatial distortion'];
+      document.querySelectorAll('[data-image-mode]').forEach((button, index) => { button.querySelector('span').textContent = imageDescriptions[index]; });
+      const loadingSpan = document.querySelector('.loading span'); if (loadingSpan) loadingSpan.textContent = t('loading');
+      updateDynamicLanguage(); updateInfo();
+    }
+
+    function perspective(out, fovy, aspect, near, far) {
+      const f = 1 / Math.tan(fovy / 2);
+      out.fill(0);
+      out[0] = f / aspect; out[5] = f; out[10] = (far + near) / (near - far);
+      out[11] = -1; out[14] = (2 * far * near) / (near - far);
+      return out;
+    }
+    function lookAt(out, eye, center, roll) {
+      let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+      let len = Math.hypot(zx, zy, zz) || 1; zx /= len; zy /= len; zz /= len;
+      let xx = zz, xy = 0, xz = -zx;
+      len = Math.hypot(xx, xy, xz) || 1; xx /= len; xy /= len; xz /= len;
+      let yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+      if (roll) {
+        const c = Math.cos(roll), s = Math.sin(roll);
+        const rx = xx * c + yx * s, ry = xy * c + yy * s, rz = xz * c + yz * s;
+        yx = yx * c - xx * s; yy = yy * c - xy * s; yz = yz * c - xz * s;
+        xx = rx; xy = ry; xz = rz;
+      }
+      out[0] = xx; out[1] = yx; out[2] = zx; out[3] = 0;
+      out[4] = xy; out[5] = yy; out[6] = zy; out[7] = 0;
+      out[8] = xz; out[9] = yz; out[10] = zz; out[11] = 0;
+      out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+      out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+      out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+      out[15] = 1;
+      return out;
+    }
+    const projectionMatrix = new Float32Array(16);
+    const viewMatrix = new Float32Array(16);
+
+    const vertexSource = `
+      attribute vec3 aPosition;
+      attribute vec3 aFrom;
+      attribute vec3 aColor;
+      attribute float aSize;
+      attribute float aAlpha;
+      attribute float aSeed;
+      uniform mat4 uProjection;
+      uniform mat4 uView;
+      uniform vec3 uRotation;
+      uniform float uMorph;
+      uniform float uTime;
+      uniform float uPixelRatio;
+      uniform float uFocal;
+      uniform float uBrightness;
+      uniform float uFogNear;
+      uniform float uFogFar;
+      uniform float uMotion;
+      uniform float uBreath;
+      varying vec4 vColor;
+      void main() {
+        vec3 p = mix(aFrom, aPosition, uMorph);
+        float t = uTime * uMotion;
+        p.x += sin(t * 0.73 + aSeed * 31.0) * 0.012 * uMotion;
+        p.y += cos(t * 0.61 + aSeed * 47.0) * 0.012 * uMotion;
+        p.z += sin(t * 0.53 + aSeed * 59.0) * 0.012 * uMotion;
+        float cx = cos(uRotation.x), sx = sin(uRotation.x);
+        p.yz = mat2(cx, -sx, sx, cx) * p.yz;
+        float cy = cos(uRotation.y), sy = sin(uRotation.y);
+        p.xz = mat2(cy, -sy, sy, cy) * p.xz;
+        float cz = cos(uRotation.z), sz = sin(uRotation.z);
+        p.xy = mat2(cz, -sz, sz, cz) * p.xy;
+        vec4 mv = uView * vec4(p, 1.0);
+        gl_Position = uProjection * mv;
+        float depth = max(0.25, -mv.z);
+        float breathPhase = uTime * (0.42 + aSeed * 1.45) + aSeed * 37.0;
+        float breath = 1.0 + sin(breathPhase) * 0.22 * uBreath;
+        gl_PointSize = clamp(aSize * breath * uFocal * uPixelRatio / depth, 1.0, 112.0);
+        float fog = 1.0 - smoothstep(uFogNear, uFogFar, depth) * 0.82;
+        float twinkle = 0.78 + 0.22 * sin(uTime * (0.8 + aSeed * 2.4) + aSeed * 53.0);
+        vColor = vec4(aColor * uBrightness, aAlpha * twinkle * fog);
+      }
+    `;
+    const fragmentSource = `
+      precision mediump float;
+      uniform float uGlow;
+      varying vec4 vColor;
+      void main() {
+        vec2 q = gl_PointCoord * 2.0 - 1.0;
+        float r2 = dot(q, q);
+        if (r2 > 1.0) discard;
+        float core = exp(-r2 * 15.0);
+        float halo = exp(-r2 * 3.4) * 0.34;
+        float alpha = (core + halo) * vColor.a * uGlow;
+        if (alpha < 0.004) discard;
+        gl_FragColor = vec4(vColor.rgb, alpha);
+      }
+    `;
+    function compileShader(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source); gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      return shader;
+    }
+    const program = gl.createProgram();
+    gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vertexSource));
+    gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fragmentSource));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const attrib = {
+      position: gl.getAttribLocation(program, 'aPosition'), from: gl.getAttribLocation(program, 'aFrom'),
+      color: gl.getAttribLocation(program, 'aColor'), size: gl.getAttribLocation(program, 'aSize'),
+      alpha: gl.getAttribLocation(program, 'aAlpha'), seed: gl.getAttribLocation(program, 'aSeed')
+    };
+    const uniform = {};
+    ['uProjection','uView','uRotation','uMorph','uTime','uPixelRatio','uFocal','uBrightness','uGlow','uFogNear','uFogFar','uMotion','uBreath'].forEach((name) => { uniform[name] = gl.getUniformLocation(program, name); });
+    const particleBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, particleBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, particleData.byteLength, gl.DYNAMIC_DRAW);
+    const backgroundBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, backgroundBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, backgroundData.byteLength, gl.DYNAMIC_DRAW);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.clearColor(0.011, 0.015, 0.039, 1);
+
+    function bindParticleAttributes(buffer) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      const stride = STRIDE * 4;
+      gl.enableVertexAttribArray(attrib.position); gl.vertexAttribPointer(attrib.position, 3, gl.FLOAT, false, stride, 0);
+      gl.enableVertexAttribArray(attrib.from); gl.vertexAttribPointer(attrib.from, 3, gl.FLOAT, false, stride, 12);
+      gl.enableVertexAttribArray(attrib.color); gl.vertexAttribPointer(attrib.color, 3, gl.FLOAT, false, stride, 24);
+      gl.enableVertexAttribArray(attrib.size); gl.vertexAttribPointer(attrib.size, 1, gl.FLOAT, false, stride, 36);
+      gl.enableVertexAttribArray(attrib.alpha); gl.vertexAttribPointer(attrib.alpha, 1, gl.FLOAT, false, stride, 40);
+      gl.enableVertexAttribArray(attrib.seed); gl.vertexAttribPointer(attrib.seed, 1, gl.FLOAT, false, stride, 44);
+    }
+    function writeParticle(data, index, x, y, z, color, size, alpha, seed) {
+      const o = index * STRIDE;
+      data[o] = x; data[o + 1] = y; data[o + 2] = z;
+      data[o + 3] = x; data[o + 4] = y; data[o + 5] = z;
+      data[o + 6] = color[0]; data[o + 7] = color[1]; data[o + 8] = color[2];
+      data[o + 9] = size; data[o + 10] = alpha; data[o + 11] = seed;
+    }
+    function palette() {
+      return { primary: hexToRgb(state.primaryColor), secondary: hexToRgb(state.secondaryColor), nebula: hexToRgb(state.nebulaColor), white: [0.96, 0.98, 1] };
+    }
+    const NEBULA_ACCENTS = [[0.24,0.82,1],[0.72,0.38,1],[1,0.3,0.66],[1,0.72,0.28],[0.22,1,0.76],[0.55,0.68,1],[1,0.48,0.82]];
+    function nebulaAccent(rng) {
+      const color = NEBULA_ACCENTS[Math.floor(rng() * NEBULA_ACCENTS.length)];
+      return mixRgb(color, [1, 1, 1], rng() * 0.14);
+    }
+    function starColor(rng, radius = 0.5, pal = palette()) {
+      const roll = rng();
+      if (roll < 0.08) return pal.white;
+      if (roll < 0.24) return pal.nebula;
+      return mixRgb(pal.primary, pal.secondary, clamp(radius * 0.75 + rng() * 0.35, 0, 1));
+    }
+
+    function buildBackground() {
+      const rng = mulberry32(0xC00505 ^ hashSeed('background'));
+      const pal = palette();
+      backgroundCount = MOBILE ? 6000 : 16000;
+      for (let i = 0; i < backgroundCount; i++) {
+        const radius = 32 + Math.pow(rng(), 0.55) * 75;
+        const theta = rng() * TAU;
+        const phi = Math.acos(2 * rng() - 1);
+        const x = radius * Math.sin(phi) * Math.cos(theta);
+        const y = radius * Math.cos(phi);
+        const z = radius * Math.sin(phi) * Math.sin(theta);
+        const colorRoll = rng();
+        const color = colorRoll < 0.035 ? nebulaAccent(rng) : colorRoll < 0.18 ? pal.nebula : (rng() < 0.5 ? pal.primary : pal.white);
+        const bright = rng();
+        const size = bright > 0.985 ? 0.16 + rng() * 0.12 : 0.025 + Math.pow(rng(), 3) * 0.085;
+        const alpha = 0.18 + Math.pow(rng(), 2) * 0.72;
+        writeParticle(backgroundData, i, x, y, z, color, size, alpha, rng());
+      }
+      gl.bindBuffer(gl.ARRAY_BUFFER, backgroundBuffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, backgroundData.subarray(0, backgroundCount * STRIDE));
+    }
+
+    const audio = {
+      ctx: null, master: null, filter: null, reverb: null, analyser: null, levelData: null, oscillators: [], lfo: null,
+      root: 146.83, nextChime: 0, suspendTimer: 0
+    };
+    function initAudio() {
+      if (audio.ctx) return true;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return false;
+      const ctx = new AudioContextClass();
+      audio.ctx = ctx;
+      const master = ctx.createGain(); master.gain.value = 0; audio.master = master;
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.value = -18; compressor.knee.value = 16; compressor.ratio.value = 4;
+      const analyser = ctx.createAnalyser(); analyser.fftSize = 512; audio.analyser = analyser; audio.levelData = new Uint8Array(analyser.fftSize);
+      master.connect(compressor); compressor.connect(analyser); analyser.connect(ctx.destination);
+      const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 1800; filter.Q.value = 0.6; audio.filter = filter;
+      filter.connect(master);
+      const reverb = ctx.createConvolver(); audio.reverb = reverb;
+      const impulse = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 2.4), ctx.sampleRate);
+      for (let channel = 0; channel < 2; channel++) {
+        const data = impulse.getChannelData(channel);
+        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 2.7);
+      }
+      reverb.buffer = impulse;
+      const wet = ctx.createGain(); wet.gain.value = 0.28; reverb.connect(wet); wet.connect(master);
+      const roots = [146.83, 220, 293.66, 329.63];
+      roots.forEach((frequency, index) => {
+        const oscillator = ctx.createOscillator(); oscillator.type = index === 1 ? 'triangle' : 'sine'; oscillator.frequency.value = frequency;
+        const gain = ctx.createGain(); gain.gain.value = index === 0 ? 0.2 : 0.12;
+        oscillator.connect(gain); gain.connect(filter); oscillator.start(); audio.oscillators.push(oscillator);
+      });
+      const noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const noiseData = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < noiseData.length; i++) noiseData[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource(); noise.buffer = noiseBuffer; noise.loop = true;
+      const noiseFilter = ctx.createBiquadFilter(); noiseFilter.type = 'bandpass'; noiseFilter.frequency.value = 1200; noiseFilter.Q.value = 0.5;
+      const noiseGain = ctx.createGain(); noiseGain.gain.value = 0.035;
+      noise.connect(noiseFilter); noiseFilter.connect(noiseGain); noiseGain.connect(filter); noise.start();
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 0.06;
+      const lfoGain = ctx.createGain(); lfoGain.gain.value = 180;
+      lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start(); audio.lfo = lfo;
+      return true;
+    }
+    function setSoundEnabled(enabled) {
+      if (enabled && !initAudio()) { toast(t('audioToast')); return; }
+      clearTimeout(audio.suspendTimer);
+      state.sound = enabled;
+      if (enabled) {
+        audio.ctx.resume().then(() => { if (state.sound) playChime(); }).catch(() => toast(t('audioToast')));
+        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+        audio.master.gain.setTargetAtTime(0.32 * state.soundVolume, audio.ctx.currentTime, 0.28);
+        reactAudioToUniverse();
+      } else {
+        audio.master.gain.cancelScheduledValues(audio.ctx.currentTime);
+        audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.18);
+        audio.suspendTimer = setTimeout(() => { if (!state.sound && audio.ctx) audio.ctx.suspend().catch(() => {}); }, 900);
+      }
+      updateDynamicLanguage();
+    }
+    function reactAudioToUniverse() {
+      if (!audio.ctx) return;
+      const modeKeys = Object.keys(MODE_NAMES);
+      const index = Math.max(0, modeKeys.indexOf(state.mode));
+      const roots = [130.81, 146.83, 164.81, 196, 220, 261.63, 293.66, 329.63];
+      audio.root = roots[(index + hashSeed(state.seed)) % roots.length];
+      const ratios = [1, 1.25, 1.5];
+      audio.oscillators.slice(0, 3).forEach((oscillator, i) => oscillator.frequency.setTargetAtTime(audio.root * ratios[i], audio.ctx.currentTime, 0.8));
+      audio.nextChime = simTime + 0.8;
+    }
+    function playChime() {
+      if (!audio.ctx || !state.sound) return;
+      const ctx = audio.ctx;
+      const ratios = [1, 1.125, 1.25, 1.5, 1.6667, 2];
+      const ratio = ratios[Math.floor(Math.random() * ratios.length)];
+      const oscillator = ctx.createOscillator(); oscillator.type = 'sine'; oscillator.frequency.value = audio.root * 2 * ratio;
+      const gain = ctx.createGain(); const now = ctx.currentTime;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.07 + state.glow * 0.012, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+      oscillator.connect(gain); gain.connect(audio.filter); gain.connect(audio.reverb);
+      oscillator.start(now); oscillator.stop(now + 2.3);
+      oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+    }
+    function updateAudio() {
+      if (!state.sound || !audio.ctx || audio.ctx.state !== 'running') return;
+      const energy = clamp(state.brightness * 0.32 + state.glow * 0.18 + state.actualCount / 50000 * 0.32 + (state.travel ? 0.28 : 0), 0, 1);
+      const primary = hexToRgb(state.primaryColor);
+      const hue = Math.atan2(Math.sqrt(3) * (primary[1] - primary[2]), 2 * primary[0] - primary[1] - primary[2]);
+      const now = audio.ctx.currentTime;
+      audio.master.gain.setTargetAtTime(state.soundVolume * (0.24 + energy * 0.16), now, 0.35);
+      audio.filter.frequency.setTargetAtTime(1100 + energy * 2800 + (hue + Math.PI) / TAU * 900, now, 0.5);
+      if (audio.lfo) audio.lfo.frequency.setTargetAtTime(0.035 + state.motionSpeed * 0.065, now, 0.8);
+      audio.oscillators.slice(0, 3).forEach((oscillator, index) => oscillator.detune.setTargetAtTime(Math.sin(simTime * 0.18 + index * 2.1) * 5, now, 0.4));
+      if (!state.paused && simTime > audio.nextChime) {
+        playChime();
+        audio.nextChime = simTime + Math.max(1.4, 4.6 - energy * 2.4) + Math.random() * 2.2;
+      }
+    }
+
+    function getAudioLevel() {
+      if (!audio.analyser || !audio.levelData) return 0;
+      audio.analyser.getByteTimeDomainData(audio.levelData);
+      let sum = 0;
+      for (let i = 0; i < audio.levelData.length; i++) { const v = (audio.levelData[i] - 128) / 128; sum += v * v; }
+      return Math.sqrt(sum / audio.levelData.length);
+    }
+
+    let styleR = 1, styleG = 1, styleB = 1, styleSize = 0.03, styleAlpha = 0.7;
+    function setStyle(rng, radial, dust, pal, core = false) {
+      const roll = rng();
+      let color;
+      if (roll < 0.07) color = pal.white;
+      else if (roll < 0.22) color = pal.nebula;
+      else color = mixRgb(pal.primary, pal.secondary, clamp(radial * 0.72 + rng() * 0.38, 0, 1));
+      styleR = color[0]; styleG = color[1]; styleB = color[2];
+      if (dust) {
+        styleSize = 0.16 + rng() * 0.34;
+        styleAlpha = 0.018 + rng() * 0.05;
+      } else {
+        const bright = rng();
+        styleSize = bright > 0.975 ? 0.075 + rng() * 0.085 : 0.016 + Math.pow(rng(), 2.4) * 0.052;
+        styleAlpha = 0.38 + Math.pow(rng(), 1.4) * 0.6;
+        if (core) { styleSize *= 1.25; styleAlpha = Math.min(1, styleAlpha * 1.2); }
+      }
+    }
+    function noise3(x, y, z) {
+      return Math.sin(x * 1.73 + Math.cos(y * 1.31)) * Math.cos(z * 1.47 + Math.sin(x * 0.91))
+        + 0.5 * Math.sin(y * 2.37 + z * 1.11) * Math.cos(x * 2.03 - z * 0.77);
+    }
+    function normalize3(v) {
+      const l = Math.hypot(v[0], v[1], v[2]) || 1;
+      return [v[0] / l, v[1] / l, v[2] / l];
+    }
+
+    function generateProcedural(mode, count, rng) {
+      const data = new Float32Array(count * STRIDE);
+      const pal = palette();
+      const S = 4.2 * state.clusterSize;
+      const thick = state.thickness;
+      const dustChance = clamp(0.075 * state.dustAmount, 0, 0.32);
+      const twist = state.twist;
+      const gravity = state.gravity;
+      let nebulaClouds = null;
+      if (mode === 'nebula') {
+        nebulaClouds = []; let weightSum = 0;
+        const cloudCount = 8 + Math.floor(rng() * 4);
+        for (let n = 0; n < cloudCount; n++) {
+          const angle = rng() * TAU, radius = Math.pow(rng(), 0.62) * S * 0.72;
+          const cloud = {
+            x: Math.cos(angle) * radius,
+            y: (rng() - 0.5) * S * 0.72,
+            z: Math.sin(angle) * radius,
+            radius: S * (0.14 + Math.pow(rng(), 0.7) * 0.36),
+            stretch: [0.72 + rng() * 0.85, 0.55 + rng() * 0.9, 0.7 + rng() * 0.8],
+            phase: rng() * TAU,
+            accent: nebulaAccent(rng),
+            weight: 0
+          };
+          cloud.weight = cloud.radius * cloud.radius; weightSum += cloud.weight; nebulaClouds.push(cloud);
+        }
+        for (const cloud of nebulaClouds) cloud.cumulative = (cloud.cumulative || 0) + cloud.weight / weightSum;
+      }
+
+      if (mode === 'web') {
+        const nodes = [];
+        for (let n = 0; n < 44; n++) {
+          const r = Math.pow(rng(), 0.42) * S * 1.12;
+          const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          nodes.push([r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi) * 0.72, r * Math.sin(phi) * Math.sin(theta)]);
+        }
+        const edges = [];
+        const seen = new Set();
+        nodes.forEach((a, i) => {
+          const nearest = nodes.map((b, j) => ({ j, d: Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]) })).filter((item) => item.j !== i).sort((x, y) => x.d - y.d).slice(0, 3);
+          nearest.forEach(({ j }) => { const key = i < j ? `${i}:${j}` : `${j}:${i}`; if (!seen.has(key)) { seen.add(key); edges.push([a, nodes[j]]); } });
+        });
+        for (let i = 0; i < count; i++) {
+          const dust = rng() < dustChance;
+          let x, y, z, radial;
+          if (rng() < 0.24) {
+            const node = nodes[Math.floor(rng() * nodes.length)];
+            const r = Math.pow(rng(), 1.7) * S * 0.16 * gravity;
+            const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+            x = node[0] + r * Math.sin(phi) * Math.cos(theta);
+            y = node[1] + r * Math.cos(phi);
+            z = node[2] + r * Math.sin(phi) * Math.sin(theta);
+            radial = r / S;
+          } else {
+            const edge = edges[Math.floor(rng() * edges.length)];
+            const t = rng();
+            const spread = (0.025 + 0.055 * thick) * (0.5 + gravity);
+            x = lerp(edge[0][0], edge[1][0], t) + gaussian(rng) * spread;
+            y = lerp(edge[0][1], edge[1][1], t) + gaussian(rng) * spread;
+            z = lerp(edge[0][2], edge[1][2], t) + gaussian(rng) * spread;
+            radial = Math.hypot(x, y, z) / (S * 1.2);
+          }
+          setStyle(rng, radial, dust, pal, radial < 0.12);
+          writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+        }
+        return data;
+      }
+
+      if (mode === 'fractal') {
+        const segments = [];
+        function grow(origin, direction, length, depth) {
+          const end = [origin[0] + direction[0] * length, origin[1] + direction[1] * length, origin[2] + direction[2] * length];
+          segments.push([origin, end]);
+          if (depth <= 0) return;
+          const base = normalize3(direction);
+          for (let b = 0; b < 2; b++) {
+            const dir = normalize3([base[0] + gaussian(rng) * 0.62, base[1] + gaussian(rng) * 0.62, base[2] + gaussian(rng) * 0.62]);
+            grow(end, dir, length * (0.58 + rng() * 0.16), depth - 1);
+          }
+        }
+        for (let i = 0; i < 7; i++) {
+          const theta = i / 7 * TAU;
+          grow([0, 0, 0], [Math.cos(theta), (rng() - 0.5) * 1.2, Math.sin(theta)], S * 0.34, 3);
+        }
+        for (let i = 0; i < count; i++) {
+          const segment = segments[Math.floor(rng() * segments.length)];
+          const t = rng();
+          const spread = 0.035 + thick * 0.045;
+          const x = lerp(segment[0][0], segment[1][0], t) + gaussian(rng) * spread;
+          const y = lerp(segment[0][1], segment[1][1], t) + gaussian(rng) * spread;
+          const z = lerp(segment[0][2], segment[1][2], t) + gaussian(rng) * spread;
+          const radial = Math.hypot(x, y, z) / (S * 1.3);
+          const dust = rng() < dustChance;
+          setStyle(rng, radial, dust, pal, t < 0.08);
+          writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+        }
+        return data;
+      }
+
+      if (mode === 'filament') {
+        const curves = [];
+        for (let c = 0; c < 30; c++) {
+          const points = [];
+          let x = (rng() - 0.5) * S * 1.7, y = (rng() - 0.5) * S * 1.2, z = (rng() - 0.5) * S * 1.1;
+          const phase = rng() * TAU;
+          for (let p = 0; p < 20; p++) {
+            points.push([x, y, z]);
+            x += Math.sin(p * 0.58 + phase) * S * 0.075 + (rng() - 0.5) * S * 0.04;
+            y += Math.cos(p * 0.47 + phase) * S * 0.06 + (rng() - 0.5) * S * 0.04;
+            z += Math.sin(p * 0.39 + phase * 1.7) * S * 0.055;
+          }
+          curves.push(points);
+        }
+        for (let i = 0; i < count; i++) {
+          const curve = curves[Math.floor(rng() * curves.length)];
+          const f = rng() * (curve.length - 1), index = Math.floor(f), t = f - index;
+          const a = curve[index], b = curve[Math.min(index + 1, curve.length - 1)];
+          const spread = (0.018 + thick * 0.035) * (0.6 + gravity);
+          const x = lerp(a[0], b[0], t) + gaussian(rng) * spread;
+          const y = lerp(a[1], b[1], t) + gaussian(rng) * spread;
+          const z = lerp(a[2], b[2], t) + gaussian(rng) * spread;
+          const radial = Math.hypot(x, y, z) / (S * 1.4);
+          const dust = rng() < dustChance * 1.25;
+          setStyle(rng, radial, dust, pal);
+          writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+        }
+        return data;
+      }
+
+      if (mode === 'organic') {
+        const attractors = [];
+        for (let a = 0; a < 8; a++) attractors.push([(rng() - 0.5) * S * 1.35, (rng() - 0.5) * S, (rng() - 0.5) * S * 1.1]);
+        for (let i = 0; i < count; i++) {
+          const a = attractors[Math.floor(rng() * attractors.length)];
+          const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          const r = Math.pow(rng(), 1.35) * S * 0.48 * (0.6 + gravity * 0.5);
+          const nx = a[0] + r * Math.sin(phi) * Math.cos(theta);
+          const ny = a[1] + r * Math.cos(phi);
+          const nz = a[2] + r * Math.sin(phi) * Math.sin(theta);
+          const n = noise3(nx * 0.7, ny * 0.7, nz * 0.7) * (0.18 + state.turbulence * 0.5) * thick;
+          const x = nx + n * Math.sin(ny * 1.3), y = ny + n * Math.cos(nz * 1.2), z = nz + n * Math.sin(nx * 1.1);
+          const radial = Math.hypot(x, y, z) / (S * 1.4);
+          const dust = rng() < dustChance * 1.15;
+          setStyle(rng, radial, dust, pal);
+          writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+        }
+        return data;
+      }
+
+      if (mode === 'tree') {
+        const segments = [];
+        function growTree(origin, direction, length, depth) {
+          const end = [origin[0] + direction[0] * length, origin[1] + direction[1] * length, origin[2] + direction[2] * length];
+          segments.push([origin, end]);
+          if (depth <= 0) return;
+          const children = depth > 2 ? 3 : 2;
+          for (let b = 0; b < children; b++) {
+            const angle = b / children * TAU + rng() * 0.8;
+            const dir = normalize3([
+              direction[0] * 0.55 + Math.cos(angle) * (0.35 + rng() * 0.35),
+              direction[1] * 0.72 + 0.18 + rng() * 0.2,
+              direction[2] * 0.55 + Math.sin(angle) * (0.35 + rng() * 0.35)
+            ]);
+            growTree(end, dir, length * (0.64 + rng() * 0.12), depth - 1);
+          }
+        }
+        growTree([0, -S * 0.78, 0], [0, 1, 0], S * 0.42, 4);
+        for (let i = 0; i < count; i++) {
+          const segment = segments[Math.floor(rng() * segments.length)];
+          const f = rng(), index = Math.floor(f * (segment.length - 1)), tt = f * (segment.length - 1) - index;
+          const a = segment[index], b = segment[Math.min(index + 1, segment.length - 1)];
+          const spread = (0.022 + thick * 0.035) * (0.7 + gravity * 0.4);
+          const x = lerp(a[0], b[0], tt) + gaussian(rng) * spread;
+          const y = lerp(a[1], b[1], tt) + gaussian(rng) * spread;
+          const z = lerp(a[2], b[2], tt) + gaussian(rng) * spread;
+          const radial = Math.hypot(x, y, z) / (S * 1.35);
+          const dust = rng() < dustChance * 1.1;
+          setStyle(rng, radial, dust, pal, y < -S * 0.55);
+          writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+        }
+        return data;
+      }
+
+      if (mode === 'swarm') {
+        const nodes = [];
+        for (let n = 0; n < 12; n++) {
+          const angle = n / 12 * TAU;
+          const radius = S * (0.28 + rng() * 0.62);
+          nodes.push([Math.cos(angle) * radius, (rng() - 0.5) * S * 0.9, Math.sin(angle) * radius * 0.72]);
+        }
+        for (let i = 0; i < count; i++) {
+          const nodeIndex = Math.floor(rng() * nodes.length), node = nodes[nodeIndex];
+          const lane = Math.floor(rng() * 5);
+          const radius = S * (0.06 + lane * 0.045) * (0.65 + gravity * 0.45);
+          const angle = rng() * TAU + lane * 0.7;
+          let x = node[0] + Math.cos(angle) * radius;
+          let y = node[1] + Math.sin(angle) * radius * 0.62;
+          let z = node[2] + Math.sin(angle * 0.7 + lane) * radius * 0.8;
+          if (rng() < 0.22) {
+            const next = nodes[(nodeIndex + 1 + Math.floor(rng() * 2)) % nodes.length];
+            const f = rng();
+            x = lerp(node[0], next[0], f) + gaussian(rng) * 0.05 * thick;
+            y = lerp(node[1], next[1], f) + gaussian(rng) * 0.05 * thick;
+            z = lerp(node[2], next[2], f) + gaussian(rng) * 0.05 * thick;
+          }
+          const radial = Math.hypot(x, y, z) / (S * 1.25);
+          const dust = rng() < dustChance;
+          setStyle(rng, radial, dust, pal, lane === 0);
+          writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+        }
+        return data;
+      }
+
+      for (let i = 0; i < count; i++) {
+        const dust = rng() < dustChance;
+        let x = 0, y = 0, z = 0, radial = 0.5, core = false, nebulaCloud = null;
+        if (mode === 'spiral') {
+          if (rng() < 0.16 * state.coreDensity) {
+            const r = Math.pow(rng(), 1.8) * S * 0.27;
+            const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+            x = r * Math.sin(phi) * Math.cos(theta); y = r * Math.cos(phi) * 0.72; z = r * Math.sin(phi) * Math.sin(theta);
+            radial = r / S; core = true;
+          } else {
+            const r = Math.pow(rng(), 0.62) * S * (0.7 + state.outerDensity * 0.3);
+            const arm = Math.floor(rng() * state.arms);
+            const angle = arm * TAU / state.arms + (r / S) * TAU * 1.28 * twist + gaussian(rng) * (0.12 + r / S * 0.28);
+            x = Math.cos(angle) * r + gaussian(rng) * 0.09;
+            z = Math.sin(angle) * r + gaussian(rng) * 0.09;
+            y = gaussian(rng) * 0.16 * thick * (1.15 - r / S * 0.45);
+            radial = r / S;
+          }
+        } else if (mode === 'globular') {
+          const r = Math.pow(rng(), 1.15 / Math.max(0.25, state.coreDensity)) * S * 0.92;
+          const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          x = r * Math.sin(phi) * Math.cos(theta); y = r * Math.cos(phi); z = r * Math.sin(phi) * Math.sin(theta);
+          radial = r / S; core = radial < 0.18;
+        } else if (mode === 'nebula') {
+          const pick = rng(), halo = rng() > 0.86;
+          nebulaCloud = nebulaClouds.find((cloud) => pick <= cloud.cumulative) || nebulaClouds[nebulaClouds.length - 1];
+          const r = Math.pow(rng(), halo ? 0.72 : 1.42) * nebulaCloud.radius * (halo ? 1.65 : 1);
+          const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          const warp = noise3(i * 0.006, nebulaCloud.phase, 1.7) * nebulaCloud.radius * 0.24;
+          x = nebulaCloud.x + r * Math.sin(phi) * Math.cos(theta) * nebulaCloud.stretch[0] + warp;
+          y = nebulaCloud.y + r * Math.cos(phi) * nebulaCloud.stretch[1] + noise3(2, i * 0.005, nebulaCloud.phase) * nebulaCloud.radius * 0.18;
+          z = nebulaCloud.z + r * Math.sin(phi) * Math.sin(theta) * nebulaCloud.stretch[2] + Math.sin(y * 1.6 + nebulaCloud.phase) * S * 0.035;
+          if (rng() < 0.16) {
+            const filament = noise3(x * 1.4, y * 1.4, z * 1.4) * S * 0.09;
+            x += filament; y += filament * 0.45; z -= filament * 0.3;
+          }
+          radial = Math.hypot(x, y, z) / (S * 1.15);
+          core = !halo && r < nebulaCloud.radius * 0.24;
+        } else if (mode === 'double') {
+          const side = rng() < 0.5 ? -1 : 1;
+          const r = Math.pow(rng(), 0.7) * S * 0.62;
+          const angle = rng() * TAU + r * 2.4 * twist + side * simTime * 0.05;
+          x = side * S * 0.3 + Math.cos(angle) * r;
+          z = Math.sin(angle) * r;
+          y = gaussian(rng) * 0.16 * thick + Math.sin(angle * 2) * 0.12;
+          if (rng() < 0.18) { x = (rng() - 0.5) * S * 1.5; y = gaussian(rng) * 0.18 * thick; z = gaussian(rng) * S * 0.28; }
+          radial = Math.hypot(x, y, z) / (S * 1.2);
+        } else if (mode === 'ring') {
+          const rings = 3 + Math.floor(state.arms / 2);
+          const ring = Math.floor(rng() * rings);
+          const r = S * (0.24 + ring / Math.max(1, rings - 1) * 0.76) + gaussian(rng) * S * 0.035 * thick;
+          const angle = rng() * TAU;
+          x = Math.cos(angle) * r; y = Math.sin(angle) * r * 0.72; z = gaussian(rng) * S * 0.08 * thick;
+          const tilt = 0.32 * thick;
+          const yy = y * Math.cos(tilt) - z * Math.sin(tilt); z = y * Math.sin(tilt) + z * Math.cos(tilt); y = yy;
+          radial = r / S;
+        } else if (mode === 'stream') {
+          const t = rng();
+          const branch = Math.floor(rng() * 4) - 1.5;
+          x = (t - 0.5) * S * 2.5;
+          y = Math.sin(t * TAU * 1.15 + branch * 0.35) * S * 0.34 + branch * S * 0.08 + gaussian(rng) * 0.07 * thick;
+          z = Math.cos(t * TAU * 0.82 + branch * 0.5) * S * 0.3 + branch * S * 0.05 + gaussian(rng) * 0.08 * thick;
+          radial = Math.hypot(x, y, z) / (S * 1.5);
+        } else if (mode === 'supernova') {
+          const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          const shell = rng() < 0.72 ? 0.78 + gaussian(rng) * 0.1 : Math.pow(rng(), 2.2);
+          const r = shell * S * 1.18 * (0.65 + gravity * 0.35);
+          x = Math.sin(phi) * Math.cos(theta) * r; y = Math.cos(phi) * r; z = Math.sin(phi) * Math.sin(theta) * r;
+          radial = r / (S * 1.2); core = r < S * 0.16;
+        } else if (mode === 'blackhole') {
+          if (rng() < 0.1) {
+            const side = rng() < 0.5 ? -1 : 1;
+            const h = Math.pow(rng(), 1.4) * S * 1.15;
+            x = gaussian(rng) * 0.055 * thick; y = side * h; z = gaussian(rng) * 0.055 * thick;
+            radial = Math.abs(h) / S;
+          } else {
+            const r = S * (0.31 + Math.pow(rng(), 0.72) * 0.92);
+            const angle = rng() * TAU + r * 2.8;
+            x = Math.cos(angle) * r; z = Math.sin(angle) * r;
+            y = gaussian(rng) * 0.07 * thick + Math.sin(angle * 2.0) * 0.08 * thick;
+            radial = r / (S * 1.25);
+          }
+        } else if (mode === 'barred') {
+          if (rng() < 0.27 * state.coreDensity) {
+            x = (rng() - 0.5) * S * 1.18;
+            y = gaussian(rng) * 0.11 * thick;
+            z = gaussian(rng) * 0.14 * thick;
+            radial = Math.abs(x) / S; core = true;
+          } else {
+            const r = Math.pow(rng(), 0.58) * S;
+            const arm = Math.floor(rng() * state.arms);
+            const angle = arm * TAU / state.arms + (r / S) * TAU * 1.12 * twist + gaussian(rng) * (0.1 + r / S * 0.24);
+            x = Math.cos(angle) * r + Math.cos(angle) * S * 0.16;
+            z = Math.sin(angle) * r;
+            y = gaussian(rng) * 0.14 * thick * (1.1 - r / S * 0.4);
+            radial = r / S;
+          }
+        } else if (mode === 'lattice') {
+          const divisions = 11 + Math.floor(state.complexity || 0);
+          const gx = Math.floor(rng() * divisions), gy = Math.floor(rng() * divisions), gz = Math.floor(rng() * divisions);
+          const span = S * 1.75, step = span / (divisions - 1);
+          x = (gx / (divisions - 1) - 0.5) * span + gaussian(rng) * 0.018 * thick;
+          y = (gy / (divisions - 1) - 0.5) * span * 0.82 + gaussian(rng) * 0.018 * thick;
+          z = (gz / (divisions - 1) - 0.5) * span * 0.72 + gaussian(rng) * 0.018 * thick;
+          radial = Math.hypot(x, y, z) / (S * 1.25);
+          core = gx === Math.floor(divisions / 2) && gy === Math.floor(divisions / 2) && gz === Math.floor(divisions / 2);
+        } else if (mode === 'wave') {
+          x = (rng() - 0.5) * S * 2.25;
+          z = (rng() - 0.5) * S * 2.25;
+          const r1 = Math.hypot(x + S * 0.35, z);
+          const r2 = Math.hypot(x - S * 0.42, z + S * 0.18);
+          y = (Math.sin(r1 * 3.1) + Math.sin(r2 * 3.6)) * S * 0.12 * thick;
+          y += gaussian(rng) * 0.035 * thick;
+          radial = Math.hypot(x, y, z) / (S * 1.5);
+        } else if (mode === 'shell') {
+          const theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          const dx = Math.sin(phi) * Math.cos(theta), dy = Math.cos(phi), dz = Math.sin(phi) * Math.sin(theta);
+          const ripple = noise3(dx * 3.2, dy * 3.2, dz * 3.2) * (0.08 + state.turbulence * 0.12);
+          const r = S * (0.82 + ripple + gaussian(rng) * 0.035 * thick);
+          x = dx * r; y = dy * r * 0.86; z = dz * r;
+          if (rng() < 0.16) {
+            const inner = Math.pow(rng(), 1.6) * S * 0.66;
+            x = dx * inner; y = dy * inner; z = dz * inner;
+          }
+          radial = Math.hypot(x, y, z) / (S * 1.15);
+        }
+        setStyle(rng, radial, dust, pal, core);
+        if (mode === 'nebula') {
+          const accentRoll = rng();
+          if (accentRoll < 0.028) {
+            const accent = nebulaAccent(rng); styleR = accent[0]; styleG = accent[1]; styleB = accent[2];
+            styleSize *= 1.65; styleAlpha = Math.min(1, styleAlpha * 1.35 + 0.12);
+          } else if (accentRoll < 0.46) {
+            const accent = nebulaCloud ? nebulaCloud.accent : nebulaAccent(rng), blend = 0.22 + rng() * 0.38;
+            styleR = styleR * (1 - blend) + accent[0] * blend;
+            styleG = styleG * (1 - blend) + accent[1] * blend;
+            styleB = styleB * (1 - blend) + accent[2] * blend;
+          }
+        }
+        writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+      }
+      return data;
+    }
+
+    function analyzeImage(img) {
+      const maxSide = 512;
+      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+      const width = Math.max(2, Math.round(img.naturalWidth * scale));
+      const height = Math.max(2, Math.round(img.naturalHeight * scale));
+      const c = document.createElement('canvas'); c.width = width; c.height = height;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.fillStyle = '#000'; g.fillRect(0, 0, width, height); g.drawImage(img, 0, 0, width, height);
+      const pixels = g.getImageData(0, 0, width, height).data;
+      const lum = new Float32Array(width * height);
+      const edge = new Float32Array(width * height);
+      const cumulative = new Float32Array(width * height + 1);
+      const edgeCumulative = new Float32Array(width * height + 1);
+      let sr = 0, sg = 0, sb = 0, total = 0;
+      for (let i = 0; i < lum.length; i++) {
+        const o = i * 4;
+        const r = pixels[o] / 255, gg = pixels[o + 1] / 255, b = pixels[o + 2] / 255;
+        lum[i] = r * 0.2126 + gg * 0.7152 + b * 0.0722;
+        sr += r; sg += gg; sb += b; total++;
+      }
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const i = y * width + x;
+          const l = lum[y * width + Math.max(0, x - 1)], r = lum[y * width + Math.min(width - 1, x + 1)];
+          const t = lum[Math.max(0, y - 1) * width + x], b = lum[Math.min(height - 1, y + 1) * width + x];
+          edge[i] = clamp(Math.hypot(r - l, b - t) * 3.2, 0, 1);
+          const detail = 0.55 + state.imageDetail * 0.45;
+          const weight = 0.045 * detail + Math.pow(lum[i], 1.28) * 1.85 + edge[i] * state.imageEdge * 1.65;
+          cumulative[i + 1] = cumulative[i] + weight;
+          edgeCumulative[i + 1] = edgeCumulative[i] + 0.002 + edge[i] * edge[i] * 4.5;
+        }
+      }
+      return { width, height, sourceWidth: img.naturalWidth, sourceHeight: img.naturalHeight, pixels, lum, edge, cumulative, edgeCumulative, average: [sr / total, sg / total, sb / total], preview: c.toDataURL('image/png') };
+    }
+
+    function sampleImagePixel(image, value, table = image.cumulative) {
+      let lo = 0, hi = table.length - 1;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (table[mid] < value) lo = mid + 1; else hi = mid; }
+      return clamp(lo - 1, 0, image.lum.length - 1);
+    }
+
+    function generateFromImage(image, count, rng) {
+      const data = new Float32Array(count * STRIDE);
+      const pal = palette();
+      const scale = 8.4 * state.clusterSize / Math.max(image.width, image.height);
+      const thickness = state.imageThickness * state.thickness;
+      const mode = state.imageMode;
+      for (let i = 0; i < count; i++) {
+        const strategy = rng();
+        let pixelIndex;
+        if (strategy < 0.58) pixelIndex = sampleImagePixel(image, rng() * image.cumulative[image.cumulative.length - 1]);
+        else if (strategy < 0.84) pixelIndex = Math.floor(rng() * image.lum.length);
+        else pixelIndex = sampleImagePixel(image, rng() * image.edgeCumulative[image.edgeCumulative.length - 1], image.edgeCumulative);
+        const px = pixelIndex % image.width, py = Math.floor(pixelIndex / image.width);
+        const o = pixelIndex * 4;
+        const lum = image.lum[pixelIndex], edge = image.edge[pixelIndex];
+        let x = (px / image.width - 0.5) * image.width * scale;
+        let y = -(py / image.height - 0.5) * image.height * scale;
+        let z = (lum - 0.5) * thickness * 1.25 + gaussian(rng) * 0.1 * thickness;
+        let dust = rng() < clamp(0.06 * state.dustAmount + state.imageDiffusion * 0.18, 0, 0.34);
+        if (mode === 'nebula') {
+          z += noise3(x * 0.8, y * 0.8, i * 0.002) * thickness * 0.55;
+          x += gaussian(rng) * state.imageDiffusion * 0.18; y += gaussian(rng) * state.imageDiffusion * 0.18;
+          dust = rng() < 0.24;
+        } else if (mode === 'galaxy') {
+          const tilt = 0.58;
+          const yy = y * Math.cos(tilt) - z * Math.sin(tilt); z = y * Math.sin(tilt) + z * Math.cos(tilt); y = yy;
+          z += Math.sin(x * 1.4 + y) * thickness * 0.28;
+        } else if (mode === 'dust') {
+          x += gaussian(rng) * state.imageDiffusion * 0.55;
+          y += gaussian(rng) * state.imageDiffusion * 0.55;
+          z += gaussian(rng) * thickness * (0.35 + state.imageDiffusion);
+          dust = rng() < 0.48;
+        } else if (mode === 'crystal') {
+          const grid = 0.075 * state.clusterSize;
+          x = Math.round(x / grid) * grid; y = Math.round(y / grid) * grid;
+          z = Math.round(z / (0.12 * thickness)) * 0.12 * thickness + (edge > 0.35 ? 0.12 : 0);
+        } else if (mode === 'abstract') {
+          const hue = (image.pixels[o] - image.pixels[o + 2]) / 255;
+          z += hue * thickness * 1.8 + Math.sin(Math.hypot(x, y) * 2.1) * thickness * 0.35;
+          x += Math.sin(y * 1.7 + hue * 4) * state.imageDiffusion * 0.22;
+        } else {
+          z += edge * thickness * 0.22;
+          x += gaussian(rng) * state.imageDiffusion * 0.06;
+          y += gaussian(rng) * state.imageDiffusion * 0.06;
+        }
+        const original = [image.pixels[o] / 255, image.pixels[o + 1] / 255, image.pixels[o + 2] / 255];
+        const tint = mixRgb(pal.primary, pal.secondary, clamp(lum + rng() * 0.2, 0, 1));
+        let color = mixRgb(tint, original, state.imageColor);
+        const brightBoost = 0.55 + lum * 0.75 + edge * state.imageEdge * 0.45;
+        let size = dust ? 0.14 + rng() * 0.32 : (0.014 + Math.pow(rng(), 2) * 0.045) * brightBoost;
+        let alpha = dust ? 0.02 + rng() * 0.045 : (0.35 + lum * 0.65) * (0.75 + edge * 0.5);
+        if (mode === 'nebula') {
+          const accentRoll = rng();
+          if (accentRoll < 0.025) { color = nebulaAccent(rng); size *= 1.7; alpha = Math.min(1, alpha * 1.3 + 0.12); }
+          else if (accentRoll < 0.3) color = mixRgb(color, nebulaAccent(rng), 0.28 + rng() * 0.25);
+        }
+        size *= state.imageBrightness; alpha *= state.imageBrightness;
+        writeParticle(data, i, x, y, z, color, size, alpha, rng());
+      }
+      return data;
+    }
+
+    function buildMesh(positions, indices, name) {
+      const pos = positions instanceof Float32Array ? positions : new Float32Array(positions);
+      const idx = indices instanceof Uint32Array ? indices : new Uint32Array(indices);
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < pos.length; i += 3) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], pos[i + a]); max[a] = Math.max(max[a], pos[i + a]); }
+      if (!Number.isFinite(min[0])) { min.fill(-1); max.fill(1); }
+      const center = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2];
+      const size = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2], 1e-6);
+      const triangleAreas = new Float64Array(idx.length / 3 + 1);
+      for (let i = 0; i < idx.length; i += 3) {
+        const a = idx[i] * 3, b = idx[i + 1] * 3, c = idx[i + 2] * 3;
+        const abx = pos[b] - pos[a], aby = pos[b + 1] - pos[a + 1], abz = pos[b + 2] - pos[a + 2];
+        const acx = pos[c] - pos[a], acy = pos[c + 1] - pos[a + 1], acz = pos[c + 2] - pos[a + 2];
+        const cx = aby * acz - abz * acy, cy = abz * acx - abx * acz, cz = abx * acy - aby * acx;
+        triangleAreas[i / 3 + 1] = triangleAreas[i / 3] + Math.hypot(cx, cy, cz) * 0.5;
+      }
+      return { positions: pos, indices: idx, triangleAreas, totalArea: triangleAreas[triangleAreas.length - 1], center, size, bounds: { min, max }, name, vertexCount: pos.length / 3, triangleCount: idx.length / 3 };
+    }
+
+    function parseOBJ(text, name) {
+      const vertices = [], indices = [];
+      for (const raw of text.split(/\r?\n/)) {
+        const line = raw.trim(); if (!line || line.startsWith('#')) continue;
+        const parts = line.split(/\s+/), kind = parts[0];
+        if (kind === 'v' && parts.length >= 4) vertices.push(Number(parts[1]), Number(parts[2]), Number(parts[3]));
+        else if (kind === 'f' && parts.length >= 4) {
+          const face = parts.slice(1).map((p) => { const n = Number(p.split('/')[0]); return n < 0 ? vertices.length / 3 + n : n - 1; });
+          for (let i = 1; i < face.length - 1; i++) indices.push(face[0], face[i], face[i + 1]);
+        }
+      }
+      return buildMesh(vertices, indices, name);
+    }
+
+    function parseSTL(buffer, name) {
+      const bytes = new Uint8Array(buffer);
+      if (bytes.length >= 84) {
+        const count = new DataView(buffer).getUint32(80, true);
+        if (84 + count * 50 <= bytes.length) {
+          const view = new DataView(buffer), vertices = [], indices = [];
+          for (let i = 0; i < count; i++) {
+            const base = 84 + i * 50 + 12;
+            for (let v = 0; v < 9; v++) vertices.push(view.getFloat32(base + v * 4, true));
+            const o = i * 3; indices.push(o, o + 1, o + 2);
+          }
+          return buildMesh(vertices, indices, name);
+        }
+      }
+      const text = new TextDecoder().decode(bytes), values = [];
+      const re = /vertex\s+([-+\deE.]+)\s+([-+\deE.]+)\s+([-+\deE.]+)/g; let m;
+      while ((m = re.exec(text))) values.push(Number(m[1]), Number(m[2]), Number(m[3]));
+      const indices = []; for (let i = 0; i < values.length / 3; i++) indices.push(i);
+      return buildMesh(values, indices, name);
+    }
+
+    function parsePLY(buffer, name) {
+      const bytes = new Uint8Array(buffer), decoder = new TextDecoder();
+      let marker = -1;
+      for (let i = 0; i < bytes.length - 10; i++) if (bytes[i] === 101 && bytes[i + 1] === 110 && bytes[i + 2] === 100 && bytes[i + 3] === 95) { marker = i; break; }
+      if (marker < 0) throw new Error('Invalid PLY header');
+      let newline = marker; while (newline < bytes.length && bytes[newline] !== 10) newline++;
+      const header = decoder.decode(bytes.subarray(0, newline)).split(/\r?\n/);
+      let format = '', current = null; const elements = [];
+      for (const line of header) {
+        const p = line.trim().split(/\s+/);
+        if (p[0] === 'format') format = p[1];
+        else if (p[0] === 'element') { current = { name: p[1], count: Number(p[2]), properties: [] }; elements.push(current); }
+        else if (p[0] === 'property' && current) current.properties.push(p[1] === 'list' ? { list: true, countType: p[2], itemType: p[3], name: p[4] } : { list: false, type: p[1], name: p[2] });
+      }
+      const vertices = [], indices = [];
+      if (format === 'ascii') {
+        const lines = decoder.decode(bytes.subarray(newline + 1)).split(/\r?\n/).filter((x) => x.trim()); let cursor = 0;
+        for (const element of elements) for (let r = 0; r < element.count; r++) {
+          const values = lines[cursor++].trim().split(/\s+/).map(Number); let at = 0; const row = {};
+          for (const prop of element.properties) { if (prop.list) { const n = values[at++]; row[prop.name] = values.slice(at, at + n); at += n; } else row[prop.name] = values[at++]; }
+          if (element.name === 'vertex' && row.x !== undefined && row.y !== undefined && row.z !== undefined) vertices.push(row.x, row.y, row.z);
+          if (element.name === 'face') for (const key of Object.keys(row)) if (/vertex/i.test(key)) for (const index of row[key] || []) indices.push(index);
+        }
+      } else {
+        const little = format === 'binary_little_endian', view = new DataView(buffer); let offset = newline + 1;
+        const sizes = { char: 1, uchar: 1, short: 2, ushort: 2, int: 4, uint: 4, float: 4, double: 8 };
+        const readers = { char: 'getInt8', uchar: 'getUint8', short: 'getInt16', ushort: 'getUint16', int: 'getInt32', uint: 'getUint32', float: 'getFloat32', double: 'getFloat64' };
+        const read = (type) => { const value = view[readers[type]](offset, little); offset += sizes[type]; return value; };
+        for (const element of elements) for (let r = 0; r < element.count; r++) {
+          const row = {};
+          for (const prop of element.properties) { if (prop.list) { const n = read(prop.countType), values = []; for (let i = 0; i < n; i++) values.push(read(prop.itemType)); row[prop.name] = values; } else row[prop.name] = read(prop.type); }
+          if (element.name === 'vertex' && row.x !== undefined && row.y !== undefined && row.z !== undefined) vertices.push(row.x, row.y, row.z);
+          if (element.name === 'face') for (const key of Object.keys(row)) if (/vertex/i.test(key)) for (const index of row[key] || []) indices.push(index);
+        }
+      }
+      return buildMesh(vertices, indices, name);
+    }
+
+    function mat4Multiply(a, b) {
+      const out = new Float32Array(16);
+      for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) out[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+      return out;
+    }
+    function nodeMatrix(node) {
+      if (node.matrix) return new Float32Array(node.matrix);
+      const t = node.translation || [0, 0, 0], s = node.scale || [1, 1, 1], q = node.rotation || [0, 0, 0, 1];
+      const [x, y, z, w] = q, x2 = x + x, y2 = y + y, z2 = z + z, xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2, wx = w * x2, wy = w * y2, wz = w * z2;
+      return new Float32Array([(1 - yy - zz) * s[0], (xy + wz) * s[0], (xz - wy) * s[0], 0, (xy - wz) * s[1], (1 - xx - zz) * s[1], (yz + wx) * s[1], 0, (xz + wy) * s[2], (yz - wx) * s[2], (1 - xx - yy) * s[2], 0, t[0], t[1], t[2], 1]);
+    }
+    function transformPoint(p, m) {
+      return [m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13], m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]];
+    }
+    function parseGLTF(buffer, name, binaryGLB) {
+      const bytes = new Uint8Array(buffer); let json, bin;
+      if (binaryGLB) {
+        if (bytes.length < 20 || new DataView(buffer).getUint32(0, true) !== 0x46546c67) throw new Error('Invalid GLB');
+        let offset = 12;
+        while (offset < bytes.length) { const length = new DataView(buffer).getUint32(offset, true), type = new DataView(buffer).getUint32(offset + 4, true); const chunk = bytes.subarray(offset + 8, offset + 8 + length); if (type === 0x4e4f534a) json = JSON.parse(new TextDecoder().decode(chunk)); else if (type === 0x004e4942) bin = chunk.buffer.slice(chunk.byteOffset, chunk.byteOffset + chunk.byteLength); offset += 8 + length; }
+      } else {
+        json = JSON.parse(new TextDecoder().decode(bytes));
+        const uri = json.buffers?.[0]?.uri;
+        if (uri?.startsWith('data:')) { const raw = atob(uri.slice(uri.indexOf(',') + 1)); bin = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i); bin = bin.buffer; }
+        else throw new Error('External GLTF buffers are not supported');
+      }
+      if (!json || !bin) throw new Error('Missing GLTF data');
+      const component = { 5120: [1, 'getInt8'], 5121: [1, 'getUint8'], 5122: [2, 'getInt16'], 5123: [2, 'getUint16'], 5125: [4, 'getUint32'], 5126: [4, 'getFloat32'] };
+      const widths = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4, MAT4: 16 };
+      const accessor = (index) => {
+        const acc = json.accessors[index], bv = json.bufferViews[acc.bufferView], [size, reader] = component[acc.componentType], width = widths[acc.type], base = (bv.byteOffset || 0) + (acc.byteOffset || 0), stride = bv.byteStride || size * width, view = new DataView(bin), values = [];
+        for (let i = 0; i < acc.count; i++) for (let c = 0; c < width; c++) values.push(view[reader](base + i * stride + c * size, true));
+        return values;
+      };
+      const vertices = [], indices = [];
+      const visit = (nodeIndex, parent) => {
+        const node = json.nodes[nodeIndex], world = mat4Multiply(parent, nodeMatrix(node));
+        if (node.mesh !== undefined) {
+          const mesh = json.meshes[node.mesh];
+          for (const primitive of mesh.primitives) {
+            if (primitive.attributes?.POSITION === undefined) continue;
+            const source = accessor(primitive.attributes.POSITION), offset = vertices.length / 3;
+            for (let i = 0; i < source.length; i += 3) vertices.push(...transformPoint([source[i], source[i + 1], source[i + 2]], world));
+            if (primitive.indices !== undefined) { const idx = accessor(primitive.indices); for (const value of idx) indices.push(value + offset); }
+            else for (let i = 0; i < source.length / 3; i++) indices.push(offset + i);
+          }
+        }
+        for (const child of node.children || []) visit(child, world);
+      };
+      const scene = json.scenes?.[json.scene || 0]; for (const root of scene?.nodes || []) visit(root, new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]));
+      return buildMesh(vertices, indices, name);
+    }
+
+    function parse3DFile(buffer, filename) {
+      const ext = filename.split('.').pop().toLowerCase(), name = filename.replace(/\.[^.]+$/, '');
+      if (ext === 'obj') return parseOBJ(new TextDecoder().decode(buffer), name);
+      if (ext === 'stl') return parseSTL(buffer, name);
+      if (ext === 'ply') return parsePLY(buffer, name);
+      if (ext === 'glb') return parseGLTF(buffer, name, true);
+      if (ext === 'gltf') return parseGLTF(buffer, name, false);
+      throw new Error('Unsupported 3D format');
+    }
+
+    function generateFromModel(model, count, rng) {
+      const data = new Float32Array(count * STRIDE), pal = palette(), scale = 8.4 * state.clusterSize / model.size;
+      const pos = model.positions, center = model.center, hasSurface = model.totalArea > 0 && model.indices.length >= 3;
+      for (let i = 0; i < count; i++) {
+        let x, y, z, nx = 0, ny = 0, nz = 0;
+        if (hasSurface) {
+          const sample = rng() * model.totalArea; let lo = 0, hi = model.triangleAreas.length - 1;
+          while (lo < hi) { const mid = (lo + hi) >> 1; if (model.triangleAreas[mid] < sample) lo = mid + 1; else hi = mid; }
+          const tri = Math.max(0, lo - 1), a = model.indices[tri * 3] * 3, b = model.indices[tri * 3 + 1] * 3, c = model.indices[tri * 3 + 2] * 3;
+          let u = rng(), v = rng(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+          x = pos[a] * (1 - u - v) + pos[b] * u + pos[c] * v; y = pos[a + 1] * (1 - u - v) + pos[b + 1] * u + pos[c + 1] * v; z = pos[a + 2] * (1 - u - v) + pos[b + 2] * u + pos[c + 2] * v;
+          const abx = pos[b] - pos[a], aby = pos[b + 1] - pos[a + 1], abz = pos[b + 2] - pos[a + 2], acx = pos[c] - pos[a], acy = pos[c + 1] - pos[a + 1], acz = pos[c + 2] - pos[a + 2];
+          nx = aby * acz - abz * acy; ny = abz * acx - abx * acz; nz = abx * acy - aby * acx; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl;
+        } else if (model.vertexCount) {
+          const p = Math.floor(rng() * model.vertexCount) * 3; x = pos[p]; y = pos[p + 1]; z = pos[p + 2];
+        } else { x = (rng() - .5) * model.size; y = (rng() - .5) * model.size; z = (rng() - .5) * model.size; }
+        const spread = state.modelThickness * state.thickness * (hasSurface ? 0.018 : 0.025), dustSpread = state.modelDiffusion * 0.035;
+        x = (x - center[0]) * scale + nx * gaussian(rng) * spread + gaussian(rng) * dustSpread;
+        y = (y - center[1]) * scale + ny * gaussian(rng) * spread + gaussian(rng) * dustSpread;
+        z = (z - center[2]) * scale + nz * gaussian(rng) * spread + gaussian(rng) * dustSpread;
+        const radial = clamp(Math.hypot(x, y, z) / (4.4 * state.clusterSize), 0, 1), dust = rng() < clamp(0.04 + state.dustAmount * 0.06 + state.modelDiffusion * 0.2, 0, 0.32);
+        setStyle(rng, radial, dust, pal, radial < 0.22);
+        styleAlpha *= state.modelBrightness; styleSize *= state.modelBrightness;
+        writeParticle(data, i, x, y, z, [styleR, styleG, styleB], styleSize, styleAlpha, rng());
+      }
+      return data;
+    }
+
+    function updateUniverseName() {
+      const names = ['ANDROMEDA','ORION','CYGNUS','LYRA','VELA','AURIGA','CASSIOPEIA','PHOENIX','HYDRA','SERPENS'];
+      const h = hashSeed(`${state.seed}:${state.mode}:${state.workNo}`);
+      $('universeName').textContent = `${names[h % names.length]}-${String(state.workNo).padStart(4, '0')}`;
+    }
+
+    function commitParticles(targetData, count) {
+      snapshotPositions.set(currentPositions);
+      const rng = mulberry32(hashSeed(state.seed) ^ 0x9E3779B9);
+      particleData.set(targetData.subarray(0, count * STRIDE));
+      for (let i = 0; i < count; i++) {
+        const o = i * STRIDE;
+        if (i < currentCount) {
+          particleData[o + 3] = snapshotPositions[i * 3];
+          particleData[o + 4] = snapshotPositions[i * 3 + 1];
+          particleData[o + 5] = snapshotPositions[i * 3 + 2];
+        } else {
+          const r = 9 + rng() * 9, theta = rng() * TAU, phi = Math.acos(2 * rng() - 1);
+          particleData[o + 3] = r * Math.sin(phi) * Math.cos(theta);
+          particleData[o + 4] = r * Math.cos(phi);
+          particleData[o + 5] = r * Math.sin(phi) * Math.sin(theta);
+        }
+        currentPositions[i * 3] = particleData[o];
+        currentPositions[i * 3 + 1] = particleData[o + 1];
+        currentPositions[i * 3 + 2] = particleData[o + 2];
+      }
+      currentCount = count;
+      state.actualCount = Math.min(count, state.qualityCap);
+      gl.bindBuffer(gl.ARRAY_BUFFER, particleBuffer);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, particleData.subarray(0, count * STRIDE));
+      morphStart = performance.now(); morphActive = true;
+      state.status = 'ASSEMBLING · GPU';
+      updateInfo();
+    }
+
+    function generateUniverse() {
+      clearTimeout(generateTimer);
+      const rng = mulberry32(hashSeed(`${state.seed}:${state.source}:${state.source === 'image' ? state.imageMode : state.mode}`));
+      const requested = state.source === 'image' && state.image ? state.imageDensity : state.source === 'model' && state.model ? state.modelDensity : state.source === 'cluster' && state.cluster ? state.clusterCount : state.count;
+      const count = clamp(Math.round(requested), 1000, MAX_PARTICLES);
+      let data;
+      if (state.source === 'image' && state.image) data = generateFromImage(state.image, count, rng);
+      else if (state.source === 'model' && state.model) data = generateFromModel(state.model, count, rng);
+      else if (state.source === 'cluster' && state.cluster) data = state.cluster;
+      else data = generateProcedural(state.mode, count, rng);
+      commitParticles(data, count);
+      updateUniverseName();
+      reactAudioToUniverse();
+      hideHero();
+    }
+    function scheduleGenerate(delay = 70) {
+      clearTimeout(generateTimer);
+      generateTimer = setTimeout(generateUniverse, delay);
+    }
+
+    function saveCluster() {
+      if (!currentCount) return;
+      const floatsPerParticle = 9, headerLength = 14;
+      const meta = JSON.stringify({ format: 'COSMOS_CLUSTER', version: 1, name: $('universeName').textContent, seed: state.seed, source: state.source, mode: state.mode, imageMode: state.imageMode, workNo: state.workNo, created: new Date().toISOString(), count: currentCount });
+      const metaBytes = new TextEncoder().encode(meta), total = headerLength + metaBytes.length + currentCount * floatsPerParticle * 4;
+      const buffer = new ArrayBuffer(total), bytes = new Uint8Array(buffer), view = new DataView(buffer);
+      bytes.set([67, 79, 83, 77], 0); view.setUint16(4, 1, true); view.setUint32(6, currentCount, true); view.setUint32(10, metaBytes.length, true); bytes.set(metaBytes, 14);
+      let offset = headerLength + metaBytes.length;
+      for (let i = 0; i < currentCount; i++) {
+        const o = i * STRIDE, values = [particleData[o], particleData[o + 1], particleData[o + 2], particleData[o + 6], particleData[o + 7], particleData[o + 8], particleData[o + 9], particleData[o + 10], particleData[o + 11]];
+        for (const value of values) { view.setFloat32(offset, value, true); offset += 4; }
+      }
+      const blob = new Blob([buffer], { type: 'application/octet-stream' }), url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = `${$('universeName').textContent.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}.cosmos`; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500); toast(t('clusterSavedToast'));
+    }
+
+    function loadClusterFile(file) {
+      if (!file || file.size > 80 * 1024 * 1024) { toast(t('invalidClusterToast')); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const buffer = reader.result, bytes = new Uint8Array(buffer), view = new DataView(buffer);
+          if (buffer.byteLength < 14 || bytes[0] !== 67 || bytes[1] !== 79 || bytes[2] !== 83 || bytes[3] !== 77) throw new Error('Bad magic');
+          const version = view.getUint16(4, true), count = view.getUint32(6, true), metaLength = view.getUint32(10, true);
+          if (version !== 1 || count < 1 || count > MAX_PARTICLES || 14 + metaLength + count * 36 > buffer.byteLength) throw new Error('Bad cluster');
+          const meta = JSON.parse(new TextDecoder().decode(bytes.subarray(14, 14 + metaLength))), target = new Float32Array(count * STRIDE);
+          let offset = 14 + metaLength;
+          for (let i = 0; i < count; i++) {
+            const o = i * STRIDE, p = [];
+            for (let j = 0; j < 9; j++) { p.push(view.getFloat32(offset, true)); offset += 4; }
+            target[o] = p[0]; target[o + 1] = p[1]; target[o + 2] = p[2]; target[o + 3] = p[0]; target[o + 4] = p[1]; target[o + 5] = p[2];
+            target[o + 6] = p[3]; target[o + 7] = p[4]; target[o + 8] = p[5]; target[o + 9] = p[6]; target[o + 10] = p[7]; target[o + 11] = p[8];
+          }
+          state.cluster = target; state.clusterCount = count; state.source = 'cluster'; state.mode = 'cluster'; state.seed = meta.seed || state.seed; state.workNo = meta.workNo || state.workNo + 1; state.count = count;
+          $('imageSection').hidden = !state.image; $('modelSection').hidden = !state.model;
+          syncAllControls(); commitParticles(target, count); updateUniverseName(); toast(t('clusterLoadedToast'));
+        } catch { toast(t('invalidClusterToast')); }
+      };
+      reader.onerror = () => toast(t('invalidClusterToast')); reader.readAsArrayBuffer(file);
+    }
+
+    function handle3DFile(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['obj','stl','ply','glb','gltf'].includes(ext)) { toast(t('modelErrorToast')); return; }
+      if (file.size > 60 * 1024 * 1024) { toast(t('tooLargeToast')); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const model = parse3DFile(reader.result, file.name);
+          if (!model.vertexCount) throw new Error('Empty model');
+          state.model = model; state.source = 'model'; state.mode = 'model'; state.workNo++;
+          $('imageSection').hidden = !state.image; $('modelSection').hidden = false;
+          $('modelStatus').textContent = `${model.name} · ${formatNumber(model.vertexCount)} ${state.language === 'zh' ? '顶点' : 'vertices'} · ${formatNumber(model.triangleCount)} ${state.language === 'zh' ? '三角面' : 'triangles'}`;
+          setPaused(false); syncAllControls(); generateUniverse(); toast(t('modelLoadedToast'));
+        } catch { toast(t('modelErrorToast')); }
+      };
+      reader.onerror = () => toast(t('modelErrorToast')); reader.readAsArrayBuffer(file);
+    }
+
+    function clearModel() {
+      state.model = null; $('modelSection').hidden = true; $('modelStatus').textContent = t('noModel');
+      if (state.source === 'model') { state.source = state.cluster ? 'cluster' : 'procedural'; state.mode = state.source === 'cluster' ? 'cluster' : DEFAULTS.mode; state.workNo++; generateUniverse(); }
+      toast(t('modelRemovedToast'));
+    }
+
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, MOBILE ? 1.35 : 1.75);
+      const w = Math.max(1, Math.floor(innerWidth * dpr));
+      const h = Math.max(1, Math.floor(innerHeight * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      state.dpr = dpr;
+      gl.viewport(0, 0, w, h);
+    }
+
+    function updateCamera(dt) {
+      if (!state.paused) {
+        if (state.travel) {
+          cameraTarget.yaw += dt * 0.22;
+          cameraTarget.distance = 2.15 + Math.sin(simTime * 0.42) * 0.28;
+          cameraTarget.fov = 82;
+          cameraTarget.panX = lerp(cameraTarget.panX, 0, dt * 1.5);
+          cameraTarget.panY = lerp(cameraTarget.panY, 0, dt * 1.5);
+          cameraTarget.panZ = lerp(cameraTarget.panZ, 0, dt * 1.5);
+        } else if (state.autoRotate) {
+          cameraTarget.yaw += dt * 0.055 * state.rotationSpeed * state.cruiseDirection;
+        }
+      }
+      const k = 1 - Math.exp(-dt * 7.5);
+      camera.yaw = lerp(camera.yaw, cameraTarget.yaw, k);
+      camera.pitch = lerp(camera.pitch, cameraTarget.pitch, k);
+      camera.roll = lerp(camera.roll, cameraTarget.roll, k);
+      camera.distance = lerp(camera.distance, cameraTarget.distance, k);
+      camera.panX = lerp(camera.panX, cameraTarget.panX, k);
+      camera.panY = lerp(camera.panY, cameraTarget.panY, k);
+      camera.panZ = lerp(camera.panZ, cameraTarget.panZ, k);
+      camera.fov = lerp(camera.fov, cameraTarget.fov, k);
+    }
+
+    function drawBatch(buffer, count, rotation, morph, motion, brightness, glow, fogNear, fogFar) {
+      if (count <= 0) return;
+      bindParticleAttributes(buffer);
+      gl.uniformMatrix4fv(uniform.uProjection, false, projectionMatrix);
+      gl.uniformMatrix4fv(uniform.uView, false, viewMatrix);
+      gl.uniform3fv(uniform.uRotation, rotation);
+      gl.uniform1f(uniform.uMorph, morph);
+      gl.uniform1f(uniform.uTime, simTime);
+      gl.uniform1f(uniform.uPixelRatio, state.dpr || 1);
+      gl.uniform1f(uniform.uFocal, (canvas.height / (state.dpr || 1)) / (2 * Math.tan(camera.fov * DEG / 2)));
+      gl.uniform1f(uniform.uBrightness, brightness);
+      gl.uniform1f(uniform.uGlow, glow);
+      gl.uniform1f(uniform.uFogNear, fogNear);
+      gl.uniform1f(uniform.uFogFar, fogFar);
+      gl.uniform1f(uniform.uMotion, motion);
+      gl.uniform1f(uniform.uBreath, REDUCED ? 0 : 0.55 + motion * 0.65);
+      gl.drawArrays(gl.POINTS, 0, count);
+    }
+
+    function render(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+      if (!state.paused) simTime += dt;
+      updateCamera(dt);
+      updateAudio();
+      let morph = 1;
+      if (morphActive) {
+        const t = clamp((now - morphStart) / (morphDuration * 1000), 0, 1);
+        morph = 1 - Math.pow(1 - t, 3);
+        if (t >= 1) { morphActive = false; state.status = state.paused ? 'PAUSED · WEBGL' : 'STABLE · WEBGL'; }
+      }
+      const aspect = canvas.width / Math.max(1, canvas.height);
+      perspective(projectionMatrix, camera.fov * DEG, aspect, 0.08, 180);
+      const cp = Math.cos(camera.pitch);
+      const eye = [
+        camera.panX + camera.distance * cp * Math.sin(camera.yaw),
+        camera.panY + camera.distance * Math.sin(camera.pitch),
+        camera.panZ + camera.distance * cp * Math.cos(camera.yaw)
+      ];
+      lookAt(viewMatrix, eye, [camera.panX, camera.panY, camera.panZ], camera.roll);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      const bgCount = Math.floor(backgroundCount * clamp(state.qualityCap / 160000, 0.28, 1));
+      drawBatch(backgroundBuffer, bgCount, [0, 0, 0], 1, 0.12, 0.82, 0.72, 28, 145);
+      const rotation = [simTime * state.rotationSpeed * 0.07, simTime * state.rotationSpeed * 0.16, simTime * state.rotationSpeed * 0.025];
+      drawBatch(particleBuffer, state.actualCount, rotation, morph, state.motionSpeed, state.brightness, state.glow, 16, 62);
+      fpsFrames++; fpsTime += dt;
+      if (fpsTime >= 2) {
+        state.fps = Math.round(fpsFrames / fpsTime);
+        if (state.fps < 29) { slowChecks++; fastChecks = 0; } else if (state.fps > 48) { fastChecks++; slowChecks = 0; } else { slowChecks = 0; fastChecks = 0; }
+        if (slowChecks >= 2 && state.qualityCap > 30000) {
+          state.qualityCap = Math.max(30000, Math.floor(state.qualityCap * 0.85 / 5000) * 5000);
+          state.actualCount = Math.min(currentCount, state.qualityCap); slowChecks = 0;
+        } else if (fastChecks >= 5 && state.qualityCap < (MOBILE ? 80000 : 200000)) {
+          state.qualityCap = Math.min(MOBILE ? 80000 : 200000, state.qualityCap + 10000);
+          state.actualCount = Math.min(currentCount, state.qualityCap); fastChecks = 0;
+        }
+        fpsFrames = 0; fpsTime = 0;
+      }
+      infoTimer += dt;
+      if (infoTimer > 0.18) { infoTimer = 0; updateInfo(); }
+      requestAnimationFrame(render);
+    }
+
+    function updateInfo() {
+      const names = state.language === 'zh' ? MODE_NAMES_ZH : MODE_NAMES;
+      const imageNames = state.language === 'zh' ? IMAGE_NAMES_ZH : IMAGE_NAMES;
+      const type = state.source === 'image' && state.image ? `${imageNames[state.imageMode]} · ${state.language === 'zh' ? '图片' : 'IMAGE'}` : state.source === 'model' && state.model ? `${state.language === 'zh' ? '三维星团' : '3D CLUSTER'} · ${state.model.name}` : names[state.mode];
+      $('infoType').textContent = type;
+      $('infoParticles').textContent = `${formatNumber(state.actualCount)} / ${formatNumber(currentCount)}`;
+      const size = 8.4 * state.clusterSize;
+      $('infoSpace').textContent = `${size.toFixed(1)} × ${(size * 0.72).toFixed(1)} × ${(size * state.thickness * 0.5).toFixed(1)}`;
+      const cYaw = camera.yaw, cPitch = camera.pitch, cp = Math.cos(cPitch);
+      const ex = camera.panX + camera.distance * cp * Math.sin(cYaw);
+      const ey = camera.panY + camera.distance * Math.sin(cPitch);
+      const ez = camera.panZ + camera.distance * cp * Math.cos(cYaw);
+      $('infoCamera').textContent = `${ex.toFixed(1)} / ${ey.toFixed(1)} / ${ez.toFixed(1)}`;
+      $('infoRotation').textContent = `${Math.round(camera.pitch / DEG)}° / ${Math.round(camera.yaw / DEG)}° / ${Math.round(camera.roll / DEG)}°`;
+      $('infoFov').textContent = `${Math.round(camera.fov)}°`;
+      $('infoFps').textContent = `${state.fps} FPS`;
+      const statusKey = state.status.startsWith('PAUSED') ? 'paused' : (state.status.startsWith('ASSEMBLING') ? 'assembling' : (state.status.startsWith('TRAVERSING') ? 'traveling' : 'stable'));
+      $('statusText').textContent = t(statusKey);
+      $('statusDot').classList.toggle('paused', state.paused);
+    }
+
+    function updateRangeFill(input) {
+      const min = Number(input.min || 0), max = Number(input.max || 100), value = Number(input.value);
+      input.style.setProperty('--fill', `${clamp((value - min) / (max - min) * 100, 0, 100)}%`);
+    }
+    function refreshImageCumulative() {
+      if (!state.image) return;
+      const image = state.image;
+      const detail = 0.55 + state.imageDetail * 0.45;
+      for (let i = 0; i < image.lum.length; i++) {
+        image.cumulative[i + 1] = image.cumulative[i] + 0.045 * detail + Math.pow(image.lum[i], 1.28) * 1.85 + image.edge[i] * state.imageEdge * 1.65;
+        image.edgeCumulative[i + 1] = image.edgeCumulative[i] + 0.002 + image.edge[i] * image.edge[i] * 4.5;
+      }
+    }
+    const rangeDefs = [
+      ['particleCount','count',(v) => formatNumber(v),true], ['coreDensity','coreDensity',(v) => v.toFixed(2),true],
+      ['outerDensity','outerDensity',(v) => v.toFixed(2),true], ['dustAmount','dustAmount',(v) => v.toFixed(2),true],
+      ['thickness','thickness',(v) => v.toFixed(2),true], ['clusterSize','clusterSize',(v) => v.toFixed(2),true],
+      ['arms','arms',(v) => String(v),true], ['twist','twist',(v) => v.toFixed(2),true],
+      ['gravity','gravity',(v) => v.toFixed(2),true], ['brightness','brightness',(v) => v.toFixed(2),false],
+      ['glow','glow',(v) => v.toFixed(2),false], ['rotationSpeed','rotationSpeed',(v) => v.toFixed(2),false],
+      ['motionSpeed','motionSpeed',(v) => v.toFixed(2),false], ['soundVolume','soundVolume',(v) => v.toFixed(2),false], ['diffusion','diffusion',(v) => v.toFixed(2),true],
+      ['turbulence','turbulence',(v) => v.toFixed(2),true],
+      ['rotX','rotX',(v) => `${Math.round(v)}°`,false], ['rotY','rotY',(v) => `${Math.round(v)}°`,false],
+      ['rotZ','rotZ',(v) => `${Math.round(v)}°`,false], ['camX','camX',(v) => v.toFixed(2),false],
+      ['camY','camY',(v) => v.toFixed(2),false], ['camZ','camZ',(v) => v.toFixed(2),false],
+      ['cameraDistance','cameraDistance',(v) => v.toFixed(1),false], ['fov','fov',(v) => `${Math.round(v)}°`,false],
+      ['imageDensity','imageDensity',(v) => formatNumber(v),true], ['imageDetail','imageDetail',(v) => v.toFixed(2),true], ['imageEdge','imageEdge',(v) => v.toFixed(2),true],
+      ['imageThickness','imageThickness',(v) => v.toFixed(2),true], ['imageDiffusion','imageDiffusion',(v) => v.toFixed(2),true],
+      ['imageColor','imageColor',(v) => v.toFixed(2),true], ['imageBrightness','imageBrightness',(v) => v.toFixed(2),true],
+      ['modelDensity','modelDensity',(v) => formatNumber(v),true], ['modelThickness','modelThickness',(v) => v.toFixed(2),true],
+      ['modelDiffusion','modelDiffusion',(v) => v.toFixed(2),true], ['modelBrightness','modelBrightness',(v) => v.toFixed(2),true]
+    ];
+    const cameraKeys = new Set(['rotX','rotY','rotZ','camX','camY','camZ','cameraDistance','fov']);
+    function applyCameraKey(key, value) {
+      if (key === 'rotX') cameraTarget.pitch = value * DEG;
+      else if (key === 'rotY') cameraTarget.yaw = value * DEG;
+      else if (key === 'rotZ') cameraTarget.roll = value * DEG;
+      else if (key === 'camX') cameraTarget.panX = value;
+      else if (key === 'camY') cameraTarget.panY = value;
+      else if (key === 'camZ') cameraTarget.panZ = value;
+      else if (key === 'cameraDistance') cameraTarget.distance = value;
+      else if (key === 'fov') cameraTarget.fov = value;
+    }
+    function wrapDegrees(value) { let v = value % 360; if (v > 180) v -= 360; if (v < -180) v += 360; return v; }
+    function syncCameraControls() {
+      const values = {
+        rotX: cameraTarget.pitch / DEG, rotY: wrapDegrees(cameraTarget.yaw / DEG), rotZ: cameraTarget.roll / DEG,
+        camX: cameraTarget.panX, camY: cameraTarget.panY, camZ: cameraTarget.panZ,
+        cameraDistance: cameraTarget.distance, fov: cameraTarget.fov
+      };
+      rangeDefs.filter(([id, key]) => cameraKeys.has(key)).forEach(([id, key, formatter]) => {
+        const input = $(id); input.value = values[key]; $(`${id}Value`).textContent = formatter(Number(input.value)); updateRangeFill(input);
+      });
+    }
+    function syncAllControls() {
+      rangeDefs.forEach(([id, key, formatter]) => {
+        const input = $(id); input.value = state[key]; $(`${id}Value`).textContent = formatter(Number(input.value)); updateRangeFill(input);
+      });
+      ['primaryColor','secondaryColor','nebulaColor'].forEach((id) => { $(id).value = state[id]; });
+      $('modeSelect').value = state.source === 'image' ? 'image' : state.source === 'model' ? 'model' : state.source === 'cluster' ? 'cluster' : state.mode;
+      $('imageModeSelect').value = state.imageMode;
+      $('cruiseDirection').value = String(state.cruiseDirection);
+      $('seedInput').value = state.seed; $('toolSeed').value = state.seed;
+      syncCameraControls();
+    }
+    rangeDefs.forEach(([id, key, formatter, regenerate]) => {
+      const input = $(id);
+      input.addEventListener('input', () => {
+        const value = Number(input.value);
+        state[key] = value;
+        $(`${id}Value`).textContent = formatter(value);
+        updateRangeFill(input);
+        if (cameraKeys.has(key)) applyCameraKey(key, value);
+        else if (key === 'imageEdge' || key === 'imageDetail') { refreshImageCumulative(); scheduleGenerate(); }
+        else if (regenerate) scheduleGenerate();
+      });
+    });
+    ['primaryColor','secondaryColor','nebulaColor'].forEach((id) => {
+      $(id).addEventListener('input', () => { state[id] = $(id).value; scheduleGenerate(90); });
+    });
+    $('cruiseDirection').addEventListener('change', () => { state.cruiseDirection = Number($('cruiseDirection').value); });
+
+    function setPanel(open) {
+      $('leftPanel').classList.toggle('open', open);
+      $('leftTab').style.opacity = open ? '0' : '1';
+      $('leftTab').style.pointerEvents = open ? 'none' : 'auto';
+    }
+    function setPaused(paused) {
+      state.paused = paused;
+      if (paused) {
+        Object.assign(cameraTarget, { yaw: camera.yaw, pitch: camera.pitch, roll: camera.roll, distance: camera.distance, panX: camera.panX, panY: camera.panY, panZ: camera.panZ, fov: camera.fov });
+        syncCameraControls();
+      }
+      $('pauseIcon').setAttribute('href', paused ? '#i-play' : '#i-pause');
+      $('pauseBtn').classList.toggle('active', paused);
+      $('pauseBtn').querySelector('span').textContent = t(paused ? 'resume' : 'pause');
+      state.status = paused ? 'PAUSED · WEBGL' : (morphActive ? 'ASSEMBLING · GPU' : 'STABLE · WEBGL');
+      updateInfo();
+    }
+    function nearestAngle(angle, reference) {
+      let a = angle;
+      while (a - reference > Math.PI) a -= TAU;
+      while (a - reference < -Math.PI) a += TAU;
+      return a;
+    }
+    function setView(name) {
+      const views = {
+        front: [0, 0, 0, 13], top: [0, 1.48, 0, 13], side: [Math.PI / 2, 0, 0, 13],
+        back: [Math.PI, 0, 0, 13], iso: [0.72, 0.42, 0, 13]
+      };
+      document.querySelectorAll('[data-view]').forEach((button) => button.classList.toggle('active', button.dataset.view === name));
+      if (name === 'free') return;
+      const [yaw, pitch, roll, distance] = views[name];
+      cameraTarget.yaw = nearestAngle(yaw, camera.yaw);
+      cameraTarget.pitch = pitch; cameraTarget.roll = roll; cameraTarget.distance = distance;
+      cameraTarget.panX = 0; cameraTarget.panY = 0; cameraTarget.panZ = 0;
+      syncCameraControls(); hideHero();
+    }
+    function setTravel(active) {
+      if (active === state.travel) return;
+      state.travel = active;
+      $('travelBtn').classList.toggle('active', active);
+      $('travelBtn').querySelector('span').textContent = t(active ? 'exitUniverse' : 'enterUniverse');
+      $('travelHud').classList.toggle('visible', active);
+      if (active) {
+        travelReturn = { yaw: cameraTarget.yaw, pitch: cameraTarget.pitch, roll: cameraTarget.roll, distance: cameraTarget.distance, fov: cameraTarget.fov, panX: cameraTarget.panX, panY: cameraTarget.panY, panZ: cameraTarget.panZ };
+        state.status = 'TRAVERSING · INTERIOR';
+      } else if (travelReturn) {
+        Object.assign(cameraTarget, travelReturn);
+        state.status = state.paused ? 'PAUSED · WEBGL' : 'STABLE · WEBGL';
+        syncCameraControls();
+      }
+      updateInfo(); hideHero();
+    }
+    function savePNG() {
+      canvas.toBlob((blob) => {
+        if (!blob) { toast(state.language === 'zh' ? '无法导出图片' : 'Unable to export image'); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = `cosmos-engine-${state.seed}-${String(state.workNo).padStart(4, '0')}.png`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        toast(t('savedToast'));
+      }, 'image/png');
+    }
+    function clearImage() {
+      state.image = null; $('imageSection').hidden = true;
+      $('imageModeOption').hidden = true; $('imageModeOption').disabled = true;
+      $('imagePreview').removeAttribute('src');
+      if (state.source === 'image') { state.source = state.model ? 'model' : state.cluster ? 'cluster' : 'procedural'; state.mode = state.source === 'model' ? 'model' : state.source === 'cluster' ? 'cluster' : 'spiral'; }
+      $('modeSelect').value = state.source === 'model' ? 'model' : state.source === 'cluster' ? 'cluster' : state.mode;
+    }
+    function resetAll() {
+      clearImage(); state.model = null; state.cluster = null;
+      $('modelSection').hidden = true; $('modelStatus').textContent = t('noModel');
+      const keepSound = state.sound;
+      Object.assign(state, DEFAULTS, { source: 'procedural', paused: false, autoRotate: !REDUCED, travel: false, workNo: 1, qualityCap: MOBILE ? 50000 : 160000, status: 'STABLE · WEBGL' });
+      state.sound = keepSound;
+      Object.assign(cameraTarget, { yaw: state.rotY * DEG, pitch: state.rotX * DEG, roll: state.rotZ * DEG, distance: state.cameraDistance, panX: state.camX, panY: state.camY, panZ: state.camZ, fov: state.fov });
+      travelReturn = null;
+      $('travelBtn').classList.remove('active'); $('travelBtn').querySelector('span').textContent = t('enterUniverse'); $('travelHud').classList.remove('visible');
+      $('autoRotateBtn').classList.toggle('active', state.autoRotate);
+      setPaused(false); syncAllControls(); generateUniverse(); toast(t('resetToast'));
+    }
+    function randomize() {
+      const modes = ['spiral','globular','nebula','double','web','ring','stream','supernova','blackhole','fractal','filament','organic','barred','lattice','wave','tree','shell','swarm'];
+      state.mode = modes[Math.floor(Math.random() * modes.length)];
+      state.source = 'procedural'; state.cluster = null; state.seed = randomSeed();
+      state.count = (MOBILE ? 40000 : 70000) + Math.floor(Math.random() * (MOBILE ? 9 : 27)) * 5000;
+      const palettes = [['#66CFFF','#9D79FF','#EC73CF'],['#7CE7D8','#5D8DFF','#C77DFF'],['#FFD27A','#FF8FC7','#9D79FF'],['#B7F4FF','#78A6FF','#F4F8FF']];
+      const p = palettes[Math.floor(Math.random() * palettes.length)];
+      state.primaryColor = p[0]; state.secondaryColor = p[1]; state.nebulaColor = p[2];
+      state.workNo++; setPaused(false); syncAllControls(); generateUniverse(); toast(t('randomToast'));
+    }
+
+    $('leftTab').addEventListener('click', () => setPanel(true));
+    $('closePanelBtn').addEventListener('click', () => setPanel(false));
+    $('closeInfoBtn').addEventListener('click', () => $('infoPanel').classList.add('hidden'));
+    $('hideUiBtn').addEventListener('click', () => document.body.classList.add('ui-hidden'));
+    $('showUiBtn').addEventListener('click', () => document.body.classList.remove('ui-hidden'));
+    $('fullscreenBtn').addEventListener('click', async () => {
+      try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen(); else await document.exitFullscreen(); }
+      catch { toast(t('fullscreenToast')); }
+    });
+    $('soundBtn').addEventListener('click', () => setSoundEnabled(!state.sound));
+    document.addEventListener('pointerdown', () => { if (state.sound && audio.ctx?.state === 'suspended') audio.ctx.resume().catch(() => {}); }, { passive: true });
+    $('languageBtn').addEventListener('click', () => {
+      state.language = state.language === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('cosmos-language', state.language); } catch {}
+      applyLanguage();
+    });
+    $('generateBtn').addEventListener('click', () => { state.workNo++; setPaused(false); generateUniverse(); });
+    $('pauseBtn').addEventListener('click', () => setPaused(!state.paused));
+    $('resetBtn').addEventListener('click', resetAll);
+    $('randomBtn').addEventListener('click', randomize);
+    $('saveBtn').addEventListener('click', savePNG);
+    $('saveTopBtn').addEventListener('click', savePNG);
+    $('fileInput3D').addEventListener('change', () => { handle3DFile($('fileInput3D').files[0]); $('fileInput3D').value = ''; });
+    $('loadClusterBtn').addEventListener('click', () => $('clusterInput').click());
+    $('clusterInput').addEventListener('change', () => { loadClusterFile($('clusterInput').files[0]); $('clusterInput').value = ''; });
+    $('saveClusterBtn').addEventListener('click', saveCluster);
+    $('saveClusterPanelBtn').addEventListener('click', saveCluster);
+    $('modelDefaultsBtn').addEventListener('click', () => { state.modelDensity = MOBILE ? 40000 : 90000; state.modelThickness = 1; state.modelDiffusion = .18; state.modelBrightness = 1; syncAllControls(); scheduleGenerate(); });
+    $('removeModelBtn').addEventListener('click', clearModel);
+    $('autoRotateBtn').classList.toggle('active', state.autoRotate);
+    $('autoRotateBtn').addEventListener('click', () => { state.autoRotate = !state.autoRotate; $('autoRotateBtn').classList.toggle('active', state.autoRotate); });
+    $('travelBtn').addEventListener('click', () => setTravel(!state.travel));
+    $('modeSelect').addEventListener('change', () => {
+      state.mode = $('modeSelect').value; state.source = 'procedural'; state.workNo++; generateUniverse();
+    });
+    function applySeed(value) {
+      state.seed = (value || '').trim().slice(0, 24) || randomSeed();
+      $('seedInput').value = state.seed; $('toolSeed').value = state.seed;
+      state.workNo++; generateUniverse();
+    }
+    $('seedRandomBtn').addEventListener('click', () => applySeed(randomSeed()));
+    $('seedInput').addEventListener('change', () => applySeed($('seedInput').value));
+    $('toolSeed').addEventListener('change', () => applySeed($('toolSeed').value));
+    $('seedInput').addEventListener('keydown', (event) => { if (event.key === 'Enter') applySeed($('seedInput').value); });
+    $('toolSeed').addEventListener('keydown', (event) => { if (event.key === 'Enter') applySeed($('toolSeed').value); });
+    document.querySelectorAll('[data-view]').forEach((button) => button.addEventListener('click', () => setView(button.dataset.view)));
+
+    const pointers = new Map();
+    let pinchDistance = 0, pinchCenter = null;
+    canvas.addEventListener('contextmenu', (event) => event.preventDefault());
+    canvas.addEventListener('pointerdown', (event) => {
+      canvas.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, button: event.button });
+      if (pointers.size === 2) {
+        const values = [...pointers.values()];
+        pinchDistance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y);
+        pinchCenter = { x: (values[0].x + values[1].x) / 2, y: (values[0].y + values[1].y) / 2 };
+      }
+      canvas.classList.add('dragging'); hideHero();
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      const previous = pointers.get(event.pointerId);
+      if (!previous) return;
+      const dx = event.clientX - previous.x, dy = event.clientY - previous.y;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, button: previous.button });
+      if (pointers.size >= 2) {
+        const values = [...pointers.values()];
+        const distance = Math.hypot(values[0].x - values[1].x, values[0].y - values[1].y);
+        const center = { x: (values[0].x + values[1].x) / 2, y: (values[0].y + values[1].y) / 2 };
+        if (pinchDistance > 0) cameraTarget.distance = clamp(cameraTarget.distance * pinchDistance / Math.max(1, distance), 2.5, 40);
+        if (pinchCenter) {
+          const scale = cameraTarget.distance * 0.0016;
+          cameraTarget.panX -= (center.x - pinchCenter.x) * scale * Math.cos(cameraTarget.yaw);
+          cameraTarget.panZ += (center.x - pinchCenter.x) * scale * Math.sin(cameraTarget.yaw);
+          cameraTarget.panY += (center.y - pinchCenter.y) * scale;
+        }
+        pinchDistance = distance; pinchCenter = center;
+      } else if (previous.button === 2 || event.shiftKey) {
+        const scale = cameraTarget.distance * 0.0016;
+        cameraTarget.panX -= dx * scale * Math.cos(cameraTarget.yaw);
+        cameraTarget.panZ += dx * scale * Math.sin(cameraTarget.yaw);
+        cameraTarget.panY += dy * scale;
+      } else {
+        cameraTarget.yaw -= dx * 0.006;
+        cameraTarget.pitch = clamp(cameraTarget.pitch + dy * 0.006, -1.5, 1.5);
+      }
+      syncCameraControls();
+    });
+    function endPointer(event) {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) { pinchDistance = 0; pinchCenter = null; }
+      if (!pointers.size) canvas.classList.remove('dragging');
+    }
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault(); cameraTarget.distance = clamp(cameraTarget.distance * Math.exp(event.deltaY * 0.001), 2.5, 40); syncCameraControls(); hideHero();
+    }, { passive: false });
+    canvas.addEventListener('dblclick', () => setView('iso'));
+
+    function openImageModal() { $('imageModal').classList.add('open'); }
+    function closeImageModal() { $('imageModal').classList.remove('open'); }
+    function handleFile(file) {
+      if (!file) return;
+      const valid = ['image/jpeg','image/png','image/webp'].includes(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name);
+      if (!valid) { toast(t('unsupportedToast')); return; }
+      if (file.size > 25 * 1024 * 1024) { toast(t('tooLargeToast')); return; }
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          state.image = analyzeImage(img);
+          state.imageMode = 'portrait';
+          $('imagePreview').src = state.image.preview;
+          $('imagePreviewLabel').textContent = `${img.naturalWidth} × ${img.naturalHeight} · LOCAL`;
+          $('imageStatus').textContent = `${img.naturalWidth} × ${img.naturalHeight} · ${formatNumber(state.imageDensity)} ${t('particles').toLowerCase()} · ${state.language === 'zh' ? '本地处理' : 'processed locally'}`;
+          $('imageSection').hidden = false;
+          $('imageModeOption').hidden = false; $('imageModeOption').disabled = false;
+          document.querySelectorAll('[data-image-mode]').forEach((button) => button.classList.toggle('active', button.dataset.imageMode === 'portrait'));
+          openImageModal();
+        } catch { toast(t('readToast')); }
+        finally { URL.revokeObjectURL(url); }
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); toast(t('decodeToast')); };
+      img.src = url;
+    }
+    function closeUploadMenu() { $('uploadMenu').hidden = true; $('uploadBtn').setAttribute('aria-expanded', 'false'); }
+    $('uploadBtn').addEventListener('click', (event) => { event.stopPropagation(); const open = $('uploadMenu').hidden; $('uploadMenu').hidden = !open; $('uploadBtn').setAttribute('aria-expanded', String(open)); });
+    $('uploadImageOption').addEventListener('click', () => { closeUploadMenu(); $('fileInput').click(); });
+    $('upload3DOption').addEventListener('click', () => { closeUploadMenu(); $('fileInput3D').click(); });
+    document.addEventListener('click', (event) => { if (!event.target.closest('.upload-wrap')) closeUploadMenu(); });
+    $('fileInput').addEventListener('change', () => { handleFile($('fileInput').files[0]); $('fileInput').value = ''; });
+    $('closeModalBtn').addEventListener('click', closeImageModal);
+    $('cancelImageBtn').addEventListener('click', closeImageModal);
+    $('imageModal').addEventListener('click', (event) => { if (event.target === $('imageModal')) closeImageModal(); });
+    document.querySelectorAll('[data-image-mode]').forEach((button) => button.addEventListener('click', () => {
+      state.imageMode = button.dataset.imageMode;
+      document.querySelectorAll('[data-image-mode]').forEach((item) => item.classList.toggle('active', item === button));
+    }));
+    $('generateImageBtn').addEventListener('click', () => {
+      if (!state.image) return;
+      state.source = 'image'; state.mode = 'image'; state.workNo++;
+      $('modeSelect').value = 'image'; $('imageModeSelect').value = state.imageMode;
+      closeImageModal(); setPaused(false); generateUniverse(); toast(`${(state.language === 'zh' ? IMAGE_NAMES_ZH : IMAGE_NAMES)[state.imageMode]} ${t('imageGeneratedToast')}`);
+    });
+    $('imageModeSelect').addEventListener('change', () => {
+      if (!state.image) return;
+      state.imageMode = $('imageModeSelect').value; state.source = 'image'; state.mode = 'image';
+      $('modeSelect').value = 'image'; state.workNo++; generateUniverse();
+    });
+    $('removeImageBtn').addEventListener('click', () => { clearImage(); state.workNo++; generateUniverse(); toast(t('imageRemovedToast')); });
+    $('imageDefaultsBtn').addEventListener('click', () => {
+      state.imageDensity = DEFAULTS.imageDensity; state.imageDetail = 1.2; state.imageEdge = 1; state.imageThickness = 1; state.imageDiffusion = 0.18; state.imageColor = 0.85; state.imageBrightness = 1;
+      refreshImageCumulative(); syncAllControls(); scheduleGenerate(); toast(t('imageDefaultsToast'));
+    });
+    window.addEventListener('dragenter', (event) => {
+      if (![...event.dataTransfer.types].includes('Files')) return;
+      event.preventDefault(); dragDepth++; $('dropOverlay').classList.add('visible');
+    });
+    window.addEventListener('dragover', (event) => { event.preventDefault(); });
+    window.addEventListener('dragleave', (event) => {
+      event.preventDefault(); dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $('dropOverlay').classList.remove('visible');
+    });
+    window.addEventListener('drop', (event) => {
+      event.preventDefault(); dragDepth = 0; $('dropOverlay').classList.remove('visible');
+      const file = event.dataTransfer.files[0]; if (!file) return;
+      if (/\.(obj|stl|ply|glb|gltf)$/i.test(file.name)) handle3DFile(file); else if (/\.(cosmos|json)$/i.test(file.name)) loadClusterFile(file); else handleFile(file);
+    });
+    let dialPointer = null, dialStart = null, dialMoved = false;
+    $('starDial').addEventListener('pointerdown', (event) => {
+      event.preventDefault(); event.stopPropagation(); $('starDial').setPointerCapture(event.pointerId);
+      dialPointer = event.pointerId; dialStart = { x: event.clientX, y: event.clientY, yaw: cameraTarget.yaw, pitch: cameraTarget.pitch }; dialMoved = false;
+    });
+    $('starDial').addEventListener('pointermove', (event) => {
+      if (event.pointerId !== dialPointer || !dialStart) return;
+      const dx = event.clientX - dialStart.x, dy = event.clientY - dialStart.y;
+      if (Math.hypot(dx, dy) > 4) dialMoved = true;
+      cameraTarget.yaw = dialStart.yaw + dx * 0.008; cameraTarget.pitch = clamp(dialStart.pitch + dy * 0.006, -1.45, 1.45); syncCameraControls();
+    });
+    const endDial = (event) => {
+      if (event.pointerId !== dialPointer) return;
+      if (!dialMoved) { state.autoRotate = !state.autoRotate; $('autoRotateBtn').classList.toggle('active', state.autoRotate); }
+      dialPointer = null; dialStart = null;
+    };
+    $('starDial').addEventListener('pointerup', endDial);
+    $('starDial').addEventListener('pointercancel', endDial);
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', () => {
+      lastTime = performance.now();
+      if (!audio.ctx) return;
+      if (document.hidden) audio.ctx.suspend().catch(() => {});
+      else if (state.sound) audio.ctx.resume().catch(() => {});
+    });
+    canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); state.status = 'CONTEXT LOST'; toast('Graphics context lost. Reload to restore.'); });
+    document.addEventListener('keydown', (event) => {
+      if (event.target.matches('input, select, textarea')) return;
+      if (event.code === 'Space') { event.preventDefault(); setPaused(!state.paused); }
+      else if (event.key.toLowerCase() === 'g') { state.workNo++; generateUniverse(); }
+      else if (event.key.toLowerCase() === 'h') document.body.classList.toggle('ui-hidden');
+      else if (event.key === 'Escape') { closeUploadMenu(); closeImageModal(); if (state.travel) setTravel(false); setPanel(false); }
+    });
+
+    window.COSMOS_ENGINE = {
+      getState: () => ({ mode: state.mode, source: state.source, count: currentCount, actualCount: state.actualCount, language: state.language, sound: state.sound, audioState: audio.ctx?.state || 'uninitialized', camera: { yaw: cameraTarget.yaw, pitch: cameraTarget.pitch }, image: state.image ? { width: state.image.width, height: state.image.height } : null, model: state.model ? { name: state.model.name, vertices: state.model.vertexCount, triangles: state.model.triangleCount } : null }),
+      getAudioLevel, saveCluster, parse3DFile
+    };
+
+    resize();
+    buildBackground();
+    syncAllControls();
+    applyLanguage();
+    generateUniverse();
+    requestAnimationFrame(render);
+    setTimeout(() => $('loading').classList.add('hidden'), 450);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#241914">
+<title>Gem Atelier — From Earth to Elegance</title>
+<style>
+:root{
+  --wood-0:#1b1411; --wood-1:#241914; --wood-2:#30231F; --wood-3:#423027; --wood-4:#594032;
+  --paper:#E5D2AC; --paper-2:#c9b58e; --paper-3:#9f8d6c;
+  --brass:#B89A58; --brass-2:#d7ba78; --brass-3:#795f31;
+  --ink:#2a211b; --velvet:#211a22; --line:rgba(184,154,88,.34);
+  --shadow:rgba(0,0,0,.48); --ok:#9fbf83; --danger:#c87562;
+  --serif:Georgia,"Times New Roman",serif;
+  --mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; overflow:hidden; color:var(--paper); background:var(--wood-0);
+  font-family:var(--mono); font-size:12px; letter-spacing:.04em;
+  background-image:
+    radial-gradient(ellipse at 50% -20%,rgba(184,154,88,.12),transparent 58%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 5px);
+}
+button,input{font:inherit}
+button{color:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brass-2);outline-offset:3px}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.38}
+::selection{background:var(--brass);color:var(--wood-0)}
+#app{height:100dvh;display:grid;grid-template-rows:88px minmax(0,1fr) 62px;position:relative}
+#app:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.16;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.18) 3px 4px);
+  mix-blend-mode:multiply;
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;padding:12px 26px 10px;
+  border-bottom:1px solid var(--line);position:relative;z-index:21;
+  background:linear-gradient(180deg,rgba(58,41,31,.96),rgba(34,24,19,.98));
+  box-shadow:0 8px 28px rgba(0,0,0,.28);
+}
+.topbar:after{content:"";position:absolute;left:26px;right:26px;bottom:3px;height:1px;background:linear-gradient(90deg,transparent,var(--brass-3),transparent)}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.brand-mark{width:42px;height:42px;position:relative;flex:0 0 auto;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.brand-mark canvas{width:42px;height:42px;image-rendering:pixelated}
+.brand-copy{display:flex;flex-direction:column;gap:2px}
+#wordmark{width:286px;height:35px;image-rendering:pixelated;display:block}
+.brand-subtitle{margin:0 0 0 2px;font-family:var(--serif);font-style:italic;font-size:12px;letter-spacing:.16em;color:var(--paper-2)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.h-btn{
+  height:36px;border:1px solid var(--line);background:rgba(20,14,11,.42);padding:0 12px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--paper-2);
+  text-transform:uppercase;font-size:10px;letter-spacing:.12em;transition:.18s ease;
+  box-shadow:inset 0 1px rgba(255,255,255,.03),0 2px 0 rgba(0,0,0,.22);
+}
+.h-btn:hover{color:var(--paper);border-color:var(--brass);background:rgba(184,154,88,.1);transform:translateY(-1px)}
+.h-btn.active{color:var(--brass-2);border-color:rgba(184,154,88,.65);background:rgba(184,154,88,.12)}
+.h-btn.icon-btn{width:36px;padding:0}
+.h-btn.lang-btn{min-width:42px;padding:0 8px;font-size:9px;letter-spacing:.08em}
+.h-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.count-badge{min-width:20px;height:20px;display:inline-grid;place-items:center;background:var(--brass);color:var(--wood-0);font-weight:bold;padding:0 4px}
+.sound-wrap{display:flex;align-items:center;gap:6px;padding-left:10px;border-left:1px solid var(--line)}
+.volume-pop{position:absolute;right:24px;top:72px;width:210px;padding:14px;background:#2b201a;border:1px solid var(--brass-3);box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:60;display:none}
+.volume-pop.open{display:block}
+.volume-pop label{display:flex;justify-content:space-between;color:var(--paper-2);font-size:9px;text-transform:uppercase;margin-bottom:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:#5b4832;border:1px solid #231a14}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:15px;margin-top:-7px;background:var(--brass-2);border:2px solid #4a381f;box-shadow:0 1px 0 #1a120e}
+input[type=range]::-moz-range-track{height:3px;background:#5b4832;border:1px solid #231a14}
+input[type=range]::-moz-range-thumb{width:9px;height:13px;border-radius:0;background:var(--brass-2);border:2px solid #4a381f}
+.layout{min-height:0;display:grid;grid-template-columns:292px minmax(420px,1fr) 292px;gap:14px;padding:14px 18px 12px}
+.panel{
+  min-height:0;border:1px solid var(--line);position:relative;
+  background:linear-gradient(180deg,rgba(48,35,31,.97),rgba(31,23,19,.98));
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.16),0 8px 22px rgba(0,0,0,.22);
+}
+.panel:before,.panel:after{content:"";position:absolute;width:8px;height:8px;border-color:var(--brass);opacity:.7;pointer-events:none}
+.panel:before{left:4px;top:4px;border-left:1px solid;border-top:1px solid}
+.panel:after{right:4px;bottom:4px;border-right:1px solid;border-bottom:1px solid}
+.stone-panel{display:flex;flex-direction:column;padding:16px 13px 12px}
+.panel-kicker{margin:0;color:var(--brass);font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+.panel-title{margin:5px 0 0;font-family:var(--serif);font-weight:normal;font-size:21px;letter-spacing:.02em;color:var(--paper)}
+.panel-rule{height:1px;background:linear-gradient(90deg,var(--brass-3),transparent);margin:12px 0}
+.stone-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;overflow:auto;padding:2px 3px 8px 1px;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#6b5334 #211813}
+.stone-grid::-webkit-scrollbar{width:5px}.stone-grid::-webkit-scrollbar-thumb{background:#6b5334}
+.stone-card{
+  position:relative;border:1px solid rgba(184,154,88,.2);background:rgba(15,11,9,.28);padding:5px 4px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;transition:.16s ease;overflow:hidden;
+}
+.stone-card:before{content:"";position:absolute;inset:2px;border:1px solid transparent;pointer-events:none;transition:.16s}
+.stone-card:hover{border-color:rgba(215,186,120,.7);background:rgba(184,154,88,.08);transform:translateY(-1px)}
+.stone-card:hover:before{border-color:rgba(215,186,120,.16)}
+.stone-card.selected{border-color:var(--brass-2);background:linear-gradient(180deg,rgba(184,154,88,.18),rgba(184,154,88,.04));box-shadow:0 0 0 1px rgba(215,186,120,.18),inset 0 0 18px rgba(184,154,88,.08)}
+.stone-card canvas{width:62px;height:62px;image-rendering:pixelated;display:block;filter:drop-shadow(0 5px 2px rgba(0,0,0,.35))}
+.stone-name{font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--paper);white-space:nowrap}
+.stone-meta{font-size:8px;color:var(--paper-3);letter-spacing:.02em}
+.stone-card.selected .stone-name{color:var(--brass-2)}
+.field-note{margin-top:9px;padding:10px 10px 9px;border:1px solid rgba(184,154,88,.18);background:rgba(229,210,172,.035);position:relative;flex:0 0 auto}
+.field-note h3{margin:0 0 5px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--brass)}
+.field-note p{margin:0;font-family:var(--serif);font-size:11px;line-height:1.45;color:var(--paper-2)}
+.workbench-section{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:28px minmax(0,1fr) 38px;gap:7px}
+.workbench-topline{display:flex;align-items:center;justify-content:space-between;padding:0 3px;color:var(--paper-3);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.workbench-topline strong{color:var(--brass-2);font-weight:normal}
+.live-dot{display:inline-block;width:5px;height:5px;background:var(--ok);margin-right:7px;box-shadow:0 0 7px rgba(159,191,131,.6);animation:breathe 2.6s infinite}
+@keyframes breathe{50%{opacity:.45}}
+.canvas-frame{
+  min-height:0;min-width:0;width:100%;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  border:1px solid #6f5636;background:#1d1512;box-shadow:0 14px 35px rgba(0,0,0,.42),inset 0 0 0 4px #2d211a,inset 0 0 0 5px rgba(184,154,88,.25);
+}
+.canvas-frame:before,.canvas-frame:after{content:"";position:absolute;width:18px;height:18px;border-color:var(--brass-2);z-index:4;opacity:.8;pointer-events:none}
+.canvas-frame:before{left:8px;top:8px;border-left:2px solid;border-top:2px solid}
+.canvas-frame:after{right:8px;bottom:8px;border-right:2px solid;border-bottom:2px solid}
+#workbenchCanvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none;cursor:grab;max-width:100%;max-height:100%}
+#workbenchCanvas.dragging{cursor:grabbing}
+.canvas-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px 18px rgba(10,6,4,.48);z-index:2}
+.canvas-hint{
+  position:absolute;left:50%;bottom:13px;transform:translateX(-50%);z-index:5;max-width:88%;padding:7px 13px;
+  color:var(--paper);background:rgba(28,20,16,.88);border:1px solid rgba(184,154,88,.45);font-size:9px;letter-spacing:.08em;
+  text-align:center;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s;
+}
+.canvas-hint.hidden{opacity:0}
+.bench-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
+.bench-note{font-family:var(--serif);font-style:italic;color:var(--paper-3);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.utility-actions{display:flex;gap:5px;flex:0 0 auto}
+.tool-btn{height:28px;border:1px solid rgba(184,154,88,.24);background:rgba(0,0,0,.16);padding:0 9px;color:var(--paper-3);font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+.tool-btn:hover:not(:disabled){color:var(--paper);border-color:var(--brass)}
+.tool-panel{padding:16px 15px 13px;display:flex;flex-direction:column;overflow:hidden}
+.stage-heading{display:flex;gap:11px;align-items:flex-start;flex:0 0 auto}
+.step-number{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--brass-3);color:var(--brass-2);font-family:var(--serif);font-size:17px;background:rgba(0,0,0,.18);flex:0 0 auto}
+.stage-heading h2{margin:1px 0 0;font-family:var(--serif);font-weight:normal;font-size:20px;line-height:1.1;color:var(--paper)}
+.stage-heading p{margin:4px 0 0;color:var(--paper-3);font-size:8px;letter-spacing:.11em;text-transform:uppercase}
+#stageControls{overflow:auto;min-height:0;flex:1;padding-right:3px;margin-right:-3px;scrollbar-width:thin;scrollbar-color:#6b5334 #211813}
+#stageControls::-webkit-scrollbar{width:5px}#stageControls::-webkit-scrollbar-thumb{background:#6b5334}
+.control-section{margin-top:14px}
+.control-label{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;color:var(--brass);font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.control-label span{color:var(--paper-3);letter-spacing:.02em;text-transform:none;font-size:9px}
+.shape-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.shape-btn{height:53px;border:1px solid rgba(184,154,88,.22);background:rgba(0,0,0,.17);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--paper-3);font-size:8px;text-transform:uppercase;letter-spacing:.05em;padding:2px}
+.shape-btn canvas{width:29px;height:29px;image-rendering:pixelated}
+.shape-btn:hover{border-color:var(--brass);color:var(--paper)}
+.shape-btn.active{border-color:var(--brass-2);color:var(--brass-2);background:rgba(184,154,88,.12);box-shadow:inset 0 0 0 1px rgba(215,186,120,.12)}
+.segmented{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(184,154,88,.28);padding:3px;gap:3px;background:rgba(0,0,0,.18)}
+.jewelry-tab{height:34px;border:0;background:transparent;color:var(--paper-3);font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.jewelry-tab.active{background:var(--brass);color:var(--wood-0);box-shadow:0 2px 0 #5b4526}
+.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.setting-btn{min-height:38px;text-align:left;padding:7px 8px;border:1px solid rgba(184,154,88,.22);background:rgba(0,0,0,.16);color:var(--paper-3);font-size:9px;line-height:1.25}
+.setting-btn:hover{border-color:var(--brass);color:var(--paper)}
+.setting-btn.active{border-color:var(--brass-2);color:var(--brass-2);background:rgba(184,154,88,.1)}
+.metal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.metal-btn{padding:5px 2px 4px;border:1px solid rgba(184,154,88,.2);background:rgba(0,0,0,.15);color:var(--paper-3);font-size:7px;text-transform:uppercase;letter-spacing:.02em}
+.metal-btn i{display:block;width:24px;height:15px;margin:0 auto 4px;border:1px solid rgba(255,255,255,.25);box-shadow:inset -5px -4px rgba(0,0,0,.22),inset 3px 3px rgba(255,255,255,.22)}
+.metal-btn.active{border-color:var(--brass-2);color:var(--paper);background:rgba(184,154,88,.1)}
+.slider-row{margin:10px 0}
+.slider-row .control-label{margin-bottom:3px}
+.meter{height:7px;border:1px solid #57442e;background:#1b1410;padding:1px;position:relative;margin:6px 0 4px}
+.meter>i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--brass) 0 5px,#8f743f 5px 6px);transition:width .12s linear}
+.meter.small{height:5px}.meter.small>i{background:repeating-linear-gradient(90deg,#94aa78 0 5px,#60714e 5px 6px)}
+.meter-caption{display:flex;justify-content:space-between;color:var(--paper-3);font-size:8px}
+.instruction-card{padding:11px 10px;border-left:2px solid var(--brass-3);background:rgba(229,210,172,.04);color:var(--paper-2);font-family:var(--serif);font-size:12px;line-height:1.5;margin-top:13px}
+.instruction-card b{color:var(--brass-2);font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:4px}
+.gem-dossier{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(184,154,88,.16);border:1px solid rgba(184,154,88,.16);margin-top:12px}
+.dossier-cell{background:#2a201a;padding:8px}
+.dossier-cell small{display:block;color:var(--paper-3);font-size:7px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.dossier-cell strong{font-family:var(--serif);font-size:13px;font-weight:normal;color:var(--paper)}
+.primary-btn{
+  width:100%;min-height:40px;margin-top:14px;border:1px solid #d1b271;background:linear-gradient(180deg,#c5a662,#9c7b3e);color:#241a11;
+  text-transform:uppercase;letter-spacing:.13em;font-size:9px;font-weight:bold;box-shadow:inset 0 1px rgba(255,255,255,.35),0 3px 0 #4b371d;transition:.15s ease;
+}
+.primary-btn:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px);box-shadow:inset 0 1px rgba(255,255,255,.35),0 4px 0 #4b371d}
+.primary-btn:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 1px rgba(255,255,255,.2),0 1px 0 #4b371d}
+.secondary-btn{width:100%;min-height:33px;margin-top:8px;border:1px solid rgba(184,154,88,.35);background:rgba(0,0,0,.15);color:var(--paper-2);text-transform:uppercase;letter-spacing:.1em;font-size:8px}
+.secondary-btn:hover{color:var(--paper);border-color:var(--brass)}
+.stagebar{
+  display:flex;align-items:center;justify-content:center;gap:0;padding:0 22px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(42,30,24,.98),rgba(25,18,15,.99));position:relative;z-index:21;
+}
+.stage-step{display:flex;align-items:center;gap:8px;color:#675b4b;font-size:9px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.stage-step .num{width:21px;height:21px;display:grid;place-items:center;border:1px solid #4d4032;font-size:8px;color:#756750}
+.stage-step.active{color:var(--paper)}
+.stage-step.active .num{border-color:var(--brass);color:var(--wood-0);background:var(--brass);box-shadow:0 0 12px rgba(184,154,88,.22)}
+.stage-step.done{color:var(--brass)}
+.stage-step.done .num{border-color:var(--brass-3);color:var(--brass)}
+.stage-line{width:clamp(14px,4vw,64px);height:1px;background:#4a3c2d;margin:0 10px;position:relative}
+.stage-line.done{background:var(--brass-3)}
+.mobile-bar{display:none}
+.drawer-scrim{position:fixed;inset:0;background:rgba(10,7,5,.62);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-scrim.open{opacity:1;pointer-events:auto}
+.collection-drawer{
+  position:fixed;right:0;top:0;bottom:0;width:min(460px,94vw);z-index:80;background:linear-gradient(180deg,#34251e,#211813);
+  border-left:1px solid var(--brass-3);box-shadow:-20px 0 60px rgba(0,0,0,.55);transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:20px;
+}
+.collection-drawer.open{transform:translateX(0)}
+.drawer-header{display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.drawer-header h2{font-family:var(--serif);font-weight:normal;font-size:27px;margin:3px 0 0}
+.close-btn{width:31px;height:31px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--paper-2);font-size:17px;line-height:1}
+.close-btn:hover{border-color:var(--brass);color:var(--paper)}
+.collection-body{overflow:auto;padding:15px 2px 10px 0;min-height:0;scrollbar-width:thin;scrollbar-color:#6b5334 #211813}
+.collection-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.collection-card{border:1px solid rgba(184,154,88,.24);background:rgba(12,9,7,.34);padding:7px;text-align:left;position:relative}
+.collection-card:hover{border-color:var(--brass);background:rgba(184,154,88,.07)}
+.collection-card canvas{width:100%;height:112px;image-rendering:pixelated;display:block;background:radial-gradient(ellipse at 50% 60%,#3b2c25,#1b1411)}
+.collection-card strong{display:block;font-family:var(--serif);font-weight:normal;font-size:13px;color:var(--paper);margin:7px 2px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.collection-card small{display:block;color:var(--paper-3);font-size:7px;margin:0 2px 2px;text-transform:uppercase;letter-spacing:.08em}
+.empty-collection{height:100%;min-height:280px;display:grid;place-items:center;text-align:center;color:var(--paper-3);font-family:var(--serif);font-size:14px;line-height:1.7;padding:30px}
+.empty-collection span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.16em;color:var(--brass);margin-bottom:9px;text-transform:uppercase}
+.collection-detail{display:none;height:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}
+.collection-detail.open{display:grid}
+.detail-preview{min-height:0;border:1px solid rgba(184,154,88,.24);background:radial-gradient(ellipse at 50% 45%,#463328,#1b1411);display:grid;place-items:center;overflow:hidden}
+.detail-preview canvas{width:100%;height:100%;max-height:340px;image-rendering:pixelated}
+.detail-form label{display:block;color:var(--brass);font-size:8px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.text-input{width:100%;height:38px;background:#1c1511;border:1px solid #5f4b33;color:var(--paper);padding:0 10px;font-family:var(--serif);font-size:15px}
+.detail-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.danger-btn{border:1px solid rgba(200,117,98,.45);background:rgba(200,117,98,.07);color:#d99380;padding:0 13px;font-size:8px;text-transform:uppercase;letter-spacing:.08em}
+.danger-btn:hover{background:rgba(200,117,98,.16)}
+.reveal-overlay{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(10,7,5,.9);
+  opacity:0;pointer-events:none;transition:opacity .5s ease;backdrop-filter:blur(2px);
+}
+.reveal-overlay.open{opacity:1;pointer-events:auto}
+.reveal-card{
+  width:min(1080px,96vw);max-height:94dvh;overflow:auto;border:1px solid #8b6e3e;background:linear-gradient(145deg,#34251e,#1d1512 60%);
+  box-shadow:0 30px 100px rgba(0,0,0,.75),inset 0 0 0 5px rgba(0,0,0,.2),inset 0 0 0 6px rgba(184,154,88,.2);
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.8fr);transform:translateY(18px) scale(.985);transition:transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.reveal-overlay.open .reveal-card{transform:translateY(0) scale(1)}
+.reveal-visual{position:relative;min-height:500px;background:#120e0c;border-right:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+#revealCanvas{width:100%;height:auto;image-rendering:pixelated;display:block}
+.reveal-visual:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px rgba(0,0,0,.7)}
+.reveal-copy{padding:34px 29px 26px;display:flex;flex-direction:column;justify-content:center}
+.reveal-copy .panel-kicker{font-size:8px}
+.reveal-copy h2{font-family:var(--serif);font-weight:normal;font-size:38px;line-height:1.02;margin:10px 0 4px;letter-spacing:.02em}
+.reveal-copy .handmade{font-family:var(--serif);font-style:italic;color:var(--brass-2);font-size:15px;margin:0 0 23px}
+.reveal-copy label{display:block;color:var(--paper-3);font-size:8px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.archive{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(184,154,88,.17);border:1px solid rgba(184,154,88,.17);margin:18px 0 4px}
+.archive div{background:#281d17;padding:8px 9px;min-width:0}
+.archive small{display:block;color:var(--paper-3);font-size:7px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px}
+.archive strong{font-family:var(--serif);font-size:12px;font-weight:normal;color:var(--paper);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reveal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.reveal-actions .primary-btn{margin-top:0;min-height:38px;font-size:8px}
+.reveal-actions .secondary-btn{margin-top:0;min-height:38px}
+.reveal-foot{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 16px;display:flex;justify-content:space-between;color:var(--paper-3);font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.confirm-scrim{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:rgba(8,6,5,.78);opacity:0;pointer-events:none;transition:.2s}
+.confirm-scrim.open{opacity:1;pointer-events:auto}
+.confirm-card{width:min(390px,92vw);border:1px solid var(--brass-3);background:#2b201a;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.65)}
+.confirm-card h3{font-family:var(--serif);font-weight:normal;font-size:23px;margin:0 0 8px}
+.confirm-card p{font-family:var(--serif);color:var(--paper-2);line-height:1.5;font-size:13px;margin:0 0 18px}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.confirm-actions button{margin:0}
+.toast{
+  position:fixed;left:50%;bottom:80px;transform:translate(-50%,12px);z-index:150;max-width:90vw;padding:10px 16px;
+  border:1px solid var(--brass-3);background:rgba(38,27,21,.97);color:var(--paper);box-shadow:0 10px 30px rgba(0,0,0,.5);
+  font-size:9px;letter-spacing:.07em;text-align:center;opacity:0;pointer-events:none;transition:.22s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-only{display:none}
+@media(max-width:1120px){
+  .layout{grid-template-columns:250px minmax(360px,1fr) 260px;gap:10px;padding:10px 12px}
+  .stone-panel,.tool-panel{padding-left:11px;padding-right:11px}
+  .stone-card canvas{width:54px;height:54px}
+  .brand-subtitle{font-size:11px}
+  .stage-line{margin:0 6px;width:24px}
+}
+@media(max-width:900px){
+  body{overflow:hidden}
+  #app{grid-template-rows:70px minmax(0,1fr) 56px}
+  .topbar{padding:8px 14px}
+  .brand{gap:10px}.brand-mark,.brand-mark canvas{width:33px;height:33px}
+  #wordmark{width:218px;height:27px}.brand-subtitle{font-size:9px;letter-spacing:.12em}
+  .header-actions{gap:5px}.h-btn{height:32px;padding:0 8px}.h-btn.icon-btn{width:32px}
+  .sound-wrap{padding-left:5px;gap:4px}.collection-label{display:none}
+  .layout{display:block;padding:8px 10px 6px;position:relative}
+  .workbench-section{height:100%;grid-template-rows:24px minmax(0,1fr) 34px;gap:5px}
+  .stone-panel,.tool-panel{
+    position:fixed;left:8px;right:8px;bottom:62px;z-index:65;max-height:67dvh;transform:translateY(calc(100% + 80px));
+    transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -16px 55px rgba(0,0,0,.6);padding:15px;
+  }
+  .stone-panel.open,.tool-panel.open{transform:translateY(0)}
+  .stone-grid{grid-template-columns:repeat(3,1fr);max-height:48dvh}
+  .field-note{display:none}
+  .mobile-bar{position:fixed;left:10px;right:10px;bottom:63px;z-index:60;display:flex;justify-content:space-between;pointer-events:none}
+  .mobile-bar button{pointer-events:auto;height:32px;border:1px solid var(--brass-3);background:rgba(39,28,22,.94);color:var(--paper-2);padding:0 11px;font-size:8px;text-transform:uppercase;letter-spacing:.1em;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .mobile-bar button.active{color:var(--wood-0);background:var(--brass)}
+  .stagebar{padding:0 8px;justify-content:space-between}
+  .stage-step{gap:0;font-size:0;letter-spacing:0}.stage-step .num{width:24px;height:24px;font-size:8px}
+  .stage-line{flex:1;margin:0 4px;width:auto;min-width:5px}
+  .bench-note{font-size:10px}.tool-btn{height:26px;padding:0 7px;font-size:7px}
+  .canvas-hint{bottom:9px;font-size:8px;padding:6px 9px}
+  .reveal-overlay{padding:10px}.reveal-card{grid-template-columns:1fr;max-height:95dvh}
+  .reveal-visual{min-height:0;border-right:0;border-bottom:1px solid var(--line)}
+  .reveal-copy{padding:22px}.reveal-copy h2{font-size:31px}.reveal-copy .handmade{margin-bottom:15px}
+  .archive{margin-top:13px}.reveal-foot{font-size:7px}
+  .mobile-only{display:inline}
+}
+@media(max-width:520px){
+  #app{grid-template-rows:62px minmax(0,1fr) 52px}
+  .topbar{padding:7px 10px}.brand-mark{display:none}#wordmark{width:160px;height:23px}.brand-subtitle{font-size:8px}
+  .header-actions .sound-wrap{border-left:0;padding-left:0}
+  .h-btn{height:30px}.h-btn.icon-btn{width:30px}.count-badge{min-width:17px;height:17px;font-size:9px}
+  .layout{padding:6px 7px 4px}.workbench-topline{font-size:7px;letter-spacing:.08px}
+  .bench-caption{gap:4px}.bench-note{max-width:48%}.utility-actions{gap:3px}.tool-btn{padding:0 5px;font-size:6.5px}
+  .stone-grid{grid-template-columns:repeat(3,1fr);gap:5px}.stone-card canvas{width:51px;height:51px}.stone-name{font-size:8px}.stone-meta{font-size:7px}
+  .mobile-bar{left:7px;right:7px;bottom:57px}.stage-step .num{width:22px;height:22px}
+  .canvas-hint{max-width:94%;bottom:7px}.reveal-copy{padding:18px}.reveal-copy h2{font-size:28px}.reveal-actions{grid-template-columns:1fr}.reveal-foot span:last-child{display:none}
+  .collection-drawer{padding:15px}.collection-card canvas{height:96px}
+}
+@media(max-width:360px){#wordmark{width:128px}.brand-subtitle{font-size:7px;letter-spacing:.06em}.topbar{padding-left:7px;padding-right:7px}.header-actions{gap:2px}.h-btn{padding:0 5px;gap:4px}.h-btn.icon-btn{width:26px}.h-btn.lang-btn{min-width:32px;padding:0 4px;font-size:8px}.h-btn svg{width:12px;height:12px}.count-badge{min-width:15px;height:15px}.sound-wrap{gap:2px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><canvas id="crestCanvas" width="42" height="42" aria-hidden="true"></canvas></div>
+      <div class="brand-copy">
+        <canvas id="wordmark" width="286" height="35" aria-label="Gem Atelier"></canvas>
+        <p class="brand-subtitle" data-i18n="brandSubtitle">From Earth to Elegance.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="h-btn lang-btn" id="langBtn" aria-label="Switch language" title="Switch language">中文</button>
+      <button class="h-btn" id="collectionBtn" aria-label="Open collection" data-i18n-aria="openCollection">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14v10H3zM2 3h16v4H2zM8 11h4"/></svg>
+        <span class="collection-label" data-i18n="collection">Collection</span><span class="count-badge" id="collectionCount">0</span>
+      </button>
+      <div class="sound-wrap">
+        <button class="h-btn icon-btn active" id="musicBtn" aria-label="Toggle background music" title="Background music" data-i18n-aria="toggleMusic" data-i18n-title="music">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 14V5l8-2v9M7 8l8-2"/><ellipse cx="4.5" cy="14.5" rx="2.5" ry="2"/><ellipse cx="12.5" cy="12.5" rx="2.5" ry="2"/></svg>
+        </button>
+        <button class="h-btn icon-btn active" id="sfxBtn" aria-label="Toggle sound effects" title="Sound effects" data-i18n-aria="toggleSfx" data-i18n-title="sfx">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-4v12l-4-4H3zM13 7c2 1.5 2 4.5 0 6M15.5 4.5c4 3 4 8 0 11"/></svg>
+        </button>
+        <button class="h-btn icon-btn" id="volumeBtn" aria-label="Volume settings" title="Volume" data-i18n-aria="volumeSettings" data-i18n-title="volume">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12M10 4v12M16 4v12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="volume-pop" id="volumePop">
+      <label for="volumeSlider"><span data-i18n="masterVolume">Master volume</span> <span id="volumeValue">55%</span></label>
+      <input id="volumeSlider" type="range" min="0" max="100" value="55" aria-label="Master volume" data-i18n-aria="masterVolume">
+    </div>
+  </header>
+
+  <div class="mobile-bar">
+    <button id="mobileStonesBtn" data-i18n="mineralCabinet">Mineral cabinet</button>
+    <button id="mobileToolsBtn" data-i18n="workTools">Work tools</button>
+  </div>
+
+  <main class="layout">
+    <aside class="panel stone-panel" id="stonePanel" aria-label="Raw gemstone collection" data-i18n-aria="rawCollection">
+      <div>
+        <p class="panel-kicker" data-i18n="mineralCabinetKicker">The mineral cabinet</p>
+        <h1 class="panel-title" data-i18n="rawSpecimens">Raw Specimens</h1>
+      </div>
+      <div class="panel-rule"></div>
+      <div class="stone-grid" id="stoneGrid"></div>
+      <div class="field-note">
+        <h3 data-i18n="curatorNote">Curator's note</h3>
+        <p id="curatorNote">Every stone carries a history written in mineral and light. Choose one to bring it to the bench.</p>
+      </div>
+    </aside>
+
+    <section class="workbench-section" aria-label="Jewelry workbench" data-i18n-aria="workbench">
+      <div class="workbench-topline">
+        <span><i class="live-dot"></i>Atelier no. 07 · <strong id="benchStatus">Awaiting a specimen</strong></span>
+        <span id="benchClock">Evening light</span>
+      </div>
+      <div class="canvas-frame" id="canvasFrame">
+        <canvas id="workbenchCanvas" width="480" height="360" aria-label="Interactive gem crafting workbench" data-i18n-aria="workbench"></canvas>
+        <div class="canvas-vignette"></div>
+        <div class="canvas-hint" id="canvasHint">Choose a stone to begin your creation.</div>
+      </div>
+      <div class="bench-caption">
+        <div class="bench-note" id="benchNote">“The hand remembers what the eye discovers.”</div>
+        <div class="utility-actions">
+          <button class="tool-btn" id="undoBtn" title="Undo last step" data-i18n-title="undoTitle">↶ <span data-i18n="undo">Undo</span></button>
+          <button class="tool-btn" id="reworkBtn" title="Rework the finish" data-i18n-title="reworkTitle"><span data-i18n="rework">Rework</span></button>
+          <button class="tool-btn" id="restartBtn" title="Start over" data-i18n-title="restartTitle"><span data-i18n="restart">Restart</span></button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel tool-panel" id="toolPanel" aria-label="Current crafting tools" data-i18n-aria="currentTools">
+      <div class="stage-heading">
+        <div class="step-number" id="stepNumber">01</div>
+        <div><h2 id="stageTitle">Choose a stone</h2><p id="stageSubtitle">Select · Inspect</p></div>
+      </div>
+      <div class="panel-rule"></div>
+      <div id="stageControls"></div>
+    </aside>
+  </main>
+
+  <footer class="stagebar" aria-label="Crafting progress" data-i18n-aria="craftingProgress">
+    <div class="stage-step active" data-step="extract"><span class="num">01</span><span data-i18n="stageExtract">Extract</span></div><div class="stage-line" data-line="extract"></div>
+    <div class="stage-step" data-step="cut"><span class="num">02</span><span data-i18n="stageCut">Cut</span></div><div class="stage-line" data-line="cut"></div>
+    <div class="stage-step" data-step="grind"><span class="num">03</span><span data-i18n="stageGrind">Grind</span></div><div class="stage-line" data-line="grind"></div>
+    <div class="stage-step" data-step="buff"><span class="num">04</span><span data-i18n="stagePolish">Polish</span></div><div class="stage-line" data-line="buff"></div>
+    <div class="stage-step" data-step="design"><span class="num">05</span><span data-i18n="stageDesign">Design</span></div><div class="stage-line" data-line="design"></div>
+    <div class="stage-step" data-step="set"><span class="num">06</span><span data-i18n="stageSet">Set</span></div><div class="stage-line" data-line="set"></div>
+    <div class="stage-step" data-step="reveal"><span class="num">07</span><span data-i18n="stageReveal">Reveal</span></div>
+  </footer>
+</div>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="collection-drawer" id="collectionDrawer" aria-label="Personal collection" data-i18n-aria="personalCabinet" aria-hidden="true">
+  <div class="drawer-header">
+    <div><p class="panel-kicker" data-i18n="personalCabinet">Personal cabinet</p><h2 data-i18n="yourCollection">Your Collection</h2></div>
+    <button class="close-btn" id="closeCollectionBtn" aria-label="Close collection" data-i18n-aria="closeCollection">×</button>
+  </div>
+  <div class="collection-body" id="collectionBody"></div>
+  <div class="collection-detail" id="collectionDetail">
+    <button class="secondary-btn" id="backToCollectionBtn" data-i18n="allPieces">← All pieces</button>
+    <div class="detail-preview"><canvas id="detailCanvas" width="360" height="280"></canvas></div>
+    <div class="detail-form">
+      <label for="renamePieceInput" data-i18n="pieceName">Piece name</label>
+      <input class="text-input" id="renamePieceInput" maxlength="42" type="text">
+      <div class="detail-actions" style="margin-top:8px">
+        <button class="primary-btn" id="saveRenameBtn" style="margin-top:0" data-i18n="saveName">Save name</button>
+        <button class="danger-btn" id="deletePieceBtn" data-i18n="delete">Delete</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<div class="reveal-overlay" id="revealOverlay" aria-hidden="true">
+  <div class="reveal-card" role="dialog" aria-modal="true" aria-labelledby="revealTitle">
+    <div class="reveal-visual"><canvas id="revealCanvas" width="640" height="420"></canvas></div>
+    <div class="reveal-copy">
+      <p class="panel-kicker" data-i18n="finalReveal">The final reveal</p>
+      <h2 id="revealTitle" data-i18n="oneOfAKind">ONE OF A KIND</h2>
+      <p class="handmade" data-i18n="handmade">Handcrafted by You.</p>
+      <label for="pieceNameInput" data-i18n="nameCreation">Name your creation</label>
+      <input class="text-input" id="pieceNameInput" maxlength="42" type="text" placeholder="A name for your treasure" data-i18n-placeholder="namePlaceholder">
+      <div class="archive" id="archiveGrid"></div>
+      <div class="reveal-actions">
+        <button class="primary-btn" id="savePngBtn" data-i18n="saveImage">Save image</button>
+        <button class="secondary-btn" id="newPieceBtn" data-i18n="createAnother">Create another</button>
+      </div>
+      <button class="secondary-btn" id="viewCollectionBtn" data-i18n="viewCollection">View in collection</button>
+    </div>
+    <div class="reveal-foot"><span data-i18n="handmadeArchive">Gem Atelier · Handmade archive</span><span id="revealSerial">No. GA-0000</span></div>
+  </div>
+</div>
+
+<div class="confirm-scrim" id="confirmScrim">
+  <div class="confirm-card">
+    <h3 id="confirmTitle">Start again?</h3>
+    <p id="confirmText">This piece will leave the bench. Your saved collection will remain.</p>
+    <div class="confirm-actions">
+      <button class="secondary-btn" id="confirmCancelBtn" data-i18n="keepWorking">Keep working</button>
+      <button class="primary-btn" id="confirmOkBtn" style="margin-top:0">Start again</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* GEM ATELIER — a self-contained procedural pixel atelier. */
+const $ = (s,root=document)=>root.querySelector(s);
+const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const TAU=Math.PI*2;
+const dist=(a,b,c,d)=>Math.hypot(a-c,b-d);
+const angleDelta=(a,b)=>Math.atan2(Math.sin(b-a),Math.cos(b-a));
+function hexRgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function rgbHex(r,g,b){return '#'+[r,g,b].map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');}
+function mix(a,b,t){const A=hexRgb(a),B=hexRgb(b);return rgbHex(lerp(A[0],B[0],t),lerp(A[1],B[1],t),lerp(A[2],B[2],t));}
+function shade(hex,amt){const c=hexRgb(hex);return rgbHex(c[0]+amt,c[1]+amt,c[2]+amt);}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+function hash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+
+const C={
+  wood0:'#1b1411',wood1:'#241914',wood2:'#30231F',wood3:'#423027',wood4:'#594032',wood5:'#71513b',
+  brass:'#B89A58',brassL:'#E3C77E',brassD:'#6B512B',paper:'#E5D2AC',paper2:'#c9b58e',
+  velvet:'#241b26',velvet2:'#382b39',black:'#100c0a',ok:'#9fbf83'
+};
+const GEMS=[
+ {id:'ruby',name:'Ruby',cn:'红宝石',weight:'3.42 ct',color:'Pigeon blood',quality:94,difficulty:'Master',structure:'Hexagonal crystal in ironstone',palette:['#260914','#420d20','#65132a','#8d1c37','#b52646','#dc3d5c','#f46f82','#ffa8ad','#ffd8d1','#7b1028'],note:'A deep red heart, threaded with silk-like inclusions.'},
+ {id:'sapphire',name:'Sapphire',cn:'蓝宝石',weight:'4.08 ct',color:'Cornflower blue',quality:96,difficulty:'Expert',structure:'Basaltic prism cluster',palette:['#07142d','#0a2350','#103878','#1852a4','#246dcc','#4092e5','#75bff4','#bde7ff','#effbff','#081b3d'],note:'Cool blue prisms hold a quiet, midnight luminosity.'},
+ {id:'emerald',name:'Emerald',cn:'祖母绿',weight:'3.76 ct',color:'Garden green',quality:92,difficulty:'Master',structure:'Hexagonal prism with garden',palette:['#06271c','#09422b','#0e613c','#18834d','#27a663','#49c77c','#83e59c','#c4f6c3','#f0ffda','#0e5035'],note:'Its internal garden is not a flaw, but a landscape.'},
+ {id:'amethyst',name:'Amethyst',cn:'紫水晶',weight:'5.21 ct',color:'Royal violet',quality:89,difficulty:'Skilled',structure:'Quartz crystal cluster',palette:['#1f0e3a','#35165b','#4f2479','#6d369d','#8f52bd','#b274d6','#d39aea','#edc5f5','#fceaff','#41205e'],note:'A cluster of violet light, banded by slow growth.'},
+ {id:'diamond',name:'Diamond',cn:'钻石',weight:'2.84 ct',color:'Ice white',quality:99,difficulty:'Virtuoso',structure:'Octahedral carbon crystal',palette:['#202c35','#3e505c','#687e89','#9db3bc','#cbdadd','#edf7f5','#ffffff','#ddf7ff','#b4ebf6','#566d79'],note:'Nothing hidden. Everything revealed in a scatter of light.'},
+ {id:'aquamarine',name:'Aquamarine',cn:'海蓝宝石',weight:'4.63 ct',color:'Sea glass',quality:91,difficulty:'Expert',structure:'Transparent beryl prism',palette:['#103440','#175468','#207b90','#32a2b2','#58c8d1','#8de4e2','#c4f7ef','#f1fff9','#ffffff','#205e70'],note:'Clear as cold water, with a memory of the shore.'},
+ {id:'citrine',name:'Citrine',cn:'黄水晶',weight:'5.47 ct',color:'Honey gold',quality:88,difficulty:'Skilled',structure:'Golden quartz point cluster',palette:['#452706','#70420b','#9d620d','#cb8815','#edaf2b','#ffd25a','#ffe996','#fff7cb','#fffef3','#875312'],note:'Sunlight held inside a patient golden crystal.'},
+ {id:'opal',name:'Opal',cn:'欧泊',weight:'3.18 ct',color:'White opal',quality:93,difficulty:'Master',structure:'Silica seam with play-of-color',palette:['#292632','#494451','#756d79','#aaa095','#ded2ba','#fff1d5','#a6e9df','#b9caff','#f4badf','#d9eee6'],note:'A tiny weather system of color beneath a milky sky.'},
+ {id:'garnet',name:'Garnet',cn:'石榴石',weight:'3.91 ct',color:'Wine red',quality:90,difficulty:'Expert',structure:'Rhombic dodecahedron',palette:['#200811','#3b0b17','#5b1124','#7b192e','#9c233a','#ba3448','#d75b61','#ef8d7d','#ffc2a3','#480c1b'],note:'Dark, velvety red with a ember glowing at its center.'},
+ {id:'moonstone',name:'Moonstone',cn:'月光石',weight:'4.36 ct',color:'Blue sheen',quality:92,difficulty:'Master',structure:'Layered feldspar nodule',palette:['#2c2e3a','#4c4f61','#777b8e','#a7aabc','#d3d6de','#f4f2e9','#ffffff','#c6e8ff','#a4d0ff','#656a81'],note:'A blue floating light moves just beneath its surface.'},
+ {id:'tourmaline',name:'Tourmaline',cn:'碧玺',weight:'4.72 ct',color:'Watermelon',quality:95,difficulty:'Virtuoso',structure:'Bi-color elongated prism',palette:['#0d2b24','#174b3a','#237153','#399873','#61c394','#a4e2b8','#e5f6d6','#571633','#8b264d','#c34374','#eb7ba3','#ffd1de'],note:'Rose and leaf grow together in one uninterrupted crystal.'},
+ {id:'peridot',name:'Peridot',cn:'橄榄石',weight:'3.54 ct',color:'Fresh lime',quality:87,difficulty:'Skilled',structure:'Orthorhombic crystal cluster',palette:['#233109','#3e5511','#617e17','#8ba922','#b4cf37','#d5e95f','#eef99a','#fbffd4','#ffffff','#77951b'],note:'Bright, youthful green with a clean glassy depth.'}
+];
+const SHAPES=[
+ {id:'round',name:'Round'},{id:'oval',name:'Oval'},{id:'emerald',name:'Emerald'},
+ {id:'pear',name:'Pear'},{id:'marquise',name:'Marquise'},{id:'princess',name:'Princess'},
+ {id:'cushion',name:'Cushion'},{id:'heart',name:'Heart'},{id:'cabochon',name:'Cabochon'}
+];
+const METALS={
+ yellow:{name:'Yellow gold',short:'Gold',palette:['#493012','#79521c','#b78a35','#d9ae55','#f6db8c','#fff2bd']},
+ rose:{name:'Rose gold',short:'Rose',palette:['#4a2725','#7e4840','#b97161','#d99a86','#f3c0aa','#ffe3d1']},
+ silver:{name:'Silver',short:'Silver',palette:['#343e45','#64727a','#9eacb2','#c8d3d6','#eaf1f1','#ffffff']},
+ platinum:{name:'Platinum',short:'Platinum',palette:['#3d4449','#69737a','#98a3a9','#bcc6ca','#e0e6e8','#ffffff']},
+ antique:{name:'Antique gold',short:'Antique',palette:['#352713','#5e4724','#8f7137','#b49753','#d5bb78','#eedb9e'],oxide:'#4a3a22'}
+};
+const SETTINGS={
+ ring:[{id:'four',name:'Four-prong classic'},{id:'six',name:'Six-prong crown'},{id:'bezel',name:'Vintage bezel'},{id:'modern',name:'Modern minimal'}],
+ necklace:[{id:'minimal',name:'Simple single stone'},{id:'bezel',name:'Classic bezel'},{id:'drop',name:'Teardrop pendant'},{id:'ornate',name:'Antique scrollwork'}],
+ bracelet:[{id:'chain',name:'Fine chain bracelet'},{id:'cuff',name:'Open stone cuff'},{id:'bezel',name:'Classic bezel'},{id:'ornate',name:'Antique bangle'}]
+};
+const CUT_SECTORS=48;
+const CORE_SHAPES=['round','oval','pear','emerald','marquise','heart'];
+const PHASES=['select','extract','cut','grind','buff','design','set','reveal'];
+const STAGE_INDEX={select:0,extract:0,cut:1,grind:2,buff:3,design:4,set:5,reveal:6};
+const STORAGE_KEY='gem-atelier-collection-v1';
+const LANG_KEY='gem-atelier-language-v1';
+const state={
+  phase:'select',gemId:null,shape:'round',cutAngle:0,cutRange:.94,cutProgress:0,cutSectors:Array(CUT_SECTORS).fill(false),
+  grindProgress:0,buffProgress:0,grindSectors:Array(16).fill(false),buffSectors:Array(16).fill(false),
+  jewelryType:'ring',setting:'four',metal:'yellow',thickness:.5,chainLength:.5,gemAngle:0,
+  mounted:false,prongsClosed:0,prongTotal:4,loosePos:null,dragPos:null,
+  revealReady:false,serial:null,createdAt:null,completion:100,selectedPieceId:null,
+  music:true,sfx:true,volume:.55,inspectZoom:false,flightStart:0,lang:'en',
+  extractionProgress:0,remainingRegions:0,totalRegions:0,integrity:100,extractionHits:0,charge:0,extractionReveal:false,
+  coreShape:'round',coreFacets:6,coreRevision:0,coreScale:.64
+};
+const I18N={
+  en:{
+    brandSubtitle:'From Earth to Elegance.',collection:'Collection',openCollection:'Open collection',toggleMusic:'Toggle background music',music:'Background music',toggleSfx:'Toggle sound effects',sfx:'Sound effects',volumeSettings:'Volume settings',volume:'Volume',masterVolume:'Master volume',mineralCabinet:'Mineral cabinet',workTools:'Work tools',mineralCabinetKicker:'The mineral cabinet',rawSpecimens:'Raw Specimens',rawCollection:'Raw gemstone collection',curatorNote:"Curator's note",curatorDefault:'Every stone carries a history written in mineral and light. Choose one to bring it to the bench.',workbench:'Jewelry workbench',benchQuote:'“The hand remembers what the eye discovers.”',undo:'Undo',rework:'Rework',restart:'Restart',undoTitle:'Undo last step',reworkTitle:'Rework the finish',restartTitle:'Start over',currentTools:'Current crafting tools',stageExtract:'Extract',stageCut:'Cut',stageGrind:'Grind',stagePolish:'Polish',stageDesign:'Design',stageSet:'Set',stageReveal:'Reveal',
+    personalCabinet:'Personal cabinet',craftingProgress:'Crafting progress',yourCollection:'Your Collection',closeCollection:'Close collection',allPieces:'← All pieces',pieceName:'Piece name',saveName:'Save name',delete:'Delete',finalReveal:'The final reveal',oneOfAKind:'ONE OF A KIND',handmade:'Handcrafted by You.',nameCreation:'Name your creation',namePlaceholder:'A name for your treasure',saveImage:'Save image',createAnother:'Create another',viewCollection:'View in collection',handmadeArchive:'Gem Atelier · Handmade archive',keepWorking:'Keep working',
+    cabinetAwaits:'The cabinet awaits',emptyCollection:'Your finished jewels will be kept here, safe in this browser.',stone:'Stone',cutLabel:'Cut',jewel:'Jewel',metal:'Metal',setting:'Setting',completion:'Completion',
+    chooseStone:'Choose a stone',chooseStoneSub:'Select · Extract',awaitingSpecimen:'Awaiting a specimen',chooseStoneHint:'Choose a stone to begin your creation.',breakRough:'Break the rough',breakRoughSub:'Extract · Crack · Reveal',extractingCrystal:'Extracting the crystal',extractHint:'Tap rock to chip. Hold to charge. Drag to rotate.',cutCrystal:'Cut the crystal',cutCrystalSub:'Cut · Shape · Release',cuttingCrystal:'Cutting the crystal',cutHint:'Follow the dotted guide with the cutter.',refineFacets:'Refine the facets',refineFacetsSub:'Grind · Facets',grinding:'Grinding wheel in motion',grindHint:'Drag across the stone to refine each facet.',bringPolish:'Bring the polish',bringPolishSub:'Polish · Buff',polishing:'Final polish in progress',buffHint:'Rub the cloth over the gem until it shines.',composeJewel:'Compose the jewel',composeJewelSub:'Design · Metal · Form',designDesk:'At the design desk',designHint:'Choose a setting. Your finished stone stays the same.',setStone:'Set the stone',setStoneSub:'Mount · Secure',settingStone:'Setting the stone',setHint:'Drag the gem into place, then close each glowing claw.',revealStage:'One of a kind',revealSub:'Reveal · Archive',masterpieceComplete:'Masterpiece complete',revealHint:'A treasure made by your own hand.',
+    selectInstructionTitle:'Begin at the cabinet',selectInstructionText:'Choose one of twelve natural specimens. Each has its own crystal structure, color and polishing character.',theCollection:'The collection',twelveSpecimens:'12 specimens',chooseMineralText:'Click a mineral to lift it from the cabinet and place it on your workbench.',selectSpecimen:'Select a specimen',
+    extractInstructionTitle:'Break the rough',extractInstructionText:'Tap the rock to chip it away. Light strikes reveal and enlarge the crystal; heavy strikes break more shell but chip the crystal smaller. Every valid strike also adds facets and changes its outline. Drag across the stone to rotate it.',extractionProgress:'Extraction progress',rockRemains:'Rock remains',crystalFree:'Crystal free',crystalExposure:'Crystal exposure',exposure:'Exposure',rockRegions:'Rock regions',gemIntegrity:'Gem integrity',validStrikes:'Valid strikes',crystalForm:'Crystal form',facets:'Facets',strikeForce:'Strike force',tapLight:'Tap · light',holdHeavy:'Hold · heavy',readStoneTitle:'Read the stone',readStoneText:'Cracks begin at the exact contact point. Cleared areas no longer count. Light taps grow the core, heavy blows shrink it, and every valid strike refines its facets; pale flashes mean you are touching the gem itself.',freeCrystal:'Free the crystal to continue',crystalDiscoveredBtn:'Crystal discovered…',
+    cutSilhouette:'Cut silhouette',traditions9:'9 traditions',cutDirection:'Cut direction',cutRange:'Cut range',stoneReleased:'Stone released',cutComplete:'Cut complete',followGuide:'Follow the guide',outerMatrix:'Outer matrix remaining',cutInstructionTitle:'Follow the crystalline grain',cutInstructionText:'Drag the cutter around the dotted guide. Each sector can be cut once; the rough matrix falls away as you follow the outline.',moveToPolishing:'Move to polishing',
+    refineTitle:'Refine the facets',refineText:'Drag across the turning wheel. Each pass smooths another sector and coaxes clarity into the crystal.',surfaceCondition:'Surface condition',facetsRefined:'Facets refined',roughCrystal:'Rough crystal',facetsRefinedMeter:'Facets refined',roughnessRemaining:'Roughness remaining',clarity:'Clarity',beginFinalPolish:'Begin final polish',
+    polishTitle:'Bring the polish',polishText:'Press and rub the velvet cloth over the gem. Watch color depth and traveling highlights awaken.',finalLustre:'Final lustre',mirrorPolished:'Mirror polished',awaitingBrilliance:'Awaiting brilliance',polishComplete:'Polish complete',surfaceHaze:'Surface haze',character:'character',finishDesign:'Finish & design',
+    jewelryForm:'Jewelry form',oneStoneOnly:'one stone only',settingStyle:'Setting style',fourDesigns:'4 designs',chainLength:'Chain length',bandWeight:'Band weight',chainWeight:'Chain weight',bangleWeight:'Bangle weight',stoneDirection:'Stone direction',preservedTitle:'Your stone, preserved',preservedText:'The cut, color and polish you created remain unchanged in every setting.',mountStone:'Mount the stone',
+    secureSetting:'Secure the setting',placeStone:'Place the stone',secureText:'Tap each glowing claw or setting tab with the tweezers to close it over the gem.',placeText:'Drag the loose stone from its velvet tray into the highlighted socket. It will gently snap into place.',mounting:'Mounting',stoneSeated:'Stone seated',stoneLoose:'Stone loose',gemSeated:'Gem seated',settingClaws:'Setting claws',clawsClosed:'{done} / {total} closed',clawsSecured:'Claws secured',revealMasterpiece:'Reveal masterpiece',
+    restingBox:'One of a kind',restingBoxText:'Your finished piece is resting in its presentation box.',viewMasterpiece:'View masterpiece',weight:'Weight',quality:'Quality',color:'Color',difficulty:'Difficulty',
+    movedToWorkbench:'{name} moved to the workbench.',carefulCrystal:'Careful — that is the crystal. Chip the rock around it.',crystalFreeToast:'The crystal is free.',crystalDiscoveredChooseCut:'Crystal discovered. Choose the cut you will follow.',stoneSeatedToast:'Stone seated. Now secure the claws.',settingSecure:'The setting is secure. Your jewel is complete.',roughFree:'The rough is free. Your cut crystal is revealed.',everyFacet:'Every facet is refined.',polishCompleteToast:'The final polish is complete.',lastStepUndone:'Last step undone.',nothingUndo:'Nothing to undo yet.',returnedPolish:'Returned to the polish bench.',benchReady:'A clean bench awaits your next specimen.',pieceNameSaved:'Piece name saved.',pieceRemoved:'Piece removed from the cabinet.',giveName:'Give your piece a name first.',startAgain:'Start again?',startAgainText:'This piece will leave the bench. Your saved collection will remain.',startAgainBtn:'Start again',releasePiece:'Release this piece?',releasePieceText:'This removes the saved piece from your local collection. It cannot be undone.',deletePiece:'Delete piece',eveningLight:'Evening light',lamplitEvening:'Lamplit evening',serialPrefix:'No.',stoneReady:'The stone is ready for its setting.',imageExportUnavailable:'Image export is unavailable in this browser.',imageSaved:'Your masterpiece image has been saved.',storageFull:'Local storage is full or unavailable.'
+  },
+  zh:{
+    brandSubtitle:'自大地，至优雅。',collection:'收藏',openCollection:'打开收藏',toggleMusic:'切换背景音乐',music:'背景音乐',toggleSfx:'切换音效',sfx:'音效',volumeSettings:'音量设置',volume:'音量',masterVolume:'主音量',mineralCabinet:'矿石柜',workTools:'工具台',mineralCabinetKicker:'矿物收藏柜',rawSpecimens:'原石标本',rawCollection:'原石收藏',curatorNote:'馆长手记',curatorDefault:'每一颗石头都承载着矿物与光芒写成的历史。选一颗，把它放到工作台上。',workbench:'珠宝工作台',benchQuote:'“手会记住眼睛发现的一切。”',undo:'撤销',rework:'重做',restart:'重来',undoTitle:'撤销上一步',reworkTitle:'重新加工',restartTitle:'重新开始',currentTools:'当前工具',stageExtract:'剥离',stageCut:'切割',stageGrind:'打磨',stagePolish:'抛光',stageDesign:'设计',stageSet:'镶嵌',stageReveal:'揭幕',
+    personalCabinet:'私人收藏柜',craftingProgress:'制作进度',yourCollection:'我的收藏',closeCollection:'关闭收藏',allPieces:'← 全部作品',pieceName:'作品名称',saveName:'保存名称',delete:'删除',finalReveal:'最终揭幕',oneOfAKind:'独一无二',handmade:'由你亲手打造。',nameCreation:'为作品命名',namePlaceholder:'给你的珍宝起个名字',saveImage:'保存图片',createAnother:'再做一件',viewCollection:'在收藏中查看',handmadeArchive:'宝石工坊 · 手工档案',keepWorking:'继续加工',
+    cabinetAwaits:'收藏柜静候佳作',emptyCollection:'完成的珠宝会安全保存在这个浏览器中。',stone:'宝石',cutLabel:'切工',jewel:'首饰',metal:'金属',setting:'镶口',completion:'完成度',
+    chooseStone:'选择原石',chooseStoneSub:'选择 · 剥离',awaitingSpecimen:'等待原石',chooseStoneHint:'选择一颗原石，开始你的创作。',breakRough:'敲碎岩壳',breakRoughSub:'剥离 · 碎裂 · 显露',extractingCrystal:'正在剥离晶体',extractHint:'点击岩石敲击，按住蓄力，拖动旋转。',cutCrystal:'切割晶体',cutCrystalSub:'切割 · 定型 · 分离',cuttingCrystal:'正在切割晶体',cutHint:'跟随虚线导引移动切割器。',refineFacets:'修整刻面',refineFacetsSub:'打磨 · 刻面',grinding:'砂轮运转中',grindHint:'在宝石上拖动，逐区修整刻面。',bringPolish:'唤醒光泽',bringPolishSub:'抛光 · 柔磨',polishing:'最终抛光中',buffHint:'用布料摩擦宝石，直到光芒显现。',composeJewel:'设计首饰',composeJewelSub:'设计 · 金属 · 造型',designDesk:'设计工作台',designHint:'选择镶口，已完成的宝石保持不变。',setStone:'镶嵌宝石',setStoneSub:'定位 · 固定',settingStone:'正在镶嵌',setHint:'将宝石拖入镶口，再依次闭合发光镶爪。',revealStage:'独一无二',revealSub:'揭幕 · 存档',masterpieceComplete:'作品完成',revealHint:'一件由你亲手打造的珍宝。',
+    selectInstructionTitle:'从收藏柜开始',selectInstructionText:'十二种天然标本，每一种都有独特的晶体结构、颜色与抛光特性。',theCollection:'矿物收藏',twelveSpecimens:'12 种标本',chooseMineralText:'点击矿石，将它从柜中取出并放到工作台上。',selectSpecimen:'请选择原石',
+    extractInstructionTitle:'敲碎岩壳',extractInstructionText:'点击岩石逐块剥离。轻敲会显露并放大晶体；重敲剥离更快，但会削小晶体。每次有效敲击还会增加刻面并改变轮廓。拖动原石可旋转。',extractionProgress:'剥离进度',rockRemains:'仍有岩石',crystalFree:'晶体已脱离',crystalExposure:'晶体暴露率',exposure:'暴露率',rockRegions:'岩石区域',gemIntegrity:'宝石完整度',validStrikes:'有效敲击',crystalForm:'晶体形态',facets:'刻面数量',strikeForce:'敲击力度',tapLight:'轻敲',holdHeavy:'按住 · 重敲',readStoneTitle:'读懂原石',readStoneText:'裂纹从实际接触点开始。已清除区域不再计数。轻敲放大晶体，重敲削小晶体，每次有效敲击都会修整刻面；淡色闪光表示你碰到了晶体本身。',freeCrystal:'剥离晶体后继续',crystalDiscoveredBtn:'晶体已发现…',
+    cutSilhouette:'切割轮廓',traditions9:'9 种传统',cutDirection:'切割方向',cutRange:'切割范围',stoneReleased:'原石已分离',cutComplete:'切割完成',followGuide:'跟随导引',outerMatrix:'剩余晶体',cutInstructionTitle:'顺着晶体纹理',cutInstructionText:'沿虚线导引拖动切割器。每个区域只能切割一次，跟随轮廓即可去除粗糙晶体。',moveToPolishing:'进入打磨',
+    refineTitle:'修整刻面',refineText:'在旋转砂轮上拖动。每一次摩擦都会修整一个区域，让晶体逐渐清澈。',surfaceCondition:'表面状态',facetsRefined:'刻面已修整',roughCrystal:'粗糙晶体',facetsRefinedMeter:'刻面修整',roughnessRemaining:'剩余粗糙度',clarity:'净度',beginFinalPolish:'开始最终抛光',
+    polishTitle:'唤醒光泽',polishText:'按住绒布在宝石上摩擦，观察颜色深度与流动高光逐渐苏醒。',finalLustre:'最终光泽',mirrorPolished:'镜面抛光',awaitingBrilliance:'等待光芒',polishComplete:'抛光完成',surfaceHaze:'表面雾感',character:'特性',finishDesign:'完成并设计',
+    jewelryForm:'首饰类型',oneStoneOnly:'仅一颗宝石',settingStyle:'镶口款式',fourDesigns:'4 种设计',chainLength:'链长',bandWeight:'戒臂粗细',chainWeight:'链条粗细',bangleWeight:'手镯粗细',stoneDirection:'宝石方向',preservedTitle:'保留你的宝石',preservedText:'无论选择哪种镶口，你切割、打磨和抛光的成果都会保持不变。',mountStone:'镶嵌宝石',
+    secureSetting:'固定镶口',placeStone:'放置宝石',secureText:'用镊子点击每个发光镶爪或镶爪座，让它翻合包住宝石。',placeText:'将绒布托盘中的松石拖入高亮镶口，它会轻柔地吸附到位。',mounting:'定位',stoneSeated:'宝石已就位',stoneLoose:'宝石未固定',gemSeated:'宝石就位',settingClaws:'镶爪',clawsClosed:'{done} / {total} 已闭合',clawsSecured:'镶爪固定',revealMasterpiece:'揭幕成品',
+    restingBox:'独一无二',restingBoxText:'你的成品正静置于首饰盒中。',viewMasterpiece:'查看成品',weight:'重量',quality:'品质',color:'颜色',difficulty:'难度',
+    movedToWorkbench:'{name}已放到工作台。',carefulCrystal:'小心，那是晶体本身。请敲击周围的岩石。',crystalFreeToast:'晶体已经脱离。',crystalDiscoveredChooseCut:'晶体已发现，请选择切割方式。',stoneSeatedToast:'宝石已就位，请固定镶爪。',settingSecure:'镶口已固定，作品完成。',roughFree:'原石已分离，切割晶体显现。',everyFacet:'所有刻面已修整。',polishCompleteToast:'最终抛光完成。',lastStepUndone:'已撤销上一步。',nothingUndo:'没有可撤销的操作。',returnedPolish:'已返回抛光工序。',benchReady:'工作台已清洁，等待下一件作品。',pieceNameSaved:'作品名称已保存。',pieceRemoved:'作品已从收藏中移除。',giveName:'请先为作品命名。',startAgain:'重新开始？',startAgainText:'当前作品将离开工作台，已保存的收藏会保留。',startAgainBtn:'重新开始',releasePiece:'移除这件作品？',releasePieceText:'这会从本地收藏中删除该作品，且无法撤销。',deletePiece:'删除作品',eveningLight:'傍晚光线',lamplitEvening:'灯下夜晚',serialPrefix:'编号',stoneReady:'宝石已完成，可以镶嵌了。',imageExportUnavailable:'当前浏览器无法导出图片。',imageSaved:'成品图片已保存。',storageFull:'本地存储已满或不可用。'
+  }
+};
+const GEM_TEXT_ZH={
+  ruby:{color:'鸽血红',difficulty:'大师',note:'深红的心，包裹着丝绢般的包裹体。'},sapphire:{color:'矢车菊蓝',difficulty:'专家',note:'冷静的蓝色棱柱，蕴藏午夜的微光。'},emerald:{color:'花园绿',difficulty:'大师',note:'内部的花园不是瑕疵，而是一片风景。'},amethyst:{color:'皇家紫',difficulty:'熟练',note:'一团紫色光芒，带着缓慢生长的色带。'},diamond:{color:'冰白',difficulty:'宗师',note:'毫无隐藏，只有四散的光芒。'},aquamarine:{color:'海玻璃',difficulty:'专家',note:'像冷水般清澈，留着海岸的记忆。'},citrine:{color:'蜂蜜金',difficulty:'熟练',note:'阳光被封存在耐心的金色晶体中。'},opal:{color:'白欧泊',difficulty:'大师',note:'乳白天空下，一方微小的彩色天气。'},garnet:{color:'酒红',difficulty:'专家',note:'深绒红，中心有一点余烬。'},moonstone:{color:'蓝色晕彩',difficulty:'大师',note:'蓝色浮光在表面下缓缓移动。'},tourmaline:{color:'西瓜色',difficulty:'宗师',note:'玫瑰与叶绿在同一颗晶体中生长。'},peridot:{color:'清新鲜绿',difficulty:'熟练',note:'明亮而青春的绿色，带着干净的玻璃感。'}
+};
+const SHAPE_ZH={round:'圆形',oval:'椭圆形',emerald:'祖母绿形',pear:'梨形',marquise:'马眼形',princess:'公主形',cushion:'垫形',heart:'心形',cabochon:'弧面形'};
+const METAL_ZH={yellow:{name:'黄色黄金',short:'黄金'},rose:{name:'玫瑰金',short:'玫瑰金'},silver:{name:'白银',short:'白银'},platinum:{name:'铂金',short:'铂金'},antique:{name:'复古黄金',short:'复古'}};
+const TYPE_ZH={ring:'戒指',necklace:'项链',bracelet:'手链'};
+const SETTING_ZH={ring:{four:'经典四爪',six:'六爪皇冠',bezel:'复古包镶',modern:'现代简约'},necklace:{minimal:'单钻简约',bezel:'经典包镶',drop:'水滴吊坠',ornate:'古董卷藤'},bracelet:{chain:'细链手链',cuff:'开口石手镯',bezel:'经典包镶',ornate:'古董手镯'}};
+function t(key,vars={}){const dict=I18N[state.lang]||I18N.en;let text=dict[key]??I18N.en[key]??key;for(const [k,v] of Object.entries(vars))text=text.replaceAll('{'+k+'}',String(v));return text;}
+try{const savedLang=localStorage.getItem(LANG_KEY);if(savedLang==='zh'||savedLang==='en')state.lang=savedLang;}catch(_){}
+let collection=[];
+let history=[];
+let particles=[];
+let rockMap=null,rockFragments=[],hammerAnim=null,extractionRevealAt=0,impactEffects=[],screenShake=0,coreReshapeAt=0;
+let pointer={down:false,x:0,y:0,lastX:0,lastY:0,lastAngle:0,id:null,inside:false,charging:false,rotating:false,pressStart:0,pressPoint:null,pressHit:null,startAngle:0};
+let canvas,ctx,W=480,H=360,scale=1;
+let lastTime=0,elapsed=0,frameCount=0;
+let toastTimer=0,confirmAction=null,uiSig='';
+let currentHint='',hintTimer=0;
+let revealPiece=null;
+const workCanvas=()=>canvas;
+function gemById(id){return GEMS.find(g=>g.id===id)||GEMS[0];}
+function metalData(id=state.metal){return METALS[id]||METALS.yellow;}
+function gemName(g=gemById(state.gemId)){return state.lang==='zh'?g.cn:g.name;}
+function gemColor(g=gemById(state.gemId)){return state.lang==='zh'?(GEM_TEXT_ZH[g.id]?.color||g.color):g.color;}
+function gemDifficulty(g=gemById(state.gemId)){return state.lang==='zh'?(GEM_TEXT_ZH[g.id]?.difficulty||g.difficulty):g.difficulty;}
+function gemNote(g=gemById(state.gemId)){return state.lang==='zh'?(GEM_TEXT_ZH[g.id]?.note||g.note):g.note;}
+function shapeName(id=state.shape){const s=SHAPES.find(s=>s.id===id)||SHAPES[0];return state.lang==='zh'?(SHAPE_ZH[s.id]||s.name):s.name;}
+function shapeNameEn(id=state.shape){return (SHAPES.find(s=>s.id===id)||SHAPES[0]).name;}
+function typeName(id=state.jewelryType){return state.lang==='zh'?(TYPE_ZH[id]||id):id.charAt(0).toUpperCase()+id.slice(1);}
+function typeNameEn(id=state.jewelryType){return id.charAt(0).toUpperCase()+id.slice(1);}
+function settingName(type=state.jewelryType,id=state.setting){const s=(SETTINGS[type]||SETTINGS.ring).find(s=>s.id===id)||(SETTINGS[type]||SETTINGS.ring)[0];return state.lang==='zh'?(SETTING_ZH[type]?.[id]||s.name):s.name;}
+function metalName(id=state.metal){return state.lang==='zh'?(METAL_ZH[id]?.name||METALS[id].name):METALS[id].name;}
+function metalShort(id=state.metal){return state.lang==='zh'?(METAL_ZH[id]?.short||METALS[id].short):METALS[id].short;}
+
+/* ---------- crisp pixel primitives ---------- */
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+function alphaRect(x,y,w,h,color,a){ctx.save();ctx.globalAlpha=a;rect(x,y,w,h,color);ctx.restore();}
+function pixelLine(x0,y0,x1,y1,color,width=1){
+  x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
+  const dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1;let err=dx+dy;
+  ctx.fillStyle=color;
+  for(let guard=0;guard<4000;guard++){
+    ctx.fillRect(x0-Math.floor(width/2),y0-Math.floor(width/2),width,width);
+    if(x0===x1&&y0===y1)break;
+    const e2=2*err;if(e2>=dy){err+=dy;x0+=sx;}if(e2<=dx){err+=dx;y0+=sy;}
+  }
+}
+function pixelPoly(points,color){
+  if(points.length<3)return;
+  let minY=Infinity,maxY=-Infinity;
+  for(const p of points){minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);}
+  ctx.fillStyle=color;
+  for(let y=Math.floor(minY);y<=Math.ceil(maxY);y++){
+    const nodes=[];const yy=y+.5;
+    for(let i=0,j=points.length-1;i<points.length;j=i++){
+      const a=points[i],b=points[j];
+      if((a[1]>yy)!==(b[1]>yy))nodes.push(a[0]+(yy-a[1])/(b[1]-a[1])*(b[0]-a[0]));
+    }
+    nodes.sort((a,b)=>a-b);
+    for(let i=0;i+1<nodes.length;i+=2){const x=Math.round(nodes[i]),x2=Math.round(nodes[i+1]);if(x2>x)ctx.fillRect(x,y,x2-x,1);}
+  }
+}
+function polyOutline(points,color,width=1){for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];pixelLine(a[0],a[1],b[0],b[1],color,width);}}
+function ellipsePoints(cx,cy,rx,ry,n=32,start=0,end=TAU){const p=[];for(let i=0;i<n;i++){const a=start+(end-start)*i/n;p.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}return p;}
+function ellipseFill(cx,cy,rx,ry,color,n=40){pixelPoly(ellipsePoints(cx,cy,rx,ry,n),color);}
+function ellipseLine(cx,cy,rx,ry,color,width=1,start=0,end=TAU,n=48){const p=ellipsePoints(cx,cy,rx,ry,n,start,end);for(let i=0;i+1<p.length;i++)pixelLine(p[i][0],p[i][1],p[i+1][0],p[i+1][1],color,width);}
+function transformPoints(points,cx,cy,s,angle=0,stretchY=1){const co=Math.cos(angle),si=Math.sin(angle);return points.map(([x,y])=>{y*=stretchY;return [cx+(x*co-y*si)*s,cy+(x*si+y*co)*s];});}
+function pathPolygon(points){const p=new Path2D();p.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)p.lineTo(points[i][0],points[i][1]);p.closePath();return p;}
+function clipPolygon(points){ctx.save();ctx.clip(pathPolygon(points));}
+function wedgePath(cx,cy,r,a0,a1){const p=new Path2D();p.moveTo(cx,cy);p.arc(cx,cy,r,a0,a1,a1<a0);p.closePath();return p;}
+function clipWedge(cx,cy,r,a0,a1){ctx.save();ctx.clip(wedgePath(cx,cy,r,a0,a1));}
+
+const FONT={
+ A:['01110','10001','10001','11111','10001','10001','10001'],B:['11110','10001','10001','11110','10001','10001','11110'],
+ C:['01111','10000','10000','10000','10000','10000','01111'],D:['11110','10001','10001','10001','10001','10001','11110'],
+ E:['11111','10000','10000','11110','10000','10000','11111'],F:['11111','10000','10000','11110','10000','10000','10000'],
+ G:['01111','10000','10000','10111','10001','10001','01111'],H:['10001','10001','10001','11111','10001','10001','10001'],
+ I:['11111','00100','00100','00100','00100','00100','11111'],J:['00111','00010','00010','00010','10010','10010','01100'],
+ K:['10001','10010','10100','11000','10100','10010','10001'],L:['10000','10000','10000','10000','10000','10000','11111'],
+ M:['10001','11011','10101','10101','10001','10001','10001'],N:['10001','11001','10101','10011','10001','10001','10001'],
+ O:['01110','10001','10001','10001','10001','10001','01110'],P:['11110','10001','10001','11110','10000','10000','10000'],
+ Q:['01110','10001','10001','10001','10101','10010','01101'],R:['11110','10001','10001','11110','10100','10010','10001'],
+ S:['01111','10000','10000','01110','00001','00001','11110'],T:['11111','00100','00100','00100','00100','00100','00100'],
+ U:['10001','10001','10001','10001','10001','10001','01110'],V:['10001','10001','10001','10001','10001','01010','00100'],
+ W:['10001','10001','10001','10101','10101','10101','01010'],X:['10001','10001','01010','00100','01010','10001','10001'],
+ Y:['10001','10001','01010','00100','00100','00100','00100'],Z:['11111','00001','00010','00100','01000','10000','11111'],
+ '0':['01110','10001','10011','10101','11001','10001','01110'],'1':['00100','01100','00100','00100','00100','00100','01110'],
+ '2':['01110','10001','00001','00010','00100','01000','11111'],'3':['11110','00001','00001','01110','00001','00001','11110'],
+ '4':['00010','00110','01010','10010','11111','00010','00010'],'5':['11111','10000','10000','11110','00001','00001','11110'],
+ '6':['01110','10000','10000','11110','10001','10001','01110'],'7':['11111','00001','00010','00100','01000','01000','01000'],
+ '8':['01110','10001','10001','01110','10001','10001','01110'],'9':['01110','10001','10001','01111','00001','00001','01110'],
+ '-':['00000','00000','00000','11111','00000','00000','00000'],'.':['00000','00000','00000','00000','00000','00110','00110'],
+ ':':['00000','00110','00110','00000','00110','00110','00000'],'/':['00001','00010','00010','00100','01000','01000','10000'],
+ ' ':['00000','00000','00000','00000','00000','00000','00000']
+};
+function pixelText(text,x,y,color,sc=1,align='left'){
+  text=String(text).toUpperCase();const width=text.length*6*sc-sc;
+  if(align==='center')x-=width/2;if(align==='right')x-=width;
+  ctx.fillStyle=color;
+  for(const ch of text){const glyph=FONT[ch]||FONT[' '];for(let yy=0;yy<7;yy++)for(let xx=0;xx<5;xx++)if(glyph[yy][xx]==='1')ctx.fillRect(Math.round(x+xx*sc),Math.round(y+yy*sc),sc,sc);x+=6*sc;}
+}
+
+/* ---------- procedural raw specimens ---------- */
+function drawRawGem(gem,cx,cy,size,angle=0,alpha=1,coreOnly=false){
+  const s=size/100,rand=rng(hash(gem.id)),p=gem.palette;
+  ctx.save();ctx.globalAlpha=alpha;
+  const rock=['#4a4038','#594c41','#6a5b4c','#382f2b','#7b6a56'];
+  const base=[];for(let i=0;i<11;i++){const a=-Math.PI/2+i/11*TAU;const rr=(31+rand()*12);base.push([Math.cos(a)*rr,Math.sin(a)*rr*.86]);}
+  if(!coreOnly){
+    const bp=transformPoints(base,cx,cy,s,angle);
+    pixelPoly(bp.map(([x,y])=>[x+2*s,y+4*s]),'rgba(0,0,0,.35)');
+    pixelPoly(bp,rock[Math.floor(rand()*rock.length)]);
+    for(let i=0;i<base.length;i++){const a=base[i],b=base[(i+1)%base.length];pixelPoly([[cx,cy-5*s],transformPoints([a],cx,cy,s,angle)[0],transformPoints([b],cx,cy,s,angle)[0]],rock[(i+1)%rock.length]);}
+    for(let i=0;i<22;i++){const a=rand()*TAU,r=rand()*30;const q=transformPoints([[Math.cos(a)*r,Math.sin(a)*r*.8]],cx,cy,s,angle)[0];rect(q[0],q[1],(1+rand()*2)*s,(1+rand()*2)*s,rand()>.5?'#8b7964':'#302925');}
+  }
+  const P=(arr,rot=angle,scale=1)=>transformPoints(arr,cx,cy,s*scale,rot);
+  const crystal=(arr,cols=p)=>{const q=P(arr);pixelPoly(q.map(([x,y])=>[x+1*s,y+2*s]),'rgba(0,0,0,.4)');pixelPoly(q,cols[2]);polyOutline(q,cols[0],Math.max(1,Math.round(s)));};
+  const facet=(arr,color)=>{const q=P(arr);pixelPoly(q,color);};
+  if(gem.id==='ruby'){
+    crystal([[-18,-30],[8,-34],[24,-12],[15,25],[-8,34],[-25,10]],p);
+    facet([[-18,-30],[8,-34],[4,-3],[-12,2]],p[5]);facet([[8,-34],[24,-12],[4,-3]],p[3]);facet([[4,-3],[15,25],[-8,34],[-12,2]],p[4]);facet([[-25,10],[-12,2],[-8,34]],p[2]);
+    pixelLine(...P([[-12,2]])[0],...P([[15,25]])[0],p[6],Math.max(1,s*2));
+  }else if(gem.id==='sapphire'){
+    const prisms=[[-22,8,18,54,-.12],[2,-8,21,72,.05],[22,12,15,45,.18]];
+    for(const [x,y,w,h,t] of prisms){const arr=[[x-w/2,y-h/2],[x+w/2,y-h/2],[x+w/2,y+h/2],[x,y+h/2+7],[x-w/2,y+h/2]];crystal(arr,p);facet([[x-w/2,y-h/2],[x,y-h/2-3],[x,y+h/2+7],[x-w/2,y+h/2]],p[4]);facet([[x,y-h/2-3],[x+w/2,y-h/2],[x+w/2,y+h/2],[x,y+h/2+7]],p[2]);pixelLine(...P([[x,y-h/2+2]])[0],...P([[x,y+h/2]])[0],p[6],Math.max(1,s));}
+  }else if(gem.id==='emerald'){
+    crystal([[-20,-39],[17,-39],[25,-29],[25,31],[15,40],[-17,40],[-25,30],[-25,-29]],p);
+    facet([[-20,-39],[0,-43],[0,35],[-25,30],[-25,-29]],p[4]);facet([[0,-43],[17,-39],[25,-29],[25,31],[0,35]],p[2]);facet([[-20,-39],[17,-39],[0,-27],[-20,-24]],p[6]);
+    for(let i=0;i<7;i++){const yy=-25+i*9;const q=P([[-18+rand()*8,yy]])[0];rect(q[0],q[1],(4+rand()*8)*s,Math.max(1,s),p[i%2?1:7]);}
+    pixelLine(...P([[-12,-22]])[0],...P([[9,24]])[0],p[8],Math.max(1,s));
+  }else if(gem.id==='amethyst'){
+    const pts=[[-27,20,20,48,-.35],[-9,-5,23,67,-.08],[12,2,20,57,.15],[28,22,16,40,.32],[0,24,18,44,0]];
+    for(const [x,y,w,h,t] of pts){const arr=[[x-w/2,y+h/2],[x-w/2,y-h/2+8],[x,y-h/2],[x+w/2,y-h/2+8],[x+w/2,y+h/2]];crystal(arr,p);facet([[x-w/2,y+h/2],[x-w/2,y-h/2+8],[x,y-h/2],[x,y+h/2]],p[5]);facet([[x,y-h/2],[x+w/2,y-h/2+8],[x+w/2,y+h/2],[x,y+h/2]],p[3]);for(let k=0;k<3;k++)pixelLine(...P([[x-w/2+2,y-h/2+16+k*10]])[0],...P([[x+w/2-2,y-h/2+16+k*10]])[0],p[k%2?2:7],Math.max(1,s));}
+  }else if(gem.id==='diamond'){
+    crystal([[-32,-8],[-12,-36],[15,-34],[35,-5],[20,32],[-4,41],[-29,20]],p);
+    facet([[-32,-8],[-12,-36],[0,-8]],p[6]);facet([[-12,-36],[15,-34],[0,-8]],p[4]);facet([[15,-34],[35,-5],[0,-8]],p[7]);facet([[35,-5],[20,32],[0,-8]],p[3]);facet([[20,32],[-4,41],[0,-8]],p[5]);facet([[-4,41],[-29,20],[0,-8]],p[2]);facet([[-29,20],[-32,-8],[0,-8]],p[4]);
+    pixelLine(...P([[-12,-36]])[0],...P([[0,-8]])[0],p[8],Math.max(1,s));pixelLine(...P([[0,-8]])[0],...P([[-4,41]])[0],p[8],Math.max(1,s));
+  }else if(gem.id==='aquamarine'){
+    crystal([[-25,-34],[-5,-42],[9,-33],[9,36],[-6,43],[-25,33]],p);
+    facet([[-25,-34],[-5,-42],[-5,37],[-25,33]],p[5]);facet([[-5,-42],[9,-33],[9,36],[-5,37]],p[3]);facet([[-25,-34],[-5,-42],[9,-33],[-6,-24]],p[7]);
+    crystal([[8,-18],[25,-25],[34,-13],[31,27],[20,35],[8,29]],p);
+    for(let i=0;i<5;i++)pixelLine(...P([[-19,-20+i*11]])[0],...P([[3,-20+i*11]])[0],p[i%2?2:7],Math.max(1,s));
+  }else if(gem.id==='citrine'){
+    const pts=[[-24,19,21,48,-.32],[-4,-4,25,70,-.05],[19,10,20,54,.2],[5,25,24,44,.03]];
+    for(const [x,y,w,h,t] of pts){const arr=[[x-w/2,y+h/2],[x-w/2,y-h/2+9],[x,y-h/2],[x+w/2,y-h/2+9],[x+w/2,y+h/2]];crystal(arr,p);facet([[x-w/2,y+h/2],[x-w/2,y-h/2+9],[x,y-h/2],[x,y+h/2]],p[5]);facet([[x,y-h/2],[x+w/2,y-h/2+9],[x+w/2,y+h/2],[x,y+h/2]],p[3]);pixelLine(...P([[x,y-h/2+8]])[0],...P([[x,y+h/2-2]])[0],p[7],Math.max(1,s));}
+  }else if(gem.id==='opal'){
+    const lump=[];for(let i=0;i<18;i++){const a=i/18*TAU;const rr=31+Math.sin(a*3)*4+rand()*4;lump.push([Math.cos(a)*rr,Math.sin(a)*rr*.82]);}
+    const q=P(lump);pixelPoly(q,'#b9ad9c');polyOutline(q,'#4b4449',Math.max(1,s*2));
+    for(let i=0;i<12;i++){const a=rand()*TAU,r=rand()*22;const patch=[];for(let j=0;j<7;j++){const aa=j/7*TAU;patch.push([Math.cos(aa)*(5+rand()*7),Math.sin(aa)*(3+rand()*5)]);}const pq=P(patch.map(([x,y])=>[x+Math.cos(a)*r,y+Math.sin(a)*r*.7]));pixelPoly(pq,[p[6],p[7],p[8],p[9],p[5]][i%5]);}
+    facet([[-23,-18],[-4,-28],[13,-15],[-2,-3]],'rgba(255,255,255,.34)');
+  }else if(gem.id==='garnet'){
+    crystal([[-31,-13],[-13,-34],[14,-32],[33,-9],[24,26],[0,39],[-26,23]],p);
+    facet([[-31,-13],[-13,-34],[0,-5]],p[4]);facet([[-13,-34],[14,-32],[0,-5]],p[5]);facet([[14,-32],[33,-9],[0,-5]],p[3]);facet([[33,-9],[24,26],[0,-5]],p[2]);facet([[24,26],[0,39],[0,-5]],p[4]);facet([[0,39],[-26,23],[0,-5]],p[3]);facet([[-26,23],[-31,-13],[0,-5]],p[5]);
+    ellipseFill(cx-4*s,cy-7*s,8*s,5*s,p[7]);ellipseFill(cx-6*s,cy-9*s,3*s,2*s,p[8]);
+  }else if(gem.id==='moonstone'){
+    const lump=[];for(let i=0;i<20;i++){const a=i/20*TAU;const rr=32+Math.sin(a*2+1)*3;lump.push([Math.cos(a)*rr,Math.sin(a)*rr*.78]);}
+    const q=P(lump);pixelPoly(q,p[4]);polyOutline(q,p[1],Math.max(1,s*2));
+    for(let i=0;i<5;i++){const yy=-20+i*9;const band=[];for(let j=0;j<9;j++){const xx=-27+j*6;band.push([xx,yy+Math.sin(j*.7+i)*3]);}const b=P(band);for(let j=0;j+1<b.length;j++)pixelLine(b[j][0],b[j][1],b[j+1][0],b[j+1][1],i%2?p[7]:p[8],Math.max(1,s*2));}
+    facet([[-23,-17],[-8,-26],[8,-19],[-5,-8]],'rgba(255,255,255,.42)');
+  }else if(gem.id==='tourmaline'){
+    crystal([[-17,-40],[13,-40],[22,-28],[22,35],[13,42],[-17,42],[-24,31],[-24,-28]],p);
+    facet([[-17,-40],[-2,-43],[-2,38],[-24,31],[-24,-28]],p[4]);facet([[-2,-43],[13,-40],[22,-28],[22,35],[-2,38]],p[8]);
+    for(let i=0;i<9;i++){const yy=-28+i*8;pixelLine(...P([[-20,yy]])[0],...P([[18,yy]])[0],i<4?p[2]:p[7],Math.max(1,s));}
+    pixelLine(...P([[-2,-38]])[0],...P([[-2,37]])[0],p[10],Math.max(1,s));
+  }else if(gem.id==='peridot'){
+    const pts=[[-23,16,20,45,-.25],[-2,-6,24,66,-.03],[21,13,18,43,.23]];
+    for(const [x,y,w,h,t] of pts){const arr=[[x-w/2,y+h/2],[x-w/2,y-h/2+8],[x,y-h/2],[x+w/2,y-h/2+8],[x+w/2,y+h/2]];crystal(arr,p);facet([[x-w/2,y+h/2],[x-w/2,y-h/2+8],[x,y-h/2],[x,y+h/2]],p[5]);facet([[x,y-h/2],[x+w/2,y-h/2+8],[x+w/2,y+h/2],[x,y+h/2]],p[3]);pixelLine(...P([[x,y-h/2+6]])[0],...P([[x,y+h/2-2]])[0],p[7],Math.max(1,s));}
+  }
+  ctx.restore();
+}
+
+/* ---------- extraction: rock damage map, hammer and fragment physics ---------- */
+const ROCK_PALETTE=['#4a4038','#594c41','#6a5b4c','#382f2b','#7b6a56','#655647'];
+let crystalSoundPlayed=false;
+function pointInPolygon(x,y,poly){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const a=poly[i],b=poly[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside;}return inside;}
+function polygonArea(poly){let a=0;for(let i=0,j=poly.length-1;i<poly.length;j=i++)a+=poly[j][0]*poly[i][1]-poly[i][0]*poly[j][1];return Math.abs(a*.5);}
+function polygonCentroid(poly){let x=0,y=0;for(const p of poly){x+=p[0];y+=p[1];}return {x:x/poly.length,y:y/poly.length};}
+function clipHalfPlane(poly,nx,ny,c){
+  if(poly.length<3)return [];
+  const out=[];const side=p=>nx*p[0]+ny*p[1]-c;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const a=poly[j],b=poly[i],sa=side(a),sb=side(b);
+    if(sa<=0)out.push(a);
+    if((sa<0&&sb>0)||(sa>0&&sb<0)){const t=sa/(sa-sb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}
+  }
+  return out;
+}
+function rawRockOutline(gem){
+  const rand=rng(hash(gem.id)+404),pts=[];
+  for(let i=0;i<14;i++){const a=-Math.PI/2+i/14*TAU,rr=35+rand()*9;pts.push([Math.cos(a)*rr,Math.sin(a)*rr*.84]);}
+  return pts;
+}
+function buildRockMap(gem){
+  const outline=rawRockOutline(gem),count=14+(hash(gem.id)%7),seeds=[[0,0]];
+  for(let i=1;i<count;i++){const rad=Math.sqrt(i/(count-1))*.88,a=i*2.399963+rand01(hash(gem.id)+i*13)*.35;seeds.push([Math.cos(a)*rad*39,Math.sin(a)*rad*32]);}
+  const regions=seeds.map((seed,i)=>{
+    let poly=outline.map(p=>p.slice());
+    for(let j=0;j<seeds.length&&poly.length>=3;j++){if(i===j)continue;const o=seeds[j],nx=o[0]-seed[0],ny=o[1]-seed[1],c=(o[0]*o[0]+o[1]*o[1]-seed[0]*seed[0]-seed[1]*seed[1])*.5;poly=clipHalfPlane(poly,nx,ny,c);}
+    const area=polygonArea(poly),centroid=polygonCentroid(poly),rr=rng(hash(gem.id)+i*97),texture=[];
+    let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;for(const p of poly){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minY=Math.min(minY,p[1]);maxY=Math.max(maxY,p[1]);}
+    for(let k=0;k<9;k++){let x,y,guard=0;do{x=lerp(minX,maxX,rr());y=lerp(minY,maxY,rr());guard++;}while(!pointInPolygon(x,y,poly)&&guard<30);texture.push({x,y,w:1+rr()*2.4,h:.7+rr()*1.4,light:rr()>.48});}
+    return {id:i,points:poly,area,centroid,texture,health:1,state:0,hits:0,lastHit:{...centroid},crackAngle:rr()*TAU,seed:hash(gem.id)+i*101,colorIndex:Math.floor(rr()*ROCK_PALETTE.length),shake:0,neighbors:[]};
+  });
+  for(const r of regions){r.neighbors=regions.filter(o=>o!==r&&dist(r.centroid.x,r.centroid.y,o.centroid.x,o.centroid.y)<25).map(o=>o.id);}
+  rockMap={gemId:gem.id,outline,regions,totalArea:regions.reduce((s,r)=>s+r.area,0)};
+  state.totalRegions=regions.length;state.remainingRegions=regions.length;state.extractionProgress=0;state.extractionHits=0;state.integrity=100;state.charge=0;state.extractionReveal=false;state.coreShape='round';state.coreFacets=6;state.coreRevision=0;state.coreScale=.64;extractionRevealAt=0;coreReshapeAt=0;crystalSoundPlayed=false;
+  return rockMap;
+}
+function rand01(seed){const x=Math.sin(seed*12.9898+78.233)*43758.5453;return x-Math.floor(x);}
+function ensureRockMap(){if(!rockMap||rockMap.gemId!==state.gemId)buildRockMap(gemById(state.gemId));return rockMap;}
+function regionWorldPoints(region,cx,cy,size,angle,offset=0){
+  const pts=transformPoints(region.points,cx,cy,size/100,angle);
+  if(!offset)return pts;
+  const c=region.centroid,co=Math.cos(angle),si=Math.sin(angle),wx=cx+(c.x*co-c.y*si)*size/100,wy=cy+(c.x*si+c.y*co)*size/100,dx=wx-cx,dy=wy-cy,d=Math.hypot(dx,dy)||1;
+  return pts.map(([x,y])=>[x+dx/d*offset,y+dy/d*offset]);
+}
+function hitTestRock(p){
+  if(!rockMap||state.phase!=='extract')return {type:'empty'};
+  const c=processingCenter(),size=c.r*2.05,s=size/100,dx=(p.x-c.x)/s,dy=(p.y-c.y)/s,co=Math.cos(state.gemAngle),si=Math.sin(state.gemAngle);
+  const local={x:dx*co+dy*si,y:-dx*si+dy*co};
+  const region=rockMap.regions.find(r=>pointInPolygon(local.x,local.y,r.points));
+  if(region){
+    if(region.state===4){const core=pointInPolygon(local.x,local.y,ellipsePoints(0,0,34,30,22));return {type:core?'crystal':'empty',region,local,world:p};}
+    const coreDistance=Math.hypot(local.x/34,local.y/30);return {type:coreDistance>.78&&coreDistance<1.16?'boundary':'rock',region,local,world:p};
+  }
+  if(pointInPolygon(local.x,local.y,rockMap.outline))return {type:'crystal',local,world:p};
+  return {type:'empty',local,world:p};
+}
+function setRegionDamageState(region){
+  const h=region.health;region.state=h<=0?4:h<=.16?3:h<=.46?2:h<=.82?1:0;
+}
+function damageRegion(region,amount,local,direct=true){
+  if(!region||region.state===4)return false;
+  region.health=clamp(region.health-amount,0,1);region.hits++;if(direct){region.lastHit={x:local.x,y:local.y};if(region.hits===1)region.crackAngle=Math.atan2(local.y-region.centroid.y,local.x-region.centroid.x)+Math.PI*.5;}region.shake=1;setRegionDamageState(region);return true;
+}
+function updateExtractionStats(){
+  if(!rockMap)return;let broken=0,remaining=0;for(const r of rockMap.regions){if(r.state===4)broken+=r.area;else remaining++;}
+  state.extractionProgress=clamp(broken/rockMap.totalArea);state.remainingRegions=remaining;state.totalRegions=rockMap.regions.length;
+}
+function spawnRockFragments(x,y,region,force,count){
+  const amount={light:3,normal:6,heavy:10}[force]||count||5,seed=performance.now()+region.id*37;
+  for(let i=0;i<amount;i++){
+    const rr=rand01(seed+i*19),size=(force==='heavy'?4:2.5)+rr*(force==='heavy'?7:4.5),pts=[];
+    for(let j=0;j<6;j++){const a=j/6*TAU,rad=size*(.62+rand01(seed+i*31+j)*.5);pts.push([Math.cos(a)*rad,Math.sin(a)*rad]);}
+    rockFragments.push({x:x+(rr-.5)*5,y:y+(rand01(seed+i*7)-.5)*4,vx:(rr-.5)*(force==='heavy'?175:115),vy:-8-rand01(seed+i*11)*(force==='heavy'?32:22),rot:rr*TAU,vr:(rand01(seed+i*13)-.5)*12,size,points:pts,color:ROCK_PALETTE[region.colorIndex],life:4.2+rr*1.6,max:5.8,seed:seed+i,bounces:0,settled:false,special:false,texture:[{x:-size*.2,y:-size*.1,w:size*.35,h:1},{x:size*.05,y:size*.18,w:size*.25,h:1}]});
+  }
+  if(rockFragments.length>90)rockFragments.splice(0,rockFragments.length-90);
+}
+function spawnFinalFragment(region){
+  const c=processingCenter(),s=c.r*2.05/100,co=Math.cos(state.gemAngle),si=Math.sin(state.gemAngle),hx=region.lastHit.x,hy=region.lastHit.y,wx=c.x+(hx*co-hy*si)*s,wy=c.y+(hx*si+hy*co)*s,size=22,pts=[];
+  for(let j=0;j<8;j++){const a=j/8*TAU,rad=size*(.68+rand01(region.seed+j)*.5);pts.push([Math.cos(a)*rad,Math.sin(a)*rad]);}
+  rockFragments.push({x:wx,y:wy,vx:34,vy:8,rot:0,vr:3.1,size,points:pts,color:ROCK_PALETTE[region.colorIndex],life:3.8,max:3.8,seed:region.seed,bounces:0,settled:false,special:true,delay:.12,landed:false,texture:[{x:-8,y:-3,w:11,h:3},{x:2,y:5,w:8,h:2},{x:-3,y:1,w:4,h:2}]});
+}
+function updateRockFragments(dt){
+  for(const f of rockFragments){
+    if(f.delay>0){f.delay-=dt;f.life-=dt;continue;}
+    if(!f.settled){f.vy+=(f.special?280:360)*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.rot+=f.vr*dt;const floor=f.special?H*.75:H*(.68+.12*((f.seed%100)/100));if(f.y>=floor){f.y=floor;f.vy*=-.2;f.vx*=.5;f.vr*=.42;f.bounces++;if(f.special&&!f.landed){f.landed=true;screenShake=3;spawnParticles(f.x,f.y,'#96816a',9);audio.tap();}if(f.bounces>2||Math.abs(f.vy)<14){f.settled=true;f.vx=0;f.vy=0;f.vr=0;}}}
+    f.life-=dt;
+  }
+  rockFragments=rockFragments.filter(f=>f.life>0);
+}
+function drawRockFragments(){
+  for(const f of rockFragments){ctx.save();ctx.globalAlpha=clamp(f.life/1.2);const co=Math.cos(f.rot),si=Math.sin(f.rot),pts=f.points.map(([x,y])=>[f.x+x*co-y*si,f.y+x*si+y*co]);pixelPoly(pts,f.color);polyOutline(pts,'#2d2621',1);for(const q of f.texture){const x=f.x+q.x*co-q.y*si,y=f.y+q.x*si+q.y*co;rect(x,y,q.w,Math.max(1,q.h),'#97836a');}ctx.restore();}
+}
+function drawRegionCracks(region,pts,cx,cy,size,angle){
+  if(region.state===0||region.state===4)return;
+  clipPolygon(pts);
+  const c=processingCenter(),s=size/100,rr=rng(region.seed+region.hits*71),level=region.state,segments=level===1?2:level===2?4:6;
+  const hx=region.lastHit.x,hy=region.lastHit.y,co=Math.cos(angle),si=Math.sin(angle),wx=cx+(hx*co-hy*si)*s,wy=cy+(hx*si+hy*co)*s;
+  for(let b=0;b<3;b++){
+    let a=region.crackAngle+b*2.05+(rr()-.5)*.5,x=wx,y=wy;const len=(level===1?7:level===2?12:18)*(c.r/82);
+    for(let j=0;j<segments;j++){a+=(rr()-.5)*.75;const nx=x+Math.cos(a)*len*(.55+rr()*.35),ny=y+Math.sin(a)*len*(.55+rr()*.35);pixelLine(x,y,nx,ny,j%2?'#211c19':'#302821',level===3?2:1);if(j===1&&level>1)pixelLine(x,y,x+Math.cos(a+1.2)*len*.6,y+Math.sin(a+1.2)*len*.6,'#241f1b',1);x=nx;y=ny;}
+  }
+  if(level===3){for(let i=0;i<3;i++){const a=rr()*TAU;pixelLine(wx+Math.cos(a)*4,wy+Math.sin(a)*4,wx+Math.cos(a)*10,wy+Math.sin(a)*10,'#a08a6d',1);}}
+  ctx.restore();
+}
+function drawRockShell(cx,cy,size,angle){
+  if(!rockMap)return;
+  for(const region of rockMap.regions){
+    if(region.state===4)continue;const off=region.state===3?2.2:0,pts=regionWorldPoints(region,cx,cy,size,angle,off),color=ROCK_PALETTE[region.colorIndex];
+    if(region.state===3)pixelPoly(pts.map(([x,y])=>[x+2,y+3]),'rgba(0,0,0,.38)');
+    pixelPoly(pts,color);polyOutline(pts,region.state>1?'#342c26':'#45392f',1);
+    for(const q of region.texture){const wp=transformPoints([[q.x,q.y]],cx,cy,size/100,angle)[0];rect(wp[0],wp[1],Math.max(1,q.w*size/100),Math.max(1,q.h*size/100),q.light?'#96816a':'#2d2723');}
+    drawRegionCracks(region,pts,cx,cy,size,angle);
+  }
+}
+function drawChisel(x,y,a=-.4){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);rect(-4,-30,8,34,'#2a211a');rect(-3,-29,6,31,'#7d6b50');rect(-2,-28,2,28,'#b49a6b');pixelPoly([[-5,4],[5,4],[3,18],[-3,18]],'#3b3d3a');pixelLine(-3,5,3,5,'#a7aaa0',2);pixelLine(0,18,0,23,'#d0d1c4',1);ctx.restore();
+}
+function drawDebrisTray(x,y){
+  ellipseFill(x,y+6,46,16,'rgba(0,0,0,.4)');pixelPoly([[x-43,y-2],[x+43,y-2],[x+34,y+15],[x-34,y+15]],'#3a2d25');pixelPoly([[x-38,y],[x+38,y],[x+31,y+10],[x-31,y+10]],'#211b18');pixelLine(x-38,y,x+38,y,'#8b6d43',2);pixelLine(x-31,y+10,x+31,y+10,'#57422f',1);pixelText('CHIPS',x,y+18,'#8f795a',1,'center');
+}
+function drawHammer(x,y,angle=-.55,sc=1,alpha=1){
+  ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(angle);ctx.scale(sc,sc);
+  pixelLine(0,2,28,48,'#241a13',8);pixelLine(1,2,28,47,'#8a5d34',5);pixelLine(4,7,27,42,'#c18b4d',2);pixelLine(8,13,25,37,'#6f4729',1);
+  rect(-5,-10,10,20,'#5e4728');rect(-3,-9,6,18,'#b28a48');rect(-2,-8,2,16,'#e0bd73');
+  rect(-21,-9,42,18,'#252423');rect(-19,-8,38,15,'#5d5d57');rect(-17,-7,34,5,'#9b9c91');rect(-17,3,34,3,'#42433f');rect(-21,-9,6,18,'#383936');rect(15,-9,6,18,'#74756c');rect(-16,-6,3,9,'#c3c3b5');ctx.restore();
+}
+function startHammerSwing(point,force,hitInfo){
+  if(hammerAnim||state.extractionReveal)return;hammerAnim={start:performance.now(),duration:force==='heavy'?285:235,point:{...point},force,hitInfo,impact:false};state.charge=0;pointer.charging=false;updateChargeUI();
+}
+function reshapeCoreFromStrike(force='normal'){
+  const hits=state.extractionHits,facets=Math.min(12,6+Math.floor(hits/2)),shape=hits%3===0?CORE_SHAPES[Math.floor(hits/3)%CORE_SHAPES.length]:state.coreShape;
+  const scale=clamp(state.coreScale+({light:.035,normal:.018,heavy:-.055}[force]||0),.5,.82);
+  if(facets===state.coreFacets&&shape===state.coreShape&&Math.abs(scale-state.coreScale)<.0001)return;
+  state.coreFacets=facets;state.coreShape=shape;state.coreScale=scale;state.coreRevision++;coreReshapeAt=performance.now();
+  const c=processingCenter();spawnParticles(c.x,c.y,gemById(state.gemId).palette[3],8);audio.tap();
+}
+function applyHammerImpact(anim){
+  const hit=anim.hitInfo||{type:'empty'};
+  if((hit.type==='rock'||hit.type==='boundary')&&hit.region.state<4){
+    const dmg=({light:.42,normal:.72,heavy:1}[anim.force])*(hit.type==='boundary'?.9:1),splash={light:.12,normal:.3,heavy:.6}[anim.force],echo={light:.04,normal:.1,heavy:.22}[anim.force];
+    damageRegion(hit.region,dmg,hit.local,true);
+    for(const id of hit.region.neighbors){const n=rockMap.regions[id];if(n.state<4){damageRegion(n,splash,n.centroid,false);for(const id2 of n.neighbors){const n2=rockMap.regions[id2];if(n2.state<4)damageRegion(n2,echo,n2.centroid,false);}}}
+    state.extractionHits++;reshapeCoreFromStrike(anim.force);spawnRockFragments(hit.world.x,hit.world.y,hit.region,anim.force);screenShake=anim.force==='heavy'?4:anim.force==='normal'?2.5:1.4;audio.hammer(anim.force);
+  }else if(hit.type==='crystal'){
+    state.integrity=Math.max(90,state.integrity-1);screenShake=1;audio.warning();toast(t('carefulCrystal'));
+  }else{audio.tap();}
+  impactEffects.push({x:hit.world.x,y:hit.world.y,start:performance.now(),force:anim.force,valid:hit.type==='rock'||hit.type==='boundary'});updateExtractionStats();updateProgressUI();
+  if(state.remainingRegions===0)beginCrystalReveal(hit.region);
+}
+function beginCrystalReveal(lastRegion){
+  if(state.extractionReveal||state.phase!=='extract')return;state.extractionReveal=true;extractionRevealAt=performance.now()+280;crystalSoundPlayed=false;spawnFinalFragment(lastRegion||rockMap.regions[rockMap.regions.length-1]);toast(t('crystalFreeToast'));updateProgressUI();
+}
+function updateExtraction(now,dt){
+  if(pointer.charging&&!pointer.rotating){state.charge=clamp((now-pointer.pressStart)/800);updateChargeUI();}
+  if(hammerAnim){const p=clamp((now-hammerAnim.start)/hammerAnim.duration);if(p>=.34&&!hammerAnim.impact){hammerAnim.impact=true;applyHammerImpact(hammerAnim);}if(p>=1)hammerAnim=null;}
+  if(state.extractionReveal&&extractionRevealAt&&now>=extractionRevealAt){if(!crystalSoundPlayed){audio.crystal();crystalSoundPlayed=true;}if(now-extractionRevealAt>2750){state.extractionReveal=false;extractionRevealAt=0;state.shape=state.coreShape;state.cutRange=clamp(state.coreScale+.26,.76,.98);resetCutSectors();setPhase('cut');toast(t('crystalDiscoveredChooseCut'));}}
+  screenShake*=Math.pow(.02,dt);if(screenShake<.05)screenShake=0;if(rockMap)for(const r of rockMap.regions)r.shake*=Math.pow(.008,dt);
+  impactEffects=impactEffects.filter(e=>now-e.start<360);updateRockFragments(dt);
+}
+function updateChargeUI(){
+  const meter=$('#chargeMeter'),label=$('#chargeValue');if(meter)meter.style.width=(state.charge*100)+'%';if(label)label.textContent=state.charge>.78?(state.lang==='zh'?'重敲':'HEAVY'):state.charge>.28?(state.lang==='zh'?'普通':'NORMAL'):(state.lang==='zh'?'轻敲':'LIGHT');
+}
+function drawImpactEffects(now){
+  for(const e of impactEffects){const p=clamp((now-e.start)/360),r=4+p*(e.force==='heavy'?30:20);ctx.save();ctx.globalAlpha=1-p;for(let i=0;i<7;i++){const a=i/7*TAU+.2;const x0=e.x+Math.cos(a)*r*.55,y0=e.y+Math.sin(a)*r*.55,x1=e.x+Math.cos(a)*r,y1=e.y+Math.sin(a)*r;pixelLine(x0,y0,x1,y1,i%2?'#fff2b8':'#d7a95e',e.force==='heavy'?2:1);}ctx.restore();}
+}
+function drawExtraction(t,now){
+  const c=processingCenter(),gem=gemById(state.gemId),size=c.r*2.05;ensureRockMap();
+  drawStand(c.x,c.y+c.r*.88,c.r*1.08);drawChisel(c.x-c.r*1.35,c.y+c.r*.62,-.55);drawDebrisTray(W*.79,H*.73);
+  const intro=clamp((now-state.flightStart)/520),ease=1-Math.pow(1-intro,3),ox=lerp(-35,c.x,ease),oy=lerp(H*.7,c.y,ease)-Math.sin(intro*Math.PI)*18;
+  let cx=ox,cy=oy,angle=state.gemAngle;
+  if(state.extractionReveal&&extractionRevealAt){const p=clamp((now-extractionRevealAt)/2750);cy-=Math.sin(p*Math.PI)*10;angle+=p*.55;}
+  ctx.save();if(state.extractionReveal&&extractionRevealAt){const p=clamp((now-extractionRevealAt)/900),g=ctx.createRadialGradient(cx,cy,4,cx,cy,c.r*1.8);g.addColorStop(0,`rgba(255,236,178,${.28*p})`);g.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=g;ctx.fillRect(cx-c.r*2,cy-c.r*2,c.r*4,c.r*4);}
+  else{clipPolygon(transformPoints(rockMap.outline,cx,cy,size/100,angle));}
+  const corePulse=coreReshapeAt?1+Math.sin(clamp((now-coreReshapeAt)/520)*Math.PI)*.035:1;
+  drawGem(gem,state.coreShape,cx,cy,c.r*state.coreScale*corePulse,angle,{facets:state.coreFacets,rough:.18,brilliance:.3});ctx.restore();
+  ctx.save();if(screenShake){ctx.translate((Math.random()-.5)*screenShake,(Math.random()-.5)*screenShake);}drawRockShell(cx,cy,size,angle);ctx.restore();
+  if(coreReshapeAt&&now-coreReshapeAt<1250){const p=clamp((now-coreReshapeAt)/1250);ctx.save();ctx.globalAlpha=Math.sin(p*Math.PI);pixelText(shapeNameEn(state.coreShape).toUpperCase()+' / '+state.coreFacets+' FACETS / '+Math.round(state.coreScale/.64*100)+'%',cx,cy+c.r*.86,C.paper2,1,'center');ctx.restore();}
+  if(state.extractionReveal&&extractionRevealAt){const p=clamp((now-extractionRevealAt)/1200),sweep=lerp(-c.r,c.r,p);ctx.save();ctx.globalAlpha=Math.sin(p*Math.PI)*.8;pixelLine(cx+sweep-12,cy-c.r*.55,cx+sweep+12,cy+c.r*.55,'#fff8d8',2);drawStar(cx-sweep*.15,cy-c.r*.2,5,'#ffffff',Math.sin(p*Math.PI));ctx.restore();ctx.save();ctx.globalAlpha=clamp((p-.25)/.35);pixelText('CRYSTAL DISCOVERED',W*.5,H*.2,'#ffe8ad',2,'center');pixelText(gem.name.toUpperCase()+' / INTACT CORE',W*.5,H*.2+22,C.paper2,1,'center');ctx.restore();}
+  drawRockFragments();drawImpactEffects(now);
+  let hx=pointer.inside?pointer.x:W*.7,hy=pointer.inside?pointer.y:H*.36,ha=-.72;
+  if(hammerAnim){const p=clamp((now-hammerAnim.start)/hammerAnim.duration),a=hammerAnim.point;if(p<.34){const q=p/.34;hx=lerp(a.x+22,a.x,q*q);hy=lerp(a.y-44,a.y,q*q);ha=lerp(-1.18,-.42,q);}else if(p<.52){const q=(p-.34)/.18;hx=a.x+Math.sin(q*Math.PI)*10;hy=a.y-q*18;ha=-.42-q*.25;}else{const q=(p-.52)/.48,ee=1-Math.pow(1-q,3);hx=lerp(a.x+8,pointer.x,ee);hy=lerp(a.y-18,pointer.y-8,ee);ha=lerp(-.67,-.72,q);}}
+  else if(pointer.charging){hx=pointer.x+state.charge*5;hy=pointer.y-state.charge*22;ha=-.75-state.charge*.35;}
+  drawHammer(hx,hy,ha,1);
+  if(pointer.charging&&!hammerAnim){const bw=54,bx=pointer.x-bw/2,by=pointer.y-42;rect(bx-2,by-2,bw+4,7,'#1b1511');rect(bx,by,bw,3,'#4b3a28');rect(bx,by,bw*state.charge,3,state.charge>.78?'#e3a15f':state.charge>.28?'#d7bd73':'#9fb286');pixelText(state.charge>.78?'HEAVY':state.charge>.28?'NORMAL':'LIGHT',pointer.x,by-11,C.paper2,1,'center');}
+  pixelText('EXTRACTION PROGRESS',18,18,C.brass,1);rect(18,29,116,5,'#1c1511');rect(19,30,114*state.extractionProgress,3,'#c7a55e');pixelText(Math.round(state.extractionProgress*100)+'%',138,28,C.paper2,1);
+}
+
+/* ---------- cut geometry and gem material renderer ---------- */
+function outlineFor(shape,r=1){
+  const p=[];let n=24;
+  if(shape==='round'){for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU;p.push([Math.cos(a),Math.sin(a)]);}}
+  else if(shape==='oval'){for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU;p.push([Math.cos(a),Math.sin(a)*.76]);}}
+  else if(shape==='emerald'){p.push([-.6,-1],[.6,-1],[.82,-.78],[.82,.78],[.6,1],[-.6,1],[-.82,.78],[-.82,-.78]);}
+  else if(shape==='princess'){p.push([-.68,-1],[.68,-1],[1,-.68],[1,.68],[.68,1],[-.68,1],[-1,.68],[-1,-.68]);}
+  else if(shape==='cushion'){for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU,co=Math.cos(a),si=Math.sin(a);p.push([Math.sign(co)*Math.pow(Math.abs(co),.55),Math.sign(si)*Math.pow(Math.abs(si),.55)]);}}
+  else if(shape==='pear'){n=28;for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU;p.push([Math.sin(a)*(.56+.44*Math.cos(a)),-Math.cos(a)]);}}
+  else if(shape==='marquise'){n=28;for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU;p.push([Math.sin(a)*Math.abs(Math.sin(a)),-Math.cos(a)]);}}
+  else if(shape==='heart'){n=40;for(let i=0;i<n;i++){const a=i/n*TAU;p.push([Math.pow(Math.sin(a),3)*.92,-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/18-.03]);}}
+  else if(shape==='cabochon'){for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU;p.push([Math.cos(a),Math.sin(a)*.82]);}}
+  return p.map(([x,y])=>[x*r,y*r]);
+}
+function facetedOutline(shape,cx,cy,r,angle,facets){
+  const n=clamp(Math.round(facets||8),5,24),base=outlineFor(shape,1),pts=[];
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*TAU,rad=polygonRadiusAtAngle(base,0,0,a);pts.push([Math.cos(a)*rad,Math.sin(a)*rad]);}
+  return transformPoints(pts,cx,cy,r,angle);
+}
+function gemGeometry(shape,cx,cy,r,angle,facets=0){
+  const outer=facets?facetedOutline(shape,cx,cy,r,angle,facets):transformPoints(outlineFor(shape,r),cx,cy,1,angle);
+  let inner;
+  if(facets)inner=facetedOutline(shape,cx,cy,r*(shape==='cabochon'?.72:shape==='emerald'||shape==='princess'?.56:.55),angle,facets);
+  else if(shape==='cabochon')inner=transformPoints(outlineFor(shape,r*.72),cx,cy,1,angle);
+  else if(shape==='emerald'||shape==='princess')inner=transformPoints(outlineFor(shape,r*.56),cx,cy,1,angle);
+  else inner=transformPoints(outlineFor(shape,r*.55),cx,cy,1,angle);
+  return {outer,inner};
+}
+function distanceToSegment(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;if(l2<1e-9)return dist(px,py,ax,ay);const t=clamp(((px-ax)*dx+(py-ay)*dy)/l2);return dist(px,py,ax+t*dx,ay+t*dy);}
+function distanceToPolygon(px,py,points){let best=Infinity;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];best=Math.min(best,distanceToSegment(px,py,a[0],a[1],b[0],b[1]));}return best;}
+function polygonRadiusAtAngle(points,cx,cy,a){const dx=Math.cos(a),dy=Math.sin(a);let best=Infinity;for(let i=0;i<points.length;i++){const p=points[i],q=points[(i+1)%points.length],sx=q[0]-p[0],sy=q[1]-p[1],den=dx*sy-dy*sx;if(Math.abs(den)<1e-9)continue;const rx=p[0]-cx,ry=p[1]-cy,t=(rx*sy-ry*sx)/den,u=(rx*dy-ry*dx)/den;if(t>0&&u>=0&&u<=1)best=Math.min(best,t);}return Number.isFinite(best)?best:0;}
+function cutGuideGeometry(){const c=processingCenter(),r=c.r*state.cutRange;return {cx:c.x,cy:c.y,r,outer:gemGeometry(state.shape,c.x,c.y,r,state.cutAngle,state.coreFacets).outer,guide:gemGeometry(state.shape,c.x,c.y,r*1.06,state.cutAngle,state.coreFacets).outer};}
+function cutGuideHit(p,tolerance=0){const g=cutGuideGeometry(),tol=tolerance||Math.max(10,g.r*.16);return distanceToPolygon(p.x,p.y,g.guide)<=tol;}
+function cutSectorIndex(a){return Math.floor((((a+Math.PI/2)%TAU+TAU)%TAU)/TAU*CUT_SECTORS)%CUT_SECTORS;}
+function cutSectorAngle(i){return -Math.PI/2+(i+.5)/CUT_SECTORS*TAU;}
+function cutRemainingPath(cx,cy,r){const path=new Path2D();for(let i=0;i<CUT_SECTORS;i++)if(!state.cutSectors[i]){const a0=-Math.PI/2+i/CUT_SECTORS*TAU,a1=-Math.PI/2+(i+1)/CUT_SECTORS*TAU;path.moveTo(cx,cy);path.arc(cx,cy,r,a0,a1);path.closePath();}return path;}
+function resetCutSectors(){state.cutSectors.fill(false);state.cutProgress=0;}
+function markCutSector(i){let changed=0;for(const off of [-1,0,1]){const n=(i+off+CUT_SECTORS)%CUT_SECTORS;if(!state.cutSectors[n]){state.cutSectors[n]=true;changed++;}}return changed;}
+function markCutSweep(a0,a1){const delta=angleDelta(a0,a1);if(Math.abs(delta)>.7)return markCutSector(cutSectorIndex(a1));const steps=Math.max(1,Math.ceil(Math.abs(delta)/(TAU/CUT_SECTORS)*1.5));let changed=0;for(let i=0;i<=steps;i++)changed+=markCutSector(cutSectorIndex(a0+delta*i/steps));return changed;}
+function cutAtPointer(p){
+  const hit=cutGuideHit(p);pointer.onGuide=hit;if(!hit)return false;
+  const c=processingCenter(),a=Math.atan2(p.y-c.y,p.x-c.x),changed=markCutSweep(pointer.lastAngle,a);pointer.lastAngle=a;
+  if(changed){const before=state.cutProgress;state.cutProgress=state.cutSectors.filter(Boolean).length/CUT_SECTORS;spawnParticles(p.x,p.y,gemById(state.gemId).palette[3],3);audio.cut();updateProgressUI();if(before<.999&&state.cutProgress>=.999){audio.success();toast(t('roughFree'));}}
+  return true;
+}
+function drawCutRoughMatrix(gem,cx,cy,r,angle){
+  if(!state.cutSectors.some(v=>!v))return;const outer=gemGeometry(state.shape,cx,cy,r,angle,state.coreFacets).outer;
+  clipPolygon(outer);ctx.clip(cutRemainingPath(cx,cy,r*1.6));ctx.globalAlpha=.94;rect(cx-r,cy-r,r*2,r*2,mix('#39322c',gem.palette[1],.16));
+  const rr=rng(hash(gem.id+state.shape)+91);ctx.globalAlpha=.86;
+  for(let i=0;i<120;i++){const x=cx+(rr()-.5)*r*2,y=cy+(rr()-.5)*r*2;rect(x,y,Math.max(1,r*.022),Math.max(1,r*.018),rr()>.42?'#776b5b':'#171310');}
+  drawRawGem(gem,cx,cy,r*2.75,angle,.22,true);ctx.restore();
+}
+function drawGem(gem,shape,cx,cy,r,angle=0,opt={}){
+  const rough=opt.rough??0,brilliance=opt.brilliance??1,p=gem.palette;
+  const {outer,inner}=gemGeometry(shape,cx,cy,r,angle,opt.facets||0);
+  ctx.save();
+  if(opt.alpha!==undefined)ctx.globalAlpha=opt.alpha;
+  // ground shadow and dark girdle
+  pixelPoly(outer.map(([x,y])=>[x+2,y+4]),'rgba(0,0,0,.38)');
+  pixelPoly(outer,p[1]);polyOutline(outer,p[0],Math.max(1,Math.round(r/28)));
+  if(shape==='cabochon'){
+    pixelPoly(outer,p[4]);
+    for(let i=0;i<5;i++){const k=.86-i*.14;const dome=transformPoints(outlineFor(shape,r*k),cx,cy-r*(.04+i*.012),1,angle);pixelPoly(dome,p[Math.min(8,4+i)]);}
+    const sheen=transformPoints([[-.55,-.35],[-.18,-.62],[.28,-.48],[.05,-.2]],cx,cy,r,angle);
+    pixelPoly(sheen,mix(p[6],'#ffffff',.35+brilliance*.2));
+    const low=transformPoints([[-.45,.38],[.1,.58],[.55,.3],[.18,.18]],cx,cy,r,angle);
+    pixelPoly(low,p[gem.id==='moonstone'?7:2]);
+    if(gem.id==='opal'){const rr=rng(hash(gem.id)),shift=Math.floor((angle+Math.PI)/(Math.PI/3));for(let i=0;i<7;i++){const a=rr()*TAU,rad=rr()*r*.5;const patch=ellipsePoints(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad*.7,r*(.08+rr()*.13),r*.05,8);pixelPoly(patch,[p[6],p[7],p[8],p[9]][(i+shift)%4]);}}
+    if(gem.id==='moonstone'){const band=transformPoints([[-.62,.05],[-.2,-.08],[.25,.02],[.62,.16],[.2,.19],[-.25,.1]],cx,cy,r,angle+Math.sin(angle)*.12);pixelPoly(band,p[7]);}
+  }else{
+    const n=outer.length,light=-1.05+Math.sin(angle)*.42;
+    for(let i=0;i<n;i++){
+      const a=outer[i],b=outer[(i+1)%n],c=inner[(i+1)%n],d=inner[i];
+      const mid=Math.atan2((a[1]+b[1])/2-cy,(a[0]+b[0])/2-cx);
+      const facing=Math.cos(mid-light);
+      let idx=facing>.55?6:facing>.05?5:facing>-.5?4:3;
+      if(i%3===0)idx=Math.max(2,idx-1);if(i%4===1)idx=Math.min(7,idx+1);
+      const col=mix(p[idx],p[8],clamp((brilliance-.45)*.22));
+      pixelPoly([a,b,c,d],col);
+      pixelLine(a[0],a[1],b[0],b[1],i%2?p[2]:p[0],1);
+      if(facing>.5&&brilliance>.45){pixelLine(d[0],d[1],c[0],c[1],mix(p[7],'#ffffff',brilliance*.45),Math.max(1,Math.round(r/34)));}
+    }
+    pixelPoly(inner,p[5]);polyOutline(inner,p[2],1);
+    // table facets and internal refraction
+    const tab=inner.map(([x,y])=>[cx+(x-cx)*.72,cy+(y-cy)*.72]);
+    pixelPoly(tab,p[6]);
+    const tri=[[inner[0],inner[Math.floor(n*.22)],tab[Math.floor(n*.1)]],[inner[Math.floor(n*.52)],inner[Math.floor(n*.72)],tab[Math.floor(n*.6)]]];
+    pixelPoly(tri[0],p[4]);pixelPoly(tri[1],p[3]);
+    const reflection=transformPoints([[-.3,-.28],[.02,-.42],[.28,-.22],[.06,-.08]],cx,cy,r*.82,angle);
+    pixelPoly(reflection,mix(p[7],'#ffffff',.18+brilliance*.24));
+    const reflection2=transformPoints([[-.36,.16],[-.08,.31],[.22,.22],[.02,.08]],cx,cy,r*.72,angle);
+    pixelPoly(reflection2,p[gem.id==='diamond'?7:4]);
+    // mineral-specific interiors
+    const rr=rng(hash(gem.id+shape));
+    if(gem.id==='emerald'){
+      for(let i=0;i<9;i++){const x=(rr()-.5)*r*.8,y=(rr()-.5)*r*.8;rect(cx+x,cy+y,Math.max(1,r*.035),Math.max(1,r*(.03+rr()*.08)),i%3?p[2]:p[8]);}
+      pixelLine(cx-r*.25,cy-r*.2,cx+r*.18,cy+r*.25,p[8],1);
+    }else if(gem.id==='ruby'){
+      for(let i=0;i<4;i++){const x=(rr()-.5)*r*.55;pixelLine(cx+x,cy-r*.28+i*r*.12,cx+x+r*.16,cy+r*.2+i*r*.05,p[7],1);}
+    }else if(gem.id==='opal'){
+      const shift=Math.floor((angle+Math.PI)/(Math.PI/3));for(let i=0;i<6;i++){const a=rr()*TAU,rad=rr()*r*.38;pixelPoly(ellipsePoints(cx+Math.cos(a)*rad,cy+Math.sin(a)*rad,r*.12,r*.05,8),[p[6],p[7],p[8],p[9]][(i+shift)%4]);}
+    }else if(gem.id==='moonstone'){
+      const band=transformPoints([[-.42,.08],[-.08,-.03],[.28,.08],[.44,.19],[.06,.17],[-.2,.12]],cx,cy,r,angle+Math.sin(angle)*.18);pixelPoly(band,p[7]);
+    }else if(gem.id==='tourmaline'){
+      pixelLine(cx-r*.18,cy-r*.38,cx-r*.18,cy+r*.38,p[7],Math.max(1,r*.035));pixelLine(cx+r*.08,cy-r*.3,cx+r*.08,cy+r*.3,p[10],Math.max(1,r*.025));
+    }else if(gem.id==='diamond'){
+      const d1=inner[Math.floor(n*.1)],d2=inner[Math.floor(n*.42)],d3=inner[Math.floor(n*.58)],d4=inner[Math.floor(n*.86)];pixelLine(d1[0],d1[1],d2[0],d2[1],'#9fe9f5',1);pixelLine(d3[0],d3[1],d4[0],d4[1],'#f4b8e5',1);
+    }
+    // angular highlights
+    if(brilliance>.25){
+      const hp=transformPoints([[-.38,-.44],[-.18,-.55],[.04,-.5]],cx,cy,r,angle);
+      for(let i=0;i+1<hp.length;i++)pixelLine(hp[i][0],hp[i][1],hp[i+1][0],hp[i+1][1],mix('#ffffff',p[8],.15),Math.max(1,Math.round(r/30)));
+      const starX=cx+Math.cos(light+angle*.35)*r*.42,starY=cy+Math.sin(light+angle*.35)*r*.42;
+      drawStar(starX,starY,Math.max(2,r*.075),'#fffbe8',.55+brilliance*.45);
+    }
+  }
+  if(rough>0){
+    clipPolygon(outer);ctx.globalAlpha=rough*.55;rect(cx-r,cy-r,r*2,r*2,'#2a241f');
+    const rr=rng(hash(gem.id+shape)+91);ctx.globalAlpha=rough*.8;
+    for(let i=0;i<90;i++){const x=cx+(rr()-.5)*r*2,y=cy+(rr()-.5)*r*2;rect(x,y,Math.max(1,r*.018),Math.max(1,r*.018),rr()>.45?'#776b5b':'#171310');}
+    ctx.globalAlpha=1;ctx.restore();
+  }
+  ctx.restore();
+}
+function drawStar(x,y,r,color='#fff4c8',a=1){ctx.save();ctx.globalAlpha=a;rect(x-r,y, r*2+1,1,color);rect(x,y-r,1,r*2+1,color);rect(x-r*.55,y-r*.55,Math.max(1,r*.5),Math.max(1,r*.5),color);ctx.restore();}
+function drawRoughSectors(gem,cx,cy,r,angle,sectors){
+  const outer=gemGeometry(state.shape,cx,cy,r,angle,state.coreFacets).outer;
+  clipPolygon(outer);
+  for(let i=0;i<sectors.length;i++)if(!sectors[i]){
+    const a0=-Math.PI/2+i/sectors.length*TAU,a1=-Math.PI/2+(i+1)/sectors.length*TAU;
+    ctx.save();ctx.clip(wedgePath(cx,cy,r*1.2,a0,a1));ctx.globalAlpha=.5;rect(cx-r,cy-r,r*2,r*2,'#302820');
+    const rr=rng(hash(gem.id)+i*77);ctx.globalAlpha=.8;
+    for(let j=0;j<16;j++)rect(cx-r+rr()*r*2,cy-r+rr()*r*2,Math.max(1,r*.025),Math.max(1,r*.018),j%2?'#8b7c67':'#17130f');
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+/* ---------- workshop scene ---------- */
+function drawRoom(t){
+  const wall=ctx.createLinearGradient(0,0,0,H*.64);wall.addColorStop(0,'#211914');wall.addColorStop(.55,'#2c211b');wall.addColorStop(1,'#181310');ctx.fillStyle=wall;ctx.fillRect(0,0,W,H);
+  // clean wall: soft depth only, without decorative linework
+  const halo=ctx.createRadialGradient(W*.5,H*.3,8,W*.5,H*.3,W*.42);halo.addColorStop(0,'rgba(151,111,65,.11)');halo.addColorStop(1,'rgba(151,111,65,0)');ctx.fillStyle=halo;ctx.fillRect(0,0,W,H*.58);
+  const nx=W*.5,ny=H*.055,nw=W*.19,nh=H*.43;
+  pixelPoly([[nx-nw*.42,ny+nh],[nx-nw*.5,ny+nh*.62],[nx-nw*.34,ny+nh*.22],[nx,ny],[nx+nw*.34,ny+nh*.22],[nx+nw*.5,ny+nh*.62],[nx+nw*.42,ny+nh]],'rgba(10,8,7,.28)');
+  rect(0,H*.53,W,2,'#120e0c');rect(0,H*.53+2,W,2,'#5a4530');rect(0,H*.53+4,W,H*.045,'#1d1713');
+  // left window: clear dusk glass
+  const wx=W*.075,wy=H*.12,ww=W*.17,wh=H*.27;
+  rect(wx-6,wy-6,ww+12,wh+12,'#120e0c');rect(wx-3,wy-3,ww+6,wh+6,C.brassD);rect(wx,wy,ww,wh,'#1b2a36');
+  const sky=ctx.createLinearGradient(0,wy,0,wy+wh);sky.addColorStop(0,'#1d2d3d');sky.addColorStop(.62,'#405466');sky.addColorStop(1,'#8a7561');ctx.fillStyle=sky;ctx.fillRect(wx,wy,ww,wh);
+  rect(wx,wy+wh*.72,ww,wh*.28,'#1c2b26');
+  for(let i=0;i<9;i++){const tx=wx+i*ww/8,th=wh*(.16+(i%3)*.05);rect(tx,wy+wh-th,2,th,'#14221e');pixelPoly([[tx-5,wy+wh-th+5],[tx+1,wy+wh-th-6],[tx+7,wy+wh-th+5]],'#172922');}
+  rect(wx+ww/2-1,wy,2,wh,'#5c472c');rect(wx,wy+wh*.46,ww,2,'#5c472c');rect(wx-7,wy+wh+4,ww+14,4,'#6d5335');
+  // right shelving with books and specimen jars
+  const sx=W*.745,sy=H*.18,sw=W*.19;
+  rect(sx-5,sy-5,sw+10,7,'#15100d');rect(sx-5,sy,sw+10,3,C.brassD);rect(sx-3,sy+3,sw+6,3,'#2b211a');
+  const bookColors=['#5b3930','#3e4d3d','#594b6c','#7a5c32','#314653'];
+  for(let i=0;i<8;i++){const bw=5+(i%3)*2,bh=20+(i*7)%14;rect(sx+i*8,sy-bh,bw,bh,bookColors[i%5]);rect(sx+i*8+1,sy-bh+3,bw-2,1,'#b2996b');}
+  for(let i=0;i<3;i++){const jx=sx+sw-30+i*10,jh=15+i*3;rect(jx,sy-jh,7,jh,'#293b3b');rect(jx+1,sy-jh+2,5,jh-4,'#54706a');rect(jx,sy-jh-2,7,2,C.brassD);}
+  rect(sx+7,sy+13,sw-14,4,'#19110e');rect(sx+7,sy+16,sw-14,2,C.brassD);
+  // centered hanging lamp
+  const lx=W*.5;rect(lx-1,0,2,H*.105,'#120e0c');rect(lx,0,1,H*.105,'#8a6c42');
+  pixelPoly([[lx-27,H*.105],[lx+27,H*.105],[lx+17,H*.165],[lx-17,H*.165]],'#4b3925');
+  pixelPoly([[lx-24,H*.108],[lx+24,H*.108],[lx+15,H*.158],[lx-15,H*.158]],C.brassD);
+  pixelPoly([[lx-18,H*.111],[lx+18,H*.111],[lx+12,H*.151],[lx-12,H*.151]],'#8f703d');
+  rect(lx-14,H*.157,28,3,C.brass);rect(lx-9,H*.163,18,3,'#f6dc94');rect(lx-4,H*.168,8,2,'#fff3c4');
+  const flick=.86+Math.sin(t*7.3)*.035+Math.sin(t*13.7)*.018;
+  ctx.save();ctx.globalAlpha=.12*flick;const cone=ctx.createLinearGradient(0,H*.17,0,H*.66);cone.addColorStop(0,'#ffe3a1');cone.addColorStop(1,'rgba(255,210,130,0)');ctx.fillStyle=cone;ctx.beginPath();ctx.moveTo(lx-9,H*.17);ctx.lineTo(lx-W*.27,H*.66);ctx.lineTo(lx+W*.27,H*.66);ctx.lineTo(lx+9,H*.17);ctx.closePath();ctx.fill();ctx.restore();
+  // desk
+  const dy=H*.58;
+  const desk=ctx.createLinearGradient(0,dy,0,H);desk.addColorStop(0,'#4a3428');desk.addColorStop(1,'#281c16');ctx.fillStyle=desk;ctx.fillRect(0,dy,W,H-dy);
+  rect(0,dy,W,5,'#765239');rect(0,dy+5,W,3,'#241914');
+  for(let i=0;i<7;i++){const rr=rng(711+i),x=rr()*W,y=dy+18+rr()*(H-dy-26);rect(x,y,10+rr()*26,1,'rgba(20,13,10,.22)');}
+  rect(0,H-13,W,13,'#1c1410');rect(0,H-15,W,2,C.brassD);rect(0,H-13,W,1,'#8a6c3d');
+  // tools and work surface
+  drawTweezers(W*.11,H*.77,.35);drawMagnifier(W*.86,H*.75);drawBook(W*.08,H*.88);
+  if(state.phase==='grind'||state.phase==='buff')drawWheelBase(W*.5,H*.78);
+  else drawVelvetMat(W*.5,H*.72,Math.min(W*.31,H*.25));
+  // centered pool of lamplight on the bench
+  ctx.save();ctx.globalAlpha=.1*flick;const pool=ctx.createRadialGradient(W*.5,H*.55,4,W*.5,H*.55,W*.3);pool.addColorStop(0,'#ffe3a1');pool.addColorStop(1,'rgba(255,210,130,0)');ctx.fillStyle=pool;ctx.fillRect(W*.18,H*.34,W*.64,H*.4);ctx.restore();
+  ctx.save();ctx.globalAlpha=.22;
+  for(let i=0;i<9;i++){const x=(i*73+Math.sin(t*.2+i)*14)%W,y=(i*47-t*(2+i%3))%(H*.58);rect(x,y<0?y+H*.58:y,1,1,'#d9c18d');}
+  ctx.restore();
+}
+function drawVelvetMat(cx,cy,rx,ry){
+  ellipseFill(cx,cy+5,rx+3,ry+3,'rgba(0,0,0,.35)');ellipseFill(cx,cy,rx,ry,'#211922');ellipseLine(cx,cy,rx,ry,'#6f5562',1);ellipseLine(cx,cy,rx-4,ry-3,'#171219',1);
+  for(let i=0;i<12;i++){const a=i/12*TAU;rect(cx+Math.cos(a)*(rx-7),cy+Math.sin(a)*(ry-5),1,1,'#8a6b78');}
+}
+function drawWheelBase(cx,cy){
+  rect(cx-72,cy+15,144,18,'#1b1411');rect(cx-68,cy+11,136,9,'#5d472d');rect(cx-60,cy+3,120,12,'#7b6240');rect(cx-54,cy+3,108,3,'#b39660');
+  for(let i=0;i<6;i++)rect(cx-58+i*21,cy+20,9,4,'#0f0c0a');
+}
+function drawWheel(cx,cy,r,t){
+  ellipseFill(cx,cy+8,r+5,r*.42,'#17110e');ellipseFill(cx,cy,r,r*.38,'#5e564c');ellipseFill(cx,cy-2,r-3,r*.32,'#8a806d');ellipseLine(cx,cy-2,r-4,r*.29,'#b5a98d',1);
+  for(let i=0;i<12;i++){const a=t*2.4+i/12*TAU;const x=cx+Math.cos(a)*(r-7),y=cy-2+Math.sin(a)*r*.25;pixelLine(cx,cy-2,x,y,i%2?'#6a6255':'#a1957d',1);}
+  ellipseFill(cx,cy-4,7,3,C.brassD);rect(cx-2,cy-6,4,4,C.brassL);
+}
+function drawTweezers(x,y,s=1){
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.55);ctx.scale(s,s);
+  pixelLine(-25,0,25,0,'#392d22',5);pixelLine(-25,-1,25,-1,'#b7c0bd',3);pixelLine(-25,-2,25,-2,'#eef1e8',1);pixelLine(-25,3,25,3,'#7e8987',2);pixelLine(24,-1,31,-4,'#d9dfd8',2);pixelLine(24,3,31,5,'#8c9793',2);ctx.restore();
+}
+function drawMagnifier(x,y){
+  ellipseFill(x,y+3,20,7,'rgba(0,0,0,.35)');pixelLine(x+11,y+10,x+29,y+29,C.brassD,7);pixelLine(x+12,y+9,x+29,y+27,C.brass,4);pixelLine(x+13,y+8,x+28,y+24,C.brassL,1);
+  ellipseFill(x,y,17,17,'#2b2119');ellipseFill(x,y,14,14,C.brassD);ellipseFill(x,y,11,11,'#708b8d');ellipseFill(x-3,y-4,6,4,'#b8d1cd');rect(x-7,y+5,5,1,'#d6e5dc');
+}
+function drawBook(x,y){
+  pixelPoly([[x-30,y-9],[x+23,y-13],[x+31,y+7],[x-23,y+12]],'#3c2b21');pixelPoly([[x-27,y-12],[x+23,y-16],[x+28,y+4],[x-22,y+9]],'#d4bf94');pixelLine(x-22,y+9,x+28,y+4,'#8c7149',2);pixelText('GEMS',x-2,y-6,'#6a5538',1,'center');
+}
+function drawCutter(x,y,a,t,vibrate=0){
+  ctx.save();ctx.translate(x+(Math.random()-.5)*vibrate,y+(Math.random()-.5)*vibrate);ctx.rotate(a);
+  rect(-5,-28,10,29,'#231a13');rect(-4,-28,8,27,C.brassD);rect(-3,-28,5,25,C.brass);rect(-2,-27,2,23,C.brassL);
+  ellipseFill(0,2,10,10,'#2a231d');ellipseFill(0,2,8,8,'#9b9b8c');ellipseFill(0,2,5,5,'#d1d0b8');for(let i=0;i<8;i++){const aa=t*8+i/8*TAU;pixelLine(0,2,Math.cos(aa)*7,2+Math.sin(aa)*7,'#66675e',1);}
+  rect(-2,2,4,4,'#42443e');ctx.restore();
+}
+function drawCloth(x,y,a=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(a);pixelPoly([[-22,-15],[16,-18],[24,10],[-15,17]],'#5b3440');pixelPoly([[-18,-12],[13,-14],[19,7],[-12,12]],'#8a5964');pixelLine(-14,-8,11,-10,'#b17e86',2);pixelLine(-10,7,14,4,'#6e404c',2);ctx.restore();
+}
+function drawLooseTray(x,y){
+  ellipseFill(x,y+5,38,14,'rgba(0,0,0,.35)');ellipseFill(x,y,36,12,'#3b2b35');ellipseLine(x,y,36,12,'#806371',1);rect(x-29,y-2,58,1,'#251c25');
+}
+function drawStand(cx,cy,r){
+  ellipseFill(cx,cy+r*.8,r*.72,r*.18,'rgba(0,0,0,.4)');rect(cx-r*.46,cy+r*.35,r*.92,r*.35,'#3b2b21');rect(cx-r*.4,cy+r*.35,r*.8,3,C.brassD);ellipseFill(cx,cy+r*.35,r*.55,r*.16,'#6d5232');ellipseFill(cx,cy+r*.31,r*.5,r*.13,'#a4854d');
+}
+
+function processingCenter(){return {x:W*.5,y:H*.47,r:Math.min(W,H)*.225};}
+function drawProcessing(t){
+  const {x,y,r}=processingCenter();const gem=gemById(state.gemId);
+  if(state.phase!=='extract')drawStand(x,y+r*.85,r*1.05);
+  if(state.phase==='extract'){
+    drawExtraction(t,performance.now());
+  }else if(state.phase==='cut'){
+    const geo=cutGuideGeometry(),cr=geo.r;
+    drawGem(gem,state.shape,x,y,cr,state.cutAngle,{rough:0,brilliance:.12,facets:state.coreFacets});
+    drawCutRoughMatrix(gem,x,y,cr,state.cutAngle);
+    ctx.save();ctx.setLineDash([3,4]);ctx.strokeStyle='rgba(229,210,172,.72)';ctx.lineWidth=1;ctx.stroke(pathPolygon(geo.guide));ctx.restore();
+    const firstUncut=state.cutSectors.findIndex(v=>!v),a=pointer.down&&pointer.onGuide?pointer.lastAngle:firstUncut>=0?cutSectorAngle(firstUncut):-Math.PI/2;
+    const rad=polygonRadiusAtAngle(geo.guide,x,y,a),cx=x+Math.cos(a)*rad,cy=y+Math.sin(a)*rad;
+    drawCutter(cx,cy,a+Math.PI/2,t,pointer.down?1.7:0);
+    if(state.cutProgress>=.999){drawStar(x-cr*.25,y-cr*.35,4,'#fff0b8',.8);}
+  }else if(state.phase==='grind'){
+    drawWheel(x,y+r*.78,r*1.02,t);
+    drawGem(gem,state.shape,x,y,r*1.02,state.gemAngle,{rough:1-state.grindProgress*.72,brilliance:.18+state.grindProgress*.5,facets:state.coreFacets});
+    drawRoughSectors(gem,x,y,r*1.02,state.gemAngle,state.grindSectors);
+    if(pointer.down){drawStar(pointer.x,pointer.y,3,'#e3c990',.7);}
+  }else if(state.phase==='buff'){
+    drawVelvetMat(x,y+r*.72,r*1.12,r*.34);ellipseFill(x,y+r*.66,r*.83,r*.2,'#5b3440');ellipseLine(x,y+r*.66,r*.83,r*.2,'#9b6c75',1);
+    drawGem(gem,state.shape,x,y,r*1.02,state.gemAngle,{rough:0,brilliance:.68+state.buffProgress*.32,facets:state.coreFacets});
+    drawRoughSectors(gem,x,y,r*1.02,state.gemAngle,state.buffSectors.map(v=>!v));
+    if(pointer.down)drawCloth(pointer.x,pointer.y,Math.sin(t*12)*.12);
+  }
+}
+function jewelryLayout(type=state.jewelryType){
+  const m=Math.min(W,H);
+  if(type==='ring'){const cx=W*.5,cy=H*.59,s=m/410;return {cx,cy,s,gem:{x:cx,y:cy-35*s},r:31*s,loose:{x:W*.22,y:H*.74}};}
+  if(type==='necklace'){const cx=W*.5,cy=H*.54,s=m/390,gy=state.setting==='drop'?30:20;return {cx,cy,s,gem:{x:cx,y:cy+gy*s},r:27*s,loose:{x:W*.2,y:H*.77}};}
+  const cx=W*.53,cy=H*.57,s=m/400;return {cx,cy,s,gem:{x:cx,y:cy-31*s},r:27*s,loose:{x:W*.2,y:H*.76}};
+}
+function prongTips(type,setting,gemTarget,r,shape=state.shape,angle=state.gemAngle,facets=state.coreFacets){
+  const count=setting==='six'?6:setting==='modern'||setting==='minimal'||setting==='chain'||setting==='cuff'?2:4;
+  const outline=gemGeometry(shape,gemTarget.x,gemTarget.y,r,angle,facets).outer,arr=[];
+  for(let i=0;i<count;i++){const a=-Math.PI/2+i/count*TAU,rad=polygonRadiusAtAngle(outline,gemTarget.x,gemTarget.y,a);arr.push({x:gemTarget.x+Math.cos(a)*rad*.94,y:gemTarget.y+Math.sin(a)*rad*.94,a,rad});}return arr;
+}
+function drawJewelry(type,setting,metalId,gem,shape,cx,cy,s,angle=0,opt={}){
+  const m=METALS[metalId].palette;const thick=opt.thickness??state.thickness;
+  ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);
+  const metalLine=(x0,y0,x1,y1,w=4)=>{pixelLine(x0,y0,x1,y1,m[0],w+3);pixelLine(x0,y0,x1,y1,m[2],w+1);pixelLine(x0,y0,x1,y1,m[4],Math.max(1,w*.28));if(metalId==='antique')rect(lerp(x0,x1,.58),lerp(y0,y1,.58),Math.max(1,w*.35),Math.max(1,w*.35),METALS.antique.oxide);};
+  const facets=opt.facets||state.coreFacets;
+  const seat=(gx,gy,r)=>{const outer=gemGeometry(shape,gx,gy,r*1.2,angle,facets).outer,inner=gemGeometry(shape,gx,gy,r*1.035,angle,facets).outer;pixelPoly(outer.map(([x,y])=>[x+2,y+4]),'rgba(0,0,0,.42)');pixelPoly(outer,m[0]);polyOutline(outer,m[4],1);pixelPoly(inner,m[1]);polyOutline(inner,m[2],1);for(let i=0;i<outer.length;i+=2)pixelLine(outer[i][0],outer[i][1],inner[i][0],inner[i][1],m[4],1);};
+  const bezel=(gx,gy,r)=>{const ring=gemGeometry(shape,gx,gy,r*1.14,angle,facets).outer;for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];pixelLine(a[0],a[1],b[0],b[1],m[0],7);pixelLine(a[0],a[1],b[0],b[1],m[2],4);pixelLine(a[0],a[1],b[0],b[1],m[4],1);if(i%2===0)ellipseFill(a[0],a[1],1.8,1.8,m[4]);}};
+  const halo=(gx,gy,r)=>{const ring=gemGeometry(shape,gx,gy,r*1.34,angle,facets).outer;for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];pixelLine(a[0],a[1],b[0],b[1],m[0],3);pixelLine(a[0],a[1],b[0],b[1],m[4],1);if(i%2===0){ellipseFill(a[0],a[1],2.2,2.2,m[2]);rect(a[0]-1,a[1]-1,2,2,m[4]);}}};
+  const thinBezel=(gx,gy,r)=>{const ring=gemGeometry(shape,gx,gy,r*1.12,angle,facets).outer;for(let i=0;i<ring.length;i++){const a=ring[i],b=ring[(i+1)%ring.length];pixelLine(a[0],a[1],b[0],b[1],m[0],4);pixelLine(a[0],a[1],b[0],b[1],m[4],1);}};
+  const outerAt=(gx,gy,r,a)=>{const outline=gemGeometry(shape,gx,gy,r,angle,facets).outer,rad=polygonRadiusAtAngle(outline,gx,gy,a)*1.22;return {x:gx+Math.cos(a)*rad,y:gy+Math.sin(a)*rad};};
+  if(type==='ring'){
+    // band behind stone
+    ellipseLine(0,28,62,45,m[0],13+thick*5);ellipseLine(0,28,62,45,m[2],9+thick*4);ellipseLine(0,26,62,45,m[4],2);
+    ellipseLine(0,28,62,45,m[3],3,0,Math.PI);
+    // shoulders
+    metalLine(-45,0,-22,-24,5);metalLine(45,0,22,-24,5);
+    seat(0,-35,34);
+    if(gem)drawGem(gem,shape,0,-35,31,angle,{brilliance:1,facets});
+    const closed=opt.prongsClosed||0,total=opt.prongTotal||4;
+    if(setting==='bezel'){
+      bezel(0,-35,31);
+      const accents=prongTips('ring',setting,{x:0,y:-35},31,shape,angle,facets);accents.forEach((p,i)=>{const o=outerAt(0,-35,31,p.a);ellipseFill(o.x,o.y,2.4,2.4,i<closed?m[4]:m[2]);});
+    }else if(setting==='modern'){
+      const tips=prongTips('ring',setting,{x:0,y:-35},31,shape,angle,facets);tips.forEach(p=>{const o=outerAt(0,-35,31,p.a);metalLine(o.x,o.y,p.x,p.y,3);ellipseFill(p.x,p.y,2.5,2.5,m[4]);});
+    }else{
+      if(setting==='six')halo(0,-35,31);
+      const tips=prongTips('ring',setting,{x:0,y:-35},31,shape,angle,facets);
+      tips.forEach((p,i)=>{const o=outerAt(0,-35,31,p.a),tx=lerp(o.x,p.x,.28+(i<closed?.5:0)),ty=lerp(o.y,p.y,.28+(i<closed?.5:0));metalLine(o.x,o.y,tx,ty,4);ellipseFill(o.x,o.y,3.2,3.2,m[2]);ellipseFill(o.x,o.y,1.5,1.5,m[4]);ellipseFill(tx,ty,3,3,i<closed?m[4]:m[3]);});
+    }
+  }else if(type==='necklace'){
+    const drop=setting==='drop';const gy=drop?30:20;
+    // chain, sampled bezier
+    const len=58+(opt.chainLength??state.chainLength)*48;const pts=[];
+    for(let i=0;i<=28;i++){const t=i/28,x=lerp(-len,len,t),y=-88+Math.sin(t*Math.PI)*58;pts.push([x,y]);}
+    for(let i=0;i+1<pts.length;i++){metalLine(pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],2+thick*2);if(i%2===0)ellipseFill(pts[i][0],pts[i][1],2.4,2.4,m[4]);}
+    // bail and setting
+    ellipseLine(0,-27,7,9,m[0],4);ellipseLine(0,-27,7,9,m[3],2);
+    if(drop){const plate=gemGeometry(shape,0,gy,35,angle,facets).outer,inner=gemGeometry(shape,0,gy,31,angle,facets).outer;pixelPoly(plate,m[0]);polyOutline(plate,m[4],1);pixelPoly(inner,m[1]);const top=Math.min(...plate.map(p=>p[1]));ellipseLine(0,top-5,6,8,m[0],3);ellipseLine(0,top-5,3,5,m[4],1);}
+    seat(0,gy,29);
+    if(gem)drawGem(gem,shape,0,gy,27,angle,{brilliance:1,facets});
+    if(setting==='bezel')bezel(0,gy,27);
+    else if(setting==='ornate'){
+      halo(0,gy,27);const ornateTips=prongTips('necklace',setting,{x:0,y:gy},27,shape,angle,facets);ornateTips.forEach((p,i)=>{if(i%2)return;const o=outerAt(0,gy,27,p.a),dir=i===0?-1:1;metalLine(o.x,o.y,o.x+dir*8,o.y-10,2);ellipseFill(o.x+dir*8,o.y-10,2.5,2.5,m[4]);});
+    }else if(setting==='minimal')thinBezel(0,gy,27);
+    if(setting!=='bezel'){const tips=prongTips('necklace',setting,{x:0,y:gy},27,shape,angle,facets);tips.forEach((p,i)=>{const o=outerAt(0,gy,27,p.a);metalLine(o.x,o.y,lerp(o.x,p.x,i<(opt.prongsClosed||0)?.75:.15),lerp(o.y,p.y,i<(opt.prongsClosed||0)?.75:.15),3);ellipseFill(o.x,o.y,2.4,2.4,m[4]);});}
+  }else{
+    // bracelet body
+    if(setting==='cuff'){
+      ellipseLine(0,20,77,43,m[0],13+thick*5);ellipseLine(0,20,77,43,m[2],9+thick*4);ellipseLine(0,18,77,43,m[4],2);ellipseLine(0,20,77,43,m[3],3,Math.PI*.12,Math.PI*.88);
+      rect(63,3,12,7,m[0]);rect(65,3,8,3,m[4]);
+    }else{
+      for(let i=0;i<30;i++){const a=i/30*TAU;const x=Math.cos(a)*76,y=20+Math.sin(a)*42;ellipseLine(x,y,4.2,3.2,m[0],3);ellipseLine(x,y,4.2,3.2,i%3?m[2]:m[4],1);}
+    }
+    seat(0,-31,29);
+    if(gem)drawGem(gem,shape,0,-31,27,angle,{brilliance:1,facets});
+    if(setting==='bezel')bezel(0,-31,27);
+    else if(setting==='ornate'){halo(0,-31,27);const tips=prongTips('bracelet',setting,{x:0,y:-31},27,shape,angle,facets);tips.forEach((p,i)=>{const o=outerAt(0,-31,27,p.a),d=i%2?1:-1;metalLine(o.x,o.y,o.x+d*7,o.y-9,2);ellipseFill(o.x+d*7,o.y-9,2.5,2.5,m[4]);});}
+    const tips=prongTips('bracelet',setting,{x:0,y:-31},27,shape,angle,facets);tips.forEach((p,i)=>{const o=outerAt(0,-31,27,p.a);metalLine(o.x,o.y,lerp(o.x,p.x,i<(opt.prongsClosed||0)?.75:.15),lerp(o.y,p.y,i<(opt.prongsClosed||0)?.75:.15),3);ellipseFill(o.x,o.y,2.4,2.4,m[4]);});
+  }
+  ctx.restore();
+}
+function drawDesign(t){
+  const gem=gemById(state.gemId),lay=jewelryLayout();
+  drawVelvetMat(lay.cx,lay.cy+lay.r*.7,Math.min(W*.31,H*.26),Math.min(W*.15,H*.15));
+  if(state.phase==='design'){
+    drawJewelry(state.jewelryType,state.setting,state.metal,gem,state.shape,lay.cx,lay.cy,lay.s,state.gemAngle,{prongsClosed:state.prongTotal,prongTotal:state.prongTotal,facets:state.coreFacets});
+    // small design annotations
+    pixelText(typeNameEn(state.jewelryType)+' / '+shapeNameEn(),W*.5,H*.86,C.paper2,1,'center');
+  }else{
+    drawJewelry(state.jewelryType,state.setting,state.metal,state.mounted?gem:null,state.shape,lay.cx,lay.cy,lay.s,state.gemAngle,{prongsClosed:state.prongsClosed,prongTotal:state.prongTotal,facets:state.coreFacets});
+    if(!state.mounted){
+      const pos=state.dragPos||state.loosePos||lay.loose;
+      ctx.save();ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(229,210,172,.55)';ctx.lineWidth=1;ctx.stroke(pathPolygon(gemGeometry(state.shape,lay.gem.x,lay.gem.y,lay.r*1.1,state.gemAngle,state.coreFacets).outer));ctx.restore();
+      drawLooseTray(lay.loose.x,lay.loose.y);
+      drawGem(gem,state.shape,pos.x,pos.y,lay.r,state.gemAngle,{brilliance:1,facets:state.coreFacets});
+      if(dist(pos.x,pos.y,lay.gem.x,lay.gem.y)<lay.r*1.3)drawStar(lay.gem.x,lay.gem.y,5,'#fff0b0',.8);
+    }else{
+      const tips=prongTips(state.jewelryType,state.setting,lay.gem,lay.r,state.shape,state.gemAngle,state.coreFacets);
+      tips.forEach((p,i)=>{if(i>=state.prongsClosed){const pulse=.55+Math.sin(t*4+i)*.25;drawStar(p.x,p.y,3,'#ffe6a0',pulse);}});
+      if(state.prongsClosed>=state.prongTotal)drawStar(lay.gem.x-lay.r*.3,lay.gem.y-lay.r*.4,5,'#fff7d2',.9);
+    }
+    pixelText(state.mounted?'TAP EACH GLOWING CLAW':'DRAG STONE TO THE SETTING',W*.5,H*.87,C.paper2,1,'center');
+  }
+}
+function drawScene(t){
+  ctx.clearRect(0,0,W,H);drawRoom(t);
+  if(!state.gemId){
+    // empty invitation on the velvet
+    const cx=W*.5,cy=H*.68;ellipseFill(cx,cy,44,15,'rgba(0,0,0,.24)');ellipseLine(cx,cy,44,15,'#79606a',1);
+    pixelText('YOUR NEXT',cx,cy-13,C.paper2,1,'center');pixelText('TREASURE',cx,cy-2,C.brassL,1,'center');
+    drawStar(W*.73,H*.38,3,C.brassL,.45+Math.sin(t*2)*.2);
+  }else if(['extract','cut','grind','buff'].includes(state.phase))drawProcessing(t);
+  else if(state.phase==='design'||state.phase==='set')drawDesign(t);
+  else if(state.phase==='reveal'){
+    // workbench quietly dims behind the reveal
+    alphaRect(0,0,W,H,'#0b0807',.62);
+  }
+  drawParticles();
+  // film grain pixels
+  ctx.save();ctx.globalAlpha=.05;for(let i=0;i<28;i++){const x=(i*97+Math.floor(t*3)*13)%W,y=(i*53+Math.floor(t*2)*7)%H;rect(x,y,1,1,i%2?'#ffffff':'#000000');}ctx.restore();
+}
+
+/* ---------- UI ---------- */
+function buildStoneGrid(){
+  const grid=$('#stoneGrid');grid.innerHTML='';
+  GEMS.forEach((g,i)=>{
+    const b=document.createElement('button');b.className='stone-card'+(state.gemId===g.id?' selected':'');b.dataset.gem=g.id;b.title=`${gemName(g)} · ${g.weight} · ${t('quality')} ${g.quality}`;
+    b.innerHTML=`<canvas width="96" height="96" aria-hidden="true"></canvas><span class="stone-name">${gemName(g)}</span><span class="stone-meta">${g.weight} · Q${g.quality}</span>`;
+    b.addEventListener('click',()=>selectGem(g.id));grid.appendChild(b);
+    const c=$('canvas',b),cc=c.getContext('2d');cc.imageSmoothingEnabled=false;
+    // draw centered in icon canvas via a temporary context swap
+    const old=ctx;ctx=cc;drawRawGem(g,48,48,78,(i%5-.5)*.08);ctx=old;
+  });
+}
+function drawShapeIcons(){
+  $$('.shape-btn').forEach(b=>{const c=$('canvas',b);if(!c)return;const cc=c.getContext('2d');cc.clearRect(0,0,c.width,c.height);cc.imageSmoothingEnabled=false;const old=ctx;ctx=cc;const pts=gemGeometry(b.dataset.shape,c.width/2,c.height/2,11,0).outer;pixelPoly(pts,'#b79a61');polyOutline(pts,'#ead8a7',1);const inner=gemGeometry(b.dataset.shape,c.width/2,c.height/2,11,0).inner;pixelPoly(inner,'#695331');ctx=old;});
+}
+function progressMeter(label,value,small=false,key=''){return `<div class="meter${small?' small':''}"${key?` data-meter="${key}"`:''}><i style="width:${clamp(value)*100}%"></i></div><div class="meter-caption"><span>${label}</span><span data-progress-value="${key}">${Math.round(value*100)}%</span></div>`;}
+function gemDossier(){const g=gemById(state.gemId);return `<div class="gem-dossier"><div class="dossier-cell"><small>${t('weight')}</small><strong>${g.weight}</strong></div><div class="dossier-cell"><small>${t('quality')}</small><strong>${g.quality} / 100</strong></div><div class="dossier-cell"><small>${t('color')}</small><strong>${gemColor(g)}</strong></div><div class="dossier-cell"><small>${t('difficulty')}</small><strong>${gemDifficulty(g)}</strong></div></div>`;}
+function shapeGrid(){return `<div class="shape-grid">${SHAPES.map(s=>`<button class="shape-btn${state.shape===s.id?' active':''}" data-shape="${s.id}"><canvas width="34" height="34" aria-hidden="true"></canvas>${shapeName(s.id)}</button>`).join('')}</div>`;}
+function metalGrid(){return `<div class="metal-grid">${Object.entries(METALS).map(([id,m])=>`<button class="metal-btn${state.metal===id?' active':''}" data-metal="${id}" title="${metalName(id)}"><i style="background:linear-gradient(135deg,${m.palette[4]},${m.palette[2]} 55%,${m.palette[0]})"></i>${metalShort(id)}</button>`).join('')}</div>`;}
+function settingsGrid(){return `<div class="setting-grid">${SETTINGS[state.jewelryType].map(s=>`<button class="setting-btn${state.setting===s.id?' active':''}" data-setting="${s.id}">${settingName(state.jewelryType,s.id)}</button>`).join('')}</div>`;}
+function stageContent(){
+  const g=state.gemId?gemById(state.gemId):null;
+  if(state.phase==='select')return `<div class="instruction-card"><b>${t('selectInstructionTitle')}</b>${t('selectInstructionText')}</div><div class="control-section"><div class="control-label">${t('theCollection')} <span>${t('twelveSpecimens')}</span></div><p style="font-family:var(--serif);color:var(--paper-2);line-height:1.55;margin:0">${t('chooseMineralText')}</p></div><button class="primary-btn" disabled>${t('selectSpecimen')}</button>`;
+  if(state.phase==='extract'){
+    const force=state.charge>.78?(state.lang==='zh'?'重敲':'HEAVY'):state.charge>.28?(state.lang==='zh'?'普通':'NORMAL'):(state.lang==='zh'?'轻敲':'LIGHT');
+    return `<div class="instruction-card"><b>${t('extractInstructionTitle')}</b>${t('extractInstructionText')}</div><div class="control-section"><div class="control-label">${t('extractionProgress')} <span data-phase-note>${t(state.remainingRegions?'rockRemains':'crystalFree')}</span></div>${progressMeter(t('crystalExposure'),state.extractionProgress,false,'extract')}</div><div class="gem-dossier"><div class="dossier-cell"><small>${t('exposure')}</small><strong>${Math.round(state.extractionProgress*100)}%</strong></div><div class="dossier-cell"><small>${t('rockRegions')}</small><strong>${state.remainingRegions} / ${state.totalRegions}</strong></div><div class="dossier-cell"><small>${t('gemIntegrity')}</small><strong>${Math.round(state.integrity)}%</strong></div><div class="dossier-cell"><small>${t('validStrikes')}</small><strong id="validStrikesValue">${state.extractionHits}</strong></div><div class="dossier-cell"><small>${t('crystalForm')}</small><strong id="coreShapeValue">${shapeName(state.coreShape)} · ${Math.round(state.coreScale/.64*100)}%</strong></div><div class="dossier-cell"><small>${t('facets')}</small><strong id="coreFacetsValue">${state.coreFacets}</strong></div></div><div class="slider-row"><div class="control-label">${t('strikeForce')} <span id="chargeValue">${force}</span></div><div class="meter"><i id="chargeMeter" style="width:${state.charge*100}%"></i></div><div class="meter-caption"><span>${t('tapLight')}</span><span>${t('holdHeavy')}</span></div></div><div class="instruction-card"><b>${t('readStoneTitle')}</b>${t('readStoneText')}</div><button class="primary-btn" id="nextStage" disabled>${t(state.extractionReveal?'crystalDiscoveredBtn':'freeCrystal')}</button>`;
+  }
+  if(state.phase==='cut')return `<div class="control-section" style="margin-top:0"><div class="control-label">${t('cutSilhouette')} <span>${t('traditions9')}</span></div>${shapeGrid()}</div><div class="slider-row"><div class="control-label">${t('cutDirection')} <span id="cutAngleValue">${Math.round(state.cutAngle*180/Math.PI)}°</span></div><input type="range" id="cutAngle" min="-180" max="180" value="${Math.round(state.cutAngle*180/Math.PI)}" aria-label="${t('cutDirection')}"></div><div class="slider-row"><div class="control-label">${t('cutRange')} <span id="cutRangeValue">${Math.round(state.cutRange*100)}%</span></div><input type="range" id="cutRange" min="82" max="100" value="${Math.round(state.cutRange*100)}" aria-label="${t('cutRange')}"></div><div class="control-section"><div class="control-label">${t('stoneReleased')} <span data-phase-note>${t(state.cutProgress>=.999?'cutComplete':'followGuide')}</span></div>${progressMeter(t('outerMatrix'),state.cutProgress,false,'cut')}</div><div class="instruction-card"><b>${t('cutInstructionTitle')}</b>${t('cutInstructionText')}</div><button class="primary-btn" id="nextStage" ${state.cutProgress<.999?'disabled':''}>${t('moveToPolishing')}</button>`;
+  if(state.phase==='grind')return `<div class="instruction-card"><b>${t('refineTitle')}</b>${t('refineText')}</div><div class="control-section"><div class="control-label">${t('surfaceCondition')} <span data-phase-note>${t(state.grindProgress>=.999?'facetsRefined':'roughCrystal')}</span></div>${progressMeter(t('facetsRefinedMeter'),state.grindProgress,false,'grind')}${progressMeter(t('roughnessRemaining'),1-state.grindProgress,true,'rough')}</div><div class="gem-dossier"><div class="dossier-cell"><small>${t('cutLabel')}</small><strong>${shapeName()}</strong></div><div class="dossier-cell"><small>${t('clarity')}</small><strong>${Math.round(35+state.grindProgress*60)}%</strong></div></div><button class="primary-btn" id="nextStage" ${state.grindProgress<.999?'disabled':''}>${t('beginFinalPolish')}</button>`;
+  if(state.phase==='buff')return `<div class="instruction-card"><b>${t('polishTitle')}</b>${t('polishText')}</div><div class="control-section"><div class="control-label">${t('finalLustre')} <span data-phase-note>${t(state.buffProgress>=.999?'mirrorPolished':'awaitingBrilliance')}</span></div>${progressMeter(t('polishComplete'),state.buffProgress,false,'buff')}${progressMeter(t('surfaceHaze'),1-state.buffProgress,true,'haze')}</div><div class="instruction-card"><b>${gemName(g)} ${t('character')}</b>${gemNote(g)}</div><button class="primary-btn" id="nextStage" ${state.buffProgress<.999?'disabled':''}>${t('finishDesign')}</button>`;
+  if(state.phase==='design')return `<div class="control-section" style="margin-top:0"><div class="control-label">${t('jewelryForm')} <span>${t('oneStoneOnly')}</span></div><div class="segmented">${['ring','necklace','bracelet'].map(type=>`<button class="jewelry-tab${state.jewelryType===type?' active':''}" data-type="${type}">${typeName(type)}</button>`).join('')}</div></div><div class="control-section"><div class="control-label">${t('settingStyle')} <span>${t('fourDesigns')}</span></div>${settingsGrid()}</div><div class="control-section"><div class="control-label">${t('metal')} <span>${metalName()}</span></div>${metalGrid()}</div>${state.jewelryType==='necklace'?`<div class="slider-row"><div class="control-label">${t('chainLength')} <span id="chainLengthValue">${Math.round(35+state.chainLength*55)}%</span></div><input type="range" id="chainLength" min="0" max="100" value="${Math.round(state.chainLength*100)}" aria-label="${t('chainLength')}"></div>`:''}<div class="slider-row"><div class="control-label">${t(state.jewelryType==='ring'?'bandWeight':state.jewelryType==='necklace'?'chainWeight':'bangleWeight')} <span id="thicknessValue">${Math.round(25+state.thickness*70)}%</span></div><input type="range" id="thickness" min="0" max="100" value="${Math.round(state.thickness*100)}" aria-label="${t('jewelryForm')}"></div><div class="slider-row"><div class="control-label">${t('stoneDirection')} <span id="gemAngleValue">${Math.round(state.gemAngle*180/Math.PI)}°</span></div><input type="range" id="gemAngle" min="-180" max="180" value="${Math.round(state.gemAngle*180/Math.PI)}" aria-label="${t('stoneDirection')}"></div><div class="instruction-card"><b>${t('preservedTitle')}</b>${t('preservedText')}</div><button class="primary-btn" id="nextStage">${t('mountStone')}</button>`;
+  if(state.phase==='set')return `<div class="instruction-card"><b>${t(state.mounted?'secureSetting':'placeStone')}</b>${t(state.mounted?'secureText':'placeText')}</div><div class="control-section"><div class="control-label">${t('mounting')} <span data-phase-note>${t(state.mounted?'stoneSeated':'stoneLoose')}</span></div>${progressMeter(t('gemSeated'),state.mounted?1:0,false,'mount')}</div><div class="control-section"><div class="control-label">${t('settingClaws')} <span data-phase-note>${t('clawsClosed',{done:state.prongsClosed,total:state.prongTotal})}</span></div>${progressMeter(t('clawsSecured'),state.prongTotal?state.prongsClosed/state.prongTotal:0,false,'prongs')}</div><div class="gem-dossier"><div class="dossier-cell"><small>${t('jewel')}</small><strong>${typeName()}</strong></div><div class="dossier-cell"><small>${t('metal')}</small><strong>${metalShort()}</strong></div></div><button class="primary-btn" id="nextStage" ${state.revealReady?'':'disabled'}>${t('revealMasterpiece')}</button>`;
+  return `<div class="instruction-card"><b>${t('restingBox')}</b>${t('restingBoxText')}</div><button class="primary-btn" id="openRevealAgain">${t('viewMasterpiece')}</button>`;
+}
+
+const PHASE_META={
+  select:['01','chooseStone','chooseStoneSub','awaitingSpecimen','chooseStoneHint'],
+  extract:['01','breakRough','breakRoughSub','extractingCrystal','extractHint'],
+  cut:['02','cutCrystal','cutCrystalSub','cuttingCrystal','cutHint'],
+  grind:['03','refineFacets','refineFacetsSub','grinding','grindHint'],
+  buff:['04','bringPolish','bringPolishSub','polishing','buffHint'],
+  design:['05','composeJewel','composeJewelSub','designDesk','designHint'],
+  set:['06','setStone','setStoneSub','settingStone','setHint'],
+  reveal:['07','revealStage','revealSub','masterpieceComplete','revealHint']
+};
+function renderUI(force=false,closeDrawers=false){
+  const meta=PHASE_META[state.phase]||PHASE_META.select;
+  $('#stepNumber').textContent=meta[0];$('#stageTitle').textContent=t(meta[1]);$('#stageSubtitle').textContent=t(meta[2]);
+  $('#benchStatus').textContent=t(meta[3]);setHint(t(meta[4]));
+  $('#stageControls').innerHTML=stageContent();$('#stageControls').scrollTop=0;
+  drawShapeIcons();updateProgressUI();updateStagebar();
+  $$('.stone-card').forEach(b=>b.classList.toggle('selected',b.dataset.gem===state.gemId));
+  $('#undoBtn').disabled=!history.length;
+  $('#reworkBtn').disabled=!state.gemId||['select','extract','cut','grind'].includes(state.phase);
+  canvas.style.cursor=state.phase==='extract'?'none':'grab';
+  if(closeDrawers&&window.innerWidth<=900){$('#stonePanel').classList.remove('open');$('#toolPanel').classList.remove('open');$('#mobileStonesBtn').classList.remove('active');$('#mobileToolsBtn').classList.remove('active');}
+}
+function updateStagebar(){
+  const idx=STAGE_INDEX[state.phase]||0;
+  $$('.stage-step').forEach((el,i)=>{el.classList.toggle('active',i===idx);el.classList.toggle('done',i<idx);});
+  $$('.stage-line').forEach((el,i)=>el.classList.toggle('done',i<idx));
+}
+function updateProgressUI(){
+  const vals={extract:state.extractionProgress,cut:state.cutProgress,grind:state.grindProgress,buff:state.buffProgress,rough:1-state.grindProgress,haze:1-state.buffProgress,mount:state.mounted?1:0,prongs:state.prongTotal?state.prongsClosed/state.prongTotal:0};
+  $$('[data-meter]').forEach(el=>{const v=vals[el.dataset.meter];if(v!==undefined)$('i',el).style.width=(clamp(v)*100)+'%';});
+  $$('[data-progress-value]').forEach(el=>{const v=vals[el.dataset.progressValue];if(v!==undefined)el.textContent=Math.round(v*100)+'%';});
+  const next=$('#nextStage');
+  if(next){const ok=state.phase==='extract'?false:state.phase==='cut'?state.cutProgress>=.999:state.phase==='grind'?state.grindProgress>=.999:state.phase==='buff'?state.buffProgress>=.999:state.phase==='set'?state.revealReady:true;next.disabled=!ok;}
+  const strikes=$('#validStrikesValue');if(strikes)strikes.textContent=state.extractionHits;
+  const coreShape=$('#coreShapeValue');if(coreShape)coreShape.textContent=shapeName(state.coreShape)+' · '+Math.round(state.coreScale/.64*100)+'%';
+  const coreFacets=$('#coreFacetsValue');if(coreFacets)coreFacets.textContent=state.coreFacets;
+  const note=$('[data-phase-note]');
+  if(note){if(state.phase==='extract')note.textContent=t(state.remainingRegions?'rockRemains':'crystalFree');if(state.phase==='cut')note.textContent=t(state.cutProgress>=.999?'cutComplete':'followGuide');if(state.phase==='grind')note.textContent=t(state.grindProgress>=.999?'facetsRefined':'roughCrystal');if(state.phase==='buff')note.textContent=t(state.buffProgress>=.999?'mirrorPolished':'awaitingBrilliance');if(state.phase==='set')note.textContent=t(state.mounted?'stoneSeated':'stoneLoose');}
+}
+function setHint(text,duration=0){currentHint=text;const el=$('#canvasHint');el.textContent=text;el.classList.remove('hidden');if(duration){clearTimeout(hintTimer);hintTimer=setTimeout(()=>el.classList.add('hidden'),duration);}}
+function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+function updateCuratorNote(){$('#curatorNote').textContent=state.gemId?gemNote(gemById(state.gemId)):t('curatorDefault');}
+function applyStaticLanguage(){
+  document.documentElement.lang=state.lang==='zh'?'zh-CN':'en';document.title=state.lang==='zh'?'宝石工坊 — GEM ATELIER':'GEM ATELIER — 宝石工坊';
+  $$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+  $$('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
+  $$('[data-i18n-title]').forEach(el=>el.setAttribute('title',t(el.dataset.i18nTitle)));
+  $$('[data-i18n-placeholder]').forEach(el=>el.setAttribute('placeholder',t(el.dataset.i18nPlaceholder)));
+  $('#langBtn').textContent=state.lang==='zh'?'EN':'中文';$('#langBtn').setAttribute('aria-label',state.lang==='zh'?'Switch to English':'切换到中文');$('#langBtn').title=state.lang==='zh'?'Switch to English':'切换到中文';
+  $('#benchNote').textContent=t('benchQuote');updateCuratorNote();
+}
+function setLanguage(lang){
+  if(lang!=='zh'&&lang!=='en')return;state.lang=lang;try{localStorage.setItem(LANG_KEY,lang);}catch(_){}
+  applyStaticLanguage();buildStoneGrid();renderUI();const selected=state.selectedPieceId;renderCollectionGrid();if(selected)showPiece(selected);if(revealPiece)populateReveal();audio.click();
+}
+
+/* ---------- crafting state machine ---------- */
+const SNAP_KEYS=['phase','gemId','shape','cutAngle','cutRange','cutProgress','cutSectors','grindProgress','buffProgress','jewelryType','setting','metal','thickness','chainLength','gemAngle','mounted','prongsClosed','prongTotal','revealReady','serial','createdAt','completion','inspectZoom','extractionHits','integrity','coreShape','coreFacets','coreRevision','coreScale'];
+function snapshot(){const o={};for(const k of SNAP_KEYS)o[k]=Array.isArray(state[k])?state[k].slice():state[k];o.grindSectors=state.grindSectors.slice();o.buffSectors=state.buffSectors.slice();return o;}
+function pushHistory(){history.push(snapshot());if(history.length>30)history.shift();$('#undoBtn').disabled=false;}
+function applySnapshot(o){for(const k of SNAP_KEYS)if(k in o)state[k]=Array.isArray(o[k])?o[k].slice():o[k];state.grindSectors=o.grindSectors?o.grindSectors.slice():Array(16).fill(false);state.buffSectors=o.buffSectors?o.buffSectors.slice():Array(16).fill(false);state.dragPos=null;state.loosePos=null;hammerAnim=null;pointer.charging=false;pointer.rotating=false;state.charge=0;if(state.phase==='extract')ensureRockMap();closeReveal(false);renderUI();}
+function resetCraft(){Object.assign(state,{phase:'select',gemId:null,shape:'round',cutAngle:0,cutRange:.94,cutProgress:0,cutSectors:Array(CUT_SECTORS).fill(false),grindProgress:0,buffProgress:0,grindSectors:Array(16).fill(false),buffSectors:Array(16).fill(false),jewelryType:'ring',setting:'four',metal:'yellow',thickness:.5,chainLength:.5,gemAngle:0,mounted:false,prongsClosed:0,prongTotal:4,loosePos:null,dragPos:null,revealReady:false,serial:null,createdAt:null,completion:100,inspectZoom:false,extractionProgress:0,remainingRegions:0,totalRegions:0,integrity:100,extractionHits:0,charge:0,extractionReveal:false,coreShape:'round',coreFacets:6,coreRevision:0,coreScale:.64});particles=[];rockFragments=[];impactEffects=[];hammerAnim=null;rockMap=null;extractionRevealAt=0;screenShake=0;coreReshapeAt=0;pointer.down=false;pointer.charging=false;pointer.rotating=false;revealPiece=null;$('#curatorNote').textContent=t('curatorDefault');}
+function selectGem(id){
+  if(!GEMS.some(g=>g.id===id))return;audio.ensure();pushHistory();resetCraft();state.gemId=id;state.phase='extract';state.flightStart=performance.now();buildRockMap(gemById(id));
+  $('#curatorNote').textContent=gemNote(gemById(id));renderUI(false,true);audio.select();toast(t('movedToWorkbench',{name:gemName(gemById(id))}));
+}
+function setPhase(phase,record=true){if(phase==='inspect')phase='extract';if(!PHASES.includes(phase))return;if(record)pushHistory();state.phase=phase;state.dragPos=null;pointer.down=false;pointer.charging=false;pointer.rotating=false;state.charge=0;hammerAnim=null;if(phase==='extract')ensureRockMap();if(phase==='set'){state.mounted=false;state.prongsClosed=0;state.revealReady=false;const lay=jewelryLayout();state.loosePos={...lay.loose};state.prongTotal=prongTips(state.jewelryType,state.setting,lay.gem,lay.r).length;}renderUI(false,true);}
+function handleNext(){
+  audio.ensure();
+  if(state.phase==='inspect'||state.phase==='extract')return;
+  else if(state.phase==='cut'&&state.cutProgress>=.999){state.gemAngle=state.cutAngle;setPhase('grind');audio.click();}
+  else if(state.phase==='grind'&&state.grindProgress>=.999){setPhase('buff');audio.click();}
+  else if(state.phase==='buff'&&state.buffProgress>=.999){setPhase('design');audio.click();toast(t('stoneReady'));}
+  else if(state.phase==='design'){setPhase('set');audio.click();}
+  else if(state.phase==='set'&&state.revealReady)startReveal();
+}
+function chooseShape(id){if(!SHAPES.some(s=>s.id===id))return;pushHistory();state.shape=id;resetCutSectors();renderUI();audio.click();}
+function chooseJewelry(type){if(!SETTINGS[type])return;pushHistory();state.jewelryType=type;state.setting=SETTINGS[type][0].id;state.mounted=false;state.prongsClosed=0;state.revealReady=false;renderUI();audio.click();}
+function chooseSetting(id){if(!SETTINGS[state.jewelryType].some(s=>s.id===id))return;pushHistory();state.setting=id;state.mounted=false;state.prongsClosed=0;state.revealReady=false;renderUI();audio.click();}
+function chooseMetal(id){if(!METALS[id])return;pushHistory();state.metal=id;renderUI();audio.click();}
+function undo(){if(!history.length){toast(t('nothingUndo'));return;}const prev=history.pop();applySnapshot(prev);audio.click();toast(t('lastStepUndone'));}
+function rework(){if(!state.gemId)return;pushHistory();state.phase='buff';state.buffProgress=0;state.buffSectors=Array(16).fill(false);state.mounted=false;state.prongsClosed=0;state.revealReady=false;closeReveal(false);renderUI();audio.click();toast(t('returnedPolish'));}
+function askConfirm(title,text,ok,action){$('#confirmTitle').textContent=title;$('#confirmText').textContent=text;$('#confirmOkBtn').textContent=ok;confirmAction=action;$('#confirmScrim').classList.add('open');}
+function closeConfirm(){$('#confirmScrim').classList.remove('open');confirmAction=null;}
+function restart(){askConfirm(t('startAgain'),t('startAgainText'),t('startAgainBtn'),()=>{history=[];resetCraft();closeReveal(false);renderUI();audio.click();toast(t('benchReady'));});}
+
+/* ---------- pointer craftsmanship ---------- */
+function pointerPos(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+function onPointerDown(e){
+  if(!state.gemId||state.phase==='reveal')return;if(state.phase==='extract'&&(hammerAnim||state.extractionReveal))return;
+  audio.ensure();const p=pointerPos(e);pointer={down:true,x:p.x,y:p.y,lastX:p.x,lastY:p.y,lastAngle:0,id:e.pointerId,inside:true,onGuide:false,draggingGem:false,charging:false,rotating:false,pressStart:0,pressPoint:null,pressHit:null,startAngle:state.gemAngle};canvas.setPointerCapture?.(e.pointerId);canvas.classList.add('dragging');
+  if(state.phase==='extract'){pointer.pressPoint=p;pointer.pressHit=hitTestRock(p);pointer.pressStart=performance.now();pointer.charging=true;state.charge=0;updateChargeUI();}
+  else if(state.phase==='cut'){const c=processingCenter();pointer.lastAngle=Math.atan2(p.y-c.y,p.x-c.x);cutAtPointer(p);}
+  else if(state.phase==='grind'||state.phase==='buff'){processWork(p);}
+  else if(state.phase==='set'){
+    if(!state.mounted){const lay=jewelryLayout(),pos=state.loosePos||lay.loose;if(dist(p.x,p.y,pos.x,pos.y)<lay.r*1.6){pointer.draggingGem=true;state.dragPos={...pos};}}
+    else if(state.prongsClosed<state.prongTotal){const lay=jewelryLayout(),tips=prongTips(state.jewelryType,state.setting,lay.gem,lay.r);const hit=tips.findIndex((t,i)=>i>=state.prongsClosed&&dist(p.x,p.y,t.x,t.y)<Math.max(15,lay.r*.55));if(hit>=0)closeProng(hit);}
+  }
+  e.preventDefault();
+}
+function onPointerMove(e){
+  const p=pointerPos(e);pointer.x=p.x;pointer.y=p.y;pointer.inside=true;
+  if(state.phase==='extract'){
+    if(pointer.down){const moved=dist(p.x,p.y,pointer.pressPoint.x,pointer.pressPoint.y);if(moved>12){pointer.rotating=true;pointer.charging=false;state.charge=0;updateChargeUI();state.gemAngle=pointer.startAngle+(p.x-pointer.pressPoint.x)*.012;}else if(pointer.charging){state.charge=clamp((performance.now()-pointer.pressStart)/800);updateChargeUI();}}
+    e.preventDefault();return;
+  }
+  if(!pointer.down)return;
+  if(state.phase==='cut'){cutAtPointer(p);}
+  else if(state.phase==='grind'||state.phase==='buff')processWork(p);
+  else if(state.phase==='set'&&pointer.draggingGem){state.dragPos=p;}
+  pointer.lastX=p.x;pointer.lastY=p.y;e.preventDefault();
+}
+function onPointerUp(e){
+  if(state.phase==='extract'){
+    if(!pointer.rotating&&pointer.charging&&pointer.pressPoint&&!hammerAnim&&!state.extractionReveal){const held=performance.now()-pointer.pressStart,force=held>=650?'heavy':held>=220?'normal':'light';startHammerSwing(pointer.pressPoint,force,pointer.pressHit);}
+    pointer.charging=false;pointer.rotating=false;state.charge=0;updateChargeUI();pointer.down=false;canvas.classList.remove('dragging');try{canvas.releasePointerCapture?.(e.pointerId);}catch(_){}e.preventDefault();return;
+  }
+  if(state.phase==='set'&&pointer.draggingGem){const lay=jewelryLayout(),pos=state.dragPos||state.loosePos||lay.loose;if(dist(pos.x,pos.y,lay.gem.x,lay.gem.y)<lay.r*1.25){pushHistory();state.mounted=true;state.loosePos={...lay.gem};audio.click();toast(t('stoneSeatedToast'));renderUI();}else{state.dragPos=null;}}
+  pointer.down=false;pointer.draggingGem=false;pointer.onGuide=false;canvas.classList.remove('dragging');try{canvas.releasePointerCapture?.(e.pointerId);}catch(_){}
+}
+function onPointerCancel(e){pointer.down=false;pointer.charging=false;pointer.rotating=false;pointer.draggingGem=false;state.charge=0;updateChargeUI();canvas.classList.remove('dragging');try{canvas.releasePointerCapture?.(e.pointerId);}catch(_){}e.preventDefault();}
+function processWork(p){
+  const c=processingCenter();if(dist(p.x,p.y,c.x,c.y)>c.r*1.45)return;
+  const a=Math.atan2(p.y-c.y,p.x-c.x),norm=(a+Math.PI/2+TAU)%TAU,idx=Math.floor(norm/TAU*16),arr=state.phase==='grind'?state.grindSectors:state.buffSectors;
+  let changed=false;for(const off of [-1,0,1]){const i=(idx+off+16)%16;if(!arr[i]){arr[i]=true;changed=true;}}
+  if(changed){const val=arr.filter(Boolean).length/arr.length;if(state.phase==='grind')state.grindProgress=val;else state.buffProgress=val;spawnParticles(p.x,p.y,state.phase==='grind'?'#b8a27b':'#f4dfae',2);state.phase==='grind'?audio.grind():audio.buff();updateProgressUI();if(val>=.999){audio.success();toast(t(state.phase==='grind'?'everyFacet':'polishCompleteToast'));}}
+}
+function closeProng(i){if(i<state.prongsClosed||i>=state.prongTotal)return;pushHistory();state.prongsClosed=i+1;audio.click();if(state.prongsClosed>=state.prongTotal){state.revealReady=true;audio.success();toast(t('settingSecure'));}renderUI();}
+function forceFinishExtraction(){if(state.phase!=='extract')return;ensureRockMap();for(const r of rockMap.regions){r.health=0;r.state=4;}updateExtractionStats();beginCrystalReveal(rockMap.regions[rockMap.regions.length-1]);updateProgressUI();}
+function forceFinishCut(){state.cutSectors.fill(true);state.cutProgress=1;updateProgressUI();}
+function forceFinishPolish(){state.grindProgress=1;state.grindSectors.fill(true);state.buffProgress=1;state.buffSectors.fill(true);updateProgressUI();}
+function mountGem(){const lay=jewelryLayout();state.mounted=true;state.loosePos={...lay.gem};state.dragPos=null;renderUI();}
+function closeAllProngs(){state.prongsClosed=state.prongTotal;state.revealReady=state.mounted;renderUI();}
+function spawnParticles(x,y,color,n=4){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*32,vy:-12-Math.random()*30,life:.45+Math.random()*.35,max:.8,color,size:Math.random()>.7?2:1});}
+function updateParticles(dt){for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=80*dt;p.life-=dt;}particles=particles.filter(p=>p.life>0);}
+function drawParticles(){for(const p of particles){ctx.save();ctx.globalAlpha=clamp(p.life/p.max);rect(p.x,p.y,p.size,p.size,p.color);ctx.restore();}}
+
+/* ---------- original Web Audio soundscape ---------- */
+const audio={
+  ctx:null,master:null,musicGain:null,sfxGain:null,lastCut:0,lastGrind:0,
+  ensure(){
+    if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{});return;}
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;this.ctx=new AC();
+      this.master=this.ctx.createGain();this.master.gain.value=state.volume;this.master.connect(this.ctx.destination);
+      this.musicGain=this.ctx.createGain();this.musicGain.gain.value=state.music?.16:0;this.musicGain.connect(this.master);
+      this.sfxGain=this.ctx.createGain();this.sfxGain.gain.value=state.sfx?.7:0;this.sfxGain.connect(this.master);
+      this.startAmbient();
+    }catch(_){this.ctx=null;}
+  },
+  startAmbient(){
+    if(!this.ctx)return;const t=this.ctx.currentTime;
+    const filter=this.ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=720;filter.Q.value=.4;filter.connect(this.musicGain);
+    [110,164.81,220].forEach((f,i)=>{const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=i===1?'triangle':'sine';o.frequency.value=f;g.gain.value=i===0?.055:.018;o.connect(g);g.connect(filter);o.start(t);});
+    const lfo=this.ctx.createOscillator(),lg=this.ctx.createGain();lfo.frequency.value=.08;lg.gain.value=.012;lfo.connect(lg);lg.connect(filter.frequency);lfo.start(t);
+  },
+  tone(freq,dur=.16,type='sine',gain=.12,when=0,slide=0){
+    if(!this.ctx||!state.sfx)return;const t=this.ctx.currentTime+when,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(30,freq+slide),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(gain,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(this.sfxGain);o.start(t);o.stop(t+dur+.03);
+  },
+  noise(dur=.12,freq=900,gain=.08,when=0){
+    if(!this.ctx||!state.sfx)return;const t=this.ctx.currentTime+when,len=Math.max(1,Math.floor(this.ctx.sampleRate*dur)),buf=this.ctx.createBuffer(1,len,this.ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    const src=this.ctx.createBufferSource(),f=this.ctx.createBiquadFilter(),g=this.ctx.createGain();src.buffer=buf;f.type='bandpass';f.frequency.value=freq;f.Q.value=.7;g.gain.value=gain;src.connect(f);f.connect(g);g.connect(this.sfxGain);src.start(t);
+  },
+  select(){this.ensure();this.tone(520,.1,'triangle',.1);this.tone(780,.14,'sine',.07,.05);this.noise(.08,1800,.05);},
+  click(){this.ensure();this.tone(880,.07,'triangle',.08);this.tone(1320,.09,'sine',.045,.025);},
+  cut(){this.ensure();const n=performance.now();if(n-this.lastCut<55)return;this.lastCut=n;this.noise(.07,2400+Math.random()*900,.055);this.tone(180+Math.random()*50,.04,'square',.018);},
+  grind(){this.ensure();const n=performance.now();if(n-this.lastGrind<110)return;this.lastGrind=n;this.noise(.12,420,.045);this.tone(72,.1,'sine',.035);},
+  buff(){this.ensure();const n=performance.now();if(n-this.lastGrind>150){this.lastGrind=n;this.noise(.16,1200,.035);}},
+  tap(){this.ensure();this.tone(150,.045,'triangle',.025);this.noise(.035,500,.018);},
+  hammer(force='normal'){this.ensure();const heavy=force==='heavy',light=force==='light';this.noise(heavy?.13:.08,heavy?520:light?1500:950,heavy?.12:light?.045:.075);this.tone(heavy?82:light?180:125,heavy?.18:.11,'triangle',heavy?.11:.06);this.tone(heavy?940:light?1760:1320,.055,'square',heavy?.028:.014);if(heavy)this.tone(55,.22,'sine',.08,.02,-18);},
+  warning(){this.ensure();this.tone(740,.09,'triangle',.055);this.tone(554,.14,'triangle',.045,.07);},
+  crystal(){this.ensure();[783.99,1046.5,1318.5,1567.98,2093].forEach((f,i)=>this.tone(f,.55,'sine',.07,i*.09));this.noise(.28,3200,.025,.12);},
+  success(){this.ensure();[523.25,659.25,783.99].forEach((f,i)=>this.tone(f,.24,'triangle',.07,i*.08));},
+  box(){this.ensure();this.noise(.35,280,.08);this.tone(130,.28,'triangle',.06,.12,-40);},
+  reveal(){this.ensure();this.box();[523.25,659.25,783.99,1046.5,1318.5].forEach((f,i)=>this.tone(f,.5,'sine',.085,.32+i*.14));[261.63,329.63,392].forEach(f=>this.tone(f,1.2,'triangle',.025,.65));},
+  setVolume(v){state.volume=clamp(v);if(this.master)this.master.gain.setTargetAtTime(state.volume,this.ctx.currentTime,.03);},
+  toggleMusic(){state.music=!state.music;this.ensure();if(this.musicGain)this.musicGain.gain.setTargetAtTime(state.music?.16:0,this.ctx.currentTime,.08);$('#musicBtn').classList.toggle('active',state.music);},
+  toggleSfx(){state.sfx=!state.sfx;this.ensure();if(this.sfxGain)this.sfxGain.gain.setTargetAtTime(state.sfx?.7:0,this.ctx.currentTime,.05);$('#sfxBtn').classList.toggle('active',state.sfx);if(state.sfx)this.click();}
+};
+
+/* ---------- reveal and archive ---------- */
+let revealStart=0;
+function makeSerial(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `GA-${String(d.getFullYear()).slice(-2)}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.floor(1000+Math.random()*9000)}`;}
+function startReveal(){
+  audio.ensure();if(state.phase==='reveal'&&revealPiece){openReveal();return;}
+  pushHistory();state.phase='reveal';state.completion=100;state.serial=state.serial||makeSerial();state.createdAt=new Date().toISOString();
+  const gem=gemById(state.gemId);
+  revealPiece={id:'piece-'+Date.now()+'-'+Math.floor(Math.random()*9999),name:`${gemName(gem)} ${typeName()}`,gemId:state.gemId,shape:state.shape,facets:state.coreFacets,jewelryType:state.jewelryType,setting:state.setting,metal:state.metal,thickness:state.thickness,chainLength:state.chainLength,gemAngle:state.gemAngle,completion:100,serial:state.serial,createdAt:state.createdAt};
+  collection.unshift(revealPiece);saveCollection();updateCollectionCount();renderUI();populateReveal();revealStart=performance.now();openReveal();audio.reveal();
+}
+function populateReveal(){
+  if(!revealPiece)return;const p=revealPiece,g=gemById(p.gemId);
+  $('#pieceNameInput').value=p.name;$('#revealSerial').textContent=t('serialPrefix')+' '+p.serial;
+  $('#archiveGrid').innerHTML=`<div><small>${t('stone')}</small><strong>${gemName(g)}</strong></div><div><small>${t('cutLabel')}</small><strong>${shapeName(p.shape)} · ${p.facets||8}f</strong></div><div><small>${t('jewel')}</small><strong>${typeName(p.jewelryType)}</strong></div><div><small>${t('metal')}</small><strong>${metalName(p.metal)}</strong></div><div><small>${t('setting')}</small><strong>${settingName(p.jewelryType,p.setting)}</strong></div><div><small>${t('completion')}</small><strong>${p.completion}%</strong></div>`;
+}
+function openReveal(){if(!revealPiece)return;$('#revealOverlay').classList.add('open');$('#revealOverlay').setAttribute('aria-hidden','false');revealStart=performance.now();}
+function closeReveal(focus=true){$('#revealOverlay').classList.remove('open');$('#revealOverlay').setAttribute('aria-hidden','true');if(focus)$('#newPieceBtn').focus();}
+function drawReveal(t){
+  const c=$('#revealCanvas'),r=c.getContext('2d'),old=ctx;ctx=r;r.imageSmoothingEnabled=false;
+  const sec=(performance.now()-revealStart)/1000,open=clamp((sec-.35)/1.65),ease=1-Math.pow(1-open,3);
+  const bg=r.createRadialGradient(320,205,20,320,205,390);bg.addColorStop(0,'#4b3829');bg.addColorStop(.5,'#241a15');bg.addColorStop(1,'#0d0a08');r.fillStyle=bg;r.fillRect(0,0,640,420);
+  // quiet spotlight
+  r.save();r.globalAlpha=.12*ease;r.fillStyle='#ffe3a1';r.beginPath();r.moveTo(300,0);r.lineTo(120,330);r.lineTo(520,330);r.lineTo(340,0);r.closePath();r.fill();r.restore();
+  pixelText('GEM ATELIER',320,24,C.brass,2,'center');pixelText(revealPiece?revealPiece.serial:'ONE OF A KIND',320,47,C.paper2,1,'center');
+  // box shadow
+  ellipseFill(320,349,190,30,'rgba(0,0,0,.55)');
+  // lid behind jewelry
+  const lidH=118*ease;
+  pixelPoly([[158,258],[482,258],[458,258-lidH],[182,258-lidH]],'#211610');
+  pixelPoly([[170,252],[470,252],[450,252-lidH+8],[190,252-lidH+8]],'#5a3b27');
+  pixelPoly([[182,246],[458,246],[443,246-lidH+18],[197,246-lidH+18]],'#2b1c25');
+  pixelLine(182,246,458,246,C.brassD,3);pixelLine(197,246-lidH+18,443,246-lidH+18,C.brass,2);
+  if(lidH>20){pixelText('GEM ATELIER',320,246-lidH+42,C.brass,1,'center');pixelLine(250,246-lidH+58,390,246-lidH+58,C.brassD,1);}
+  // interior
+  pixelPoly([[154,258],[486,258],[462,342],[178,342]],'#1b1214');pixelPoly([[170,263],[470,263],[450,331],[190,331]],'#33222d');
+  for(let i=0;i<18;i++){const x=185+(i*37)%260,y=270+(i*17)%55;rect(x,y,2,1,i%2?'#513847':'#241922');}
+  // jewelry on velvet
+  if(revealPiece){
+    const p=revealPiece,g=gemById(p.gemId),s=p.jewelryType==='necklace'?.7:.78,cy=p.jewelryType==='necklace'?276:281;
+    ctx.save();ctx.globalAlpha=clamp((sec-.8)/.8);drawJewelry(p.jewelryType,p.setting,p.metal,g,p.shape,320,cy,s,p.gemAngle+Math.sin(t*.65)*.16,{prongsClosed:99,prongTotal:99,thickness:p.thickness,chainLength:p.chainLength,facets:p.facets||8});ctx.restore();
+    const gl=.55+Math.sin(t*2.2)*.25;drawStar(320-24,226,6,'#fff6cf',gl);drawStar(366,249,3,'#fff6cf',gl*.7);
+  }
+  // front of box
+  pixelPoly([[154,258],[486,258],[462,342],[178,342]],'rgba(20,12,9,.18)');
+  pixelPoly([[178,319],[462,319],[462,342],[178,342]],'#422b1e');pixelLine(178,319,462,319,C.brass,3);pixelLine(190,328,450,328,'#6d492d',2);
+  rect(307,321,26,13,C.brassD);rect(310,323,20,8,C.brass);rect(317,325,6,4,'#5b4123');
+  // corner stars
+  const sp=.35+.25*Math.sin(t*1.7);drawStar(112,150,5,'#f7e5b1',sp);drawStar(526,182,4,'#f7e5b1',sp*.8);drawStar(492,105,3,'#f7e5b1',sp*.6);
+  pixelText('HANDCRAFTED BY YOU',320,377,C.paper2,1,'center');
+  ctx=old;
+}
+function exportPNG(){
+  if(!revealPiece)return;const out=document.createElement('canvas');out.width=1200;out.height=900;const o=out.getContext('2d');o.imageSmoothingEnabled=false;
+  o.fillStyle='#17110e';o.fillRect(0,0,1200,900);o.strokeStyle='#8f713f';o.lineWidth=3;o.strokeRect(28,28,1144,844);o.strokeStyle='#4a3825';o.lineWidth=1;o.strokeRect(39,39,1122,822);
+  o.fillStyle='#e5d2ac';o.font='34px Georgia';o.textAlign='center';o.fillText('GEM ATELIER',600,83);o.fillStyle='#b89a58';o.font='15px Courier New';o.fillText('FROM EARTH TO ELEGANCE',600,112);
+  o.drawImage($('#revealCanvas'),60,135,1080,708);
+  o.fillStyle='#e5d2ac';o.font='28px Georgia';o.fillText(revealPiece.name,600,882);o.fillStyle='#a9936d';o.font='12px Courier New';o.fillText(`${gemById(revealPiece.gemId).name} · ${shapeName(revealPiece.shape)} · ${METALS[revealPiece.metal].name} · ${revealPiece.serial}`,600,825);
+  out.toBlob(blob=>{if(!blob){toast(t('imageExportUnavailable'));return;}const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=(revealPiece.name||'gem-atelier').replace(/[^a-z0-9\-_ ]/gi,'').trim().replace(/\s+/g,'-').toLowerCase()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast(t('imageSaved'));},'image/png');
+}
+
+/* ---------- persistent collection cabinet ---------- */
+function loadCollection(){try{const raw=localStorage.getItem(STORAGE_KEY);const data=raw?JSON.parse(raw):[];collection=Array.isArray(data)?data.filter(p=>p&&p.id&&GEMS.some(g=>g.id===p.gemId)):[];}catch(_){collection=[];}}
+function saveCollection(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));}catch(_){toast(t('storageFull'));}}
+function updateCollectionCount(){$('#collectionCount').textContent=collection.length;}
+function openCollection(pieceId=null){$('#collectionDrawer').classList.add('open');$('#collectionDrawer').setAttribute('aria-hidden','false');$('#drawerScrim').classList.add('open');if(pieceId)showPiece(pieceId);else renderCollectionGrid();}
+function closeCollection(){$('#collectionDrawer').classList.remove('open');$('#collectionDrawer').setAttribute('aria-hidden','true');$('#drawerScrim').classList.remove('open');state.selectedPieceId=null;}
+function renderCollectionGrid(){
+  state.selectedPieceId=null;$('#collectionDetail').classList.remove('open');$('#collectionBody').style.display='block';
+  if(!collection.length){$('#collectionBody').innerHTML=`<div class="empty-collection"><div><span>${t('cabinetAwaits')}</span>${t('emptyCollection')}</div></div>`;return;}
+  const grid=document.createElement('div');grid.className='collection-grid';
+  collection.forEach(p=>{const b=document.createElement('button');b.className='collection-card';b.dataset.piece=p.id;b.innerHTML=`<canvas width="220" height="150" aria-hidden="true"></canvas><strong></strong><small>${shapeName(p.shape)} · ${metalShort(p.metal)}</small>`;$('strong',b).textContent=p.name;b.addEventListener('click',()=>showPiece(p.id));grid.appendChild(b);});
+  $('#collectionBody').innerHTML='';$('#collectionBody').appendChild(grid);$$('.collection-card',grid).forEach((b,i)=>drawPiecePreview($('canvas',b),collection[i]));
+}
+function showPiece(id){
+  const p=collection.find(x=>x.id===id);if(!p)return;state.selectedPieceId=id;$('#collectionBody').style.display='none';$('#collectionDetail').classList.add('open');$('#renamePieceInput').value=p.name;drawPiecePreview($('#detailCanvas'),p);
+}
+function drawPiecePreview(canvasEl,p){
+  const cc=canvasEl.getContext('2d'),w=canvasEl.width,h=canvasEl.height,old=ctx;ctx=cc;cc.imageSmoothingEnabled=false;
+  const bg=cc.createRadialGradient(w*.5,h*.45,5,w*.5,h*.5,w*.65);bg.addColorStop(0,'#4a352a');bg.addColorStop(1,'#17110e');cc.fillStyle=bg;cc.fillRect(0,0,w,h);
+  ellipseFill(w*.5,h*.72,w*.36,h*.2,'#211922');ellipseLine(w*.5,h*.72,w*.36,h*.2,'#6f5562',1);
+  const s=p.jewelryType==='necklace'?Math.min(w/245,h/250):Math.min(w/205,h/205),cy=p.jewelryType==='necklace'?h*.61:h*.6;
+  drawJewelry(p.jewelryType,p.setting,p.metal,gemById(p.gemId),p.shape,w*.5,cy,s,p.gemAngle,{prongsClosed:99,prongTotal:99,thickness:p.thickness,chainLength:p.chainLength,facets:p.facets||8});ctx=old;
+}
+function saveRename(){const p=collection.find(x=>x.id===state.selectedPieceId);if(!p)return;const name=$('#renamePieceInput').value.trim();if(!name){toast(t('giveName'));return;}p.name=name;if(revealPiece&&revealPiece.id===p.id){revealPiece.name=name;$('#pieceNameInput').value=name;}saveCollection();renderCollectionGrid();audio.click();toast(t('pieceNameSaved'));}
+function deletePiece(){const p=collection.find(x=>x.id===state.selectedPieceId);if(!p)return;askConfirm(t('releasePiece'),t('releasePieceText'),t('deletePiece'),()=>{collection=collection.filter(x=>x.id!==p.id);saveCollection();updateCollectionCount();renderCollectionGrid();audio.click();toast(t('pieceRemoved'));});}
+
+/* ---------- brand, layout and animation ---------- */
+function drawBrand(){
+  let c=$('#crestCanvas'),cc=c.getContext('2d'),old=ctx;ctx=cc;cc.imageSmoothingEnabled=false;cc.clearRect(0,0,42,42);
+  const rainbow=['#ff5d6c','#ff9f43','#ffe66d','#6ee7a0','#5bc0eb','#7c6ee6','#d96bdb'];
+  for(let i=0;i<=12;i++){const q=i/12,x=3+18*q,y=3+22*q*q;rect(Math.round(x),Math.round(y),2,2,C.brassD);rect(Math.round(39-18*q),Math.round(y),2,2,C.brassD);if(i%3===0){rect(Math.round(x),Math.round(y),1,1,'#fff0b8');rect(Math.round(39-18*q),Math.round(y),1,1,'#fff0b8');}if(i===4||i===8){rect(Math.round(x),Math.round(y)-1,2,2,rainbow[i===4?0:3]);rect(Math.round(39-18*q),Math.round(y)-1,2,2,rainbow[i===4?4:6]);}}
+  ellipseFill(21,27,3.5,4.5,C.brassD);ellipseFill(21,27,1.8,2.8,'#fff0b8');
+  pixelPoly([[21,16],[29,23],[27,31],[21,38],[15,31],[13,23]],'#5b4326');pixelPoly([[21,17],[27.5,23.5],[25.8,30.3],[21,35.8],[16.2,30.3],[14.5,23.5]],C.brass);
+  pixelPoly([[21,19],[26,24],[24,29.5],[21,33.5],[18,29.5],[16,24]],'#2a2038');
+  pixelPoly([[21,19],[26,24],[21,26]],rainbow[1]);pixelPoly([[16,24],[21,26],[18,29.5]],rainbow[2]);pixelPoly([[26,24],[24,29.5],[21,26]],rainbow[4]);pixelPoly([[21,26],[24,29.5],[21,33.5]],rainbow[6]);pixelPoly([[18,29.5],[21,33.5],[21,26]],rainbow[5]);pixelPoly([[21,19],[21,26],[16,24]],rainbow[0]);pixelPoly([[21,26],[18,29.5],[24,29.5]],rainbow[3]);
+  pixelLine(21,26,21,33.5,'#fff7dc',1);rect(20,20,2,2,'#fff7dc');drawStar(32,15,2.5,'#fff4c4',.95);rect(34,12,1,1,rainbow[4]);rect(30,18,1,1,rainbow[6]);ctx=old;
+  c=$('#wordmark');cc=c.getContext('2d');ctx=cc;cc.imageSmoothingEnabled=false;cc.clearRect(0,0,286,35);pixelText('GEM ATELIER',14,6,'#5d4729',4);pixelText('GEM ATELIER',14,3,C.paper,4);rect(14,33,258,1,C.brassD);ctx=old;
+}
+function resizeCanvas(){
+  const frame=$('#canvasFrame'),cw=Math.max(280,Math.floor(frame.clientWidth)),ch=Math.max(220,Math.floor(frame.clientHeight));
+  const mobile=cw<560;W=mobile?Math.min(360,Math.max(300,cw-2)):cw<720?480:640;
+  const minH=mobile?300:W===480?360:420,maxH=mobile?620:620;
+  H=Math.max(minH,Math.min(maxH,Math.round(W*ch/Math.max(1,cw))));H=Math.min(H,ch);
+  scale=Math.max(1,Math.floor(Math.min(cw/W,ch/H)));canvas.width=W;canvas.height=H;canvas.style.width=(W*scale)+'px';canvas.style.height=(H*scale)+'px';ctx.imageSmoothingEnabled=false;
+}
+let lastRender=0;
+function loop(ts){
+  requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastTime)/1000||.016);lastTime=ts;elapsed+=dt;
+  if(window.innerWidth<=900&&ts-lastRender<32)return;lastRender=ts;updateParticles(dt);if(state.phase==='extract')updateExtraction(ts,dt);drawScene(elapsed);if($('#revealOverlay').classList.contains('open'))drawReveal(elapsed);
+  if(Math.floor(elapsed)%2===0)$('#benchClock').textContent=t(Math.sin(elapsed*.03)>.25?'lamplitEvening':'eveningLight');
+}
+function toggleMobileDrawer(which){
+  const stones=$('#stonePanel'),tools=$('#toolPanel'),sb=$('#mobileStonesBtn'),tb=$('#mobileToolsBtn');
+  const showStones=which==='stones';stones.classList.toggle('open',showStones);tools.classList.toggle('open',!showStones);sb.classList.toggle('active',showStones);tb.classList.toggle('active',!showStones);
+}
+
+/* ---------- events ---------- */
+function bindEvents(){
+  $('#stageControls').addEventListener('click',e=>{
+    const shape=e.target.closest('[data-shape]');if(shape){chooseShape(shape.dataset.shape);return;}
+    const type=e.target.closest('[data-type]');if(type){chooseJewelry(type.dataset.type);return;}
+    const setting=e.target.closest('[data-setting]');if(setting){chooseSetting(setting.dataset.setting);return;}
+    const metal=e.target.closest('[data-metal]');if(metal){chooseMetal(metal.dataset.metal);return;}
+    if(e.target.closest('#nextStage'))handleNext();
+    if(e.target.closest('#zoomBtn')){state.inspectZoom=!state.inspectZoom;renderUI();audio.click();}
+    if(e.target.closest('#openRevealAgain'))openReveal();
+  });
+  $('#stageControls').addEventListener('input',e=>{
+    const el=e.target;
+    if(el.id==='inspectAngle'){state.gemAngle=Number(el.value)*Math.PI/180;const s=el.previousElementSibling.querySelector('span');if(s)s.textContent=el.value+'°';}
+    if(el.id==='cutAngle'){state.cutAngle=Number(el.value)*Math.PI/180;resetCutSectors();$('#cutAngleValue').textContent=el.value+'°';updateProgressUI();}
+    if(el.id==='cutRange'){state.cutRange=Number(el.value)/100;resetCutSectors();$('#cutRangeValue').textContent=el.value+'%';updateProgressUI();}
+    if(el.id==='thickness'){state.thickness=Number(el.value)/100;$('#thicknessValue').textContent=Math.round(25+state.thickness*70)+'%';}
+    if(el.id==='chainLength'){state.chainLength=Number(el.value)/100;$('#chainLengthValue').textContent=Math.round(35+state.chainLength*55)+'%';}
+    if(el.id==='gemAngle'){state.gemAngle=Number(el.value)*Math.PI/180;$('#gemAngleValue').textContent=el.value+'°';}
+  });
+  canvas.addEventListener('pointerdown',onPointerDown);canvas.addEventListener('pointermove',onPointerMove);canvas.addEventListener('pointerup',onPointerUp);canvas.addEventListener('pointercancel',onPointerCancel);canvas.addEventListener('pointerleave',()=>{if(!pointer.down)pointer.inside=false;});
+  $('#undoBtn').addEventListener('click',undo);$('#reworkBtn').addEventListener('click',rework);$('#restartBtn').addEventListener('click',restart);
+  $('#confirmCancelBtn').addEventListener('click',closeConfirm);$('#confirmOkBtn').addEventListener('click',()=>{const a=confirmAction;closeConfirm();if(a)a();});
+  $('#confirmScrim').addEventListener('click',e=>{if(e.target===$('#confirmScrim'))closeConfirm();});
+  $('#langBtn').addEventListener('click',()=>setLanguage(state.lang==='zh'?'en':'zh'));$('#collectionBtn').addEventListener('click',()=>openCollection());$('#closeCollectionBtn').addEventListener('click',closeCollection);$('#drawerScrim').addEventListener('click',closeCollection);
+  $('#backToCollectionBtn').addEventListener('click',renderCollectionGrid);$('#saveRenameBtn').addEventListener('click',saveRename);$('#deletePieceBtn').addEventListener('click',deletePiece);
+  $('#renamePieceInput').addEventListener('keydown',e=>{if(e.key==='Enter')saveRename();});
+  $('#savePngBtn').addEventListener('click',exportPNG);
+  $('#newPieceBtn').addEventListener('click',()=>{history=[];resetCraft();closeReveal(false);renderUI();audio.click();if(window.innerWidth<=900)toggleMobileDrawer('stones');});
+  $('#viewCollectionBtn').addEventListener('click',()=>{closeReveal(false);openCollection(revealPiece?.id);});
+  $('#pieceNameInput').addEventListener('input',e=>{if(!revealPiece)return;const name=e.target.value.trim();if(name){revealPiece.name=name;const p=collection.find(x=>x.id===revealPiece.id);if(p)p.name=name;saveCollection();}});
+  $('#musicBtn').addEventListener('click',()=>audio.toggleMusic());$('#sfxBtn').addEventListener('click',()=>audio.toggleSfx());
+  $('#volumeBtn').addEventListener('click',e=>{e.stopPropagation();$('#volumePop').classList.toggle('open');});
+  $('#volumeSlider').addEventListener('input',e=>{audio.ensure();audio.setVolume(Number(e.target.value)/100);$('#volumeValue').textContent=e.target.value+'%';});
+  document.addEventListener('click',e=>{if(!e.target.closest('.volume-pop')&&!e.target.closest('#volumeBtn'))$('#volumePop').classList.remove('open');});
+  $('#mobileStonesBtn').addEventListener('click',()=>toggleMobileDrawer('stones'));$('#mobileToolsBtn').addEventListener('click',()=>toggleMobileDrawer('tools'));
+  window.addEventListener('resize',resizeCanvas);if(window.ResizeObserver)new ResizeObserver(resizeCanvas).observe($('#canvasFrame'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeConfirm();closeCollection();$('#volumePop').classList.remove('open');if($('#revealOverlay').classList.contains('open'))closeReveal();}});
+}
+function init(){
+  canvas=$('#workbenchCanvas');ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+  loadCollection();applyStaticLanguage();buildStoneGrid();drawBrand();resizeCanvas();renderUI();updateCollectionCount();bindEvents();
+  window.__gemAtelier={
+    getState:()=>({phase:state.phase,lang:state.lang,gemId:state.gemId,shape:state.shape,cutProgress:state.cutProgress,cutSectorCount:state.cutSectors.filter(Boolean).length,cutSectors:state.cutSectors.slice(),grindProgress:state.grindProgress,buffProgress:state.buffProgress,polishProgress:state.buffProgress,jewelryType:state.jewelryType,setting:state.setting,metal:state.metal,mounted:state.mounted,prongsClosed:state.prongsClosed,prongTotal:state.prongTotal,collectionCount:collection.length,revealReady:state.revealReady,serial:state.serial,extractionProgress:state.extractionProgress,remainingRegions:state.remainingRegions,totalRegions:state.totalRegions,integrity:state.integrity,extractionHits:state.extractionHits,charge:state.charge,hammerAnimating:Boolean(hammerAnim),fragmentCount:rockFragments.length,extractionReveal:state.extractionReveal,coreShape:state.coreShape,coreFacets:state.coreFacets,coreRevision:state.coreRevision,coreScale:state.coreScale}),
+    selectGem,chooseShape,chooseJewelry,chooseSetting,chooseMetal,setPhase,setLanguage,forceFinishExtraction,forceFinishCut,forceFinishPolish,mountGem,closeAllProngs,startReveal,
+    getRockMap:()=>rockMap?rockMap.regions.map(r=>{const c=processingCenter(),ct=transformPoints([[r.centroid.x,r.centroid.y]],c.x,c.y,c.r*2.05/100,state.gemAngle)[0],lt=r.lastHit?transformPoints([[r.lastHit.x,r.lastHit.y]],c.x,c.y,c.r*2.05/100,state.gemAngle)[0]:null;return {id:r.id,state:r.state,health:r.health,area:r.area,centroid:{x:ct[0],y:ct[1]},lastHit:lt?{x:lt[0],y:lt[1]}:null,points:regionWorldPoints(r,c.x,c.y,c.r*2.05,state.gemAngle)};}):[],
+    getFragments:()=>rockFragments.map(f=>({x:f.x,y:f.y,vy:f.vy,size:f.size,special:Boolean(f.special),settled:f.settled,landed:Boolean(f.landed),life:f.life})),
+    getCutGuide:()=>{const g=cutGuideGeometry();return {cx:g.cx,cy:g.cy,r:g.r,guide:g.guide,outer:g.outer,sectors:CUT_SECTORS,facets:state.coreFacets};},
+    getCore:()=>({shape:state.coreShape,facets:state.coreFacets,revision:state.coreRevision,scale:state.coreScale,sizePercent:Math.round(state.coreScale/.64*100),reshapedAt:coreReshapeAt}),
+    hitTest:(x,y)=>hitTestRock({x,y}),
+    getCanvasRect:()=>{const r=canvas.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,logicalWidth:W,logicalHeight:H};},
+    getCollection:()=>JSON.parse(JSON.stringify(collection))
+  };
+  requestAnimationFrame(loop);
+}
+init();
+</script>
+</body>
+</html>

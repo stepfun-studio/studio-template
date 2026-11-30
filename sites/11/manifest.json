@@ -1,0 +1,52 @@
+{
+  "number": "11",
+  "file_prefix": "11",
+  "title": {
+    "zh": "墨迹山河",
+    "en": "INK FLOW"
+  },
+  "domain": {
+    "zh": "文化与人文",
+    "en": "Culture & Humanities"
+  },
+  "theme_cluster": {
+    "zh": "数字水墨 / 山水生成 / 笔触交互",
+    "en": "Digital Ink Wash / Landscape Generation / Brush Interaction"
+  },
+  "interaction_type": {
+    "zh": "手绘笔触、墨色控制、程序化山河生成、撤销重做、随机灵感与 PNG 导出",
+    "en": "Hand-drawn brushes, ink control, procedural landscape generation, undo/redo, random inspiration, and PNG export"
+  },
+  "description": {
+    "zh": "一个可以亲自作画、控制墨迹、生成山水、创造个人作品的数字水墨工作室。",
+    "en": "A digital ink-wash studio where you can paint by hand, control the flow of ink, generate landscapes, and create your own unique works of art."
+  },
+  "keywords": [
+    "墨迹山河",
+    "数字水墨",
+    "山水生成",
+    "Canvas 2D",
+    "交互艺术",
+    "笔触",
+    "INK FLOW",
+    "digital ink wash",
+    "generative landscape"
+  ],
+  "author": "whitehouse77lux",
+  "created_date": "2026-11-29",
+  "tone": "sand",
+  "skills_used": false,
+  "external_assets_used": false,
+  "files": {
+    "html": "11.html",
+    "entry": "index.html",
+    "prompt": "11.md",
+    "thumbnail": "thumbs/11.jpg",
+    "preview": "preview.mp4",
+    "gallery_cover": "preview/cover.png",
+    "gallery_video": "preview/video.mp4",
+    "prompt_meta": "prompt-meta.json",
+    "manifest": "manifest.json",
+    "readme": "README.md"
+  }
+}

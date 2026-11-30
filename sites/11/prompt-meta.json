@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "DeepSeek Harness",
+    "version": "step-5-ga-alpha-c-261120"
+  },
+  "temperature": null,
+  "seed": "runtime-random",
+  "iterationRounds": 14,
+  "generatedAt": "2026-11-29",
+  "notes": "运行时未暴露温度参数，因此如实记为 null。作品使用 crypto.getRandomValues 与 mulberry32 生成程序化山水，每次生成使用新的运行时 seed。"
+}
