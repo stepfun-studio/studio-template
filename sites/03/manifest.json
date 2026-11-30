@@ -1,0 +1,44 @@
+{
+  "id": "03",
+  "title": {
+    "zh": "太空观测站",
+    "en": "Space Observatory"
+  },
+  "field": "科学与技术",
+  "themeCluster": [
+    "宇宙模拟",
+    "天体物理",
+    "交互可视化"
+  ],
+  "interactionType": [
+    "3D 星图导航",
+    "N 体引力模拟",
+    "点击锁定跟随",
+    "自由飞行",
+    "轨道预测",
+    "截图导出",
+    "天文影像与科学标注"
+  ],
+  "summary": {
+    "zh": "一个可交互的宇宙观测模拟器：在粒子星系与太阳系之间航行，锁定天体观察引力、轨道与轨迹，并浏览韦布望远镜影像与科学标注。",
+    "en": "An interactive universe observatory for navigating particle galaxies and a gravitational solar system, following celestial bodies, inspecting orbital motion, and exploring Webb imagery with scientific annotations."
+  },
+  "keywords": [
+    "太空",
+    "宇宙",
+    "星系",
+    "太阳系",
+    "引力",
+    "轨道",
+    "WebGL",
+    "粒子",
+    "天文",
+    "科学可视化"
+  ],
+  "author": "whitehouse77lux",
+  "createdDate": "2026-11-28",
+  "tone": "night",
+  "type": "website",
+  "entry": "index.html",
+  "editableSource": true
+}

@@ -1,0 +1,21 @@
+{
+  "id": "003",
+  "title": {
+    "zh": "涌现",
+    "en": "Emergence"
+  },
+  "domain": "艺术与美学",
+  "themeCluster": "艺术与美学",
+  "interactionType": "生成艺术＋粒子交互",
+  "description": {
+    "zh": "一件可离线运行的生成式粒子交互作品。观众通过鼠标、触摸或本地摄像头运动改变流场，在 Vortex、Streams、Swarm 三种模式中观察局部运动形成集体结构。",
+    "en": "An offline generative particle artwork. Mouse, touch, or local camera motion reshapes a live field across Vortex, Streams, and Swarm modes, revealing collective structure emerging from local movement."
+  },
+  "keywords": [
+    "生成艺术",
+    "粒子系统",
+    "交互画布"
+  ],
+  "author": "samoyuhuashi99-hash",
+  "createdAt": "2026-11-28"
+}
