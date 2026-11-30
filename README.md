@@ -54,6 +54,7 @@ The following demos are temporarily removed from the gallery catalog. Their sour
 | 秋日来信 · 3D 八音盒 | `autumn-letter` | [sites/autumn-letter](./sites/autumn-letter/) |
 | 女神衣橱 · 沉浸式试衣室 | `muse-wardrobe` | [sites/muse-wardrobe](./sites/muse-wardrobe/) |
 | 开发者公寓 · 九个房间的共创时刻 | `developer-apartment` | [sites/developer-apartment](./sites/developer-apartment/) |
+| 主理人小屋 | `rainy-corner` | [sites/rainy-corner](./sites/rainy-corner/) |
 
 Unlisting does not delete source or shut down independently deployed live-demo URLs. Studio environments pinned to an older commit must update `STUDIO_TEMPLATE_REF` to a merged commit containing this catalog change before the gallery reflects it.
 
