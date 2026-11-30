@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e5dc">
+<title>MISPRINT — An Interactive Risograph Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23fffdf7'/%3E%3Ccircle cx='24' cy='24' r='10' fill='%23E94DA6'/%3E%3Ccircle cx='42' cy='25' r='10' fill='%23F8E600'/%3E%3Ccircle cx='25' cy='42' r='10' fill='%2339B2CD'/%3E%3Ccircle cx='42' cy='42' r='10' fill='%23313C8D'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>MISPRINT</h1>
+      <p>An Interactive Risograph Studio <span class="edition">/ No. 01</span></p>
+    </div>
+    <div class="header-actions">
+      <span class="source-status" id="sourceStatus">Loading sample…</span>
+      <button class="button" id="uploadAll" type="button">Upload Image</button>
+      <input id="globalUpload" type="file" accept="image/*" hidden>
+    </div>
+  </header>
+
+  <main>
+    <section class="studio" aria-label="Risograph paper preview">
+      <p class="studio-intro">A small risograph playground for grayscale separation, halftone screens and controlled misregistration. Start with the sample or bring your own image.</p>
+      <div class="stage-bar">
+        <div><span class="eyebrow">PRINTED PAPER</span><strong id="printCount">0 layers</strong></div>
+        <nav class="orientation-toggle" aria-label="Canvas orientation">
+          <button type="button" data-orientation="portrait" aria-pressed="true">Portrait</button>
+          <button type="button" data-orientation="landscape" aria-pressed="false">Landscape</button>
+        </nav>
+        <div><span class="eyebrow">PLATE PREVIEW</span><strong id="previewName">Magenta · not printed</strong></div>
+      </div>
+      <div class="paper-stage">
+        <div class="paper" id="paper">
+          <canvas id="paperCanvas" width="720" height="960" aria-label="Paper texture"></canvas>
+          <canvas id="printedCanvas" width="720" height="960" aria-label="Immutable printed layers"></canvas>
+          <canvas id="grainCanvas" width="720" height="960" aria-hidden="true"></canvas>
+          <canvas id="previewCanvas" width="720" height="960" aria-label="Movable selected plate preview"></canvas>
+          <canvas id="rollerCanvas" width="720" height="960" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="stage-foot">
+        <span class="workflow"><b>01</b> Select plate <i>→</i> <b>02</b> Replace / move <i>→</i> <b>03</b> Print this layer</span>
+        <span class="gesture">Drag any plate to move · top handle to rotate · slight misregistration is intentional</span>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Plate controls">
+      <div class="panel-head"><span>PLATES</span><span id="plateCountLabel">4 independent screens</span></div>
+      <p class="quick-guide"><strong>Quick start</strong>Keep the sample or upload an image. Choose a plate, drag or rotate it into place, then print each ink once. Undo and Reset are safe.</p>
+
+      <section class="template-section" aria-label="Ink templates">
+        <div class="template-head"><span>INK TEMPLATES</span><span id="templateMode">Four ink</span></div>
+        <div class="template-grid" id="templateGrid"></div>
+      </section>
+
+      <div class="plate-list" id="plateList"></div>
+
+      <section class="controls">
+        <div class="selected-head">
+          <div class="selected-title"><span class="swatch" id="selectedSwatch"></span><h2 id="selectedName">Magenta</h2></div>
+          <button class="replace-button" id="replaceSelected" type="button">Replace Image</button>
+          <input id="plateUpload" type="file" accept="image/*" hidden>
+        </div>
+
+        <div class="color-row">
+          <label for="inkColor">Ink color</label>
+          <input id="inkColor" type="color" value="#ef6a5b">
+        </div>
+
+        <div class="control-row">
+          <label for="dotSize">Dot size</label>
+          <input id="dotSize" type="range" min="3" max="12" step="0.1" value="5.2">
+          <output id="dotSizeValue" for="dotSize">5.2</output>
+        </div>
+        <div class="control-row">
+          <label for="density">Ink density</label>
+          <input id="density" type="range" min="0.35" max="1.65" step="0.01" value="1">
+          <output id="densityValue" for="density">1.00</output>
+        </div>
+        <div class="control-row">
+          <label for="screenAngle">Screen angle</label>
+          <input id="screenAngle" type="range" min="0" max="90" step="1" value="15">
+          <output id="screenAngleValue" for="screenAngle">15°</output>
+        </div>
+        <div class="control-row">
+          <label for="coverageCurve">Coverage curve</label>
+          <input id="coverageCurve" type="range" min="0.60" max="1.80" step="0.01" value="1.18">
+          <output id="coverageCurveValue" for="coverageCurve">1.18</output>
+        </div>
+        <div class="control-row">
+          <label for="blackExtract" id="blackExtractLabel">Indigo extract</label>
+          <input id="blackExtract" type="range" min="0" max="1" step="0.01" value="0.85">
+          <output id="blackExtractValue" for="blackExtract">0.85</output>
+        </div>
+        <p class="print-note separation-note" id="separationNote">Grayscale tonal separation · four spot colors</p>
+
+        <div class="transform-box">
+          <div class="coords">
+            <div class="coord"><span>X</span><strong id="xValue">360.0</strong></div>
+            <div class="coord"><span>Y</span><strong id="yValue">480.0</strong></div>
+          </div>
+          <div class="nudge" aria-label="Move plate">
+            <button class="up" type="button" data-dx="0" data-dy="-1" aria-label="Move up">↑</button>
+            <button class="left" type="button" data-dx="-1" data-dy="0" aria-label="Move left">←</button>
+            <span class="center">MOVE</span>
+            <button class="right" type="button" data-dx="1" data-dy="0" aria-label="Move right">→</button>
+            <button class="down" type="button" data-dx="0" data-dy="1" aria-label="Move down">↓</button>
+          </div>
+          <div class="step-row"><span>Nudge step (paper units)</span><select id="nudgeStep" aria-label="Nudge step"><option value="1">1</option><option value="5" selected>5</option><option value="10">10</option></select></div>
+          <div class="rotate-row">
+            <span>Rotation <strong id="rotationValue">0.0°</strong></span>
+            <div class="rotate-buttons">
+              <button class="rotate-button" id="rotateLeft" type="button">−1°</button>
+              <button class="rotate-button" id="rotateRight" type="button">+1°</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="button print-button" id="printLayer" type="button">Print This Layer</button>
+        <p class="print-note">One impression per plate per round. Printing locks this plate.</p>
+        <button class="button secondary export-button" id="exportPng" type="button" disabled title="Re-renders immutable print records at 2160 × 2880">Export PNG · 3×</button>
+      </section>
+
+      <div class="history-actions">
+        <button class="button secondary" id="undoPrint" type="button" disabled>Undo Last Print</button>
+        <button class="button secondary" id="resetPoster" type="button">Reset Poster</button>
+      </div>
+    </aside>
+  </main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="newPosterDialog" aria-labelledby="newPosterTitle">
+  <form method="dialog">
+    <h2 id="newPosterTitle">Start a new poster?</h2>
+    <p>This clears the current print records. Your main image will be kept as the source for the new template.</p>
+    <div class="dialog-actions">
+      <button class="button secondary" value="cancel" type="submit">Cancel</button>
+      <button class="button" value="confirm" type="submit">Start New Poster</button>
+    </div>
+  </form>
+</dialog>
+
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

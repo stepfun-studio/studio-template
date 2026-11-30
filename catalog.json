@@ -46,6 +46,167 @@
   ],
   "templates": [
     {
+      "id": "002",
+      "scene": "creative",
+      "title": {
+        "zh": "蓝晒实验室",
+        "en": "Cyanotype Lab"
+      },
+      "description": {
+        "zh": "设计并实现《蓝晒实验室》：一款模拟植物蓝晒制作过程的响应式交互网页。以深蓝青花布料、水彩纸与原创 SVG 标本构成俯视工作台，玩家依次完成蘸墨涂布、拖拽构图、计时曝光和喷洒显影，生成专属植物蓝晒作品。",
+        "en": "Design and build Cyanotype Lab, a responsive interactive webpage that simulates botanical cyanotype making. On a deep-blue floral workbench with watercolor paper and original SVG specimens, players coat the paper, arrange plants, expose, spray, and reveal a unique botanical print."
+      },
+      "dir": "sites/002",
+      "tone": "ink",
+      "cover": "sites/002/preview/cover.png",
+      "previewVideo": "sites/002/preview/video.mp4"
+    },
+    {
+      "id": "poetry-in-bloom",
+      "scene": "creative",
+      "title": {
+        "zh": "纸上花事",
+        "en": "Poetry in Bloom"
+      },
+      "description": {
+        "zh": "设计并实现《纸上花事》：一款融合诗歌文学、植物美学与数字交互的响应式创意网站。以宣纸、宋体、低饱和几何花卉呈现中英文诗歌；用户选择花卉并点击虚线缺笔，观看植物生长替代笔画；提供进度、重置、拍照留念与生长拟音。保持极简田园风格，并确保手机、平板、桌面自适应。",
+        "en": "Design and build Poetry in Bloom, a responsive creative website combining poetry, botanical aesthetics, and digital interaction. Present Chinese and English poems on textured xuan paper with serif typography and muted geometric flowers. Let users choose blooms, click dashed missing strokes, and watch plants grow in place, with progress, reset, snapshot, and gentle growth audio. Preserve a minimalist pastoral style across mobile, tablet, and desktop."
+      },
+      "dir": "sites/poetry-in-bloom",
+      "tone": "sand",
+      "cover": "sites/poetry-in-bloom/preview/cover.png",
+      "previewVideo": "sites/poetry-in-bloom/preview/video.mp4"
+    },
+    {
+      "id": "misprint",
+      "scene": "tools",
+      "title": {
+        "zh": "错位成诗：RISO印刷",
+        "en": "MISPRINT"
+      },
+      "description": {
+        "zh": "MISPRINT 是一间可以亲手操作的数字孔版印刷工作室，探索“并不完美的印刷，为什么反而更动人”。作品将上传的图片按黑白色阶拆成独立的专色网点印版，让图像从明暗中重新生长，而不是直接套用原图颜色。你可以选择不同的四色或双色配色模板，也可以单独更换每块印版的图片、油墨颜色，并调整网点大小、密度、角度和色阶覆盖。拖动、旋转或微调印版后，按下「Print This Layer」，印刷滚筒会将这一层真正留在带有纹理的纸上；后续印版必须由你亲手对位。色彩叠印、露出的纸白与有意或无意的错位，共同决定最终画面。你可以撤销上一次印刷、重新开始，并将独一无二的海报导出为高清 PNG。",
+        "en": "MISPRINT is a hands-on digital risograph studio built around a question: why can an imperfect print feel more alive? It separates an uploaded image into independent spot-color halftone plates according to its grayscale tones, allowing the image to re-emerge through ink and paper rather than simply reproducing its original colors. Choose a four-ink or two-ink palette, or customize each plate with a different image, ink color, dot size, density, screen angle, and tonal coverage. Drag, rotate, and fine-tune a plate, then press “Print This Layer” to commit its impression to textured paper. Every following plate is aligned by hand. Overprinted colors, exposed paper, and intentional or accidental misregistration shape the final composition. Undo the last impression, start again, or export your one-of-a-kind poster as a high-resolution PNG."
+      },
+      "dir": "sites/misprint",
+      "tone": "sand",
+      "cover": "sites/misprint/preview/cover.png",
+      "previewVideo": "sites/misprint/preview/video.mp4"
+    },
+    {
+      "id": "y2k-digital-playground",
+      "scene": "creative",
+      "title": {
+        "zh": "千禧年数字玩具宇宙",
+        "en": "Y2K DIGITAL PLAYGROUND"
+      },
+      "description": {
+        "zh": "千禧年数字玩具宇宙",
+        "en": "Y2K DIGITAL PLAYGROUND"
+      },
+      "dir": "sites/y2k-digital-playground",
+      "tone": "sea",
+      "cover": "sites/y2k-digital-playground/preview/cover.png",
+      "previewVideo": "sites/y2k-digital-playground/preview/video.mp4"
+    },
+    {
+      "id": "03",
+      "scene": "games",
+      "title": {
+        "zh": "太空观测站",
+        "en": "Space Observatory"
+      },
+      "description": {
+        "zh": "构建一个自包含的太空观测站：包括粒子星系、N 体引力太阳系、锁定跟随与自由飞行、轨道预测、截图，以及带科学标注的韦布影像档案。",
+        "en": "Build a self-contained Space Observatory with particle galaxies, an N-body solar system, follow camera, free flight, trajectory prediction, screenshots, and a scientifically annotated Webb image archive."
+      },
+      "dir": "sites/03",
+      "tone": "night",
+      "cover": "sites/03/preview/cover.png",
+      "previewVideo": "sites/03/preview/video.mp4"
+    },
+    {
+      "id": "021",
+      "scene": "sites",
+      "title": {
+        "zh": "灯下有诗",
+        "en": "Poems Under the Lamplight"
+      },
+      "description": {
+        "zh": "设计一个名为《灯下有诗》的东方诗意互动网页。首页是一条深靛色夜廊，老梅探入画面，六盏灯依次垂下诗卷，分别为素方灯、六角灯、朱砂鱼灯、椭圆纱灯、海棠纱灯和竹篾渔灯，初始全部熄灭，纸、竹、木只保留冷灰环境光。读者横向巡廊，点击卷签进入对应诗人的完整场景：冬至驿舍、雨窗酒案、元夕街巷、风雪营帐、春窗灯剪与夜河小舟。入卷时只显示无字场景，点击画中的灯，先亮起一小簇暖光，再让诗题、全文、作者小像与简介同步缓缓显现；每读完一首，首页对应的灯便保持点亮，六卷读完后形成一条温暖完整的夜廊。视觉采用中国木版水印与古籍白描结合的语言，靛青、墨灰、暗赭为主，暖金只集中在灯身及照得到的位置，右侧保留深色阅读区。桌面左侧场景、右侧文字，手机竖屏上图下文，横屏左图右文。按钮使用无描边纸墨风，字体字号统一，点灯、显诗、合卷与换卷采用柔和缓动，避免爆闪、粒子与大幅位移，营造安静、克制、可慢慢阅读的东方夜色。",
+        "en": "Design an Eastern poetic interactive webpage titled Poems Under the Lamplight. The homepage is a deep-indigo night corridor with an old plum tree reaching into the frame and six hanging poetry scrolls, each corresponding to a lamp: a plain square lamp, a hexagonal lamp, a cinnabar fish lamp, an oval gauze lamp, a crabapple gauze lamp, and a bamboo-woven fishing lamp. All begin unlit, with paper, bamboo, and wood retaining only cool gray ambient light. Readers move horizontally through the corridor and click a scroll label to enter the poet's full scene: a winter-solstice post station, a rainy-window wine table, a Lantern Festival street, a wind-and-snow military camp, a spring-window lamplit silhouette, and a night-river boat. On entry, only the wordless scene appears. Clicking the lamp first kindles a small warm glow, then slowly reveals the poem title, full text, portrait, and author introduction. Each completed poem leaves its lamp glowing on the homepage; after all six, the corridor becomes a complete, warm night scene. Combine Chinese woodblock printing with classical line drawing, using indigo, ink gray, and dark ochre, with warm gold confined to the lamps and the areas they illuminate. Keep a dark reading panel on the right. On desktop, place the scene on the left and text on the right; on mobile portrait, stack image above text; in landscape, keep scene left and text right. Use borderless paper-and-ink buttons with consistent typography, and soft easing for lighting, text reveal, closing, and switching. Avoid flashes, particles, and large movement, creating a quiet, restrained Eastern night for slow reading."
+      },
+      "dir": "sites/021",
+      "tone": "night",
+      "cover": "sites/021/preview/cover.png",
+      "previewVideo": "sites/021/preview/video.mp4"
+    },
+    {
+      "id": "06",
+      "scene": "tools",
+      "title": {
+        "zh": "纹样实验室",
+        "en": "Pattern Lab"
+      },
+      "description": {
+        "zh": "打造一座可以亲手操作的数字纹样博物馆。用户可以选择传统纹样类型，调整结构、对称方式、颜色和复杂程度，实时生成独特的装饰图案。",
+        "en": "Create a digital museum of patterns that users can interact with firsthand. Users can select from various traditional pattern types and adjust elements such as structure, symmetry, color, and complexity to generate unique decorative designs in real time."
+      },
+      "dir": "sites/06",
+      "tone": "sand",
+      "cover": "sites/06/preview/cover.png",
+      "previewVideo": "sites/06/preview/video.mp4"
+    },
+    {
+      "id": "demo02-chiru-floating-realm",
+      "scene": "games",
+      "title": {
+        "zh": "羚迁浮境",
+        "en": "Chiru Floating Realm"
+      },
+      "description": {
+        "zh": "《羚迁浮境》是一件以藏羚羊迁徙为线索的交互式三维网页艺术作品。观众从暮色公路下滑进入暖灰雪夜，通过控水、接通转桥、等待车辆礼让和点亮山门，带领三只藏羚羊穿越悬浮中式建筑群。标志性时刻是雪夜暖灯、瀑布与羊群共同构成的画面，手机端还支持一键跟随羊群，获得更清晰的近距离观察。",
+        "en": "Chiru Floating Realm is an interactive 3D web artwork inspired by the migration of Tibetan antelopes. Visitors scroll from a dusk highway into a warm gray snowy night, controlling water, connecting a rotating bridge, waiting for traffic to yield, and lighting the mountain gate to guide three antelopes through a floating ensemble of Chinese architecture. Its signature moment is the composition of warm lights, waterfalls, and the herd in the snow, with a mobile follow-camera mode for a clearer close-up."
+      },
+      "dir": "sites/demo02-chiru-floating-realm",
+      "tone": "night",
+      "cover": "sites/demo02-chiru-floating-realm/preview/cover.png",
+      "previewVideo": "sites/demo02-chiru-floating-realm/preview/video.mp4",
+      "previewUrl": "https://chiru-floating-realm.app.workbuddy.host/?sharecode=AEKQXCIJJC"
+    },
+    {
+      "id": "056",
+      "scene": "games",
+      "title": {
+        "zh": "火山岛",
+        "en": "Volcanic Island"
+      },
+      "description": {
+        "zh": "这是一座被夕照照亮的微缩火山岛：暖色岩层、青绿透明海水与游动鱼群共同构成博物馆展台式景观。拖动可环绕观察，缩放查看细节，按住蓄压再点喷发即可触发岩浆流动；首次打开还会自动演示一次轻喷，展示火口亮起、熔岩沿沟下流的标志性时刻。",
+        "en": "This is a tiny volcanic island lit by the sunset: warm-colored rock layers, turquoise clear water, and swimming fish together create a museum-display-like scene. You can drag to look around, zoom in to see details, and hold to charge then tap to trigger lava flow; the first time you open it, it will automatically show a small eruption, highlighting the iconic moment of the crater lighting up and lava flowing down the channels."
+      },
+      "dir": "sites/056",
+      "tone": "sea",
+      "cover": "sites/056/preview/cover.png",
+      "previewVideo": "sites/056/preview/video.mp4"
+    },
+    {
+      "id": "003",
+      "scene": "creative",
+      "title": {
+        "zh": "涌现",
+        "en": "Emergence"
+      },
+      "description": {
+        "zh": "制作一件可离线运行的生成式粒子交互作品，以局部运动形成集体结构为主题，包含 Vortex、Streams、Swarm 三种实时模式。观众通过鼠标、触摸或本地摄像头运动改变流场，并可使用种子、强度、速度、暂停、A3 导出与 12 秒录像功能。",
+        "en": "Build an offline generative particle artwork about collective structure emerging from local motion. Include live Vortex, Streams, and Swarm modes shaped by mouse, touch, or local camera movement, with seed, strength, speed, pause, A3 export, and 12-second recording controls."
+      },
+      "dir": "sites/003",
+      "tone": "night",
+      "cover": "sites/003/preview/cover.png",
+      "previewVideo": "sites/003/preview/video.mp4"
+    },
+    {
       "id": "developer-apartment",
       "scene": "games",
       "title": {

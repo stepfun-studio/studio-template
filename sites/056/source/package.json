@@ -1,0 +1,19 @@
+{
+  "name": "volcanic-island-diorama",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --target=es2020 --minify --outfile=app.bundle.js && node scripts/build-standalone.mjs",
+    "dev": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.bundle.js --watch",
+    "verify": "node scripts/verify.mjs",
+    "verify:evening": "node scripts/verify-evening.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "^1.65.1"
+  }
+}

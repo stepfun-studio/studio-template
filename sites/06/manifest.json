@@ -1,0 +1,94 @@
+{
+  "id": "06",
+  "title": {
+    "zh": "纹样实验室",
+    "en": "Pattern Lab"
+  },
+  "field": "生成艺术 / 传统纹样 / 交互设计",
+  "theme_cluster": [
+    "中国传统纹样",
+    "装饰构成",
+    "祥云纹",
+    "参数化设计"
+  ],
+  "interaction_type": "参数化生成、画布拖拽缩放、实时配色、构成切换、PNG 导出",
+  "summary": {
+    "zh": "打造一座可以亲手操作的数字纹样博物馆。用户可以选择传统纹样类型，调整结构、对称方式、颜色和复杂程度，实时生成独特的装饰图案。",
+    "en": "Create a digital museum of patterns that users can interact with firsthand. Users can select from various traditional pattern types and adjust elements such as structure, symmetry, color, and complexity to generate unique decorative designs in real time."
+  },
+  "keywords": [
+    "纹样实验室",
+    "Pattern Lab",
+    "祥云纹",
+    "莲花纹",
+    "回纹",
+    "海浪纹",
+    "宝相花",
+    "缠枝莲",
+    "万字纹",
+    "龟背纹",
+    "如意纹",
+    "石榴纹",
+    "蕉叶纹",
+    "菊花纹",
+    "对称式",
+    "连续式",
+    "放射式",
+    "适合式",
+    "自由式",
+    "重叠式",
+    "疏密式",
+    "渐变式",
+    "生成艺术",
+    "SVG",
+    "离线交互"
+  ],
+  "author": "DeepSeek Harness",
+  "created_date": "2026-11-28",
+  "files": {
+    "html": "index.html",
+    "prompt": "06.md",
+    "thumbnail": "thumbs/06.jpg",
+    "cover": "preview/cover.png",
+    "preview": "preview/video.mp4",
+    "prompt_meta": "prompt-meta.json",
+    "manifest": "manifest.json",
+    "readme": "README.md",
+    "validation": "VALIDATION.md",
+    "prompt_reusable": "PROMPT.md",
+    "styles": "assets/styles.css",
+    "config": "assets/config.js",
+    "utils": "assets/utils.js",
+    "motifs": "assets/motifs.js",
+    "compositions": "assets/compositions.js",
+    "app": "assets/app.js"
+  },
+  "technical": {
+    "stack": "Native HTML / CSS / JavaScript / Inline SVG / Canvas",
+    "offline": true,
+    "external_assets": false,
+    "skills_used": false,
+    "html_bytes": 36937,
+    "png_export": "2400x2160",
+    "preview": {
+      "duration_seconds": 11.93,
+      "resolution": "1600x900",
+      "aspect_ratio": "16:9",
+      "fps": 15,
+      "codec": "H.264",
+      "audio": false,
+      "faststart": true
+    },
+    "source_structure": {
+      "entry": "index.html",
+      "styles": "assets/styles.css",
+      "config": "assets/config.js",
+      "utils": "assets/utils.js",
+      "motifs": "assets/motifs.js",
+      "compositions": "assets/compositions.js",
+      "app": "assets/app.js",
+      "build_required": false,
+      "framework": false
+    }
+  }
+}

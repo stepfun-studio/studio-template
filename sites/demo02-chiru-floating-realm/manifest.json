@@ -1,0 +1,23 @@
+{
+  "id": "demo02-chiru-floating-realm",
+  "title": {
+    "zh": "羚迁浮境",
+    "en": "Chiru Floating Realm"
+  },
+  "domain": "网页艺术",
+  "themeCluster": "网页艺术",
+  "interactionType": "交互式三维网页艺术",
+  "description": {
+    "zh": "《羚迁浮境》是一件以藏羚羊迁徙为线索的交互式三维网页艺术作品。观众从暮色公路下滑进入暖灰雪夜，通过控水、接通转桥、等待车辆礼让和点亮山门，带领三只藏羚羊穿越悬浮中式建筑群。标志性时刻是雪夜暖灯、瀑布与羊群共同构成的画面，手机端还支持一键跟随羊群，获得更清晰的近距离观察。",
+    "en": "Chiru Floating Realm is an interactive 3D web artwork inspired by the migration of Tibetan antelopes. Visitors scroll from a dusk highway into a warm gray snowy night, controlling water, connecting a rotating bridge, waiting for traffic to yield, and lighting the mountain gate to guide three antelopes through a floating ensemble of Chinese architecture. Its signature moment is the composition of warm lights, waterfalls, and the herd in the snow, with a mobile follow-camera mode for a clearer close-up."
+  },
+  "keywords": [
+    "交互艺术",
+    "三维网页",
+    "藏羚羊",
+    "迁徙",
+    "中式建筑"
+  ],
+  "author": "samoyuhuashi99-hash",
+  "createdAt": "2026-11-28"
+}

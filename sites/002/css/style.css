@@ -1,0 +1,2836 @@
+/* ============================================================
+   Cyanotype Lab — 蓝晒实验室
+   静态场景样式表
+   结构：1. 设计变量  2. 基础重置  3. 工作台  4. 顶部标题与工艺
+        5. 水彩纸  6. 左侧标本  7. 右侧工具  8. 响应式
+   ============================================================ */
+
+/* ---------- 1. 设计变量 ---------- */
+:root {
+  /* 色彩 */
+  --paper: #f5efe2;
+  --paper-warm: #efe7d6;
+  --paper-deckle: #e3d9c4;
+  --ink: #2f2a24;
+  --ink-soft: #5c5347;
+  --ink-faint: #8b8172;
+  --wood: #dfe7e5;
+  --wood-dark: #9fb2b5;
+  --wood-line: #bdcbcd;
+  --moss: #4a6b45;
+  --moss-light: #93ad86;
+  --prussian: #12356b;
+  --prussian-deep: #0b2249;
+  --prussian-faint: #2d5a94;
+  --brass: #a8843f;
+
+  /* 字体 */
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-cjk: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-hand: "Caveat", "Bradley Hand", cursive;
+
+  /* 尺寸 */
+  --paper-w: clamp(280px, 29vw, 440px);
+  --gutter: clamp(28px, 4.4vw, 78px);
+
+  /* 阴影 */
+  --shadow-paper:
+    0 1px 2px rgba(90, 70, 42, 0.14),
+    0 18px 30px -14px rgba(90, 70, 42, 0.32),
+    0 46px 70px -40px rgba(80, 60, 34, 0.4);
+  --shadow-object: 0 6px 10px -6px rgba(80, 60, 34, 0.35);
+}
+
+/* ---------- 2. 基础重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  background-color: var(--wood);
+  /* 青花瓷桌布：微青瓷底 + 淡钴蓝花朵暗纹 + 细密织纹 */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(49, 91, 138, 0.028) 0px,
+      rgba(49, 91, 138, 0.028) 1px,
+      rgba(255, 255, 250, 0.12) 1px,
+      rgba(255, 255, 250, 0.12) 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(49, 91, 138, 0.024) 0px,
+      rgba(49, 91, 138, 0.024) 1px,
+      rgba(255, 255, 250, 0.1) 1px,
+      rgba(255, 255, 250, 0.1) 4px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23234f7d' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M90 42C78 27 60 33 62 49C64 63 79 66 90 77C101 66 116 63 118 49C120 33 102 27 90 42Z'/%3E%3Ccircle cx='90' cy='57' r='7'/%3E%3Cpath d='M90 77C88 95 74 105 57 101C61 86 74 78 90 77Z'/%3E%3Cpath d='M90 77C92 95 106 105 123 101C119 86 106 78 90 77Z'/%3E%3Cpath d='M57 101C47 113 48 128 60 136C69 126 68 113 57 101Z'/%3E%3Cpath d='M123 101C133 113 132 128 120 136C111 126 112 113 123 101Z'/%3E%3Cpath d='M90 77C90 98 90 119 90 140'/%3E%3Cpath d='M0 18C16 18 28 30 28 46C12 46 0 34 0 18Z'/%3E%3Cpath d='M180 162C164 162 152 150 152 134C168 134 180 146 180 162Z'/%3E%3C/g%3E%3Cg fill='%232f6398' fill-opacity='.07'%3E%3Cellipse cx='90' cy='43' rx='8' ry='13'/%3E%3Cellipse cx='71' cy='54' rx='8' ry='13' transform='rotate(-55 71 54)'/%3E%3Cellipse cx='109' cy='54' rx='8' ry='13' transform='rotate(55 109 54)'/%3E%3Ccircle cx='14' cy='166' r='3'/%3E%3Ccircle cx='166' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 180px 180px;
+  overflow-x: hidden;
+}
+
+/* 全局柔光 + 四角压暗，强化俯视空间感 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background:
+    radial-gradient(58% 46% at 46% 30%, rgba(255, 251, 240, 0.42), rgba(255, 251, 240, 0) 70%),
+    radial-gradient(120% 100% at 50% 50%, rgba(54, 78, 92, 0) 52%, rgba(54, 78, 92, 0.18) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* 纸张颗粒，覆盖全页 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 41;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(24px, 3.5vh, 44px) clamp(18px, 3vw, 44px) clamp(30px, 4.5vh, 56px);
+}
+
+/* ---------- 3. 顶部标题与工艺流程 ---------- */
+.masthead {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: none;
+  text-align: center;
+}
+
+.masthead__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 38px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.masthead__title em {
+  font-style: normal;
+  color: var(--prussian);
+}
+
+.masthead__sub {
+  margin-top: 7px;
+  font-family: var(--font-cjk);
+  font-size: clamp(10px, 0.95vw, 12px);
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--ink-faint);
+}
+
+/* 工艺步骤：统一线性图标 */
+.process {
+  position: relative;
+  margin-top: clamp(18px, 2.4vh, 28px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(18px, 3.4vw, 58px);
+  list-style: none;
+}
+
+.process__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-width: 54px;
+}
+
+.process__icon {
+  display: block;
+  width: 27px;
+  height: 27px;
+  color: rgba(92, 83, 71, 0.48);
+}
+
+.process__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.process__label {
+  font-family: var(--font-cjk);
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+/* 步骤之间的细线 */
+.process__step::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: calc(100% + 6px);
+  width: clamp(12px, 2.6vw, 44px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(18, 53, 107, 0.26), rgba(18, 53, 107, 0.08));
+}
+
+.process__step:last-child::after { display: none; }
+
+.process__step--active .process__icon {
+  color: var(--prussian);
+  filter: drop-shadow(0 0 5px rgba(18, 53, 107, 0.18));
+}
+
+.process__step--active .process__label {
+  color: var(--prussian);
+  font-weight: 500;
+}
+
+/* 横向细规则线，制造图鉴版面感 */
+.masthead__rule {
+  position: relative;
+  margin: clamp(14px, 2vh, 22px) auto 0;
+  width: min(760px, 82%);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(92, 83, 71, 0) 0%,
+    rgba(92, 83, 71, 0.3) 18%,
+    rgba(92, 83, 71, 0.3) 82%,
+    rgba(92, 83, 71, 0) 100%
+  );
+}
+
+/* ---------- 4. 工作区总容器 ---------- */
+.bench {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--gutter);
+  padding: clamp(20px, 2.6vh, 34px) 0 0;
+}
+
+/* ---------- 5. 中央水彩纸 ---------- */
+.sheet-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.sheet {
+  position: relative;
+  width: var(--paper-w);
+  aspect-ratio: 210 / 297;
+  background-color: var(--paper-warm);
+  background-image:
+    radial-gradient(120% 80% at 30% 12%, rgba(255, 253, 246, 0.9), rgba(255, 253, 246, 0) 60%),
+    radial-gradient(90% 60% at 84% 92%, rgba(206, 190, 160, 0.42), rgba(206, 190, 160, 0) 62%),
+    radial-gradient(70% 46% at 12% 78%, rgba(214, 200, 172, 0.34), rgba(214, 200, 172, 0) 66%);
+  box-shadow: var(--shadow-paper);
+  /* 毛边：极小半径的不规则裁切 */
+  border-radius: 1px 2px 1px 3px;
+  isolation: isolate;
+}
+
+/* 纸张纤维纹理 */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)' opacity='0.26'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* 纸边微弱的压痕 */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(126, 108, 78, 0.16);
+}
+
+/* 纸面内容 */
+.sheet__inner {
+  position: absolute;
+  inset: 0;
+  padding: 6.5% 7%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 图鉴题头 */
+.plate-head {
+  width: 100%;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.plate-head__kicker {
+  font-family: var(--font-cjk);
+  font-size: 8.5px;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  color: var(--ink-faint);
+}
+
+.plate-head__line {
+  margin: 8px auto 0;
+  width: 42px;
+  height: 1px;
+  background: rgba(92, 83, 71, 0.34);
+}
+
+.plate-head__title {
+  margin-top: 10px;
+  font-style: italic;
+  font-size: clamp(13px, 1.25vw, 17px);
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+/* 纸张主区域：留白，供日后放置构图 */
+.sheet__canvas {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 中央淡淡的对位十字，暗示构图基准（非装饰性圆角卡片） */
+.sheet__canvas::before,
+.sheet__canvas::after {
+  content: "";
+  position: absolute;
+  background: rgba(92, 83, 71, 0.16);
+}
+
+.sheet__canvas::before {
+  width: 14px;
+  height: 1px;
+}
+
+.sheet__canvas::after {
+  width: 1px;
+  height: 14px;
+}
+
+/* 提示文字，手写体 */
+.sheet__hint {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-hand);
+  font-size: clamp(13px, 1.2vw, 16px);
+  color: rgba(92, 83, 71, 0.42);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* 纸面落款 */
+.plate-foot {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(92, 83, 71, 0.55);
+}
+
+.plate-foot__no {
+  font-variant-numeric: oldstyle-nums;
+  letter-spacing: 0.22em;
+}
+
+/* ---------- 6. 左侧标本区 ---------- */
+.specimens {
+  position: relative;
+  align-self: center;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.1vh, 26px);
+  padding-bottom: 4vh;
+}
+
+.specimens__label {
+  position: absolute;
+  top: -26px;
+  left: 2px;
+  font-family: var(--font-cjk);
+  font-size: 9px;
+  letter-spacing: 0.36em;
+  color: rgba(70, 58, 40, 0.62);
+  text-transform: uppercase;
+}
+
+/* 单件标本：物体 + 标签 */
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: clamp(120px, 12vw, 168px);
+}
+
+.item__art {
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+  filter: drop-shadow(1px 2px 2px rgba(80, 60, 34, 0.28));
+}
+
+.item__tag {
+  font-size: 8px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(70, 58, 40, 0.6);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.item__tag b {
+  display: block;
+  font-weight: 400;
+  font-style: normal;
+  font-family: var(--font-cjk);
+  letter-spacing: 0.16em;
+  font-size: 9px;
+  color: rgba(70, 58, 40, 0.78);
+}
+
+/* 各类标本尺寸 */
+.item--fern .item__art { width: clamp(46px, 4.8vw, 64px); }
+.item--ginkgo .item__art { width: clamp(44px, 4.6vw, 60px); }
+.item--clover .item__art { width: clamp(36px, 3.7vw, 48px); }
+.item--daisy .item__art { width: clamp(40px, 4.1vw, 54px); }
+
+/* 每件标本的轻微歪斜，避免机械对齐 */
+.item--fern { transform: rotate(-6deg) translateX(-4px); }
+.item--ginkgo { transform: rotate(4deg) translateX(6px); }
+.item--clover { transform: rotate(-2deg) translateX(-2px); }
+.item--daisy { transform: rotate(7deg) translateX(10px); }
+
+/* ---------- 7. 右侧工具区 ---------- */
+.tools {
+  position: relative;
+  align-self: center;
+  justify-self: start;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: clamp(16px, 2.6vh, 34px) clamp(18px, 2.6vw, 40px);
+  padding-bottom: 2vh;
+}
+
+.tools__label {
+  position: absolute;
+  top: -26px;
+  right: 2px;
+  font-family: var(--font-cjk);
+  font-size: 9px;
+  letter-spacing: 0.36em;
+  color: rgba(70, 58, 40, 0.62);
+  text-transform: uppercase;
+}
+
+.tool {
+  position: relative;
+  display: block;
+  filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3));
+}
+
+/* 毛刷 */
+.tool--brush {
+  transform: rotate(-14deg);
+}
+
+/* 药剂瓶：普鲁士蓝玻璃 */
+.tool--bottle {
+  transform: rotate(5deg);
+  filter: drop-shadow(3px 6px 6px rgba(80, 60, 34, 0.36));
+}
+
+/* 玻璃压板：半透明，压在纸角方向 */
+.tool--glass {
+  justify-self: end;
+  transform: rotate(-3deg);
+}
+
+/* 水洗托盘 */
+.tool--tray {
+  justify-self: end;
+  grid-column: 1 / -1;
+  margin-top: clamp(4px, 1vh, 12px);
+  transform: rotate(1.5deg);
+  filter: drop-shadow(3px 7px 8px rgba(80, 60, 34, 0.34));
+}
+
+/* 工具名称贴纸（小圆角矩形除外，这里用无框斜体字） */
+.tool__caption {
+  position: absolute;
+  left: 0;
+  bottom: -15px;
+  font-family: var(--font-cjk);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  color: rgba(70, 58, 40, 0.55);
+  white-space: nowrap;
+}
+
+/* ---------- 9. 植物自由构图（仅扩展，不影响其他模块） ---------- */
+
+/* 六种标本的紧凑尺寸，保持原有摆放节奏 */
+.item--dandelion .item__art { width: clamp(38px, 3.8vw, 50px); }
+.item--twig .item__art { width: clamp(36px, 3.6vw, 48px); }
+.item--dandelion { transform: rotate(-4deg) translateX(2px); }
+.item--twig { transform: rotate(5deg) translateX(8px); }
+
+.item[data-plant-source] {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.item[data-plant-source]:active { cursor: grabbing; }
+.item[data-plant-source]:focus-visible .item__art {
+  filter: drop-shadow(0 0 0.5px var(--prussian)) drop-shadow(0 0 4px rgba(18, 53, 107, 0.35));
+}
+
+/* 纸面构图层 */
+.plant-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  touch-action: none;
+}
+
+.sheet__hint[hidden] { display: none; }
+
+.placed-plant {
+  position: absolute;
+  transform-origin: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0.6px 1.2px 0.8px rgba(65, 74, 43, 0.23));
+  will-change: left, top, transform;
+}
+
+.placed-plant.is-dragging {
+  cursor: grabbing;
+  filter: drop-shadow(5px 9px 5px rgba(64, 55, 37, 0.26));
+  z-index: 9999 !important;
+}
+
+.placed-plant__art,
+.placed-plant__art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 选框与三个控制点 */
+.selection {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  border: 1px solid rgba(18, 53, 107, 0.75);
+  box-shadow: 0 0 0 1px rgba(247, 241, 227, 0.45);
+  transform-origin: center;
+}
+
+.selection[hidden] { display: none; }
+
+.selection__handle {
+  position: absolute;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  touch-action: none;
+}
+
+.selection__handle::before {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  border: 1px solid var(--prussian);
+}
+
+.selection__handle--rotate {
+  top: -29px;
+  left: 50%;
+  margin-left: -11px;
+  cursor: grab;
+}
+
+.selection__handle--rotate::before {
+  border-radius: 50%;
+}
+
+.selection__handle--scale {
+  right: -11px;
+  bottom: -11px;
+  cursor: nwse-resize;
+}
+
+.selection__handle--scale::before {
+  width: 8px;
+  height: 8px;
+}
+
+.selection__handle--delete {
+  top: -10px;
+  right: -31px;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 22px;
+  color: var(--prussian);
+}
+
+.selection__handle--delete::before { display: none; }
+.selection__handle:focus-visible { outline: 1px solid var(--prussian); outline-offset: -4px; }
+
+.selection__line--rotate {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 1px;
+  height: 19px;
+  background: rgba(18, 53, 107, 0.7);
+}
+
+/* 纸底构图工具条：无卡片、无重装饰 */
+.composition-bar {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 9px;
+  font-family: var(--font-cjk);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(92, 83, 71, 0.55);
+}
+
+.composition-bar button {
+  padding: 3px 0 3px 8px;
+  border: 0;
+  background: transparent;
+  color: var(--prussian);
+  font-family: var(--font-cjk);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.composition-bar button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.composition-bar button:disabled { color: rgba(92, 83, 71, 0.35); cursor: default; }
+
+/* 拖出标本区的临时悬浮素材 */
+.drag-ghost {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.78;
+  transform: rotate(-3deg);
+  filter: drop-shadow(6px 10px 6px rgba(64, 55, 37, 0.3));
+}
+
+.drag-ghost.is-over-paper {
+  opacity: 0.96;
+  transform: rotate(0deg) scale(1.03);
+  filter: drop-shadow(3px 5px 3px rgba(64, 55, 37, 0.24));
+}
+
+.drag-ghost > div,
+.drag-ghost svg { width: 100%; height: 100%; display: block; }
+
+@media (max-width: 900px) {
+  .specimens { gap: 14px 24px; }
+  .item--dandelion .item__art,
+  .item--twig .item__art { width: clamp(32px, 6vw, 44px); }
+}
+
+@media (max-width: 620px) {
+  .composition-bar { padding-top: 6px; }
+  .item__tag { font-size: 7px; }
+  .item__tag b { font-size: 8px; }
+}
+
+/* ---------- 10. 感光液涂抹 ---------- */
+.coating-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  opacity: 0.38;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.is-coating .coating-layer { pointer-events: auto; opacity: 0.52; }
+.is-coating .plant-layer,
+.is-coating .selection { pointer-events: none; }
+.is-coating .selection__handle { pointer-events: none; }
+.is-coating [data-role="canvas"] { cursor: crosshair; }
+.is-coating .item[data-plant-source] { cursor: default; }
+
+/* 覆盖率：纸下方的简洁文字与细线进度条 */
+.coating-progress {
+  width: 100%;
+  padding-top: 7px;
+  font-family: var(--font-cjk);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(92, 83, 71, 0.6);
+}
+
+.coating-progress__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.coating-progress__done {
+  color: var(--prussian);
+  letter-spacing: 0.18em;
+}
+
+.coating-progress__done[hidden] { display: none; }
+
+.coating-progress__track {
+  position: relative;
+  height: 1px;
+  margin-top: 7px;
+  overflow: hidden;
+  background: rgba(92, 83, 71, 0.2);
+}
+
+.coating-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--prussian);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* 阶段按钮沿用纸底细线文字风格 */
+.stage-actions {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  padding-top: 6px;
+}
+
+.stage-actions:empty { display: none; }
+
+.stage-actions button {
+  padding: 7px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--prussian);
+  font-family: var(--font-cjk);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+}
+
+.stage-actions button:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 3px; }
+.stage-actions button:disabled { color: rgba(92, 83, 71, 0.35); cursor: default; }
+.stage-actions button[hidden] { display: none; }
+
+.tool--brush {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.tool--brush.is-active {
+  filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 4px rgba(188, 190, 112, 0.8));
+}
+
+.tool--brush.is-active .tool__caption { color: var(--prussian); }
+.tool--brush:focus-visible { outline: 1px solid var(--prussian); outline-offset: 5px; }
+
+/* 底部操作区：桌面三栏与手机纵向布局共用 */
+.workbench-footer {
+  width: 100%;
+  padding-top: 12px;
+}
+
+.workbench-footer .sheet__hint {
+  position: static;
+  transform: none;
+  display: block;
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer-status { width: 100%; }
+
+/* ---------- 11. 桌面三栏工作台布局 ---------- */
+@media (min-width: 901px) {
+  :root {
+    --paper-w: min(31vw, calc((100vh - 285px) * 0.707));
+    --gutter: clamp(12px, 2vw, 34px);
+  }
+
+  html, body { height: 100%; }
+  body { overflow: hidden; }
+  .stage {
+    height: 100vh;
+    min-height: 560px;
+    padding: clamp(18px, 3vh, 32px) clamp(22px, 3.5vw, 56px) 16px;
+  }
+  .masthead__title { font-size: clamp(22px, 2.2vw, 31px); }
+  .masthead__sub { margin-top: 4px; }
+  .process { margin-top: 12px; }
+  .masthead__rule { margin-top: 12px; width: min(860px, 74%); }
+
+  .bench {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: 20% 60% 20%;
+    gap: 0;
+    padding: 18px 0 10px;
+  }
+
+  .sheet-wrap { min-width: 0; align-self: center; }
+  .sheet { width: var(--paper-w); max-height: 100%; }
+  .sheet__inner { padding: 6% 7%; }
+  .plate-head__kicker { font-size: 7.5px; }
+  .plate-head__title { margin-top: 7px; }
+  .plate-foot { font-size: 7.5px; }
+
+  .specimens {
+    justify-self: center;
+    align-self: center;
+    width: 100%;
+    padding: 0 0 0 4px;
+    gap: clamp(8px, 1.8vh, 20px);
+  }
+  .specimens__label,
+  .tools__label {
+    position: static;
+    display: block;
+    text-align: center;
+    margin-bottom: 6px;
+    font-size: 9px;
+  }
+  .item {
+    width: min(100%, 150px);
+    margin: 0 auto;
+    gap: 8px;
+  }
+  .item--fern .item__art { width: clamp(34px, 3.2vw, 46px); }
+  .item--ginkgo .item__art { width: clamp(32px, 3vw, 44px); }
+  .item--clover .item__art { width: clamp(28px, 2.5vw, 36px); }
+  .item--daisy .item__art { width: clamp(30px, 2.7vw, 40px); }
+  .item--dandelion .item__art { width: clamp(30px, 2.7vw, 40px); }
+  .item--twig .item__art { width: clamp(28px, 2.5vw, 36px); }
+  .item__tag { font-size: 7px; }
+  .item__tag b { font-size: 8px; }
+
+  .tools {
+    justify-self: center;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(9px, 1.8vh, 20px);
+    width: 100%;
+    padding: 0;
+  }
+  .tool { margin: 0 auto; }
+  .tool > span { display: block; }
+  .tool--brush > span { width: clamp(90px, 8vw, 122px); }
+  .tool--bottle > span { width: clamp(42px, 3.7vw, 54px); }
+  .tool--glass > span { width: clamp(100px, 8.8vw, 134px); }
+  .tool--timer > span { width: clamp(48px, 4.3vw, 62px); }
+  .tool--tray > span { width: clamp(110px, 9.5vw, 145px); }
+  .tool__caption {
+    position: static;
+    display: block;
+    text-align: center;
+    margin-top: 2px;
+    font-size: 8px;
+  }
+
+  .workbench-footer {
+    flex: 0 0 auto;
+    width: min(860px, 74%);
+    min-height: 54px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: end;
+    gap: clamp(18px, 3vw, 46px);
+    padding-top: 7px;
+  }
+  .workbench-footer .sheet__hint {
+    position: static;
+    transform: none;
+    align-self: center;
+    font-size: 15px;
+    color: rgba(70, 58, 40, 0.68);
+  }
+  .footer-status { width: clamp(140px, 14vw, 200px); }
+  .composition-bar { padding-top: 0; font-size: 8px; }
+  .coating-progress { padding-top: 3px; font-size: 8px; }
+  .coating-progress__track { margin-top: 5px; }
+  .stage-actions { width: auto; padding-top: 0; }
+  .stage-actions button { font-size: 10px; white-space: nowrap; }
+}
+
+/* ---------- 12. 显影与完成状态 ---------- */
+.tool--timer,
+.tool--tray {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.tool--timer:focus-visible,
+.tool--tray:focus-visible { outline: 1px solid var(--prussian); outline-offset: 5px; }
+
+.tool--tray.is-next .tool__caption { color: var(--prussian); }
+
+body[data-stage="exposure"] .plant-layer,
+body[data-stage="develop"] .plant-layer,
+body[data-stage="finished"] .plant-layer { pointer-events: none; }
+body[data-stage="exposure"] .selection,
+body[data-stage="develop"] .selection,
+body[data-stage="finished"] .selection { display: none; }
+body[data-stage="exposure"] .item[data-plant-source],
+body[data-stage="develop"] .item[data-plant-source],
+body[data-stage="finished"] .item[data-plant-source] { pointer-events: none; opacity: 0.6; }
+
+.sheet__canvas { transition: background-color 0.8s ease; }
+body[data-stage="coating"] .sheet__canvas,
+body[data-stage="composition"] .sheet__canvas,
+body[data-stage="exposure"] .sheet__canvas { transition: none; }
+body.is-finished .sheet__canvas {
+  background-color: var(--prussian);
+  background-image: radial-gradient(80% 65% at 40% 32%, #24538f, #12356b 70%, #0b2249);
+}
+body.is-finished .placed-plant {
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
+}
+body.is-developing .coating-layer,
+body.is-finished .coating-layer { opacity: 0.12; }
+
+body.is-finished .sheet__hint { color: var(--prussian); }
+
+/* 当前步骤工具：柔和光晕与引导标记，不使用卡片 */
+.tool.is-next {
+  filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 9px rgba(250, 239, 178, 0.95));
+}
+
+.tool.is-next .tool__caption {
+  color: var(--prussian);
+  font-weight: 500;
+}
+
+.tool.is-next .tool__caption::before {
+  content: "→ ";
+  color: var(--prussian);
+}
+
+.specimens.is-next .specimens__label { color: var(--prussian); }
+.specimens.is-next .specimens__label::after {
+  content: " · 请选择";
+  letter-spacing: 0.08em;
+}
+
+.paper-actions button.is-next:not(:disabled) {
+  padding: 8px 14px;
+  border: 1px solid rgba(18, 53, 107, 0.55);
+  background: rgba(245, 239, 226, 0.55);
+  box-shadow: 0 0 0 3px rgba(18, 53, 107, 0.08);
+}
+
+/* 曝光倒计时反馈 */
+.tool--timer { position: relative; }
+.timer-countdown {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: none;
+  min-width: 38px;
+  padding: 3px 5px;
+  transform: translate(-50%, -50%);
+  background: rgba(245, 239, 226, 0.94);
+  border: 1px solid rgba(18, 53, 107, 0.45);
+  color: var(--prussian);
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+  pointer-events: none;
+}
+.tool--timer.is-running .timer-countdown,
+.tool--timer.is-complete .timer-countdown { display: block; }
+.tool--timer.is-running > span[data-art] { animation: timer-pulse 1s ease-in-out infinite; }
+.tool--timer.is-complete { filter: drop-shadow(0 0 12px rgba(250, 239, 178, 0.95)); }
+.tool--timer.is-complete .timer-countdown { font-size: 20px; }
+
+@keyframes timer-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool--timer.is-running > span[data-art] { animation: none; }
+}
+
+/* ---------- 14. 成品特写与作品记录 ---------- */
+.result-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(43, 35, 25, 0.58);
+}
+
+.result-modal[hidden] { display: none; }
+
+.result-modal__sheet {
+  width: min(430px, 90vw);
+  padding: 26px 30px 24px;
+  text-align: center;
+  background: var(--paper);
+  box-shadow: 0 30px 80px rgba(35, 27, 17, 0.4);
+}
+
+.result-modal__kicker {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--ink-faint);
+}
+
+.result-modal__sheet h2 {
+  margin: 8px 0 18px;
+  font-family: var(--font-cjk);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.result-modal__sheet img {
+  display: block;
+  width: min(100%, 300px);
+  margin: 0 auto;
+  box-shadow: 0 12px 26px -12px rgba(30, 40, 55, 0.55);
+}
+
+.result-modal__note {
+  margin: 16px 0 14px;
+  font-family: var(--font-cjk);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-faint);
+}
+
+.result-modal__sheet button {
+  padding: 7px 24px;
+  border: 1px solid rgba(18, 53, 107, 0.55);
+  background: transparent;
+  color: var(--prussian);
+  font-family: var(--font-cjk);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+}
+
+.work-gallery {
+  flex: 0 0 auto;
+  width: min(860px, 82%);
+  padding: 4px 0 8px;
+}
+
+.work-gallery[hidden] { display: none; }
+
+.work-gallery__label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-cjk);
+  font-size: 8px;
+  letter-spacing: 0.24em;
+  color: var(--ink-faint);
+}
+
+.work-gallery__items {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.work-gallery__item {
+  flex: 0 0 54px;
+  margin: 0;
+}
+
+.work-gallery__item img {
+  display: block;
+  width: 54px;
+  height: 76px;
+  object-fit: cover;
+  box-shadow: 0 4px 8px -4px rgba(40, 35, 25, 0.45);
+}
+
+.work-gallery__item figcaption {
+  margin-top: 3px;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+body.has-history .stage { overflow-y: auto; }
+
+/* ---------- 15. 画纸偏左、折叠标本与强引导 ---------- */
+@media (min-width: 901px) {
+  :root { --paper-w: min(30vw, calc((100vh - 350px) * 0.707)); }
+  .bench { display: block; padding-top: 12px; }
+  .creation-zone {
+    grid-template-columns: minmax(120px, 0.8fr) auto auto minmax(120px, 0.8fr);
+    gap: clamp(14px, 2vw, 34px);
+    height: 100%;
+  }
+  .paper-column {
+    position: relative;
+    align-self: start;
+    justify-self: start;
+    width: var(--paper-w);
+    min-width: 0;
+  }
+  .sheet-wrap { justify-self: start; }
+  .paper-actions {
+    position: static;
+    align-self: center;
+    justify-self: center;
+    margin: 0;
+  }
+  .paper-actions button { min-width: 104px; font-size: 13px; }
+  .tools--left { justify-self: end; width: min(100%, 180px); }
+  .tools--right { justify-self: start; width: min(100%, 180px); }
+  .tool--brush > span { width: clamp(116px, 10vw, 156px); }
+  .tool--bottle > span { width: clamp(64px, 5.5vw, 82px); }
+  .tool--glass > span { width: clamp(126px, 10.5vw, 164px); }
+  .tool--timer > span { width: clamp(72px, 6vw, 90px); }
+  .tool--tray > span { width: clamp(138px, 11.5vw, 178px); }
+  .tool__caption { font-size: 11px; }
+  .tools { gap: clamp(16px, 2.6vh, 30px); }
+
+  .specimens {
+    width: var(--paper-w);
+    margin-top: 12px;
+    padding: 0;
+  }
+  .specimens__toggle {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 5px 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-family: var(--font-cjk);
+  }
+  .specimens__toggle-text {
+    color: var(--prussian);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+  .specimens__toggle-text::before { content: "＋ "; }
+  .specimens.is-open .specimens__toggle-text::before { content: "− "; }
+  .specimens__items { display: none; }
+  .specimens.is-open .specimens__items {
+    display: flex;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 46px);
+    padding: 8px 0 2px;
+  }
+  .specimens .item {
+    width: auto;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+  .specimens .item__art { width: clamp(34px, 3vw, 46px) !important; }
+  .specimens .item__tag { font-size: 8px; }
+  .specimens .item__tag b { font-size: 10px; }
+}
+
+/* 流程步骤：统一线性图标，当前项以普鲁士蓝强调 */
+.process { gap: clamp(22px, 3.6vw, 62px); }
+.process__step { min-width: 58px; gap: 8px; }
+.process__icon { width: 29px; height: 29px; }
+.process__step::after { top: 14px; }
+.process__label { font-size: clamp(12px, 1.05vw, 14px); letter-spacing: 0.16em; }
+.process__step--active .process__label { font-weight: 500; }
+
+/* 强高亮：光晕 + 深色标签 + 箭头 */
+.tool.is-next {
+  filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 14px rgba(255, 239, 159, 1));
+}
+.tool.is-next .tool__caption {
+  display: inline-block;
+  padding: 2px 7px;
+  background: rgba(245, 239, 226, 0.92);
+  border-left: 2px solid var(--prussian);
+}
+.paper-actions button.is-next:not(:disabled) {
+  box-shadow: 0 0 0 4px rgba(18, 53, 107, 0.14), 0 5px 12px -8px rgba(18, 53, 107, 0.5);
+}
+
+@media (max-width: 900px) {
+  .paper-column { width: 100%; }
+  .specimens { width: 100%; margin-top: 10px; }
+  .specimens__toggle { margin: 0 auto; }
+  .specimens__items { display: none; }
+  .specimens.is-open .specimens__items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+    padding-top: 8px;
+  }
+  .specimens .item { width: auto; }
+  .paper-actions { position: static; }
+}
+
+/* ---------- 16. 植物标本笺：复古图鉴式选择窗口 ---------- */
+.specimens__toggle {
+  width: 100%;
+  justify-content: space-between;
+  padding: 7px 2px 6px;
+  border-bottom: 1px solid rgba(92, 83, 71, 0.28);
+  background: transparent;
+}
+
+.specimens__label {
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.specimens__toggle-text {
+  position: relative;
+  padding-right: 16px;
+  font-family: var(--font-cjk);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--prussian);
+}
+
+.specimens__toggle-text::before { content: none !important; }
+.specimens__toggle-text::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1;
+}
+.specimens.is-open .specimens__toggle-text::after { content: "−"; }
+
+.specimens.is-open .specimens__items {
+  display: grid;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 0;
+  z-index: 12;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 8px;
+  padding: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 25% 10%, rgba(255, 253, 246, 0.9), rgba(255, 253, 246, 0) 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.22'/%3E%3C/svg%3E");
+  border: 1px solid rgba(126, 108, 78, 0.28);
+  box-shadow: 0 12px 24px -16px rgba(80, 60, 34, 0.5);
+}
+
+.specimens.is-open .specimens__items::before {
+  content: "HERBARIUM · 植物标本笺";
+  grid-column: 1 / -1;
+  padding: 8px 10px 7px;
+  border-bottom: 1px solid rgba(92, 83, 71, 0.24);
+  font-family: var(--font-cjk);
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: var(--ink-faint);
+  text-align: center;
+}
+
+.specimens .item {
+  position: relative;
+  min-height: 92px;
+  margin: 0;
+  padding: 9px 4px 7px;
+  border-right: 1px solid rgba(92, 83, 71, 0.16);
+  border-bottom: 1px solid rgba(92, 83, 71, 0.16);
+  transition: background-color 0.18s ease;
+}
+
+.specimens .item:nth-of-type(3n) { border-right: 0; }
+.specimens .item:nth-last-of-type(-n+3) { border-bottom: 0; }
+.specimens .item:hover,
+.specimens .item:focus-visible { background: rgba(18, 53, 107, 0.055); outline: none; }
+.specimens .item__art { width: clamp(32px, 2.8vw, 43px) !important; }
+.specimens .item__tag { margin-top: 3px; font-size: 7px; line-height: 1.35; }
+.specimens .item__tag b { font-size: 10px; letter-spacing: 0.14em; }
+
+@media (max-width: 900px) {
+  .specimens.is-open .specimens__items { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .specimens .item:nth-of-type(3n) { border-right: 1px solid rgba(92, 83, 71, 0.16); }
+  .specimens .item:nth-of-type(6n) { border-right: 0; }
+  .specimens .item:nth-last-of-type(-n+3) { border-bottom: 1px solid rgba(92, 83, 71, 0.16); }
+  .specimens .item:nth-last-of-type(-n+6) { border-bottom: 0; }
+}
+
+@media (max-width: 620px) {
+  .specimens.is-open .specimens__items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specimens .item:nth-of-type(3n) { border-right: 0; }
+  .specimens .item:nth-of-type(6n) { border-right: 0; }
+  .specimens .item:nth-last-of-type(-n+3) { border-bottom: 0; }
+}
+
+/* ---------- 8. 响应式 ---------- */
+@media (max-width: 1080px) {
+  :root {
+    --gutter: clamp(20px, 3vw, 40px);
+  }
+  .specimens {
+    padding-bottom: 0;
+  }
+  .tools {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .bench {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: clamp(26px, 4vh, 40px);
+  }
+  .sheet-wrap {
+    order: -1;
+  }
+  :root {
+    --paper-w: min(78vw, 380px);
+  }
+  .specimens {
+    justify-self: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px 26px;
+    padding-bottom: 0;
+  }
+  .item {
+    width: auto;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+  .item__tag {
+    white-space: normal;
+  }
+  .specimens__label,
+  .tools__label {
+    position: static;
+    width: 100%;
+    text-align: center;
+    margin-bottom: -6px;
+  }
+  .tools {
+    justify-self: center;
+    grid-template-columns: repeat(4, auto);
+    align-items: end;
+    gap: 20px;
+  }
+  .tool--tray {
+    grid-column: auto;
+    justify-self: center;
+  }
+  .tool--glass,
+  .tool--tray {
+    justify-self: center;
+  }
+  .tool__caption {
+    display: none;
+  }
+}
+
+/* 画纸上方的复古图鉴式操作批注 */
+.instruction-bar {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: min(720px, 90%);
+  margin: 8px auto 0;
+  padding: 3px 12px;
+  color: var(--ink-soft);
+}
+
+.instruction-bar__mark {
+  flex: 0 0 28px;
+  height: 1px;
+  background: rgba(18, 53, 107, 0.45);
+}
+
+.instruction-bar .sheet__hint {
+  position: static;
+  transform: none;
+  font-family: var(--font-cjk);
+  font-size: clamp(14px, 1.35vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  white-space: normal;
+  text-align: center;
+}
+
+.instruction-bar .sheet__hint[hidden] { display: none; }
+
+/* ---------- 13. 顶部操作与画纸两侧工具 ---------- */
+.masthead { position: relative; }
+
+.masthead-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 8;
+}
+
+.creation-zone {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  align-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.paper-actions {
+  align-self: center;
+  justify-self: start;
+  width: auto;
+  margin-left: clamp(8px, 1.2vw, 20px);
+  padding-top: 0;
+}
+
+.paper-actions button {
+  display: block;
+  white-space: nowrap;
+}
+
+@media (min-width: 901px) {
+  .bench { grid-template-columns: 20% minmax(0, 1fr); }
+  .creation-zone { gap: clamp(8px, 1.2vw, 22px); }
+  .tools { width: 100%; }
+  .tools--left { justify-self: end; }
+  .tools--right { justify-self: start; }
+  .tool--brush > span { width: clamp(96px, 8.4vw, 132px); }
+  .tool--bottle > span { width: clamp(52px, 4.5vw, 66px); }
+  .tool--glass > span { width: clamp(106px, 9vw, 142px); }
+  .tool--timer > span { width: clamp(60px, 5.2vw, 76px); }
+  .tool--tray > span { width: clamp(118px, 10vw, 156px); }
+  .tool__caption { font-size: 10px; letter-spacing: 0.14em; }
+  .paper-actions button { min-width: 92px; padding: 7px 10px; font-size: 12px; }
+  .workbench-footer { grid-template-columns: 1fr auto; width: min(980px, 82%); }
+}
+
+@media (max-width: 900px) {
+  .masthead { padding-top: 42px; }
+  .masthead-actions { top: 0; left: 0; right: auto; }
+  .creation-zone { grid-template-columns: 1fr auto 1fr; gap: 8px; }
+  .creation-zone .sheet-wrap { order: 0; }
+  .paper-actions {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    margin: 4px 0 0;
+  }
+  .tools { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 52px; min-width: 0; }
+  .tools__label { width: 52px; }
+  .tool { width: max-content; max-width: 100%; }
+  .tools--left { justify-self: end; }
+  .tools--right { justify-self: start; }
+  .tools__label { writing-mode: vertical-rl; margin: 0 auto 4px; }
+  .tool__caption { display: none; }
+  .tool--brush > span { width: 72px; }
+  .tool--bottle > span { width: 42px; }
+  .tool--glass > span { width: 74px; }
+  .tool--timer > span { width: 46px; }
+  .tool--tray > span { width: 82px; }
+}
+
+@media (max-width: 620px) {
+  :root { --paper-w: min(54vw, 250px); }
+  .creation-zone { grid-template-columns: 52px auto 52px; gap: 4px; }
+  .tool--brush > span { width: 46px; }
+  .tool--glass > span { width: 48px; }
+  .tool--tray > span { width: 50px; }
+  .workbench-footer { display: flex; flex-direction: column; gap: 8px; }
+  .footer-status { max-width: 280px; }
+}
+
+@media (max-width: 620px) {
+  .tools {
+    grid-template-columns: repeat(2, auto);
+    gap: 26px 34px;
+  }
+  .process { gap: 10px; }
+  .process__step { min-width: 42px; gap: 5px; }
+  .process__icon { width: 24px; height: 24px; }
+  .process__step::after { top: 12px; left: calc(100% + 2px); width: 8px; }
+  .process__label { font-size: 11px; letter-spacing: 0.1em; }
+}
+
+/* ---------- 17. 画纸下方抽屉 + 清晰图文层级 ---------- */
+/* 展开的标本面板参与正常文档流，绝不覆盖画纸。 */
+.specimens {
+  position: relative;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.specimens__toggle {
+  width: 100%;
+  min-height: 42px;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border: 1px solid rgba(92, 83, 71, 0.32);
+  background: rgba(245, 239, 226, 0.88);
+  color: var(--ink);
+  box-shadow: 0 3px 9px -6px rgba(80, 60, 34, 0.5);
+}
+
+.specimens__label {
+  font-family: var(--font-cjk);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.specimens__toggle-text {
+  flex: 0 0 auto;
+  padding-right: 22px;
+  font-family: var(--font-cjk);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--prussian);
+}
+
+.specimens__toggle-text::after {
+  font-size: 20px;
+}
+
+.specimens__items,
+.specimens.is-open .specimens__items {
+  display: none;
+  position: static;
+  width: 100%;
+  margin-top: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border: 1px solid rgba(126, 108, 78, 0.36);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 80% at 25% 10%, rgba(255, 253, 246, 0.9), rgba(255, 253, 246, 0) 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitchTiles'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23p)' opacity='0.22'/%3E%3C/svg%3E");
+  box-shadow: 0 10px 20px -16px rgba(80, 60, 34, 0.55);
+}
+
+.specimens.is-open .specimens__items { display: grid; }
+
+.specimens.is-open .specimens__items::before {
+  padding: 7px 10px;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.specimens .item {
+  min-height: 104px;
+  padding: 8px 4px 6px;
+}
+
+.specimens .item__art {
+  width: 48px !important;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.specimens .item__art svg { width: 100% !important; height: 100% !important; }
+.specimens .item__tag { margin-top: 4px; font-size: 9px; line-height: 1.25; }
+.specimens .item__tag b { font-size: 13px; letter-spacing: 0.1em; }
+
+/* 五个步骤采用大尺寸、各有含义的图形，不再使用相似线条。 */
+.process { gap: clamp(24px, 4vw, 68px); }
+.process__step { min-width: 62px; gap: 7px; }
+.process__icon { width: 38px; height: 38px; color: rgba(92, 83, 71, 0.58); }
+.process__icon svg { stroke: none; }
+.process__step::after { top: 19px; }
+.process__label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+.process__step--active .process__icon { color: var(--prussian); }
+.process__step--active .process__label { color: var(--prussian); }
+
+/* 关键操作与状态文字统一放大，保证远距离可读。 */
+.instruction-bar { width: min(820px, 94%); margin-top: 10px; }
+.instruction-bar .sheet__hint { font-size: clamp(16px, 1.5vw, 20px); letter-spacing: 0.08em; }
+.tool__caption { font-size: 12px; letter-spacing: 0.1em; color: rgba(70, 58, 40, 0.78); }
+.tools__label { font-size: 11px; letter-spacing: 0.2em; color: rgba(70, 58, 40, 0.78); }
+.paper-actions button { font-size: 14px; }
+.composition-bar,
+.coating-progress { font-size: 12px; color: rgba(92, 83, 71, 0.78); }
+.composition-bar button { font-size: 12px; }
+.stage-actions button { font-size: 14px; }
+
+.specimens.is-next .specimens__toggle {
+  border-color: var(--prussian);
+  box-shadow: 0 0 0 3px rgba(18, 53, 107, 0.1);
+}
+.specimens.is-next .specimens__label { color: var(--prussian); }
+.specimens.is-next .specimens__label::after { content: " · 请选择"; }
+
+@media (min-width: 901px) {
+  /* 抽屉打开时缩小画纸，让“画纸 + 抽屉 + 底部状态”同屏显示。 */
+  .paper-column:has(.specimens.is-open) {
+    --paper-w: min(30vw, max(200px, calc((100vh - 620px) * 0.707)));
+  }
+  .paper-column:has(.specimens.is-open) .specimens { width: 100%; margin-top: 6px; }
+  .specimens__toggle { min-height: 44px; }
+  .specimens__label { font-size: 13px; }
+  .specimens__toggle-text { font-size: 13px; }
+  .specimens .item { min-height: 100px; }
+  .specimens .item__art { width: 52px !important; height: 54px; }
+  .specimens .item__tag b { font-size: 14px; }
+  .specimens .item__tag { font-size: 10px; }
+  .process__icon { width: 40px; height: 40px; }
+  .process__step::after { top: 20px; }
+  .process__label { font-size: 15px; }
+  .tool__caption { font-size: 12px; }
+  .paper-actions button { font-size: 14px; }
+  .composition-bar,
+  .coating-progress { font-size: 11px; }
+  .composition-bar button { font-size: 12px; }
+}
+
+@media (min-width: 901px) and (max-height: 820px) {
+  body:has(.specimens.is-open) { overflow-y: auto; }
+  body:has(.specimens.is-open) .stage { height: auto; min-height: 100vh; }
+}
+
+@media (max-width: 900px) {
+  .specimens__items,
+  .specimens.is-open .specimens__items { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .specimens .item:nth-of-type(3n) { border-right: 1px solid rgba(92, 83, 71, 0.16); }
+  .specimens .item:nth-of-type(6n) { border-right: 0; }
+  .specimens .item:nth-last-of-type(-n+3) { border-bottom: 1px solid rgba(92, 83, 71, 0.16); }
+  .specimens .item:nth-last-of-type(-n+6) { border-bottom: 0; }
+  .process__icon { width: 34px; height: 34px; }
+  .process__step::after { top: 17px; }
+}
+
+@media (max-width: 620px) {
+  .process { gap: 12px; }
+  .process__step { min-width: 44px; }
+  .process__icon { width: 30px; height: 30px; }
+  .process__step::after { top: 15px; left: calc(100% + 1px); width: 7px; }
+  .process__label { font-size: 12px; }
+  .instruction-bar .sheet__hint { font-size: 15px; }
+  .specimens__items,
+  .specimens.is-open .specimens__items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .specimens .item:nth-of-type(3n) { border-right: 0; }
+  .specimens .item:nth-of-type(6n) { border-right: 0; }
+  .specimens .item:nth-last-of-type(-n+3) { border-bottom: 0; }
+  .specimens__label { font-size: 12px; }
+  .specimens__toggle-text { font-size: 11px; }
+}
+
+/* ---------- 18. 常驻散落标本、放大工具、闹钟本体计时 ---------- */
+.tool__caption,
+.tools__label,
+.specimens__toggle,
+.specimens__label,
+.specimens__toggle-text,
+.timer-countdown {
+  display: none !important;
+}
+
+.specimens,
+.specimens.is-open,
+.specimens.is-next {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 50%;
+  width: min(760px, 86vw);
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.specimens__items,
+.specimens.is-open .specimens__items {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 122px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.specimens__items::before,
+.specimens.is-open .specimens__items::before { display: none; }
+
+.specimens .item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 88px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.specimens .item:nth-of-type(1) { left: 1%; top: 18px; transform: rotate(-14deg); }
+.specimens .item:nth-of-type(2) { left: 18%; top: 0; transform: rotate(9deg); }
+.specimens .item:nth-of-type(3) { left: 35%; top: 22px; transform: rotate(-7deg); }
+.specimens .item:nth-of-type(4) { left: 51%; top: 2px; transform: rotate(14deg); }
+.specimens .item:nth-of-type(5) { left: 68%; top: 20px; transform: rotate(-10deg); }
+.specimens .item:nth-of-type(6) { left: 84%; top: 0; transform: rotate(8deg); }
+
+.specimens .item__art {
+  width: 64px !important;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(2px 4px 3px rgba(80, 60, 34, 0.3));
+}
+
+.specimens .item__art svg { width: 100% !important; height: 100% !important; }
+.specimens .item__tag { margin-top: 4px; font-size: 10px; line-height: 1.3; color: rgba(70, 58, 40, 0.82); }
+.specimens .item__tag b { font-size: 14px; letter-spacing: 0.08em; color: var(--ink-soft); }
+.specimens .item:hover .item__art,
+.specimens .item:focus-visible .item__art {
+  filter: drop-shadow(0 0 5px rgba(18, 53, 107, 0.38)) drop-shadow(2px 4px 3px rgba(80, 60, 34, 0.25));
+}
+
+/* 闹钟：进度环 + 指针动画，不显示任何数字覆盖层。 */
+.timer-progress { opacity: 0; }
+.tool--timer.is-running .timer-progress {
+  opacity: 1;
+  animation: timer-progress var(--exposure-seconds, 6s) linear forwards;
+}
+.tool--timer.is-complete .timer-progress { opacity: 1; stroke-dashoffset: 0; }
+.timer-hand {
+  transform-box: view-box;
+  transform-origin: 65px 78px;
+}
+.tool--timer.is-running .timer-hand--minute { animation: timer-minute 1s steps(6, end) infinite; }
+.tool--timer.is-running .timer-hand--hour { animation: timer-hour var(--exposure-seconds, 6s) linear infinite; }
+
+@keyframes timer-progress { from { stroke-dashoffset: 326.73; } to { stroke-dashoffset: 0; } }
+@keyframes timer-minute { to { transform: rotate(360deg); } }
+@keyframes timer-hour { to { transform: rotate(360deg); } }
+
+@media (min-width: 901px) {
+  :root { --paper-w: min(30vw, calc((100vh - 430px) * 0.707)); }
+  body { overflow-y: auto; }
+  .stage { height: auto; min-height: 100vh; }
+  .creation-zone { grid-template-columns: minmax(150px, 0.8fr) auto auto minmax(150px, 0.8fr); }
+  .tools--left,
+  .tools--right { width: min(100%, 230px); }
+  .tool--brush > span { width: clamp(170px, 15vw, 220px); }
+  .tool--bottle > span { width: clamp(84px, 7.5vw, 112px); }
+  .tool--glass > span { width: clamp(170px, 15vw, 220px); }
+  .tool--timer > span { width: clamp(96px, 8.5vw, 126px); }
+  .tool--tray > span { width: clamp(180px, 16vw, 236px); }
+  .tools { gap: clamp(22px, 3.2vh, 36px); }
+}
+
+@media (max-width: 900px) {
+  :root { --paper-w: min(62vw, 300px); }
+  .specimens,
+  .specimens.is-open,
+  .specimens.is-next {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin: 20px 0 0;
+    transform: none;
+  }
+  .specimens__items,
+  .specimens.is-open .specimens__items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px 6px;
+    height: auto;
+    min-height: 150px;
+  }
+  .specimens .item,
+  .specimens .item:nth-of-type(n) {
+    position: static;
+    width: 78px;
+    transform: rotate(-5deg);
+  }
+  .specimens .item:nth-of-type(2n) { transform: rotate(6deg) translateY(5px); }
+  .specimens .item:nth-of-type(3n) { transform: rotate(-8deg); }
+  .specimens .item__art { width: 54px !important; height: 60px; }
+  .specimens .item__tag b { font-size: 13px; }
+  .specimens .item__tag { font-size: 9px; }
+  .tool--brush > span { width: 82px; }
+  .tool--bottle > span { width: 54px; }
+  .tool--glass > span { width: 86px; }
+  .tool--timer > span { width: 62px; }
+  .tool--tray > span { width: 92px; }
+  .tools { width: 64px; }
+}
+
+@media (max-width: 620px) {
+  :root { --paper-w: min(50vw, 220px); }
+  .creation-zone { grid-template-columns: 64px auto 64px; gap: 2px; }
+  .tools { width: 64px; gap: 22px; }
+  .tool--brush > span { width: 68px; }
+  .tool--bottle > span { width: 48px; }
+  .tool--glass > span { width: 70px; }
+  .tool--timer > span { width: 56px; }
+  .tool--tray > span { width: 76px; }
+  .specimens__items,
+  .specimens.is-open .specimens__items { gap: 14px 2px; }
+  .specimens .item,
+  .specimens .item:nth-of-type(n) { width: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool--timer.is-running .timer-progress,
+  .tool--timer.is-running .timer-hand--minute,
+  .tool--timer.is-running .timer-hand--hour { animation: none; }
+  .tool--timer.is-running .timer-progress { stroke-dashoffset: 0; }
+}
+
+/* ---------- 19. 圆圈笔刷档位与蕨类标签避让 ---------- */
+.brush-sizes {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: -6px;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.tool--brush.is-selected + .brush-sizes,
+.tool--brush.is-active + .brush-sizes { display: flex; }
+.tool--brush.is-selected + .brush-sizes,
+.tool--brush.is-active + .brush-sizes,
+.brush-sizes:hover,
+.brush-sizes:focus-within { opacity: 1; }
+
+.brush-size {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.brush-size span {
+  display: block;
+  border-radius: 50%;
+  background: var(--prussian);
+  opacity: 0.68;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.brush-size:nth-child(1) span { width: 6px; height: 6px; }
+.brush-size:nth-child(2) span { width: 11px; height: 11px; }
+.brush-size:nth-child(3) span { width: 16px; height: 16px; }
+.brush-size:hover span { transform: scale(1.12); opacity: 0.9; }
+.brush-size.is-selected {
+  border-color: rgba(18, 53, 107, 0.72);
+  background: rgba(245, 239, 226, 0.48);
+}
+.brush-size.is-selected span { opacity: 1; }
+.brush-size:focus-visible { outline: 1px solid var(--prussian); outline-offset: 2px; }
+
+.specimens .item--fern .item__tag { margin-top: 10px; }
+
+@media (min-width: 901px) {
+  .specimens .item.item--fern {
+    left: 0;
+    top: 2px;
+    transform: rotate(-7deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .brush-sizes { gap: 4px; margin-top: -4px; }
+  .brush-size { width: 26px; height: 26px; }
+  .brush-size:nth-child(1) span { width: 5px; height: 5px; }
+  .brush-size:nth-child(2) span { width: 9px; height: 9px; }
+  .brush-size:nth-child(3) span { width: 13px; height: 13px; }
+  .specimens .item.item--fern { transform: rotate(-5deg); }
+}
+
+/* ---------- 20. 涂布阶段锁定植物与步骤引导 ---------- */
+body[data-stage="coating"] .item[data-plant-source] {
+  cursor: not-allowed;
+  opacity: 0.42;
+  filter: grayscale(0.25);
+}
+
+body[data-stage="coating"] .plant-layer,
+body[data-stage="coating"] .selection { pointer-events: none; }
+
+body[data-stage="coating"] .specimens::after {
+  content: "涂布完成后解锁植物";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  z-index: 2;
+  padding: 0 8px;
+  transform: translateX(-50%);
+  background: rgba(211, 183, 143, 0.9);
+  color: var(--prussian);
+  font-family: var(--font-cjk);
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* 当前可操作工具：放大并柔和发光，不绘制圆圈。 */
+.tool--brush.is-next {
+  scale: 1.06;
+  animation: brush-focus 1.8s ease-in-out infinite;
+}
+
+@keyframes brush-focus {
+  0%, 100% { filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 5px rgba(207, 227, 245, 0.45)); }
+  50% { filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 13px rgba(207, 227, 245, 0.95)); }
+}
+
+/* 进入构图且尚无植物时，柔和提示下方标本已解锁。 */
+.specimens.is-next .item__art {
+  animation: specimen-guide 1.7s ease-in-out infinite;
+}
+.specimens.is-next .item:nth-of-type(2) .item__art { animation-delay: 0.12s; }
+.specimens.is-next .item:nth-of-type(3) .item__art { animation-delay: 0.24s; }
+.specimens.is-next .item:nth-of-type(4) .item__art { animation-delay: 0.36s; }
+.specimens.is-next .item:nth-of-type(5) .item__art { animation-delay: 0.48s; }
+.specimens.is-next .item:nth-of-type(6) .item__art { animation-delay: 0.6s; }
+
+@keyframes specimen-guide {
+  0%, 100% { filter: drop-shadow(2px 4px 3px rgba(80, 60, 34, 0.3)); }
+  50% { filter: drop-shadow(0 0 7px rgba(18, 53, 107, 0.48)) drop-shadow(2px 4px 3px rgba(80, 60, 34, 0.25)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool--brush.is-next,
+  .specimens.is-next .item__art { animation: none; }
+}
+
+/* ---------- 21. 花朵桌布、指引按钮与喷壶显影 ---------- */
+body[data-stage="coating"] .specimens::after {
+  background: rgba(223, 231, 229, 0.94);
+}
+
+/* 阶段按钮与指引文字同排， ready 状态明显呼吸提醒。 */
+.instruction-bar .sheet__hint { flex: 1 1 auto; }
+.instruction-bar .paper-actions {
+  flex: 0 0 auto;
+  align-self: center;
+  justify-self: auto;
+  width: auto;
+  margin: 0 0 0 10px;
+  padding: 0;
+}
+.instruction-bar .paper-actions button {
+  min-width: 96px;
+  padding: 8px 14px;
+  border: 1px solid rgba(18, 53, 107, 0.42);
+  background: rgba(245, 239, 226, 0.72);
+  box-shadow: 0 3px 8px -6px rgba(18, 53, 107, 0.55);
+}
+.instruction-bar .paper-actions button.is-next:not(:disabled) {
+  border-color: var(--prussian);
+  background: var(--prussian);
+  color: var(--paper);
+  box-shadow: 0 0 0 4px rgba(18, 53, 107, 0.14), 0 6px 14px -8px rgba(18, 53, 107, 0.8);
+  animation: action-ready 1.5s ease-in-out infinite;
+}
+@keyframes action-ready {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(18, 53, 107, 0.12), 0 6px 14px -8px rgba(18, 53, 107, 0.8); }
+  50% { box-shadow: 0 0 0 6px rgba(18, 53, 107, 0.18), 0 8px 16px -8px rgba(18, 53, 107, 0.9); }
+}
+
+/* 显影层位于植物上方，只让喷过的位置逐渐变蓝。 */
+.develop-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: block;
+  pointer-events: none;
+  touch-action: none;
+}
+.is-developing .develop-layer { pointer-events: auto; }
+body[data-stage="develop"] [data-role="canvas"] { cursor: crosshair; }
+body.is-finished .develop-layer { opacity: 0.32; }
+
+/* 水洗托盘在曝光完成后变为喷壶。 */
+.tool--tray { position: relative; display: block; }
+.tool--tray > span { display: block; transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s; }
+.tool--tray .develop-can {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(64px, 6vw, 84px) !important;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(0.85) rotate(-8deg);
+}
+.tool--tray.is-ready .develop-tray {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.86);
+}
+.tool--tray.is-ready .develop-can {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1) rotate(0);
+}
+.tool--timer.is-complete {
+  transform-origin: center;
+  animation: timer-complete 0.65s ease-out;
+}
+@keyframes timer-complete {
+  0% { scale: 1; }
+  45% { scale: 1.18; }
+  100% { scale: 1; }
+}
+
+.tool--tray.is-ready {
+  filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 14px rgba(255, 239, 159, 1));
+  animation: can-ready 1.6s ease-in-out infinite;
+}
+.tool--tray.is-active .develop-can { animation: can-working 2.2s ease-in-out infinite; }
+@keyframes can-ready {
+  0%, 100% { filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 10px rgba(255, 239, 159, 0.8)); }
+  50% { filter: drop-shadow(2px 4px 5px rgba(80, 60, 34, 0.3)) drop-shadow(0 0 18px rgba(255, 239, 159, 1)); }
+}
+@keyframes can-working {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg); }
+  50% { transform: translate(-50%, -50%) rotate(3deg); }
+}
+
+@media (min-width: 901px) {
+  .creation-zone { grid-template-columns: minmax(150px, 0.8fr) auto minmax(150px, 0.8fr); }
+}
+
+@media (max-width: 900px) {
+  .specimens { margin-bottom: 8px; }
+  .tool--tray .develop-can { width: 58px !important; }
+}
+
+@media (max-width: 620px) {
+  .instruction-bar { gap: 7px; padding: 3px 4px; }
+  .instruction-bar__mark { display: none; }
+  .instruction-bar .sheet__hint { flex-basis: 100%; text-align: center; }
+  .instruction-bar .paper-actions {
+    width: 100%;
+    margin: 2px 0 0;
+    justify-content: center;
+  }
+  .instruction-bar .paper-actions button { min-width: 132px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .instruction-bar .paper-actions button.is-next:not(:disabled),
+  .tool--timer.is-complete,
+  .tool--tray.is-ready,
+  .tool--tray.is-active .develop-can { animation: none; }
+}
+
+/* ---------- 22. 深蓝青花布料、锁图标与蘸墨反馈 ---------- */
+body {
+  color: #f3ecdd;
+  background-color: #061425;
+  background-image:
+    linear-gradient(rgba(2, 9, 20, 0.74), rgba(2, 9, 20, 0.84)),
+    url("../assets/A_perfectly_seamless_tileable__2026-11-27T18-07-03.png");
+  background-size: 620px auto;
+  background-repeat: repeat;
+  background-position: center;
+  background-attachment: fixed;
+  background-blend-mode: multiply, normal;
+}
+
+body::before {
+  background:
+    radial-gradient(58% 46% at 46% 30%, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(120% 100% at 50% 50%, rgba(3, 12, 25, 0) 48%, rgba(3, 12, 25, 0.4) 100%);
+}
+
+.masthead__title { color: #f3ecdd; }
+.masthead__title em { color: #b9d5ee; }
+.process__icon { color: rgba(205, 222, 238, 0.58); }
+.process__step--active .process__icon { color: #e6d6ad; }
+.process__label { color: rgba(224, 233, 240, 0.72); }
+.process__step--active .process__label { color: #f0e2bd; }
+.process__step::after { background: linear-gradient(90deg, rgba(185, 213, 238, 0.32), rgba(185, 213, 238, 0.08)); }
+.masthead__rule { background: linear-gradient(90deg, rgba(224, 233, 240, 0), rgba(224, 233, 240, 0.34), rgba(224, 233, 240, 0)); }
+.instruction-bar__mark { background: rgba(185, 213, 238, 0.55); }
+.instruction-bar .sheet__hint { color: #edf2f5; }
+.specimens .item__tag { color: rgba(226, 235, 242, 0.78); }
+.specimens .item__tag b { color: #f3ecdd; }
+.composition-bar,
+.coating-progress { color: rgba(226, 235, 242, 0.82); }
+.composition-bar button { color: #b9d5ee; }
+
+.coating-progress--inline {
+  display: grid;
+  grid-template-columns: auto minmax(120px, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: min(470px, 74%);
+  margin: 10px auto 0;
+  padding: 0;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+.coating-progress--inline .coating-progress__row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.coating-progress--inline .coating-progress__track {
+  height: 3px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(210, 226, 240, 0.2);
+}
+.coating-progress--inline .coating-progress__fill {
+  background: linear-gradient(90deg, #6f9bb0, #b9d5ee);
+  box-shadow: 0 0 7px rgba(185, 213, 238, 0.55);
+}
+.coating-progress--inline .coating-progress__done { color: #f0e2bd; }
+.work-gallery__label,
+.work-gallery__item figcaption { color: rgba(226, 235, 242, 0.72); }
+.brush-size span { background: #d7e6f2; }
+.brush-size.is-selected { border-color: rgba(215, 230, 242, 0.85); background: rgba(255, 255, 255, 0.08); }
+.instruction-bar .paper-actions button {
+  border-color: rgba(215, 230, 242, 0.5);
+  background: rgba(9, 31, 57, 0.62);
+  color: #edf2f5;
+}
+.instruction-bar .paper-actions button:disabled {
+  border-color: rgba(215, 230, 242, 0.18);
+  background: rgba(9, 31, 57, 0.18);
+  color: rgba(237, 242, 245, 0.38);
+  box-shadow: none;
+  opacity: 0.55;
+}
+.instruction-bar .paper-actions button.is-next:not(:disabled) {
+  border-color: #f0e2bd;
+  background: #f0e2bd;
+  color: #12356b;
+}
+
+/* 毛刷蘸墨：刷毛变为墨水蓝，药剂瓶轻微下压。 */
+.tool--brush.has-ink .brush-bristle { fill: #0b2249; }
+.tool--brush.is-selected {
+  filter: drop-shadow(2px 4px 5px rgba(30, 45, 60, 0.4)) drop-shadow(0 0 8px rgba(185, 213, 238, 0.55));
+}
+.tool--bottle.is-next {
+  filter: drop-shadow(3px 6px 6px rgba(30, 45, 60, 0.4)) drop-shadow(0 0 12px rgba(240, 226, 189, 0.85));
+}
+.tool--bottle.is-dipping { animation: ink-dip 0.52s ease-in-out; }
+@keyframes ink-dip {
+  0%, 100% { translate: 0 0; }
+  45% { translate: 0 7px; }
+}
+
+/* 植物区锁图标：涂布时落下，完成后开锁并淡出。 */
+.specimens-lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 8;
+  width: 54px;
+  height: 54px;
+  color: #f0e2bd;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 7px rgba(3, 12, 25, 0.45));
+  transform: translate(-50%, -50%);
+}
+.specimens-lock svg { display: block; width: 100%; height: 100%; }
+body[data-stage="coating"] .specimens-lock {
+  opacity: 0.96;
+  animation: lock-drop 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.specimens.is-unlocking .specimens-lock {
+  opacity: 1;
+  animation: lock-open 0.9s ease-in-out both;
+}
+.specimens.is-unlocking .lock-shackle {
+  transform-box: view-box;
+  transform-origin: 24px 22px;
+  animation: shackle-open 0.55s ease-in-out both;
+}
+@keyframes lock-drop {
+  from { opacity: 0; transform: translate(-50%, -160%) scale(0.72); }
+  to { opacity: 0.96; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes lock-open {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  45% { opacity: 1; transform: translate(-50%, -50%) scale(1.16); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.55); }
+}
+@keyframes shackle-open {
+  0%, 100% { transform: rotate(0); }
+  50%, 100% { transform: rotate(-28deg) translateY(-2px); }
+}
+
+@media (max-width: 900px) {
+  body { background-size: 520px auto; }
+  .coating-progress--inline { width: min(420px, 86%); }
+}
+
+@media (max-width: 620px) {
+  body { background-size: 470px auto; }
+  .coating-progress--inline {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    width: 92%;
+    margin-top: 7px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-stage="coating"] .specimens-lock,
+  .specimens.is-unlocking .specimens-lock,
+  .specimens.is-unlocking .lock-shackle,
+  .tool--bottle.is-dipping { animation: none; }
+  body[data-stage="coating"] .specimens-lock { opacity: 0.96; }
+}
+
+/* ---------- 23. 标本图形与名称分层：图形在上、名称在下且互不覆盖 ---------- */
+.specimens .item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 70px auto;
+  justify-items: center;
+  align-content: start;
+}
+
+.specimens .item__art {
+  grid-row: 1;
+  z-index: 0;
+  width: 64px !important;
+  height: 70px;
+  min-height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.specimens .item__art svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.specimens .item__tag {
+  position: relative;
+  grid-row: 2;
+  z-index: 2;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 2px 5px 3px;
+  border-radius: 3px;
+  background: rgba(6, 20, 37, 0.8);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 900px) {
+  .specimens .item { grid-template-rows: 60px auto; }
+  .specimens .item__art { width: 54px !important; height: 60px; }
+}
+
+/* ---------- 24. 手机与平板：清晰层级、稳定画纸、大触控区域 ---------- */
+@media (max-width: 900px) {
+  :root { --mobile-tool-size: 56px; }
+
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+  }
+
+  body {
+    min-width: 320px;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  .stage {
+    height: auto;
+    min-height: 100svh;
+    padding: max(16px, env(safe-area-inset-top)) 14px max(26px, env(safe-area-inset-bottom));
+  }
+
+  .masthead {
+    padding-top: 0;
+  }
+
+  .masthead__title {
+    font-size: clamp(25px, 7vw, 32px);
+    letter-spacing: 0.12em;
+  }
+
+  .masthead__sub {
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+  }
+
+  .process {
+    width: 100%;
+    margin-top: 18px;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  .process__step {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 6px;
+  }
+
+  .process__icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .process__label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-indent: 0.08em;
+  }
+
+  .process__step::after {
+    top: 15px;
+    left: calc(100% - 2px);
+    width: 12px;
+  }
+
+  .masthead__rule {
+    width: 100%;
+    margin-top: 16px;
+  }
+
+  .instruction-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin: 14px auto 0;
+    padding: 12px;
+    border: 1px solid rgba(185, 213, 238, 0.24);
+    border-radius: 12px;
+    background: rgba(6, 20, 37, 0.78);
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+  }
+
+  .instruction-bar .sheet__hint {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    font-family: var(--font-cjk);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: normal;
+    color: #edf2f5;
+  }
+
+  .instruction-bar .paper-actions {
+    position: static !important;
+    inset: auto !important;
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-self: stretch;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0;
+    transform: none !important;
+  }
+
+  .instruction-bar .paper-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 10px;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .bench {
+    display: block;
+    width: 100%;
+    padding: 18px 0 0;
+  }
+
+  .creation-zone {
+    display: grid;
+    grid-template-columns: var(--mobile-tool-size) minmax(0, 1fr) var(--mobile-tool-size);
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .paper-column {
+    display: contents;
+  }
+
+  .sheet-wrap {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tools--left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .tools--right {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .coating-layer,
+  .develop-layer {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100%;
+  }
+
+  .sheet__inner {
+    padding: 6.5% 7%;
+  }
+
+  .plate-head__kicker {
+    font-size: 8px;
+    letter-spacing: 0.28em;
+  }
+
+  .plate-head__title {
+    margin-top: 8px;
+    font-size: clamp(12px, 3.4vw, 15px);
+  }
+
+  .plate-foot {
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .tools {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: var(--mobile-tool-size);
+    min-width: 0;
+    padding: 0;
+  }
+
+  .tool {
+    display: grid;
+    place-items: center;
+    width: var(--mobile-tool-size);
+    height: var(--mobile-tool-size);
+    max-width: none;
+    margin: 0;
+    border: 1px solid rgba(185, 213, 238, 0.22);
+    border-radius: 13px;
+    background: rgba(6, 20, 37, 0.72);
+    box-shadow: 0 7px 16px -12px rgba(0, 0, 0, 0.9);
+  }
+
+  .tool:active {
+    transform: scale(0.96);
+  }
+
+  .tool > span {
+    display: block;
+    width: 44px !important;
+  }
+
+  .tool--bottle > span { width: 34px !important; }
+  .tool--timer > span { width: 40px !important; }
+  .tool--tray > span { width: 46px !important; }
+  .tool--tray .develop-can { width: 42px !important; }
+
+  .brush-sizes {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    width: var(--mobile-tool-size);
+    margin: 2px 0 0;
+  }
+
+  .tool--brush.is-selected + .brush-sizes,
+  .tool--brush.is-active + .brush-sizes {
+    display: flex;
+  }
+
+  .brush-size {
+    width: 100%;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .brush-size:nth-child(1) span { width: 7px; height: 7px; }
+  .brush-size:nth-child(2) span { width: 11px; height: 11px; }
+  .brush-size:nth-child(3) span { width: 15px; height: 15px; }
+
+  .specimens,
+  .specimens.is-open,
+  .specimens.is-next {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin: 20px 0 0 !important;
+    padding: 0;
+    transform: none !important;
+  }
+
+  .specimens::after {
+    display: none;
+  }
+
+  .specimens__items,
+  .specimens.is-open .specimens__items {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px !important;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .specimens .item,
+  .specimens .item:nth-of-type(n) {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    display: grid;
+    grid-template-rows: 52px auto;
+    justify-items: center;
+    align-content: start;
+    width: 100% !important;
+    min-height: 104px;
+    margin: 0 !important;
+    padding: 8px 4px 7px;
+    border: 1px solid rgba(185, 213, 238, 0.2) !important;
+    border-radius: 11px;
+    background: rgba(6, 20, 37, 0.7);
+    transform: none !important;
+    text-align: center;
+  }
+
+  .specimens .item:active {
+    background: rgba(18, 53, 107, 0.72);
+    transform: scale(0.97) !important;
+  }
+
+  .specimens .item__art {
+    grid-row: 1;
+    width: 44px !important;
+    height: 52px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .specimens .item__tag {
+    grid-row: 2;
+    width: max-content;
+    max-width: 100%;
+    margin-top: 6px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    font-size: 10px !important;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .specimens .item__tag b {
+    font-size: 13px !important;
+    letter-spacing: 0.08em;
+  }
+
+  .specimens-lock {
+    width: 48px;
+    height: 48px;
+  }
+
+  .workbench-footer {
+    display: block;
+    width: 100%;
+    padding-top: 16px;
+  }
+
+  .footer-status {
+    width: 100%;
+    max-width: none;
+  }
+
+  .composition-bar,
+  .coating-progress {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .composition-bar button {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .work-gallery {
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  .work-gallery__label {
+    font-size: 11px;
+  }
+
+  .work-gallery__item {
+    flex-basis: 64px;
+  }
+
+  .work-gallery__item img {
+    width: 64px;
+    height: 90px;
+  }
+
+  .work-gallery__item figcaption {
+    font-size: 10px;
+  }
+
+  .result-modal {
+    padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .result-modal__sheet {
+    width: min(100%, 390px);
+    max-height: calc(100svh - 32px);
+    overflow-y: auto;
+    padding: 22px 20px;
+    border-radius: 14px;
+  }
+
+  .result-modal__sheet img {
+    width: min(100%, 250px);
+    max-height: 52svh;
+    object-fit: contain;
+  }
+
+  .result-modal__sheet button {
+    min-height: 44px;
+    padding: 9px 24px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 620px) {
+  :root { --mobile-tool-size: 52px; }
+
+  .stage {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .creation-zone {
+    gap: 6px;
+  }
+
+  .tools {
+    gap: 12px;
+  }
+
+  .tool {
+    border-radius: 12px;
+  }
+
+  .tool > span { width: 42px !important; }
+  .tool--bottle > span { width: 32px !important; }
+  .tool--timer > span { width: 38px !important; }
+  .tool--tray > span { width: 44px !important; }
+  .tool--tray .develop-can { width: 40px !important; }
+
+  body::after {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  :root { --mobile-tool-size: 48px; }
+
+  .stage {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .masthead__title { font-size: 24px; }
+  .instruction-bar { padding: 10px; }
+  .instruction-bar .sheet__hint { font-size: 14px; }
+  .specimens__items,
+  .specimens.is-open .specimens__items { gap: 6px !important; }
+  .specimens .item,
+  .specimens .item:nth-of-type(n) { min-height: 100px; }
+}

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a2d">
+  <meta name="description" content="灯下有诗：不同的人，看见不同的灯。六位诗人，六种灯下夜色。">
+  <title>灯下有诗 · 六灯版</title>
+  <link rel="preload" as="image" href="assets/web/home.webp?v=pack-unlit2" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css?v=ui-20261128">
+</head>
+<body>
+  <main class="home-stage" id="homeStage" aria-label="灯下有诗首页">
+    <div class="home-panorama" id="homePanorama">
+      <img class="home-art" src="assets/web/home.webp?v=pack-unlit2" alt="深靛夜色中，老梅探入夜廊，六盏灯依次垂下诗卷" width="1672" height="941" decoding="async" fetchpriority="high" draggable="false">
+      <div class="home-vignette" aria-hidden="true"></div>
+      <div class="lamp-layer" id="lampLayer"></div>
+    </div>
+
+    <header class="brand">
+      <h1 class="brand-title">灯下有诗</h1>
+      <p class="brand-note">轻点灯下诗卷</p>
+    </header>
+
+    <footer class="home-footer">
+      <div class="progress-cluster">
+        <span id="readProgress">六卷 · 尚未点灯</span>
+        <span class="progress-lamps" id="progressLamps" aria-hidden="true"></span>
+      </div>
+      <span class="swipe-hint">横向轻扫 · 选一盏灯</span>
+    </footer>
+  </main>
+
+  <div class="scroll-launch" id="scrollLaunch" aria-hidden="true">
+    <div class="launch-paper">
+      <i class="launch-rod launch-rod-left"></i>
+      <i class="launch-rod launch-rod-right"></i>
+    </div>
+  </div>
+
+  <section class="reader-layer" id="readerLayer" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+    <div class="reader-stage" id="readerStage">
+      <img class="scene-image" id="sceneImage" src="" alt="" decoding="async" draggable="false">
+      <img class="scene-image lit-scene" id="sceneLitImage" src="" alt="" decoding="async" draggable="false">
+      <div class="reader-shade" aria-hidden="true"></div>
+
+      <div class="reader-canvas">
+        <div class="interaction-layer" id="interactionLayer" aria-hidden="true"></div>
+        <button class="read-ignite reader-ignite" type="button">点灯读诗</button>
+        <div class="reader-copy" id="readerCopy">
+          <header class="reader-heading">
+            <p class="volume-name" data-field="volume"></p>
+            <h2 class="poem-title" id="readerTitle" data-field="title"></h2>
+            <p class="poem-meta" data-field="meta"></p>
+          </header>
+
+          <div class="poem-area" data-field="poem"></div>
+
+          <aside class="author-panel">
+            <div class="portrait-frame">
+              <img data-field="portrait" src="" alt="" decoding="async">
+            </div>
+            <div>
+              <p class="author-name" data-field="author"></p>
+              <p class="author-bio" data-field="bio"></p>
+              <p class="art-credit" data-field="artSource"></p>
+            </div>
+          </aside>
+
+          <div class="source-line">
+            <button class="copy-btn" id="copyBtn" type="button">复制诗文</button>
+            <a data-field="source" href="#" target="_blank" rel="noopener noreferrer">原文出处 ↗</a>
+            <a class="cross-link" id="crossLink" href="#" hidden>再看白居易的灯 →</a>
+          </div>
+        </div>
+      </div>
+
+      <button class="close-reader" id="closeBtn" type="button"><span aria-hidden="true">←</span> 合卷</button>
+      <div class="reader-nav">
+        <button id="prevBtn" type="button">上一卷</button>
+        <span id="readerCount">01 / 06</span>
+        <button id="nextBtn" type="button">下一卷</button>
+      </div>
+    </div>
+
+    <article class="reader-mobile" id="readerMobile">
+      <div class="mobile-illustration">
+        <div class="mobile-hero">
+          <img data-field="mobileScene" src="" alt="" decoding="async">
+          <img class="mobile-lit-scene" data-field="mobileSceneLit" src="" alt="" decoding="async">
+          <div class="mobile-interaction-layer" id="mobileInteractionLayer" aria-hidden="true"></div>
+        </div>
+        <button class="close-reader mobile-close" id="mobileCloseBtn" type="button"><span aria-hidden="true">←</span> 合卷</button>
+      </div>
+      <button class="read-ignite mobile-ignite" type="button">点灯读诗</button>
+      <div class="mobile-paper">
+        <p class="mobile-volume" data-field="volume"></p>
+        <h2 class="mobile-title" id="mobileReaderTitle" data-field="title"></h2>
+        <p class="mobile-meta" data-field="meta"></p>
+        <div class="mobile-poem" data-field="poem"></div>
+        <div class="mobile-author">
+          <img data-field="portrait" src="" alt="" decoding="async">
+          <div>
+            <p class="mobile-author-name" data-field="author"></p>
+            <p class="mobile-bio" data-field="bio"></p>
+          </div>
+          <p class="mobile-credit" data-field="artSource"></p>
+        </div>
+        <div class="mobile-tail">
+          <button class="mobile-copy" id="mobileCopyBtn" type="button">复制诗文</button>
+          <a class="mobile-source" data-field="source" href="#" target="_blank" rel="noopener noreferrer">原文出处 ↗</a>
+        </div>
+        <a class="mobile-cross-link" id="mobileCrossLink" href="#" hidden>再看白居易的灯 →</a>
+        <nav class="mobile-reader-nav" aria-label="切换诗卷">
+          <button id="mobilePrevBtn" type="button">← 上一卷</button>
+          <span id="mobileReaderCount">01 / 06</span>
+          <button id="mobileNextBtn" type="button">下一卷 →</button>
+        </nav>
+      </div>
+    </article>
+  </section>
+
+  <p class="sr-only" id="liveRegion" aria-live="polite"></p>
+  <script src="app.js?v=ui-20261128"></script>
+</body>
+</html>

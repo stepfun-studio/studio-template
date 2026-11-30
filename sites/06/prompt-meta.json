@@ -1,0 +1,16 @@
+{
+  "work_id": "06",
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "version": "step-5-ga-alpha-c-261120",
+    "runtime": "DeepSeek Harness"
+  },
+  "temperature": null,
+  "seed": null,
+  "demo_default_seed": 2472,
+  "iteration_rounds": 7,
+  "iteration_rounds_note": "按用户需求与修订轮次统计，包含最终交付整理；不含自动续跑。",
+  "generation_date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "notes": "运行环境未公开模型采样温度与模型生成 seed，因此以 null 记录；2472 为网页 Demo 的默认纹样种子。"
+}

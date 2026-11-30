@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#99836d"><title>羚迁浮境</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<style>#progress{display:none}html,body,#loading{background:#797574}#scene{cursor:grab}</style><script>window.presentationInactive=parent!==window;</script></head>
+<body>
+  <main id="world" aria-label="雪夜中的中式建筑与藏羚羊迁徙场景">
+    <canvas id="scene" tabindex="0" aria-label="交互场景。按 A 自动演示，V 切换视角，H 查看规则。"></canvas>
+    <div id="loading" role="status"><span></span></div>
+    <div class="tools" aria-label="场景控制">
+      <button id="view" aria-label="切换第一视角 · V" title="切换视角 · V"><svg viewBox="0 0 24 24"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.6"/></svg></button>
+      <button id="follow" class="mobile-only" aria-label="跟随羊群" title="跟随羊群" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg></button>
+      <button id="manual" aria-label="跟随光点，逐步体验" title="逐步体验" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v4c0 4-3 6-6 6-2 0-4-1-5-3l-4-5a1.5 1.5 0 0 1 2-2l2 2"/></svg></button>
+      <button id="auto" aria-label="自动演示迁徙 · A" title="自动演示 · A" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="play-symbol" d="M8 5.5 18 12 8 18.5Z"/></svg></button>
+      <button id="reset" aria-label="重新开始 · R" title="重新开始 · R"><svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"/></svg></button>
+      <button id="help" aria-label="查看规则 · H" title="查看规则 · H"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 8.8a2.5 2.5 0 0 1 4.8.8c0 1.7-2.5 1.9-2.5 3.6M12 16.7v.1"/></svg></button>
+    </div>
+    <button id="guide-step" hidden aria-label="跟随光点逐步操作"></button>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="progress" aria-label="迁徙进度"><i></i><i></i><i></i><i></i></div>
+    <dialog id="rules" aria-label="交互规则">
+      <button id="close-help" aria-label="关闭规则"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <p class="eyebrow">羚 迁 浮 境</p>
+      <p>跟随场景里的小光点，亲手带三只藏羚羊穿过雪夜。每完成一步，下一处光点才会亮起。</p>
+      <ol><li><b>控水</b><span>先转动水轮，等水势减弱，再点击光点出发。强行穿越会被冲落，回到起点重试。</span></li><li><b>转桥</b><span>到达朱红方台后点击机关；桥面落稳，再点击光点带领羊群登桥。</span></li><li><b>让行</b><span>羊群靠近道路，车辆会依次减速停下。等停稳后亲手点击通行，最后一只羊离开后车流恢复。</span></li><li><b>归途</b><span>点亮山门，再沿折梯前行。终点停留四秒后自动回到起点，保留观察视角。</span></li></ol>
+      <div class="keys"><div><kbd>A</kbd><span>自动演示 / 暂停</span></div><div><kbd>V</kbd><span>第一 / 第三视角</span></div><div><kbd>R</kbd><span>重新开始</span></div><div><kbd>H</kbd><span>查看规则</span></div></div>
+      <p class="fine">左键拖动旋转，右键或 Shift＋拖动平移，滚轮缩放；触屏单指旋转，双指平移与缩放。手机端点靶心图标可跟随羊群。V 切换第一／第三视角，A 自动迁徙／暂停。Shift＋滚轮或左上角箭头返回傍晚。</p>
+      <button id="start-manual">跟随光点，逐步体验 <span>↗</span></button>
+      <button id="start-demo">开始自动演示 <span>↗</span></button>
+    </dialog>
+    <div id="error" hidden>画面暂时无法启动。请使用支持 WebGL 的浏览器重新打开。</div>
+  </main>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three-mesh-bvh":"./vendor/bvh.js"}}</script>
+  <script type="module" src="./presentation.js"></script>
+</body></html>

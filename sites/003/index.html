@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Emergence — Generative particle studies</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1><span class="brand">Emergence</span></h1>
+    <p class="edition">Generative particle studies</p>
+    <button class="quiet" id="fullscreen" type="button">Enter fullscreen <span>↗</span></button>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-label="Generative particle artwork">
+      <canvas id="art" aria-label="Interactive particle field"></canvas>
+      <div id="cursor" aria-hidden="true"><i></i></div>
+      <div class="fieldheading">
+        <p id="study">Vortex / Seed 3817</p>
+        <p id="modecaption" class="circulation">Circulation from local motion.</p>
+      </div>
+      <div class="code">
+        <pre id="algorithm">velocity = curl(stream_function);
+particle += velocity * delta_time;
+field += gesture * influence;</pre>
+      </div>
+      <div class="stagefoot">
+        <span id="fieldstate">Autonomous field</span>
+        <span>Move to attract / Hold to repel</span>
+      </div>
+    </section>
+
+    <aside id="panel" tabindex="0" aria-label="Generator controls">
+      <div class="panelhead">
+        <h2>Generator</h2>
+        <button class="reset" id="reset" type="button">Reset all</button>
+      </div>
+
+      <fieldset class="group">
+        <legend>Behaviour</legend>
+        <div class="modes" role="group" aria-label="Behaviour">
+          <button class="selected" type="button" data-mode="0" aria-pressed="true">Vortex</button>
+          <button type="button" data-mode="1" aria-pressed="false">Streams</button>
+          <button type="button" data-mode="2" aria-pressed="false">Swarm</button>
+        </div>
+      </fieldset>
+
+      <section class="group" aria-labelledby="seedLabel">
+        <label id="seedLabel" for="seedInput">Composition seed</label>
+        <div class="seed-controls">
+          <input id="seedInput" type="number" min="1" max="999999" step="1" value="3817" inputmode="numeric">
+          <button id="applySeed" type="button">Replay</button>
+          <button id="variation" type="button">New seed</button>
+        </div>
+        <p class="help" id="seedHelp">Use 1–999999. Press Enter to replay these settings from the start.</p>
+      </section>
+
+      <div class="group parameters">
+        <div class="parameter">
+          <div class="labelrow">
+            <label id="tensionLabel" for="tension">Vorticity</label>
+            <output id="tensionvalue" for="tension">52%</output>
+          </div>
+          <input id="tension" type="range" min="0" max="100" step="1" value="52">
+          <p class="help" id="strengthHint">Higher values tighten the turns in the flow.</p>
+        </div>
+        <div class="parameter">
+          <div class="labelrow">
+            <label for="energy">Flow speed</label>
+            <output id="energyvalue" for="energy">1.17×</output>
+          </div>
+          <input id="energy" type="range" min="0" max="100" step="1" value="35">
+          <div class="scale" id="speedHint"><span>0.50×</span><span>2.40×</span></div>
+        </div>
+      </div>
+
+      <div class="group input-controls">
+        <button class="wide" id="camera" type="button">Enable camera <span>↗</span></button>
+        <p class="small" id="camnote">Mouse and touch active. Camera motion is processed on this device.</p>
+      </div>
+
+      <div class="actions">
+        <button class="wide" id="pause" type="button">Pause motion <span>Ⅱ</span></button>
+        <button class="wide primary" id="save" type="button">Export A3 image <span>P ↓</span></button>
+        <button class="wide" id="record" type="button">Record 12s film <span>○</span></button>
+      </div>
+      <p class="small" id="notice" role="status" aria-live="polite" aria-atomic="true">Move to pull the vortex. Hold to push it apart.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <span id="stats">10,000 particles / 0.0 s</span>
+    <span>Playback speed <span id="playback">1.17×</span></span>
+  </footer>
+
+  <script src="js/particle-field.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

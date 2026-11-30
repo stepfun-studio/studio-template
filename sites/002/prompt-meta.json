@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "WorkBuddy AI",
+    "version": "step-5-ga-alpha-c-261120"
+  },
+  "temperature": null,
+  "seed": null,
+  "iterationRounds": 19,
+  "generatedAt": "2026-11-28",
+  "notes": "运行环境未公开温度与 seed，因此如实记为 null。迭代轮次按项目工作日志中的实质迭代条目统计。"
+}
