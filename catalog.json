@@ -351,22 +351,6 @@
       "previewVideo": "sites/particle-workspace/preview/video.mp4"
     },
     {
-      "id": "rainy-corner",
-      "scene": "games",
-      "title": {
-        "zh": "主理人小屋",
-        "en": "Curator’s House"
-      },
-      "description": {
-        "zh": "用Three.js制作「主理人小屋」：约28.5×28.5米的L形五店街区，包含玻璃便利店、咖啡馆、食堂、酒吧和待装修工作室。用Blender四阶段工程和扫描PBR表现旧木、皮革、亚麻、泛黄石膏、金属与生活痕迹，配以百叶窗光、书籍、陶杯和各店自己的门面照片。只交付一个模板，右上角EN／中文按钮即时切换界面、提示、门头和菜单，不刷新场景，保留镜头、店铺、天气、录像和下载结果，并记住语言偏好。默认雨天，支持晴雨雪、五店首层进出、拖动环视、WASD及屏幕方向按钮、家具墙体碰撞、Esc返回和全景环绕。拍照录像固定960×1280竖幅，自动合成完整版白色StepFun标识，下载PNG或最长60秒的无声MP4／WebM。交付单个离线HTML、独立源码、GLB、材质许可、四阶段Blender工程与真实浏览器验收，适配桌面、手机和减少动态效果。",
-        "en": "Create Curator’s House in Three.js: an L-shaped five-shop miniature on a roughly28.5×28.5m base, with a glazed convenience store, café, diner, listening bar and studio labelled To Renovate. Use four Blender stages and scanned PBR for worn timber, leather, linen, aged plaster, metal and lived-in details, with venetian-blind lighting, books, ceramics and each shop's own storefront photograph. Deliver one template with an EN / 中文 button that instantly updates the interface, feedback, storefront signs and menus without reloading the scene or resetting the camera, shop, weather, recording or download. Remember the language preference. Default to Rain; support Sun/Rain/Snow, all five ground floors, drag-to-look, WASD/on-screen walking with collisions, Escape to return and an orbit tour. Export960×1280 portrait PNG photos and silent MP4/WebM videos up to60seconds with the full white StepFun logo. Include one offline HTML, independent sources, GLB, texture credits, four Blender checkpoints and actual browser verification for desktop, mobile layouts and reduced motion."
-      },
-      "dir": "sites/rainy-corner",
-      "tone": "night",
-      "cover": "sites/rainy-corner/preview/cover.png",
-      "previewVideo": "sites/rainy-corner/preview/video.mp4"
-    },
-    {
       "id": "snowbound",
       "scene": "games",
       "title": {
