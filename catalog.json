@@ -543,22 +543,6 @@
       "previewVideo": "sites/fourier-pelican/preview/video.mp4"
     },
     {
-      "id": "aurelle",
-      "scene": "marketing",
-      "title": {
-        "zh": "AURELLE · 静奢护肤与高定美妆",
-        "en": "AURELLE · Quiet Luxury Skincare & Couture Beauty"
-      },
-      "description": {
-        "zh": "请制作一个静奢护肤与高定美妆品牌的电商演示网页：首页以品牌故事与大幅主视觉开场，向下依次呈现产品系列、明星单品与品牌理念区块，整体克制、留白充足、以产品为视觉重点。产品区支持实时搜索筛选与快速查看（选择数量并加入购物袋）；购物袋支持数量修改、移除与小计计算，并本机保存。顶部有公告轮播与导航，移动端提供抽屉菜单，搜索、快速查看与购物袋浮层均支持关闭与 Escape；订阅表单只更新页面提示，不发送邮件。产品、文案、价格与服务承诺均为演示内容并明确标注；账户入口与结算仅显示演示提示，无登录、订单、库存与支付后端；字体用系统字体栈，图标统一走一套开源图标库。交付可通过 HTTP 直接运行、双击亦可打开的本地资源包，附桌面与手机实测截图。",
-        "en": "Create an e-commerce demo webpage for a quiet-luxury skincare and couture-beauty brand. Open the homepage with brand storytelling and a large hero visual, followed by product collections, signature products and brand philosophy. Keep the design restrained, spacious and product-focused. The product area supports live search/filtering and quick view with quantity selection and add-to-bag. The shopping bag supports quantity changes, removal and subtotal calculation, with local persistence. Include an announcement carousel and navigation at the top, plus a mobile drawer menu. Search, quick-view and shopping-bag overlays support close controls and Escape. The subscription form only updates an in-page message and sends no email. Clearly label products, copy, prices and service promises as demo content. Account and checkout entries only show demo notices; include no login, order, inventory or payment backend. Use system font stacks and one consistent open-source icon library. Deliver a local asset package that runs directly over HTTP and also opens by double-clicking, with screenshots from desktop and mobile testing."
-      },
-      "dir": "sites/aurelle",
-      "tone": "sand",
-      "cover": "sites/aurelle/preview/cover.png",
-      "previewVideo": "sites/aurelle/preview/video.mp4"
-    },
-    {
       "id": "meridian-ops",
       "scene": "tools",
       "title": {
