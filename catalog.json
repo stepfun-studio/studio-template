@@ -46,6 +46,70 @@
   ],
   "templates": [
     {
+      "id": "pixel-loom",
+      "scene": "creative",
+      "title": {
+        "zh": "像素织布机",
+        "en": "Pixel Loom"
+      },
+      "description": {
+        "zh": "《像素织布机》是一款将传统纺织工艺与像素艺术结合的互动创作工具。玩家从预穿经线开始，沿静态指引串经，操控梭子逐行编织，并可在同一行中途松手换色，创造多色像素织物。富有节奏感的机械运动、实时预览与柔和音效共同呈现从纱线到成布的完整体验。",
+        "en": "Pixel Loom is an interactive creative tool combining traditional weaving with pixel art. Starting from pre-strung warp threads, players follow a calm step-by-step guide, operate the shuttle row by row, and release to change colors mid-row for multi-colored textiles. Rhythmic mechanical motion, live preview, and gentle sound feedback turn individual threads into a finished fabric."
+      },
+      "dir": "sites/pixel-loom",
+      "tone": "sand",
+      "cover": "sites/pixel-loom/preview/cover.png",
+      "previewVideo": "sites/pixel-loom/preview/video.mp4"
+    },
+    {
+      "id": "starfall",
+      "scene": "creative",
+      "title": {
+        "zh": "星落成曲",
+        "en": "StarFall"
+      },
+      "description": {
+        "zh": "STARFALL 是一片可以谱曲的梦幻水面：每颗落下的星，都会留下一道涟漪和一个音符。点击水面放置星光，横向位置决定节奏，纵向位置对应六种不同的声音；再次点击同一位置即可取消。星光随着四小节的循环反复坠落，声音、光晕与水波同步出现，让你亲眼看见自己写下的旋律。你可以在播放中继续增减音符，也可以暂停、静音或清空重来。打开 Compose 面板，还能分别修改四小节的和弦，调节速度，并用 Resonance 同时改变声音的空间感和涟漪的余韵。在支持录制的浏览器中，你可以记录并导出这段由自己创造的声画旅程。",
+        "en": "STARFALL is a dreamlike surface of water you can compose on. Every falling star leaves behind a ripple and a note. Tap to place a star: its horizontal position sets the rhythm, while its vertical position selects one of six voices. Tap the same position again to remove it. As a four-bar composition loops, stars fall in time with the music, and each note brings light and water into motion. Add or remove notes while it plays, or pause, mute, and clear the scene to begin again. Open Compose to choose a chord for each bar, adjust the tempo, and use Resonance to shape both the spaciousness of the sound and the lingering ripples. In supported browsers, you can record and export the audiovisual piece you create."
+      },
+      "dir": "sites/starfall",
+      "tone": "sea",
+      "cover": "sites/starfall/preview/cover.png",
+      "previewVideo": "sites/starfall/preview/video.mp4"
+    },
+    {
+      "id": "07",
+      "scene": "creative",
+      "title": {
+        "zh": "火星殖民地建造模拟器",
+        "en": "ARES INITIATIVE"
+      },
+      "description": {
+        "zh": "一款未来火星基地规划模拟器。用户担任火星殖民地总工程师，在火星表面建设一个能够长期运行的人类基地。通过放置建筑、分配能源、管理水资源，逐步把荒芜火星改造成生态城市。",
+        "en": "A simulation game focused on planning a future Mars base. Players take on the role of chief engineer for a Martian colony, tasked with constructing a long-term, functional human base on the surface of Mars. By placing structures, allocating energy, and managing water resources, you will gradually transform the desolate Martian landscape into a thriving, eco-friendly city."
+      },
+      "dir": "sites/07",
+      "tone": "night",
+      "cover": "sites/07/preview/cover.png",
+      "previewVideo": "sites/07/preview/video.mp4"
+    },
+    {
+      "id": "084",
+      "scene": "games",
+      "title": {
+        "zh": "今天的小事，结个账",
+        "en": "Today's Little Things, Settled"
+      },
+      "description": {
+        "zh": "制作一个名为《今天的小事，结个账》的中文 3D 互动网页 Demo：在雨夜便利店的微缩收银台前，用米饭、水杯、金币、太阳和乌云记录饮食、饮水、消费与心情；五件物件均可无限扫描，扫描后进入五格托盘，支持记录表单、台面旋转、动态雨幕、撕票、纸色墨色与装饰自定义、PNG 保存。交付为内联 Three.js 的自包含 HTML，离线可运行。",
+        "en": "Build a Chinese 3D interactive web demo titled Today's Little Things, Settled: at a miniature rainy-night convenience-store checkout, use rice, a water cup, a coin, the sun, and a rain cloud to record meals, water, spending, and moods. Allow unlimited scans, a five-slot tray, record forms, workbench rotation, animated rain, receipt tearing, paper and ink colors, decorations, and PNG export. Deliver a self-contained HTML file with Three.js inlined for offline use."
+      },
+      "dir": "sites/084",
+      "tone": "night",
+      "cover": "sites/084/preview/cover.png",
+      "previewVideo": "sites/084/preview/video.mp4"
+    },
+    {
       "id": "002",
       "scene": "creative",
       "title": {
