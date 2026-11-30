@@ -1,0 +1,67 @@
+{
+  "number": "12",
+  "file_prefix": "12",
+  "title": {
+    "zh": "云的工厂",
+    "en": "Cloud Factory"
+  },
+  "domain": {
+    "zh": "生成艺术与实时天气模拟",
+    "en": "Generative Art and Real-time Weather Simulation"
+  },
+  "theme_cluster": {
+    "zh": "自然与生态 / 天气 / 云层 / 云字生成",
+    "en": "Nature & Ecology / Weather / Clouds / Cloud Lettering"
+  },
+  "category": {
+    "id": "nature-ecology",
+    "zh": "自然与生态",
+    "en": "Nature & Ecology"
+  },
+  "tone": "lilac",
+  "interaction_type": {
+    "zh": "Canvas 2D 实时参数交互、八种云型、自动演化、风场与天气事件、中英文云字生成、移动端触控",
+    "en": "Canvas 2D real-time controls, eight cloud families, autonomous evolution, wind and weather events, Chinese and English cloud lettering, and mobile touch interaction"
+  },
+  "description": {
+    "zh": "一个可以操纵的数字云朵实验室，用户可以通过操作参数，观察大气条件如何影响云层的形态、运动和演变，也可以输入文字变成你想要的云。",
+    "en": "A digital cloud laboratory that can be manipulated: users can adjust parameters to observe how atmospheric conditions influence the formation, movement, and evolution of clouds, or even input text to generate clouds exactly as they envision them."
+  },
+  "keywords": [
+    "云的工厂",
+    "云",
+    "天气模拟",
+    "生成艺术",
+    "Canvas 2D",
+    "积云",
+    "卷云",
+    "层云",
+    "雨云",
+    "积雨云",
+    "云字",
+    "中英文云字",
+    "体积光",
+    "空气透视",
+    "自动演化",
+    "单文件网页",
+    "Cloud Factory",
+    "weather art",
+    "procedural clouds",
+    "cloud lettering",
+    "generative art"
+  ],
+  "author": "查娜",
+  "created_date": "2026-11-30",
+  "updated_date": "2026-11-30",
+  "skills_used": false,
+  "external_assets_used": false,
+  "files": {
+    "html": "index.html",
+    "prompt": "CloudFactory.md",
+    "thumbnail": "thumbs/CloudFactory.jpg",
+    "preview": "preview/video.mp4",
+    "prompt_meta": "prompt-meta.json",
+    "manifest": "manifest.json",
+    "readme": "README.md"
+  }
+}

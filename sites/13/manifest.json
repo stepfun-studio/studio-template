@@ -1,0 +1,46 @@
+{
+  "id": "13",
+  "title": "声音生成艺术花园 / SOUND GARDEN",
+  "domain": [
+    "艺术与美学",
+    "交互艺术",
+    "生成艺术",
+    "声音可视化"
+  ],
+  "theme_cluster": [
+    "数字自然",
+    "声音可视化",
+    "生成艺术"
+  ],
+  "interaction_type": [
+    "点击演奏",
+    "键盘演奏",
+    "实时音频分析",
+    "参数控制",
+    "预设配方"
+  ],
+  "summary": "用户通过演奏和声音实验创造，每一个音符，都是一颗种子；每一段旋律，都是一座花园。",
+  "keywords": [
+    "声音花园",
+    "Sound Garden",
+    "Web Audio",
+    "生成艺术",
+    "声音可视化",
+    "Canvas",
+    "交互艺术",
+    "数字自然",
+    "音频分析",
+    "生成花朵"
+  ],
+  "author": "DeepSeek Harness",
+  "created_date": "2026-11-29",
+  "files": {
+    "html": "13.html",
+    "entry": "index.html",
+    "prompt": "13.md",
+    "thumbnail": "thumbs/13.jpg",
+    "preview": "preview.mp4",
+    "metadata": "prompt-meta.json",
+    "readme": "README.md"
+  }
+}

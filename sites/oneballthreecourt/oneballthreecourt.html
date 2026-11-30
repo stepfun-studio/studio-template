@@ -1,0 +1,3230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="description" content="一颗网球，三种场地。用可调的击球条件观察统一的空中飞行与触地后的分岔。">
+  <title>One Ball, Three Courts — 网球场地科学实验</title>
+  <style>
+    :root {
+      --paper: #f2f0e9;
+      --paper-2: #faf9f5;
+      --ink: #18251f;
+      --muted: #6f7770;
+      --line: #d8d9d0;
+      --grass: #2f7d4f;
+      --grass-soft: #e3eee4;
+      --clay: #c6643f;
+      --clay-soft: #f4e4da;
+      --hard: #3979a7;
+      --hard-soft: #e1edf4;
+      --ball: #d9ed55;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(27, 43, 34, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(217, 237, 85, 0.10), transparent 28rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button, summary, input[type="range"] { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, summary:focus-visible, input:focus-visible {
+      outline: 3px solid rgba(57, 121, 167, 0.35);
+      outline-offset: 3px;
+    }
+    ::selection { background: var(--ball); color: var(--ink); }
+
+    .page-shell {
+      width: min(1480px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 34px 0 26px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.5fr);
+      gap: 36px;
+      align-items: end;
+      padding: 20px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--ink);
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: clamp(54px, 7.7vw, 118px);
+      font-weight: 400;
+      line-height: 0.82;
+      letter-spacing: -0.065em;
+    }
+    h1 em {
+      color: var(--grass);
+      font-weight: 400;
+    }
+    .hero-note {
+      justify-self: end;
+      max-width: 330px;
+      padding-bottom: 4px;
+    }
+    .hero-note p {
+      margin: 0;
+      font-size: clamp(15px, 1.4vw, 19px);
+      line-height: 1.75;
+      letter-spacing: 0.01em;
+    }
+    .hero-note .mini-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--grass);
+      box-shadow: 0 0 0 5px rgba(47, 125, 79, 0.10);
+    }
+
+    main { display: grid; gap: 30px; padding-top: 30px; }
+
+    .control-deck {
+      background: rgba(250, 249, 245, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .deck-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .deck-heading h2, .section-head h2, .results-head h2 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .deck-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .shot-control {
+      min-width: 0;
+      padding: 22px 22px 18px;
+      border-right: 1px solid var(--line);
+    }
+    .shot-control:last-child { border-right: 0; }
+    .control-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .control-top label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .control-value {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+    }
+    .control-value small {
+      margin-left: 3px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+    .range-wrap { position: relative; }
+    input[type="range"] {
+      width: 100%;
+      height: 34px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(to right, var(--range-color, var(--ink)) 0 var(--fill, 50%), #dedfd7 var(--fill, 50%) 100%);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 4px;
+      border-radius: 99px;
+      background: #dedfd7;
+    }
+    input[type="range"]::-moz-range-progress {
+      height: 4px;
+      border-radius: 99px;
+      background: var(--range-color, var(--ink));
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+      margin-top: -9px;
+      border: 3px solid var(--paper-2);
+      border-radius: 50%;
+      background: var(--range-color, var(--ink));
+      box-shadow: 0 0 0 1px var(--range-color, var(--ink)), 0 4px 10px rgba(24, 37, 31, 0.15);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border: 3px solid var(--paper-2);
+      border-radius: 50%;
+      background: var(--range-color, var(--ink));
+      box-shadow: 0 0 0 1px var(--range-color, var(--ink));
+    }
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      color: #92988f;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 9px;
+      letter-spacing: 0.02em;
+    }
+    .control-note {
+      min-height: 32px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.55;
+    }
+    .speed-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .speed-link input {
+      width: 100%;
+      min-width: 0;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 14px;
+    }
+    .speed-link span {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .transport {
+      display: grid;
+      grid-template-columns: auto minmax(180px, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.42);
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      min-height: 44px;
+      padding: 0 15px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--paper-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #b7bdb4; }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      min-width: 104px;
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #2c4035; border-color: #2c4035; }
+    .btn-quiet { background: transparent; }
+    .timeline {
+      display: grid;
+      grid-template-columns: auto minmax(100px, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .timeline input[type="range"] { --range-color: var(--grass); }
+    .timecode {
+      min-width: 92px;
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 10px;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .speed-buttons {
+      display: flex;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper-2);
+    }
+    .speed-buttons button {
+      min-width: 43px;
+      height: 36px;
+      padding: 0 8px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .speed-buttons button.active { background: var(--ink); color: #fff; }
+
+    .stage-section { display: grid; gap: 16px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 0 2px;
+    }
+    .section-head p, .results-head p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .view-toggle {
+      display: flex;
+      flex: 0 0 auto;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(250, 249, 245, 0.8);
+    }
+    .view-toggle button {
+      min-height: 38px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .view-toggle button.active { background: var(--ink); color: #fff; }
+
+    .courts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .court-card {
+      --surface: var(--grass);
+      --surface-soft: var(--grass-soft);
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper-2);
+      box-shadow: 0 12px 34px rgba(27, 43, 34, 0.055);
+    }
+    .court-card[data-surface="clay"] { --surface: var(--clay); --surface-soft: var(--clay-soft); }
+    .court-card[data-surface="hard"] { --surface: var(--hard); --surface-soft: var(--hard-soft); }
+    .court-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 18px 14px;
+    }
+    .court-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .surface-dot {
+      width: 11px;
+      height: 11px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 0 0 5px var(--surface-soft);
+    }
+    .court-title h3 { margin: 0; font-size: 17px; font-weight: 750; letter-spacing: -0.02em; }
+    .court-title span { display: block; margin-top: 2px; color: var(--muted); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .court-number {
+      color: var(--surface);
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-style: italic;
+      line-height: 1;
+    }
+    .canvas-wrap {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      border-top: 1px solid rgba(24, 37, 31, 0.06);
+      border-bottom: 1px solid rgba(24, 37, 31, 0.06);
+      background: linear-gradient(180deg, #f8f8f2 0%, #eef0e7 100%);
+      touch-action: pan-y;
+    }
+    .court-card[data-surface="clay"] .canvas-wrap { background: linear-gradient(180deg, #fbf5ef 0%, #f2e8df 100%); }
+    .court-card[data-surface="hard"] .canvas-wrap { background: linear-gradient(180deg, #f3f8fa 0%, #e7eff2 100%); }
+    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+    .canvas-tooltip {
+      position: absolute;
+      z-index: 4;
+      width: min(220px, calc(100% - 20px));
+      padding: 10px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      background: rgba(24, 37, 31, 0.94);
+      color: #fff;
+      font-size: 10px;
+      line-height: 1.55;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 100ms ease, transform 100ms ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+    }
+    .canvas-tooltip.visible { opacity: 1; transform: translateY(0); }
+    .canvas-tooltip strong { display: block; margin-bottom: 4px; color: var(--ball); font-size: 10px; letter-spacing: 0.06em; }
+    .canvas-tooltip .tip-grid { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+    .canvas-tooltip .tip-grid span:nth-child(odd) { color: #aeb9b1; }
+    .canvas-tooltip .tip-grid span:nth-child(even) { font-family: "SFMono-Regular", Consolas, monospace; text-align: right; }
+    .court-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 18px 15px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      padding: 6px 9px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      color: var(--surface);
+      font-size: 10px;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .status-chip::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .status-chip.bad { background: #f6e2dc; color: #a34832; }
+    .court-foot-note { color: var(--muted); font-family: "SFMono-Regular", Consolas, monospace; font-size: 9px; white-space: nowrap; }
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 2px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .stage-caption strong { color: var(--ink); font-weight: 650; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--ink); }
+    .legend .dash { border-top-style: dashed; }
+    .legend .marker { width: 8px; height: 8px; border: 2px solid var(--clay); border-radius: 50%; }
+
+    .results {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(250, 249, 245, 0.82);
+    }
+    .results-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .result-state {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .result-state.complete { border-color: rgba(47, 125, 79, 0.25); background: var(--grass-soft); color: var(--grass); }
+    .common-result {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .common-result div {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: #efefe8;
+    }
+    .common-result span { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .common-result strong { font-size: 13px; font-weight: 700; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .result-card {
+      --surface: var(--grass);
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--surface);
+      border-radius: 13px;
+      background: #fff;
+    }
+    .result-card[data-surface="clay"] { --surface: var(--clay); }
+    .result-card[data-surface="hard"] { --surface: var(--hard); }
+    .result-card h3 { margin: 0 0 15px; font-size: 14px; }
+    .metric-list { display: grid; gap: 12px; margin: 0; }
+    .metric-list div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .metric-list dt { color: var(--muted); font-size: 10px; }
+    .metric-list dd { margin: 0; font-family: "SFMono-Regular", Consolas, monospace; font-size: 17px; letter-spacing: -0.04em; }
+    .metric-list dd small { margin-left: 3px; color: var(--muted); font-size: 9px; letter-spacing: 0; }
+    .result-explain {
+      min-height: 48px;
+      margin: 15px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid #ecece5;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .model-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .model-details, .surface-params {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(250, 249, 245, 0.78);
+      overflow: hidden;
+    }
+    .model-details summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 19px 22px;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      list-style: none;
+    }
+    .model-details summary::-webkit-details-marker { display: none; }
+    .model-details summary::after { content: "+"; font-family: Georgia, serif; font-size: 24px; font-weight: 400; }
+    .model-details[open] summary::after { content: "−"; }
+    .model-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 24px;
+      padding: 0 22px 22px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+    .model-content h3 { margin: 0 0 5px; color: var(--ink); font-size: 11px; }
+    .model-content p { margin: 0; }
+    .formula {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: #eceee6;
+      color: var(--ink);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 10px;
+    }
+    .surface-params { padding: 19px 20px 20px; }
+    .surface-params h2 { margin: 0; font-size: 13px; letter-spacing: 0.05em; }
+    .surface-params > p { margin: 6px 0 15px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .param-row {
+      display: grid;
+      grid-template-columns: minmax(74px, 1fr) 72px 72px;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+    }
+    .param-row.header { padding-top: 0; border-top: 0; color: var(--muted); font-size: 9px; }
+    .param-row label { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; }
+    .param-row label i { width: 8px; height: 8px; border-radius: 50%; background: var(--surface); }
+    .param-row input {
+      width: 100%;
+      height: 38px;
+      padding: 0 7px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 11px;
+      text-align: center;
+    }
+    .param-note { margin: 10px 0 0; color: var(--muted); font-size: 9px; line-height: 1.6; }
+
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+      padding: 18px 2px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+    footer strong { color: var(--ink); font-weight: 650; }
+
+    @media (max-width: 1120px) {
+      .page-shell { width: min(100% - 36px, 1480px); }
+      .shot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shot-control:nth-child(2) { border-right: 0; }
+      .shot-control:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .transport { grid-template-columns: 1fr; gap: 14px; }
+      .timeline { grid-template-columns: auto minmax(120px, 1fr) auto; }
+      .speed-buttons { justify-self: start; }
+      .canvas-wrap { height: 280px; }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; }
+      .hero-note { justify-self: start; max-width: 520px; }
+      .courts { grid-template-columns: 1fr; }
+      .canvas-wrap { height: 330px; }
+      .result-grid { grid-template-columns: 1fr; }
+      .model-grid { grid-template-columns: 1fr; }
+      .result-explain { min-height: 0; }
+      input[type="range"] { height: 44px; }
+      input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -12px; }
+      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      .speed-buttons button { min-width: 45px; height: 44px; }
+      .view-toggle button { min-height: 44px; }
+    }
+
+    @media (max-width: 620px) {
+      .page-shell { width: calc(100% - 24px); padding-top: 18px; }
+      .hero { padding: 12px 2px 25px; }
+      .kicker { margin-bottom: 14px; font-size: 9px; }
+      h1 { font-size: clamp(50px, 16vw, 78px); line-height: 0.86; }
+      .hero-note p { font-size: 14px; }
+      main { gap: 22px; padding-top: 22px; }
+      .deck-heading { align-items: flex-start; flex-direction: column; gap: 5px; padding: 16px; }
+      .shot-grid { grid-template-columns: 1fr; }
+      .shot-control { padding: 18px 17px 15px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .shot-control:last-child { border-bottom: 0; }
+      .control-value { font-size: 27px; }
+      input[type="range"] { height: 44px; }
+      input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -12px; }
+      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      .control-note { min-height: 0; }
+      .transport { padding: 15px 16px 17px; }
+      .button-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .btn { min-height: 48px; padding: 0 10px; }
+      .btn-primary { grid-column: 1 / -1; }
+      .timeline { grid-template-columns: 1fr auto; gap: 8px 12px; }
+      .timeline input { grid-column: 1 / -1; grid-row: 1; }
+      .timecode { grid-column: 1; grid-row: 2; text-align: left; }
+      .speed-buttons { grid-column: 2; grid-row: 2; }
+      .speed-buttons button { min-width: 45px; height: 44px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .view-toggle { width: 100%; }
+      .view-toggle button { flex: 1; min-height: 44px; }
+      .canvas-wrap { height: 300px; }
+      .court-header { padding: 15px 16px 13px; }
+      .court-footer { padding: 12px 16px 14px; }
+      .stage-caption { align-items: flex-start; flex-direction: column; gap: 8px; }
+      .results { padding: 17px 15px; }
+      .results-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .common-result { grid-template-columns: 1fr; gap: 7px; }
+      .common-result div { padding: 10px 12px; }
+      .result-card { padding: 16px; }
+      .model-content { grid-template-columns: 1fr; padding: 0 17px 19px; }
+      .model-details summary { padding: 17px; }
+      .surface-params { padding: 17px 16px; }
+      .param-row { grid-template-columns: minmax(76px, 1fr) 78px 78px; }
+      footer { align-items: flex-start; flex-direction: column; gap: 5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+
+    [hidden] { display:none !important; }
+    a { color:inherit; text-decoration:none; }
+    a:focus-visible { outline:3px solid #3979a7; outline-offset:5px; }
+    .site-nav { display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:0 0 16px;font-size:12px; }
+    .brand-link {font-weight:800;letter-spacing:.1em;}.brand-link span{font-weight:400;letter-spacing:0;color:var(--muted);margin-left:12px;}
+    .site-nav>div { display:flex;gap:8px; }.site-nav>div a{padding:9px 14px;border-radius:7px;color:var(--muted);}
+    .site-nav a[aria-current] {color:var(--ink);background:#e1e6db;}
+    .page-shell {padding-top:22px;}
+    .hero {padding:28px 0 24px;gap:24px;}
+    h1 {font-size:clamp(42px,5.1vw,72px);line-height:.94;}
+    .kicker {margin-bottom:14px;font-size:10px;}
+    .hero-note p {font-size:15px;line-height:1.7;}
+    .hero-note .mini-label {margin-bottom:8px;}
+    main {gap:22px;padding-top:22px;}
+    .shot-control {padding:14px 18px 10px;}
+    .control-top {margin-bottom:5px;}.control-value {font-size:21px;}
+    .control-note {font-size:10px;min-height:24px;margin:6px 0 0;}
+    .deck-heading {padding:12px 18px;}
+    .transport {padding:12px 18px;}
+    .canvas-wrap {height:410px;}
+    .court-header {padding:12px 16px;}
+    .court-footer {padding:10px 16px;}
+    .results-head {padding:15px 20px;}.result-card {padding:16px 20px;}
+    .model-hero {padding:35px 0 30px;}.model-hero>a{display:inline-block;margin-bottom:32px;font-size:13px;color:var(--grass);}
+    .model-hero h1{font-family:inherit;font-size:48px;line-height:1.2;letter-spacing:-.05em;}.model-hero>p:last-child{color:var(--muted);font-size:14px;line-height:1.7;}
+    #modelPage .model-grid {align-items:start;} .model-return{margin:28px 0;}.model-return a{display:inline-flex;align-items:center;}
+    @media(min-width:1000px){.model-content{grid-template-columns:repeat(2,minmax(0,1fr));}}
+    @media(max-width:1100px) and (min-width:761px){.canvas-wrap {height:370px;}}
+    @media(max-width:760px){.site-nav{font-size:11px;}.brand-link span{display:none;}.site-nav>div a{padding:8px;}.hero{padding:24px 0;}.canvas-wrap{height:420px;}.model-hero h1{font-size:36px;}.deck-heading p{max-width:220px;font-size:10px;}.hero-note{justify-self:start;}.view-toggle{width:100%;}.view-toggle button{flex:1;}}
+    /* Flat sports-poster art direction */
+    :root {
+      --paper: #f3efe4;
+      --paper-2: #fffaf0;
+      --ink: #142e2b;
+      --muted: #5f6f66;
+      --line: #142e2b;
+      --grass: #2f8b52;
+      --grass-soft: #d7e8c9;
+      --clay: #df6843;
+      --clay-soft: #f6c5aa;
+      --hard: #2479c2;
+      --hard-soft: #bcdff1;
+      --ball: #f3df4f;
+      --yellow: #f3df4f;
+      --red: #e85c3f;
+      --radius: 0px;
+      --shadow: 7px 7px 0 var(--ink);
+    }
+
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(20, 46, 43, 0.075) 0.65px, transparent 0.65px);
+      background-size: 7px 7px;
+      color: var(--ink);
+      font-family: "Arial Narrow", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    ::selection { background: var(--yellow); color: var(--ink); }
+    .page-shell { width: min(1460px, calc(100% - 48px)); padding-top: 18px; }
+    .site-nav {
+      padding: 0 0 14px;
+      border-bottom: 3px solid var(--ink);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+    }
+    .brand-link::before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .brand-link span { margin-left: 2px; font-weight: 700; }
+    .site-nav > div { gap: 7px; }
+    .site-nav > div a {
+      padding: 8px 13px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper-2);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .site-nav > div a:hover { background: var(--yellow); }
+    .site-nav a[aria-current] { background: var(--yellow); color: var(--ink); }
+
+    .hero {
+      grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.45fr);
+      gap: 30px;
+      align-items: center;
+      padding: 26px 0 28px;
+      border-bottom: 3px solid var(--ink);
+    }
+    .kicker {
+      gap: 9px;
+      margin-bottom: 13px;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+    }
+    .kicker::before { width: 34px; height: 5px; background: var(--clay); }
+    h1 {
+      font-family: "Arial Black", "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+      font-size: clamp(44px, 5.6vw, 82px);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      text-transform: uppercase;
+    }
+    h1 em {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 0 0.08em 0.04em;
+      background: var(--yellow);
+      color: var(--ink);
+      font-style: normal;
+      box-shadow: 6px 6px 0 var(--grass);
+      transform: rotate(-1deg);
+    }
+    .hero-note {
+      max-width: none;
+      padding: 16px 17px;
+      border: 2px solid var(--ink);
+      background: var(--grass-soft);
+      box-shadow: 6px 6px 0 var(--ink);
+      transform: rotate(1deg);
+    }
+    .hero-note .mini-label {
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+    }
+    .live-dot { width: 9px; height: 9px; border: 2px solid var(--ink); border-radius: 0; background: var(--yellow); box-shadow: none; }
+    .hero-note p { color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.55; }
+
+    main { gap: 24px; padding-top: 24px; }
+    .control-deck {
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper-2);
+      box-shadow: var(--shadow);
+    }
+    .deck-heading {
+      padding: 12px 17px;
+      border-bottom: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper-2);
+    }
+    .deck-heading h2, .section-head h2, .results-head h2 {
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+    }
+    .deck-heading p { color: var(--yellow); font-family: "SFMono-Regular", Consolas, monospace; font-size: 10px; }
+    .shot-grid { border-bottom: 2px solid var(--ink); }
+    .shot-control {
+      padding: 15px 17px 12px;
+      border-right: 2px solid var(--ink);
+      background: var(--paper-2);
+    }
+    .shot-control:nth-child(even) { background: #f6f0df; }
+    .shot-control:last-child { border-right: 0; }
+    .control-top { margin-bottom: 4px; }
+    .control-top label { font-size: 11px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; }
+    .control-value {
+      color: var(--ink);
+      font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+    .control-value small { color: var(--muted); font-family: "SFMono-Regular", Consolas, monospace; font-size: 9px; font-weight: 700; }
+    input[type="range"] { height: 38px; }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 7px;
+      border: 1.5px solid var(--ink);
+      border-radius: 0;
+      background: linear-gradient(to right, var(--range-color, var(--ink)) 0 var(--fill, 50%), #e4ddcc var(--fill, 50%) 100%);
+    }
+    input[type="range"]::-moz-range-track { height: 7px; border: 1.5px solid var(--ink); border-radius: 0; background: #e4ddcc; }
+    input[type="range"]::-moz-range-progress { height: 7px; border-radius: 0; background: var(--range-color, var(--ink)); }
+    input[type="range"]::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      margin-top: -10px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .range-scale { color: var(--muted); font-size: 8px; font-weight: 700; }
+    .control-note { min-height: 25px; margin-top: 5px; color: var(--muted); font-size: 9px; line-height: 1.45; }
+    .speed-link input {
+      height: 40px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-weight: 800;
+    }
+    .speed-link span { max-width: 120px; color: var(--muted); font-size: 9px; line-height: 1.35; }
+
+    .transport {
+      grid-template-columns: auto minmax(180px, 1fr) auto;
+      gap: 18px;
+      padding: 13px 17px;
+      border-top: 2px solid var(--ink);
+      background: #efe8d6;
+    }
+    .button-row { gap: 8px; }
+    .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper-2);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: "Arial Black", "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .btn:hover { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn-primary { background: var(--yellow); color: var(--ink); }
+    .btn-primary:hover { background: #ffe96b; }
+    .btn-quiet { background: transparent; }
+    .timeline input[type="range"] { --range-color: var(--clay); }
+    .timecode { color: var(--ink); font-size: 9px; font-weight: 800; }
+    .speed-buttons { padding: 0; border: 2px solid var(--ink); border-radius: 0; background: var(--paper-2); box-shadow: 3px 3px 0 var(--ink); }
+    .speed-buttons button {
+      min-width: 44px;
+      height: 38px;
+      border: 0;
+      border-right: 1.5px solid var(--ink);
+      border-radius: 0;
+      color: var(--ink);
+      font-weight: 900;
+    }
+    .speed-buttons button:last-child { border-right: 0; }
+    .speed-buttons button.active { background: var(--ink); color: var(--yellow); }
+
+    .stage-section { gap: 15px; }
+    .section-head { align-items: center; }
+    .section-head p, .results-head p { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .view-toggle { gap: 0; padding: 0; border: 2px solid var(--ink); border-radius: 0; background: var(--paper-2); box-shadow: 4px 4px 0 var(--ink); }
+    .view-toggle button {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-right: 1.5px solid var(--ink);
+      border-radius: 0;
+      color: var(--ink);
+      font-family: "Arial Black", "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .view-toggle button:last-child { border-right: 0; }
+    .view-toggle button.active { background: var(--yellow); color: var(--ink); }
+
+    .courts { gap: 18px; }
+    .court-card {
+      overflow: visible;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--paper-2);
+      box-shadow: 7px 7px 0 var(--ink);
+    }
+    .court-header {
+      padding: 11px 14px;
+      border-bottom: 2px solid var(--ink);
+      background: var(--surface);
+      color: #fffaf0;
+    }
+    .court-title { gap: 9px; }
+    .surface-dot { width: 10px; height: 10px; border: 2px solid #fffaf0; border-radius: 0; background: var(--yellow); box-shadow: none; }
+    .court-title h3 { font-family: "Arial Black", "Helvetica Neue", Arial, "PingFang SC", sans-serif; font-size: 18px; font-weight: 900; letter-spacing: -0.04em; }
+    .court-title span { color: rgba(255,250,240,.78); font-size: 8px; font-weight: 800; }
+    .court-number { color: var(--yellow); font-family: "Arial Black", Arial, sans-serif; font-size: 30px; font-style: normal; font-weight: 900; letter-spacing: -0.08em; }
+    .canvas-wrap {
+      height: 285px;
+      overflow: hidden;
+      border-top: 0;
+      border-bottom: 2px solid var(--ink);
+      border-radius: 0;
+      background: #dce8d2;
+    }
+    .court-card[data-surface="clay"] .canvas-wrap { background: #f1c3a8; }
+    .court-card[data-surface="hard"] .canvas-wrap { background: #b9d9ed; }
+    .canvas-tooltip {
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: var(--ink);
+      box-shadow: 4px 4px 0 var(--yellow);
+      font-weight: 700;
+    }
+    .canvas-tooltip strong { color: var(--yellow); font-family: "Arial Black", Arial, sans-serif; }
+    .court-footer { padding: 10px 14px 12px; border-top: 0; background: var(--paper-2); }
+    .status-chip {
+      padding: 6px 9px;
+      border: 1.5px solid var(--ink);
+      border-radius: 0;
+      background: var(--surface-soft);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 9px;
+      font-weight: 900;
+    }
+    .status-chip::before { width: 6px; height: 6px; border-radius: 0; background: var(--surface); }
+    .status-chip.bad { background: #ffd0bd; color: #8f2f20; }
+    .court-foot-note { color: var(--ink); font-size: 8px; font-weight: 800; }
+    .stage-caption { color: var(--muted); font-size: 10px; font-weight: 600; }
+    .stage-caption strong { color: var(--ink); font-weight: 900; }
+    .legend i { border-top-width: 3px; }
+    .legend .marker { border-width: 2px; }
+
+    .results {
+      padding: 20px;
+      border: 2px solid var(--ink);
+      border-radius: 0;
+      background: #efe8d6;
+      box-shadow: var(--shadow);
+    }
+    .results-head { margin-bottom: 16px; }
+    .result-state { padding: 7px 10px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper-2); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); font-weight: 900; }
+    .result-state.complete { background: var(--yellow); color: var(--ink); }
+    .common-result { gap: 10px; }
+    .common-result div { padding: 11px 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper-2); box-shadow: 3px 3px 0 var(--ink); }
+    .common-result span { color: var(--muted); font-size: 8px; font-weight: 900; }
+    .common-result strong { font-family: "Arial Black", Arial, "PingFang SC", sans-serif; font-size: 13px; font-weight: 900; }
+    .result-grid { gap: 13px; }
+    .result-card {
+      padding: 16px;
+      border: 2px solid var(--ink);
+      border-top: 8px solid var(--surface);
+      border-radius: 0;
+      background: var(--paper-2);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .result-card h3 { font-family: "Arial Black", Arial, "PingFang SC", sans-serif; font-size: 14px; font-weight: 900; }
+    .metric-list { gap: 9px; }
+    .metric-list dt { color: var(--muted); font-size: 9px; font-weight: 800; }
+    .metric-list dd { font-family: "Arial Black", Arial, sans-serif; font-size: 23px; font-weight: 900; letter-spacing: -0.06em; }
+    .metric-list dd small { color: var(--muted); font-family: "SFMono-Regular", Consolas, monospace; font-size: 8px; }
+    .result-explain { margin-top: 13px; padding-top: 10px; border-top: 2px solid var(--ink); color: var(--muted); font-size: 9px; font-weight: 600; }
+
+    .model-grid { gap: 18px; }
+    .model-details, .surface-params { border: 2px solid var(--ink); border-radius: 0; background: var(--paper-2); box-shadow: var(--shadow); }
+    .model-details summary { padding: 16px 18px; border-bottom: 2px solid var(--ink); background: var(--yellow); color: var(--ink); font-family: "Arial Black", Arial, "PingFang SC", sans-serif; font-size: 12px; font-weight: 900; }
+    .model-details:not([open]) summary { border-bottom: 0; }
+    .model-details summary::after { font-family: Arial, sans-serif; font-size: 22px; font-weight: 900; }
+    .model-content { gap: 18px 22px; padding: 18px; color: var(--muted); font-size: 10px; }
+    .model-content h3 { color: var(--ink); font-family: "Arial Black", Arial, "PingFang SC", sans-serif; font-size: 11px; font-weight: 900; }
+    .formula { padding: 4px 7px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--grass-soft); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); font-weight: 800; }
+    .surface-params { padding: 17px; }
+    .surface-params h2 { font-family: "Arial Black", Arial, "PingFang SC", sans-serif; font-size: 13px; font-weight: 900; }
+    .param-row { border-top: 1.5px solid var(--ink); }
+    .param-row.header { color: var(--muted); font-weight: 800; }
+    .param-row label { font-weight: 900; }
+    .param-row label i { border: 1.5px solid var(--ink); border-radius: 0; }
+    .param-row input { height: 40px; border: 2px solid var(--ink); border-radius: 0; box-shadow: 2px 2px 0 var(--ink); font-weight: 800; }
+    .model-hero { padding: 28px 0 26px; border-bottom: 3px solid var(--ink); }
+    .model-hero > a { margin-bottom: 22px; padding: 7px 10px; border: 2px solid var(--ink); background: var(--paper-2); box-shadow: 3px 3px 0 var(--ink); color: var(--ink); font-weight: 900; }
+    .model-hero h1 { font-size: clamp(38px, 4.6vw, 64px); letter-spacing: -0.06em; }
+    .model-hero > p:last-child { max-width: 680px; color: var(--muted); font-weight: 700; }
+    .model-return a { box-shadow: 4px 4px 0 var(--ink); }
+    footer { border-top: 3px solid var(--ink); color: var(--muted); font-weight: 700; }
+    footer strong { color: var(--ink); font-family: "Arial Black", Arial, sans-serif; font-weight: 900; }
+
+    @media (max-width: 1120px) {
+      .page-shell { width: calc(100% - 36px); }
+      .transport { grid-template-columns: 1fr; }
+      .canvas-wrap { height: 275px; }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; }
+      .hero-note { max-width: 520px; transform: rotate(0.4deg); }
+      .courts { grid-template-columns: 1fr; }
+      .canvas-wrap { height: 285px; }
+      .result-grid, .model-grid { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; }
+      input[type="range"] { height: 44px; }
+      input[type="range"]::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -12px; }
+      input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+      .speed-buttons button { height: 44px; }
+      .view-toggle button { min-height: 44px; }
+    }
+    @media (max-width: 620px) {
+      .page-shell { width: calc(100% - 24px); padding-top: 14px; }
+      .site-nav { padding-bottom: 11px; }
+      .brand-link { font-size: 12px; }
+      .brand-link::before { width: 15px; height: 15px; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+      .site-nav > div a { padding: 7px 8px; box-shadow: 2px 2px 0 var(--ink); font-size: 10px; }
+      .hero { padding: 22px 0 24px; }
+      h1 { font-size: clamp(40px, 13.5vw, 66px); }
+      h1 em { box-shadow: 4px 4px 0 var(--grass); }
+      .hero-note { padding: 13px 14px; box-shadow: 4px 4px 0 var(--ink); }
+      .hero-note p { font-size: 12px; }
+      main { gap: 21px; padding-top: 21px; }
+      .control-deck, .results, .model-details, .surface-params { box-shadow: 5px 5px 0 var(--ink); }
+      .deck-heading { padding: 11px 14px; }
+      .deck-heading p { font-size: 9px; }
+      .shot-control { padding: 14px 15px 11px; border-right: 0; border-bottom: 2px solid var(--ink); }
+      .control-value { font-size: 27px; }
+      .transport { padding: 14px; }
+      .button-row { gap: 8px; }
+      .btn { min-height: 48px; box-shadow: 3px 3px 0 var(--ink); }
+      .speed-buttons button { height: 44px; }
+      .view-toggle { width: 100%; box-shadow: 3px 3px 0 var(--ink); }
+      .view-toggle button { flex: 1; min-height: 44px; padding: 0 7px; font-size: 9px; }
+      .canvas-wrap { height: 255px; }
+      .court-card { box-shadow: 5px 5px 0 var(--ink); }
+      .court-header { padding: 10px 13px; }
+      .court-footer { padding: 10px 13px 12px; }
+      .results { padding: 16px 14px; }
+      .common-result div { box-shadow: 2px 2px 0 var(--ink); }
+      .result-card { box-shadow: 3px 3px 0 var(--ink); }
+      .model-content { padding: 16px; }
+      .surface-params { padding: 16px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="site-nav" aria-label="页面导航"><a class="brand-link" href="#experiment">OB / TC <span>场地实验室</span></a><div><a href="#experiment" data-page="experiment">球场实验</a><a href="#model" data-page="model">模型与参数 ↗</a></div></nav>
+    <div id="experimentPage">
+    <header class="hero">
+      <div>
+        <p class="kicker">Sports Science / Interactive Study 01</p>
+        <h1>One Ball,<br><em>Three Courts.</em></h1>
+      </div>
+      <div class="hero-note">
+        <div class="mini-label"><span class="live-dot"></span>同一击球 · 同步观察</div>
+        <p>同一颗球，同一段空中飞行。<br>差异，从第一次触地开始。</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-deck" aria-labelledby="shotHeading">
+        <div class="deck-heading">
+          <h2 id="shotHeading">击球条件 / Shot Setup</h2>
+          <p id="mappingNote">力量映射：v = 4 + 24 × 力量比例 · 39% → 13.36 m/s</p>
+        </div>
+        <div class="shot-grid">
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="angle">离拍仰角</label>
+              <output class="control-value" id="angleValue" for="angle">55<small>°</small></output>
+            </div>
+            <div class="range-wrap"><input id="angle" type="range" min="5" max="85" step="1" value="55" aria-label="离拍仰角"></div>
+            <div class="range-scale"><span>5° 平射</span><span>85° 高挑</span></div>
+            <p class="control-note">相对水平面的出射角；55° 是一记高弧线球。</p>
+          </div>
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="power">力量</label>
+              <output class="control-value" id="powerValue" for="power">39<small>%</small></output>
+            </div>
+            <div class="range-wrap"><input id="power" type="range" min="0" max="100" step="0.1" value="39" style="--range-color:var(--grass)" aria-label="击球力量百分比"></div>
+            <div class="range-scale"><span>0%</span><span>100%</span></div>
+            <p class="control-note">百分比不是物理单位，只用于映射初速度。</p>
+          </div>
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="speed">映射后速度</label>
+              <output class="control-value" id="speedValue" for="speed">13.36<small>m/s</small></output>
+            </div>
+            <div class="range-wrap"><input id="speed" type="range" min="4" max="28" step="0.01" value="13.36" style="--range-color:var(--hard)" aria-label="映射后的初速度"></div>
+            <div class="range-scale"><span>4.00</span><span>28.00 m/s</span></div>
+            <div class="speed-link"><input id="speedNumber" type="number" min="4" max="28" step="0.01" value="13.36" aria-label="手动输入初速度"><span>可直接修改速度，力量会同步换算</span></div>
+          </div>
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="spin">旋转</label>
+              <output class="control-value" id="spinValue" for="spin">1200<small>rpm</small></output>
+            </div>
+            <div class="range-wrap"><input id="spin" type="range" min="-3000" max="3000" step="50" value="1200" style="--range-color:var(--clay)" aria-label="旋转，正值为下旋"></div>
+            <div class="range-scale"><span>−3000 上旋</span><span>+3000 下旋</span></div>
+            <p class="control-note">只模拟绕侧向轴的旋转，不包含侧旋。</p>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="button-row">
+            <button class="btn btn-primary" id="hitBtn" type="button">击球</button>
+            <button class="btn" id="pauseBtn" type="button" disabled>暂停</button>
+            <button class="btn" id="frameBtn" type="button">逐帧</button>
+            <button class="btn" id="replayBtn" type="button">重播</button>
+            <button class="btn btn-quiet" id="resetBtn" type="button">恢复预设</button>
+          </div>
+          <div class="timeline">
+            <input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="播放时间轴">
+            <span class="timecode" id="timecode">0.000 / 0.000 s</span>
+          </div>
+          <div class="speed-buttons" role="group" aria-label="播放速度">
+            <button type="button" data-speed="1" class="active">1×</button>
+            <button type="button" data-speed="0.5">0.5×</button>
+            <button type="button" data-speed="0.25">0.25×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-section" aria-labelledby="courtHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="courtHeading">三块微缩球场 / The Courts</h2>
+            <p>从近端单打边线向对角方向击球。俯视看球场与落点，侧视看飞行与反弹高度。</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="场地视角">
+            <button type="button" data-view="top" class="active" aria-pressed="true">俯视 · 球场与落点</button>
+            <button type="button" data-view="side" aria-pressed="false">侧视 · 飞行与弹跳</button>
+          </div>
+        </div>
+
+        <div class="courts" id="courts">
+          <article class="court-card" data-surface="grass">
+            <header class="court-header">
+              <div class="court-title"><span class="surface-dot"></span><div><h3>草地</h3><span>Grass</span></div></div>
+              <span class="court-number">01</span>
+            </header>
+            <div class="canvas-wrap">
+              <canvas id="grassCanvas" aria-label="草地球场轨迹动画"></canvas>
+              <div class="canvas-tooltip" id="grassTip" role="status"></div>
+            </div>
+            <footer class="court-footer">
+              <span class="status-chip" id="grassStatus">等待击球</span>
+              <span class="court-foot-note" id="grassFoot">e 0.58 · μ 0.38</span>
+            </footer>
+          </article>
+          <article class="court-card" data-surface="clay">
+            <header class="court-header">
+              <div class="court-title"><span class="surface-dot"></span><div><h3>红土</h3><span>Clay</span></div></div>
+              <span class="court-number">02</span>
+            </header>
+            <div class="canvas-wrap">
+              <canvas id="clayCanvas" aria-label="红土球场轨迹动画"></canvas>
+              <div class="canvas-tooltip" id="clayTip" role="status"></div>
+            </div>
+            <footer class="court-footer">
+              <span class="status-chip" id="clayStatus">等待击球</span>
+              <span class="court-foot-note" id="clayFoot">e 0.72 · μ 0.70</span>
+            </footer>
+          </article>
+          <article class="court-card" data-surface="hard">
+            <header class="court-header">
+              <div class="court-title"><span class="surface-dot"></span><div><h3>硬地</h3><span>Hard</span></div></div>
+              <span class="court-number">03</span>
+            </header>
+            <div class="canvas-wrap">
+              <canvas id="hardCanvas" aria-label="硬地球场轨迹动画"></canvas>
+              <div class="canvas-tooltip" id="hardTip" role="status"></div>
+            </div>
+            <footer class="court-footer">
+              <span class="status-chip" id="hardStatus">等待击球</span>
+              <span class="court-foot-note" id="hardFoot">e 0.82 · μ 0.52</span>
+            </footer>
+          </article>
+        </div>
+        <div class="stage-caption">
+          <span><strong>读图：</strong>实线为已发生轨迹，虚线为预测轨迹；圆环是一落，叉号是二落。悬停或点击弧线读取样本。</span>
+          <span class="legend"><span><i></i>已发生</span><span><i class="dash"></i>预测</span><span><i class="marker"></i>○ 一落 · ✕ 二落</span></span>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="resultsHeading">
+        <div class="results-head">
+          <div>
+            <h2 id="resultsHeading">触地之后 / After The Bounce</h2>
+            <p>数值来自同一条确定性计算轨迹，不随播放速度、暂停或重播改变。</p>
+          </div>
+          <span class="result-state" id="resultState">计算预览</span>
+        </div>
+        <div class="common-result">
+          <div><span>过网</span><strong id="netResult">—</strong></div>
+          <div><span>第一次触地</span><strong id="firstResult">—</strong></div>
+          <div><span>统一初速度</span><strong id="launchResult">—</strong></div>
+        </div>
+        <div class="result-grid">
+          <article class="result-card" data-surface="grass">
+            <h3>草地 / Grass</h3>
+            <dl class="metric-list">
+              <div><dt>首次反弹高度</dt><dd id="grassHeight">—</dd></div>
+              <div><dt>反弹后水平速度</dt><dd id="grassSpeed">—</dd></div>
+              <div><dt>一落至二落距离</dt><dd id="grassDistance">—</dd></div>
+            </dl>
+            <p class="result-explain" id="grassExplain">—</p>
+          </article>
+          <article class="result-card" data-surface="clay">
+            <h3>红土 / Clay</h3>
+            <dl class="metric-list">
+              <div><dt>首次反弹高度</dt><dd id="clayHeight">—</dd></div>
+              <div><dt>反弹后水平速度</dt><dd id="claySpeed">—</dd></div>
+              <div><dt>一落至二落距离</dt><dd id="clayDistance">—</dd></div>
+            </dl>
+            <p class="result-explain" id="clayExplain">—</p>
+          </article>
+          <article class="result-card" data-surface="hard">
+            <h3>硬地 / Hard</h3>
+            <dl class="metric-list">
+              <div><dt>首次反弹高度</dt><dd id="hardHeight">—</dd></div>
+              <div><dt>反弹后水平速度</dt><dd id="hardSpeed">—</dd></div>
+              <div><dt>一落至二落距离</dt><dd id="hardDistance">—</dd></div>
+            </dl>
+            <p class="result-explain" id="hardExplain">—</p>
+          </article>
+        </div>
+      </section>
+
+
+    </main>
+
+    </div>
+    <div id="modelPage" hidden>
+      <header class="model-hero"><a href="#experiment">← 返回球场实验</a><p class="kicker">Behind the bounce</p><h1>模型与参数</h1><p>了解这次实验如何计算，也可以调整三块场地的碰撞参数。</p></header>
+      <section class="model-grid" aria-label="模型与场地参数">
+        <details class="model-details" open>
+          <summary>模型说明 / Model Notes</summary>
+          <div class="model-content">
+            <div>
+              <h3>统一球体与飞行</h3>
+              <p>质量 0.057 kg，半径 0.0335 m，重力 9.81 m/s²，空气密度 1.225 kg/m³，阻力系数 0.55。起球高度 0.90 m，位置 x = 0、z = −4.115 m，沿近端单打边线朝对角远端单打边线出射；无风、无侧旋。</p>
+              <span class="formula">Fᴅ = −½ρCᴅA|v|v</span>
+            </div>
+            <div>
+              <h3>旋转升力</h3>
+              <p>Magnus 力垂直于速度与旋转轴。采用 Cʟ = min(0.35, 0.65·r|ω|/|v|)，方向取归一化 ω × v；正 rpm 定义为下旋。空中旋转以 0.035 s⁻¹ 指数衰减。</p>
+              <span class="formula">Fᴍ = ½ρACʟ|v|² · ê</span>
+            </div>
+            <div>
+              <h3>固定步长积分</h3>
+              <p>以 1/240 s 固定步长做 RK4 积分；触地步内用二分法回求精确接触时刻。三块场地共享触地前样本，之后才分别计算碰撞。</p>
+              <span class="formula">Δt = 1/240 s</span>
+            </div>
+            <div>
+              <h3>碰撞与判罚</h3>
+              <p>球视为均质球体，I = ⅖mr²。法向冲量由恢复系数 e 决定，切向冲量由摩擦系数 μ 限制，并同时改变水平速度与旋转。球场 23.77 × 10.97 m，网高 0.914 m；一落越过底线或边线即出界。触网即停，不模拟网带形变。</p>
+              <span class="formula">|Jₜ| ≤ μJₙ</span>
+            </div>
+            <div>
+              <h3>可复现与简化</h3>
+              <p>不使用随机物理、风力或场地隐藏修正。相同输入始终得到相同样本。出界球仍继续计算二跳以便比较，但判罚保持“一落出界”。颗粒反馈使用固定种子，仅影响视觉。</p>
+            </div>
+            <div>
+              <h3>如何阅读结果</h3>
+              <p>“首次反弹高度”从球心触地高度量到二落前最高点；“反弹后水平速度”为碰撞冲量完成瞬间的速率；“一落至二落距离”为两次接地点之间的水平直线距离。</p>
+            </div>
+          </div>
+        </details>
+
+        <aside class="surface-params" aria-labelledby="paramsHeading">
+          <h2 id="paramsHeading">示例场地参数</h2>
+          <p>以下为教学用可调示例，不是温网或任何真实球场的实测数据。</p>
+          <div class="param-row header"><span>场地</span><span>e 恢复</span><span>μ 摩擦</span></div>
+          <div class="param-row" style="--surface:var(--grass)"><label for="grassE"><i></i>草地</label><input id="grassE" data-param="grass.e" type="number" min="0.1" max="0.95" step="0.01" value="0.58"><input id="grassMu" data-param="grass.mu" type="number" min="0" max="1.2" step="0.01" value="0.38"></div>
+          <div class="param-row" style="--surface:var(--clay)"><label for="clayE"><i></i>红土</label><input id="clayE" data-param="clay.e" type="number" min="0.1" max="0.95" step="0.01" value="0.72"><input id="clayMu" data-param="clay.mu" type="number" min="0" max="1.2" step="0.01" value="0.70"></div>
+          <div class="param-row" style="--surface:var(--hard)"><label for="hardE"><i></i>硬地</label><input id="hardE" data-param="hard.e" type="number" min="0.1" max="0.95" step="0.01" value="0.82"><input id="hardMu" data-param="hard.mu" type="number" min="0" max="1.2" step="0.01" value="0.52"></div>
+          <p class="param-note">调整后立即重算轨迹；播放控制不会反向修改参数。</p>
+        </aside>
+      </section>      <p class="model-return"><a class="btn btn-primary" href="#experiment">返回球场，观察变化 →</a></p>
+    </div>
+    <footer>
+      <span><strong>One Ball, Three Courts</strong> · 一颗球，三种触地答案。</span>
+      <span>本地单文件 · 无外部依赖 · 固定步长确定性模型</span>
+    </footer>
+  </div>
+
+  <script>
+    'use strict';
+    const PHYSICS = Object.freeze({
+      mass: 0.057,
+      radius: 0.0335,
+      gravity: 9.81,
+      airDensity: 1.225,
+      dragCoefficient: 0.55,
+      startHeight: 0.90,
+      timeStep: 1 / 240,
+      maxTime: 8,
+      spinDecay: 0.035,
+      liftCoefficientScale: 0.65,
+      liftCoefficientCap: 0.35,
+      netHeight: 0.914,
+      courtLength: 23.77,
+      courtWidth: 10.97
+    });
+
+    const COURT = Object.freeze({
+      length: PHYSICS.courtLength,
+      width: PHYSICS.courtWidth,
+      netX: PHYSICS.courtLength / 2,
+      netHeight: PHYSICS.netHeight
+    });
+
+    const DEFAULT_SHOT = Object.freeze({
+      angle: 55,
+      power: 39,
+      speed: 13.36,
+      spin: 1200,
+      surfaces: Object.freeze({
+        grass: Object.freeze({ e: 0.58, mu: 0.38 }),
+        clay: Object.freeze({ e: 0.72, mu: 0.70 }),
+        hard: Object.freeze({ e: 0.82, mu: 0.52 })
+      })
+    });
+
+    const SURFACE_META = Object.freeze({
+      grass: { name: '草地', english: 'Grass', color: '#2f8b52', soft: '#d7e8c9' },
+      clay: { name: '红土', english: 'Clay', color: '#df6843', soft: '#f6c5aa' },
+      hard: { name: '硬地', english: 'Hard', color: '#2479c2', soft: '#bcdff1' }
+    });
+
+    const TAU = Math.PI * 2;
+    const BALL_AREA = Math.PI * PHYSICS.radius * PHYSICS.radius;
+    const BALL_INERTIA = 0.4 * PHYSICS.mass * PHYSICS.radius * PHYSICS.radius;
+    const DRAG_FACTOR = 0.5 * PHYSICS.airDensity * PHYSICS.dragCoefficient * BALL_AREA / PHYSICS.mass;
+    const LIFT_FACTOR = 0.5 * PHYSICS.airDensity * BALL_AREA / PHYSICS.mass;
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function cloneShot(shot) {
+      return {
+        angle: Number(shot.angle),
+        power: Number(shot.power),
+        speed: Number(shot.speed),
+        spin: Number(shot.spin),
+        surfaces: {
+          grass: { e: Number(shot.surfaces.grass.e), mu: Number(shot.surfaces.grass.mu) },
+          clay: { e: Number(shot.surfaces.clay.e), mu: Number(shot.surfaces.clay.mu) },
+          hard: { e: Number(shot.surfaces.hard.e), mu: Number(shot.surfaces.hard.mu) }
+        }
+      };
+    }
+
+    function normalizeShot(shot) {
+      const next = cloneShot(shot);
+      next.angle = clamp(Number.isFinite(next.angle) ? next.angle : DEFAULT_SHOT.angle, 5, 85);
+      next.speed = clamp(Number.isFinite(next.speed) ? next.speed : DEFAULT_SHOT.speed, 4, 28);
+      next.power = clamp(Math.round((next.speed - 4) / 24 * 100 * 1e6) / 1e6, 0, 100);
+      next.spin = clamp(Number.isFinite(next.spin) ? next.spin : DEFAULT_SHOT.spin, -3000, 3000);
+      for (const key of Object.keys(next.surfaces)) {
+        next.surfaces[key].e = clamp(Number(next.surfaces[key].e) || DEFAULT_SHOT.surfaces[key].e, 0.1, 0.95);
+        next.surfaces[key].mu = clamp(Number.isFinite(Number(next.surfaces[key].mu)) ? Number(next.surfaces[key].mu) : DEFAULT_SHOT.surfaces[key].mu, 0, 1.2);
+      }
+      return next;
+    }
+
+    function initialState(shot) {
+      const angle = shot.angle * Math.PI / 180;
+      const horizontalSpeed = shot.speed * Math.cos(angle);
+      const diagonalX = COURT.length;
+      const diagonalZ = 8.23;
+      const diagonalLength = Math.hypot(diagonalX, diagonalZ);
+      return {
+        x: 0,
+        y: PHYSICS.startHeight,
+        z: -4.115,
+        vx: horizontalSpeed * diagonalX / diagonalLength,
+        vy: shot.speed * Math.sin(angle),
+        vz: horizontalSpeed * diagonalZ / diagonalLength,
+        omega: -shot.spin * TAU / 60,
+        bounces: 0
+      };
+    }
+
+    function derivative(state) {
+      const speed = Math.hypot(state.vx, state.vy, state.vz);
+      const safeSpeed = Math.max(speed, 0.0001);
+      const drag = DRAG_FACTOR * speed;
+      let ax = -drag * state.vx;
+      let ay = -PHYSICS.gravity - drag * state.vy;
+      let az = -drag * state.vz;
+
+      const crossX = -state.omega * state.vy;
+      const crossY = state.omega * state.vx;
+      const crossLength = Math.hypot(crossX, crossY);
+      if (crossLength > 0.000001 && Math.abs(state.omega) > 0.000001) {
+        const spinRatio = PHYSICS.radius * Math.abs(state.omega) / safeSpeed;
+        const liftCoefficient = Math.min(PHYSICS.liftCoefficientCap, PHYSICS.liftCoefficientScale * spinRatio);
+        const lift = LIFT_FACTOR * liftCoefficient * speed * speed;
+        ax += lift * crossX / crossLength;
+        ay += lift * crossY / crossLength;
+      }
+
+      return { x: state.vx, y: state.vy, z: state.vz, vx: ax, vy: ay, vz: az, omega: -PHYSICS.spinDecay * state.omega, bounces: 0 };
+    }
+
+    function scaledState(state, delta, amount) {
+      return {
+        x: state.x + delta.x * amount,
+        y: state.y + delta.y * amount,
+        z: state.z + delta.z * amount,
+        vx: state.vx + delta.vx * amount,
+        vy: state.vy + delta.vy * amount,
+        vz: state.vz + delta.vz * amount,
+        omega: state.omega + delta.omega * amount,
+        bounces: state.bounces
+      };
+    }
+
+    function rk4(state, step) {
+      const k1 = derivative(state);
+      const k2 = derivative(scaledState(state, k1, step / 2));
+      const k3 = derivative(scaledState(state, k2, step / 2));
+      const k4 = derivative(scaledState(state, k3, step));
+      const sixth = step / 6;
+      return {
+        x: state.x + sixth * (k1.x + 2 * k2.x + 2 * k3.x + k4.x),
+        y: state.y + sixth * (k1.y + 2 * k2.y + 2 * k3.y + k4.y),
+        z: state.z + sixth * (k1.z + 2 * k2.z + 2 * k3.z + k4.z),
+        vx: state.vx + sixth * (k1.vx + 2 * k2.vx + 2 * k3.vx + k4.vx),
+        vy: state.vy + sixth * (k1.vy + 2 * k2.vy + 2 * k3.vy + k4.vy),
+        vz: state.vz + sixth * (k1.vz + 2 * k2.vz + 2 * k3.vz + k4.vz),
+        omega: state.omega + sixth * (k1.omega + 2 * k2.omega + 2 * k3.omega + k4.omega),
+        bounces: state.bounces
+      };
+    }
+
+    function sampleState(state, time, event = '') {
+      return {
+        t: time,
+        x: state.x,
+        y: state.y,
+        z: state.z,
+        vx: state.vx,
+        vy: state.vy,
+        vz: state.vz,
+        omega: state.omega,
+        speed: Math.hypot(state.vx, state.vy, state.vz),
+        horizontalSpeed: Math.hypot(state.vx, state.vz),
+        spinRpm: -state.omega * 60 / TAU,
+        bounces: state.bounces,
+        event
+      };
+    }
+
+    function groundContactTime(state, fullStep) {
+      let low = 0;
+      let high = fullStep;
+      for (let i = 0; i < 36; i += 1) {
+        const middle = (low + high) / 2;
+        const candidate = rk4(state, middle);
+        if (candidate.y > PHYSICS.radius) low = middle;
+        else high = middle;
+      }
+      return (low + high) / 2;
+    }
+
+    function netCrossingTime(state, next, step) {
+      if (!(state.x < COURT.netX && next.x >= COURT.netX)) return null;
+      let low = 0;
+      let high = step;
+      for (let i = 0; i < 30; i += 1) {
+        const middle = (low + high) / 2;
+        if (rk4(state, middle).x < COURT.netX) low = middle;
+        else high = middle;
+      }
+      return (low + high) / 2;
+    }
+
+    function landingStatus(point) {
+      if (point.x < COURT.netX) return 'short';
+      if (point.x > COURT.length || Math.abs(point.z) > COURT.width / 2) return 'out';
+      return 'in';
+    }
+
+    function bounceImpulse(state, surface) {
+      const incomingVy = state.vy;
+      const normalImpulse = -(1 + surface.e) * PHYSICS.mass * incomingVy;
+      state.vy += normalImpulse / PHYSICS.mass;
+
+      const contactX = state.vx + state.omega * PHYSICS.radius;
+      const contactZ = state.vz;
+      const inverseEffectiveMass = 1 / PHYSICS.mass + PHYSICS.radius * PHYSICS.radius / BALL_INERTIA;
+      const frictionLimit = surface.mu * normalImpulse;
+      let tangentX = -contactX / inverseEffectiveMass;
+      let tangentZ = -contactZ / inverseEffectiveMass;
+      const tangentLength = Math.hypot(tangentX, tangentZ);
+      if (tangentLength > frictionLimit && tangentLength > 0) {
+        const scale = frictionLimit / tangentLength;
+        tangentX *= scale;
+        tangentZ *= scale;
+      }
+
+      state.vx += tangentX / PHYSICS.mass;
+      state.vz += tangentZ / PHYSICS.mass;
+      state.omega += PHYSICS.radius * tangentX / BALL_INERTIA;
+      state.y = PHYSICS.radius;
+      state.bounces += 1;
+      return { normalImpulse, tangentX, tangentZ, frictionLimit };
+    }
+
+    function simulateShot(input) {
+      const shot = normalizeShot(input);
+      const start = initialState(shot);
+      let state = { ...start };
+      let time = 0;
+      const pre = [sampleState(state, time, 'launch')];
+      let net = { cleared: false, reason: '未过网', clearance: null, time: null };
+      let firstBounce = null;
+      let termination = 'timeout';
+
+      while (time < PHYSICS.maxTime - PHYSICS.timeStep / 2) {
+        const step = Math.min(PHYSICS.timeStep, PHYSICS.maxTime - time);
+        const next = rk4(state, step);
+        const netTime = netCrossingTime(state, next, step);
+        const hasGround = next.y <= PHYSICS.radius && next.vy < 0;
+        const groundTime = hasGround ? groundContactTime(state, step) : null;
+
+        if (netTime !== null && (groundTime === null || netTime < groundTime)) {
+          const atNet = rk4(state, netTime);
+          const netSample = sampleState(atNet, time + netTime, 'net');
+          const clearance = atNet.y - PHYSICS.radius - COURT.netHeight;
+          net = { cleared: clearance > 0, reason: clearance > 0 ? '过网' : '下网', clearance, time: time + netTime, x: atNet.x, y: atNet.y };
+          pre.push(netSample);
+          if (!net.cleared) {
+            termination = 'net';
+            break;
+          }
+        }
+
+        if (groundTime !== null) {
+          const contact = rk4(state, groundTime);
+          contact.y = PHYSICS.radius;
+          time += groundTime;
+          state = contact;
+          firstBounce = {
+            t: time,
+            x: state.x,
+            y: state.y,
+            z: state.z,
+            incoming: sampleState(state, time, 'bounce1'),
+            landing: landingStatus(state)
+          };
+          pre.push(sampleState(state, time, 'bounce1'));
+          termination = 'bounce';
+          break;
+        }
+
+        state = next;
+        time += step;
+        pre.push(sampleState(state, time, 'flight'));
+      }
+
+      if (firstBounce && firstBounce.x < COURT.netX) {
+        net = { ...net, cleared: false, reason: '一落未过网', clearance: net.clearance, time: net.time };
+      }
+
+      const surfaces = {};
+      for (const key of Object.keys(SURFACE_META)) {
+        if (!firstBounce) {
+          surfaces[key] = {
+            key,
+            trajectory: pre.slice(),
+            metrics: null,
+            secondBounce: null,
+            firstBounce: null,
+            duration: pre[pre.length - 1].t
+          };
+          continue;
+        }
+
+        const surface = shot.surfaces[key];
+        let postState = {
+          x: firstBounce.x,
+          y: PHYSICS.radius,
+          z: firstBounce.z,
+          vx: firstBounce.incoming.vx,
+          vy: firstBounce.incoming.vy,
+          vz: firstBounce.incoming.vz,
+          omega: firstBounce.incoming.omega,
+          bounces: 1
+        };
+        const impulse = bounceImpulse(postState, surface);
+        const post = [sampleState(postState, firstBounce.t, 'bounce1Post')];
+        let postTime = firstBounce.t;
+        let maxHeight = postState.y;
+        let secondBounce = null;
+
+        while (postTime < PHYSICS.maxTime - PHYSICS.timeStep / 2) {
+          const step = Math.min(PHYSICS.timeStep, PHYSICS.maxTime - postTime);
+          const next = rk4(postState, step);
+          if (next.y <= PHYSICS.radius && next.vy < 0) {
+            const contactStep = groundContactTime(postState, step);
+            const contact = rk4(postState, contactStep);
+            contact.y = PHYSICS.radius;
+            postTime += contactStep;
+            contact.bounces = 2;
+            secondBounce = {
+              t: postTime,
+              x: contact.x,
+              y: contact.y,
+              z: contact.z,
+              incoming: sampleState(contact, postTime, 'bounce2'),
+              landing: landingStatus(contact)
+            };
+            post.push(sampleState(contact, postTime, 'bounce2'));
+            break;
+          }
+          postState = next;
+          postTime += step;
+          maxHeight = Math.max(maxHeight, postState.y);
+          post.push(sampleState(postState, postTime, 'bounceFlight'));
+        }
+
+        const metrics = {
+          reboundHeight: Math.max(0, maxHeight - PHYSICS.radius),
+          postBounceHorizontalSpeed: Math.hypot(post[0].vx, post[0].vz),
+          distanceToSecond: secondBounce ? Math.hypot(secondBounce.x - firstBounce.x, secondBounce.z - firstBounce.z) : null,
+          postBounceSpinRpm: post[0].spinRpm,
+          impulse
+        };
+        surfaces[key] = {
+          key,
+          trajectory: pre.concat(post),
+          metrics,
+          secondBounce,
+          firstBounce,
+          duration: post[post.length - 1].t
+        };
+      }
+
+      const duration = Math.max(...Object.values(surfaces).map(item => item.duration));
+      return {
+        shot,
+        start,
+        pre,
+        net,
+        firstBounce,
+        termination,
+        surfaces,
+        duration,
+        launchSpeed: shot.speed
+      };
+    }
+
+    function sampleAt(trajectory, time) {
+      if (!trajectory.length) return null;
+      if (time <= trajectory[0].t) return { ...trajectory[0] };
+      if (time >= trajectory[trajectory.length - 1].t) return { ...trajectory[trajectory.length - 1] };
+      let low = 0;
+      let high = trajectory.length - 1;
+      while (low + 1 < high) {
+        const middle = (low + high) >> 1;
+        if (trajectory[middle].t <= time) low = middle;
+        else high = middle;
+      }
+      const a = trajectory[low];
+      const b = trajectory[high];
+      const span = b.t - a.t;
+      const amount = span > 0 ? (time - a.t) / span : 0;
+      const result = {};
+      for (const key of Object.keys(a)) {
+        if (typeof a[key] === 'number') result[key] = a[key] + (b[key] - a[key]) * amount;
+        else result[key] = amount < 0.5 ? a[key] : b[key];
+      }
+      result.t = time;
+      result.speed = Math.hypot(result.vx, result.vy, result.vz);
+      result.horizontalSpeed = Math.hypot(result.vx, result.vz);
+      result.spinRpm = -result.omega * 60 / TAU;
+      return result;
+    }
+
+    function statusText(status) {
+      return status === 'in' ? '界内' : status === 'out' ? '出界' : status === 'short' ? '未过网' : '—';
+    }
+
+    function seededRandom(seed) {
+      let value = seed >>> 0;
+      return function random() {
+        value += 0x6D2B79F5;
+        let t = value;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    class CourtRenderer {
+      constructor(key, canvas, tooltip) {
+        this.key = key;
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.tooltip = tooltip;
+        this.meta = SURFACE_META[key];
+        this.result = null;
+        this.mode = 'top';
+        this.playhead = 0;
+        this.hover = null;
+        this.pinned = false;
+        this.width = 0;
+        this.height = 0;
+        this.dpr = 1;
+        this.particles = [];
+        this.resize();
+      }
+
+      setResult(result) {
+        this.result = result;
+        this.hover = null;
+        this.pinned = false;
+        this.tooltip.classList.remove('visible');
+        this.particles = this.createParticles(result);
+      }
+
+      createParticles(result) {
+        const particles = [];
+        const seedBase = this.key === 'grass' ? 101 : this.key === 'clay' ? 202 : 303;
+        const colors = this.key === 'grass'
+          ? ['#79b968', '#a7cf72', '#3f7f49', '#d2df79']
+          : this.key === 'clay'
+            ? ['#e79a6b', '#c96b45', '#f2bd8d', '#a94f32']
+            : ['#a9d5e2', '#5fa4bf', '#e2f2f3', '#3979a7'];
+        const surface = result.surfaces[this.key];
+        const bounceTimes = [result.firstBounce?.t, surface.secondBounce?.t].filter(value => value !== null && value !== undefined);
+        bounceTimes.forEach((bounceTime, bounceIndex) => {
+          const random = seededRandom(seedBase + bounceIndex * 97);
+          for (let i = 0; i < 42; i += 1) {
+            const angle = random() * TAU;
+            const speed = 28 + random() * 105;
+            particles.push({
+              t: bounceTime,
+              angle,
+              speed,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              life: 0.55 + random() * 0.45,
+              size: 1.5 + random() * 3.1,
+              color: colors[i % colors.length],
+              round: this.key !== 'grass' || random() > 0.45
+            });
+          }
+        });
+        return particles;
+      }
+
+      resize() {
+        const rect = this.canvas.getBoundingClientRect();
+        this.width = Math.max(1, rect.width);
+        this.height = Math.max(1, rect.height);
+        this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = Math.round(this.width * this.dpr);
+        this.canvas.height = Math.round(this.height * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        this.draw();
+      }
+
+      getLayout() {
+        const w = this.width;
+        const h = this.height;
+        if (this.mode === 'side') {
+          let peak = 6;
+          if (this.result) {
+            for (const surface of Object.values(this.result.surfaces)) {
+              for (const sample of surface.trajectory) peak = Math.max(peak, sample.y);
+            }
+          }
+          const yMax = Math.min(44, Math.max(6, peak * 1.16));
+          return {
+            left: 24,
+            right: w - 18,
+            top: 36,
+            bottom: h - 48,
+            xMin: -1.1,
+            xMax: COURT.length + 1.3,
+            yMax,
+            ground: h - 48
+          };
+        }
+
+        const bufferX = 2.2;
+        const bufferY = 2.2;
+        const totalWidth = COURT.length + bufferX * 2;
+        const totalHeight = COURT.width + bufferY * 2;
+        const scale = Math.max(1, Math.min((w - 30) / totalWidth, (h - 42) / totalHeight));
+        const courtWidth = COURT.length * scale;
+        const courtHeight = COURT.width * scale;
+        const centerX = w / 2;
+        const centerY = h / 2;
+        const courtLeft = centerX - courtWidth / 2;
+        const courtRight = centerX + courtWidth / 2;
+        const courtTop = centerY - courtHeight / 2;
+        const courtBottom = centerY + courtHeight / 2;
+        return {
+          left: courtLeft - bufferX * scale,
+          right: courtRight + bufferX * scale,
+          top: courtTop - bufferY * scale,
+          bottom: courtBottom + bufferY * scale,
+          courtLeft,
+          courtRight,
+          courtTop,
+          courtBottom,
+          centerX,
+          centerY,
+          dimensionY: Math.min(h - 16, courtBottom + 20),
+          scale
+        };
+      }
+
+      mapPoint(point, layout = this.getLayout()) {
+        if (this.mode === 'top') {
+          return {
+            x: layout.courtLeft + point.x * layout.scale,
+            y: layout.centerY + point.z * layout.scale
+          };
+        }
+        return {
+          x: layout.left + (point.x - layout.xMin) / (layout.xMax - layout.xMin) * (layout.right - layout.left),
+          y: layout.ground - point.y / layout.yMax * (layout.ground - layout.top)
+        };
+      }
+
+      drawTopCourt(layout) {
+        const cacheKey = `top:${this.width}:${this.height}:${this.dpr}`;
+        if (this.courtCache?.key === cacheKey) {
+          this.ctx.drawImage(this.courtCache.canvas, 0, 0, this.width, this.height);
+          return;
+        }
+
+        const layer = document.createElement('canvas');
+        layer.width = this.canvas.width;
+        layer.height = this.canvas.height;
+        const ctx = layer.getContext('2d');
+        ctx.scale(this.dpr, this.dpr);
+
+        const palette = this.key === 'grass'
+          ? { base: '#1f6b43', field: '#4fa65b', stripeA: '#5bb467', stripeB: '#438f50', accent: '#d7e8c9', dark: '#123b2a' }
+          : this.key === 'clay'
+            ? { base: '#b84f32', field: '#df704b', stripeA: '#e67a54', stripeB: '#d86643', accent: '#f6c5aa', dark: '#6f2b1d' }
+            : { base: '#1d5c55', field: '#2b82c5', stripeA: '#2475b8', stripeB: '#2b82c5', accent: '#bcdff1', dark: '#123f3b' };
+
+        ctx.fillStyle = palette.base;
+        ctx.fillRect(0, 0, this.width, this.height);
+
+        ctx.save();
+        ctx.globalAlpha = 0.16;
+        ctx.fillStyle = palette.accent;
+        ctx.beginPath();
+        ctx.moveTo(0, this.height);
+        ctx.lineTo(this.width * 0.24, this.height);
+        ctx.lineTo(0, this.height * 0.48);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        const random = seededRandom(this.key === 'grass' ? 410 : this.key === 'clay' ? 820 : 1230);
+        const courtWidth = layout.courtRight - layout.courtLeft;
+        const courtHeight = layout.courtBottom - layout.courtTop;
+
+        ctx.fillStyle = palette.dark;
+        ctx.fillRect(layout.courtLeft + 8, layout.courtTop + 8, courtWidth, courtHeight);
+        ctx.fillStyle = palette.field;
+        ctx.fillRect(layout.courtLeft, layout.courtTop, courtWidth, courtHeight);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(layout.courtLeft, layout.courtTop, courtWidth, courtHeight);
+        ctx.clip();
+
+        if (this.key === 'grass') {
+          for (let i = 0; i < 12; i += 1) {
+            ctx.fillStyle = i % 2 ? palette.stripeA : palette.stripeB;
+            ctx.fillRect(layout.courtLeft + courtWidth * i / 12, layout.courtTop, courtWidth / 12 + 0.5, courtHeight);
+          }
+        }
+
+        if (this.key === 'clay') {
+          for (let i = 0; i < 13; i += 1) {
+            const y = layout.courtTop + random() * courtHeight;
+            ctx.strokeStyle = i % 2 ? 'rgba(255,214,171,.13)' : 'rgba(111,43,29,.10)';
+            ctx.lineWidth = 2 + random() * 3;
+            ctx.beginPath();
+            ctx.moveTo(layout.courtLeft - 8, y);
+            ctx.bezierCurveTo(layout.courtLeft + courtWidth * 0.32, y - 5, layout.courtRight - courtWidth * 0.28, y + 6, layout.courtRight + 8, y + 1);
+            ctx.stroke();
+          }
+        }
+
+        if (this.key === 'hard') {
+          ctx.fillStyle = 'rgba(255,255,255,.045)';
+          ctx.fillRect(layout.courtLeft, layout.courtTop, courtWidth * 0.36, courtHeight);
+          ctx.fillStyle = 'rgba(8,40,52,.04)';
+          ctx.fillRect(layout.courtLeft + courtWidth * 0.72, layout.courtTop, courtWidth * 0.28, courtHeight);
+        }
+
+        const textureCount = this.key === 'grass' ? 2600 : this.key === 'clay' ? 1900 : 1500;
+        for (let i = 0; i < textureCount; i += 1) {
+          const x = layout.courtLeft + random() * courtWidth;
+          const y = layout.courtTop + random() * courtHeight;
+          const light = random() > 0.5;
+          if (this.key === 'grass') {
+            ctx.strokeStyle = light ? 'rgba(231,244,171,.26)' : 'rgba(10,48,25,.24)';
+            ctx.lineWidth = 0.45 + random() * 0.4;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + (random() - 0.5) * 1.4, y - 0.8 - random() * 1.6);
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = light
+              ? this.key === 'clay' ? 'rgba(255,222,183,.24)' : 'rgba(225,247,250,.16)'
+              : this.key === 'clay' ? 'rgba(111,43,29,.18)' : 'rgba(8,40,52,.14)';
+            const size = this.key === 'clay' ? 0.45 + random() * 0.8 : 0.5;
+            ctx.fillRect(x, y, size, size);
+          }
+        }
+
+        ctx.fillStyle = palette.accent;
+        ctx.globalAlpha = 0.12;
+        for (let row = 0; row < 5; row += 1) {
+          for (let col = 0; col < 7; col += 1) {
+            ctx.beginPath();
+            ctx.arc(layout.courtRight - 10 - col * 7, layout.courtTop + 10 + row * 7, 1.2, 0, TAU);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = palette.dark;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(layout.courtLeft, layout.courtTop, courtWidth, courtHeight);
+
+        const line = (x1, z1, x2, z2, width = 2.1) => {
+          const p = this.mapPoint({ x: x1, z: z1 }, layout);
+          const q = this.mapPoint({ x: x2, z: z2 }, layout);
+          ctx.lineCap = 'butt';
+          ctx.strokeStyle = palette.dark;
+          ctx.lineWidth = width + 2.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+          ctx.strokeStyle = '#fffaf0';
+          ctx.lineWidth = width;
+          ctx.stroke();
+        };
+
+        const half = COURT.width / 2;
+        const single = 4.115;
+        const serviceA = COURT.netX - 6.4;
+        const serviceB = COURT.netX + 6.4;
+        for (const z of [-half, half, -single, single]) line(0, z, COURT.length, z, z === -half || z === half ? 2.35 : 2);
+        for (const x of [0, COURT.length]) line(x, -half, x, half, 2.45);
+        for (const x of [serviceA, serviceB]) line(x, -single, x, single, 2);
+        line(serviceA, 0, serviceB, 0, 2);
+        line(0, 0, 0.24, 0, 2.35);
+        line(COURT.length, 0, COURT.length - 0.24, 0, 2.35);
+
+        const netA = this.mapPoint({ x: COURT.netX, z: -half - 0.34 }, layout);
+        const netB = this.mapPoint({ x: COURT.netX, z: half + 0.34 }, layout);
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = palette.dark;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(netA.x, netA.y + 4);
+        ctx.lineTo(netB.x, netB.y + 4);
+        ctx.stroke();
+        ctx.strokeStyle = '#142e2b';
+        ctx.lineWidth = 4.6;
+        ctx.beginPath();
+        ctx.moveTo(netA.x, netA.y);
+        ctx.lineTo(netB.x, netB.y);
+        ctx.stroke();
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        for (const post of [netA, netB]) {
+          ctx.fillStyle = '#142e2b';
+          ctx.strokeStyle = '#fffaf0';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(post.x, post.y, 4, 0, TAU);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        const startPoint = this.mapPoint({ x: 0, z: -4.115 }, layout);
+        ctx.fillStyle = '#142e2b';
+        ctx.beginPath();
+        ctx.arc(startPoint.x, startPoint.y, 6.5, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = '#f3df4f';
+        ctx.beginPath();
+        ctx.arc(startPoint.x, startPoint.y, 3.2, 0, TAU);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,250,240,.86)';
+        ctx.font = '900 8px Arial, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('FAR BASELINE / 对侧底线', layout.courtRight - 4, Math.max(13, layout.courtTop - 9));
+        ctx.textAlign = 'left';
+        ctx.fillText('START / 起球端', layout.courtLeft + 4, Math.min(this.height - 10, layout.courtBottom + 17));
+        ctx.fillStyle = 'rgba(255,250,240,.56)';
+        ctx.font = '700 8px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('23.77 × 10.97 m', layout.centerX, Math.min(this.height - 22, layout.courtBottom + 29));
+
+        this.courtCache = { key: cacheKey, canvas: layer };
+        this.ctx.drawImage(layer, 0, 0, this.width, this.height);
+      }
+
+      drawCourt(layout) {
+        if (this.mode === 'top') { this.drawTopCourt(layout); return; }
+        const ctx = this.ctx;
+        const x0 = this.mapPoint({ x: 0, z: 0 }, layout).x;
+        const x1 = this.mapPoint({ x: COURT.length, z: 0 }, layout).x;
+        const ground = layout.ground;
+        const background = this.key === 'grass' ? '#dce8d2' : this.key === 'clay' ? '#f1c3a8' : '#b9d9ed';
+        const shape = this.key === 'grass' ? '#b9d3a7' : this.key === 'clay' ? '#e7a17e' : '#8fc2df';
+
+        ctx.save();
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, this.width, this.height);
+        ctx.fillStyle = shape;
+        ctx.beginPath();
+        ctx.arc(this.width * 0.82, this.height * 0.27, Math.min(58, this.height * 0.2), 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(243,223,79,.32)';
+        ctx.beginPath();
+        ctx.moveTo(this.width * 0.68, 0);
+        ctx.lineTo(this.width, 0);
+        ctx.lineTo(this.width, this.height * 0.34);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = this.meta.color;
+        ctx.fillRect(x0, ground, x1 - x0, 18);
+        ctx.strokeStyle = '#142e2b';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x0, ground, x1 - x0, 18);
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x0, ground + 1);
+        ctx.lineTo(x1, ground + 1);
+        ctx.stroke();
+
+        const netX = this.mapPoint({ x: COURT.netX, z: 0 }, layout).x;
+        const netTop = this.mapPoint({ x: COURT.netX, y: COURT.netHeight, z: 0 }, layout).y;
+        ctx.strokeStyle = '#142e2b';
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(netX, ground);
+        ctx.lineTo(netX, netTop);
+        ctx.stroke();
+        ctx.strokeStyle = '#fffaf0';
+        ctx.lineWidth = 1.2;
+        for (let i = 0; i <= 6; i += 1) {
+          const y = ground - (ground - netTop) * i / 6;
+          ctx.beginPath();
+          ctx.moveTo(netX - 6, y);
+          ctx.lineTo(netX + 6, y);
+          ctx.stroke();
+        }
+        for (let i = -2; i <= 2; i += 1) {
+          ctx.beginPath();
+          ctx.moveTo(netX + i * 2.8, ground);
+          ctx.lineTo(netX + i * 2.8, netTop);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#142e2b';
+        ctx.font = '900 8px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('NET', netX, netTop - 7);
+
+        ctx.fillStyle = 'rgba(20,46,43,.62)';
+        ctx.font = '800 8px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        for (let x = 0; x <= 20; x += 5) {
+          const px = this.mapPoint({ x, z: 0 }, layout).x;
+          ctx.fillText(`${x} m`, px, ground + 31);
+        }
+        ctx.restore();
+      }
+
+      drawGrid(layout) {
+        if (this.mode === 'top') return;
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(20,46,43,0.13)';
+        ctx.lineWidth = 1;
+        const step = layout.yMax > 20 ? 10 : layout.yMax > 10 ? 5 : layout.yMax > 4 ? 1 : 2;
+        for (let y = step; y < layout.yMax; y += step) {
+          const py = this.mapPoint({ x: 0, y, z: 0 }, layout).y;
+          ctx.beginPath();
+          ctx.moveTo(layout.left, py);
+          ctx.lineTo(layout.right, py);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(20,46,43,.55)';
+          ctx.font = '800 8px Arial, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(`${y}m`, layout.left - 5, py + 3);
+        }
+        ctx.fillStyle = 'rgba(20,46,43,.62)';
+        ctx.font = '900 8px Arial, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('高度 / m', layout.left, 29);
+        ctx.restore();
+      }
+
+      drawApexLabel(layout) {
+        if (this.mode !== 'side' || !this.result?.pre?.length) return;
+        let apex = this.result.pre[0];
+        for (const sample of this.result.pre) {
+          if (sample.y > apex.y) apex = sample;
+        }
+        const p = this.mapPoint(apex, layout);
+        const label = `峰值 ${apex.y.toFixed(2)} m · ${apex.t.toFixed(2)} s`;
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.fillStyle = '#f3df4f';
+        ctx.strokeStyle = '#142e2b';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.6, 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+        ctx.font = '900 9px Arial, sans-serif';
+        const width = ctx.measureText(label).width;
+        ctx.fillStyle = '#142e2b';
+        ctx.fillRect(p.x - width / 2 - 5, p.y - 26, width + 10, 17);
+        ctx.fillStyle = '#f3df4f';
+        ctx.fillRect(p.x - width / 2 - 6, p.y - 24, width + 12, 15);
+        ctx.fillStyle = '#142e2b';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, p.x, p.y - 13);
+        ctx.restore();
+      }
+
+      drawTrajectory(layout) {
+        if (!this.result) return;
+        const ctx = this.ctx;
+        const surface = this.result.surfaces[this.key];
+        const trajectory = surface.trajectory;
+        const bounceTime = this.result.firstBounce?.t ?? Infinity;
+        const top = this.mode === 'top';
+
+        const strokeSegment = (a, b, color, width, dashed, halo = false) => {
+          if (halo) {
+            ctx.strokeStyle = 'rgba(7,18,13,.58)';
+            ctx.lineWidth = width + 2.6;
+            ctx.setLineDash(dashed ? [4, 6] : []);
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.setLineDash(dashed ? [4, 6] : []);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        };
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (let i = 1; i < trajectory.length; i += 1) {
+          const a = trajectory[i - 1];
+          const b = trajectory[i];
+          const common = b.t <= bounceTime + 1e-9;
+          const pa = this.mapPoint(a, layout);
+          const pb = this.mapPoint(b, layout);
+          if (top) {
+            strokeSegment(pa, pb, common ? 'rgba(247,246,232,.82)' : 'rgba(222,239,104,.88)', common ? 1.65 : 1.9, true, true);
+          } else {
+            strokeSegment(pa, pb, common ? 'rgba(38,55,45,.28)' : this.hexToRgba(this.meta.color, 0.38), common ? 1.4 : 1.7, true, false);
+          }
+        }
+
+        const points = [];
+        for (let i = 0; i < trajectory.length; i += 1) {
+          const sample = trajectory[i];
+          if (sample.t > this.playhead) break;
+          points.push({ sample, point: this.mapPoint(sample, layout) });
+        }
+        const current = sampleAt(trajectory, this.playhead);
+        if (current && (!points.length || points[points.length - 1].sample.t < this.playhead)) {
+          points.push({ sample: current, point: this.mapPoint(current, layout) });
+        }
+        for (let i = 1; i < points.length; i += 1) {
+          const a = points[i - 1];
+          const b = points[i];
+          const common = b.sample.t <= bounceTime + 1e-9;
+          if (top) {
+            strokeSegment(a.point, b.point, common ? '#f7f6e8' : '#deef68', common ? 2.35 : 2.65, false, true);
+          } else {
+            strokeSegment(a.point, b.point, common ? '#34483b' : this.meta.color, common ? 2.2 : 2.5, false, false);
+          }
+        }
+        ctx.restore();
+      }
+
+      drawMarkers(layout) {
+        if (!this.result?.firstBounce) return;
+        const ctx = this.ctx;
+        const first = this.result.firstBounce;
+        const second = this.result.surfaces[this.key].secondBounce;
+        const top = this.mode === 'top';
+
+        const drawMarker = (point, label, secondMarker = false) => {
+          const p = this.mapPoint(point, layout);
+          ctx.save();
+          if (top) {
+            ctx.fillStyle = 'rgba(7,18,13,.72)';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, secondMarker ? 8 : 9, 0, TAU);
+            ctx.fill();
+            ctx.strokeStyle = '#f7f6e8';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, secondMarker ? 5.8 : 6.8, 0, TAU);
+            ctx.stroke();
+            if (secondMarker) {
+              ctx.strokeStyle = '#deef68';
+              ctx.lineWidth = 2.2;
+              ctx.beginPath();
+              ctx.moveTo(p.x - 3, p.y - 3);
+              ctx.lineTo(p.x + 3, p.y + 3);
+              ctx.moveTo(p.x + 3, p.y - 3);
+              ctx.lineTo(p.x - 3, p.y + 3);
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = this.meta.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 3.4, 0, TAU);
+              ctx.fill();
+            }
+            const labelY = p.y < layout.courtTop + 24 ? p.y + 21 : p.y - 15;
+            ctx.font = '700 9px ui-sans-serif, system-ui, sans-serif';
+            const textWidth = ctx.measureText(label).width;
+            ctx.fillStyle = 'rgba(7,18,13,.78)';
+            ctx.fillRect(p.x - textWidth / 2 - 5, labelY - 9, textWidth + 10, 13);
+            ctx.fillStyle = '#fffbe6';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, p.x, labelY + 1);
+          } else {
+            ctx.strokeStyle = 'rgba(255,255,255,.9)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, secondMarker ? 5.5 : 7, 0, TAU);
+            ctx.stroke();
+            ctx.strokeStyle = this.meta.color;
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+            if (secondMarker) {
+              ctx.beginPath();
+              ctx.moveTo(p.x - 2.5, p.y - 2.5);
+              ctx.lineTo(p.x + 2.5, p.y + 2.5);
+              ctx.moveTo(p.x + 2.5, p.y - 2.5);
+              ctx.lineTo(p.x - 2.5, p.y + 2.5);
+              ctx.stroke();
+            }
+            ctx.fillStyle = this.meta.color;
+            ctx.font = '700 8px ui-sans-serif, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(label, p.x, p.y - 12);
+          }
+          ctx.restore();
+        };
+
+        drawMarker(first, '一落', false);
+        if (second) drawMarker(second, '二落', true);
+
+        if (top && second) {
+          const a = this.mapPoint(first, layout);
+          const b = this.mapPoint(second, layout);
+          const y = layout.dimensionY;
+          const distance = Math.hypot(second.x - first.x, second.z - first.z);
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = 'rgba(7,18,13,.62)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(a.x, y);
+          ctx.lineTo(b.x, y);
+          for (const x of [a.x, b.x]) {
+            ctx.moveTo(x, y - 4);
+            ctx.lineTo(x, y + 4);
+          }
+          ctx.stroke();
+          ctx.strokeStyle = '#f7f6e8';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.font = '700 9px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = 'rgba(7,18,13,.72)';
+          ctx.fillRect((a.x + b.x) / 2 - 32, y - 17, 64, 13);
+          ctx.fillStyle = '#fffbe6';
+          ctx.fillText(`${distance.toFixed(2)} m`, (a.x + b.x) / 2, y - 7);
+          ctx.restore();
+        }
+      }
+
+      drawSurfaceMarks(layout) {
+        if (!this.result?.firstBounce) return;
+        const ctx = this.ctx;
+        const second = this.result.surfaces[this.key].secondBounce;
+        const marks = [this.result.firstBounce, second].filter(Boolean);
+        for (const mark of marks) {
+          const p = this.mapPoint(mark, layout);
+          const incoming = mark.incoming || {};
+          const direction = Math.atan2(incoming.vz || 0, incoming.vx || 0);
+          const length = 11 + clamp(Math.hypot(incoming.vx || 0, incoming.vz || 0) * 0.75, 0, 13);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          if (this.mode === 'top') ctx.rotate(direction);
+          ctx.globalAlpha = 0.52;
+          if (this.key === 'grass') {
+            ctx.fillStyle = 'rgba(7,35,15,.34)';
+            ctx.beginPath();
+            ctx.ellipse(0, 0, length, 3.2, 0, 0, TAU);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(197,221,126,.28)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          } else if (this.key === 'clay') {
+            ctx.strokeStyle = 'rgba(91,35,20,.34)';
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(-length, -1.8);
+            ctx.lineTo(length * 0.65, -1.8);
+            ctx.moveTo(-length * 0.8, 2.1);
+            ctx.lineTo(length * 0.45, 2.1);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(255,205,151,.24)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          } else {
+            ctx.strokeStyle = 'rgba(224,246,250,.42)';
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.moveTo(-length * 0.7, 0);
+            ctx.lineTo(length * 0.55, 0);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(8,40,52,.28)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      drawImpactEffects(layout) {
+        if (!this.result?.firstBounce) return;
+        const ctx = this.ctx;
+        const second = this.result.surfaces[this.key].secondBounce;
+        const impacts = [
+          { t: this.result.firstBounce.t, point: this.result.firstBounce },
+          second ? { t: second.t, point: second } : null
+        ].filter(Boolean);
+        const impactColor = this.key === 'grass' ? '#d9ed55' : this.key === 'clay' ? '#ffd0a3' : '#bfe9f2';
+
+        for (const impact of impacts) {
+          const age = this.playhead - impact.t;
+          if (age < 0 || age > 0.72) continue;
+          const p = this.mapPoint(impact.point, layout);
+          const progress = age / 0.72;
+          const alpha = (1 - progress) ** 1.4;
+          ctx.save();
+          if (this.mode === 'top') {
+            const haloRadius = 12 + progress * 48;
+            const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, haloRadius);
+            halo.addColorStop(0, this.key === 'clay' ? `rgba(255,205,151,${0.34 * alpha})` : `rgba(247,246,232,${0.30 * alpha})`);
+            halo.addColorStop(0.45, this.key === 'clay' ? `rgba(201,107,69,${0.20 * alpha})` : `rgba(217,237,85,${0.14 * alpha})`);
+            halo.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = halo;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, haloRadius, 0, TAU);
+            ctx.fill();
+
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = impactColor;
+            ctx.lineWidth = 1 + 2.8 * (1 - progress);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 7 + progress * 38, 0, TAU);
+            ctx.stroke();
+
+            ctx.globalAlpha = alpha * 0.72;
+            ctx.lineWidth = 1.4;
+            for (let i = 0; i < 10; i += 1) {
+              const angle = i / 10 * TAU + 0.18;
+              const inner = 9 + progress * 20;
+              const outer = 15 + progress * 43;
+              ctx.beginPath();
+              ctx.moveTo(p.x + Math.cos(angle) * inner, p.y + Math.sin(angle) * inner);
+              ctx.lineTo(p.x + Math.cos(angle) * outer, p.y + Math.sin(angle) * outer);
+              ctx.stroke();
+            }
+          } else {
+            const ground = this.mapPoint({ x: impact.point.x, y: 0, z: impact.point.z }, layout);
+            ctx.globalAlpha = alpha;
+            ctx.strokeStyle = impactColor;
+            ctx.lineWidth = 1 + 2.4 * (1 - progress);
+            ctx.beginPath();
+            ctx.ellipse(ground.x, ground.y + 1, 8 + progress * 34, 3 + progress * 9, 0, 0, TAU);
+            ctx.stroke();
+            ctx.globalAlpha = alpha * 0.55;
+            ctx.beginPath();
+            ctx.ellipse(ground.x, ground.y + 1, 4 + progress * 18, 1.5 + progress * 4, 0, 0, TAU);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      drawParticles(layout) {
+        const ctx = this.ctx;
+        const top = this.mode === 'top';
+        const scale = clamp(Math.min(this.width / 380, this.height / 300), 0.78, 1.35);
+        ctx.save();
+        for (const particle of this.particles) {
+          const age = this.playhead - particle.t;
+          if (age < 0 || age > particle.life) continue;
+          let origin;
+          if (Math.abs(particle.t - (this.result?.firstBounce?.t ?? -99)) < 1e-6) {
+            origin = this.mapPoint(this.result.firstBounce, layout);
+          } else {
+            origin = this.mapPoint(this.result.surfaces[this.key].secondBounce, layout);
+          }
+          let x;
+          let y;
+          if (top) {
+            const travel = particle.speed * (1 - Math.exp(-age * 3.4)) * 0.92;
+            x = origin.x + Math.cos(particle.angle) * travel * scale;
+            y = origin.y + Math.sin(particle.angle) * travel * scale;
+          } else {
+            x = origin.x + particle.vx * age * scale;
+            y = origin.y + (particle.vy * age + 180 * age * age) * scale;
+          }
+          const alpha = (1 - age / particle.life) * (this.key === 'clay' ? 0.82 : 0.96);
+          const size = particle.size * scale * (this.key === 'clay' ? 1 + age * 0.9 : 1);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = particle.color;
+          ctx.beginPath();
+          if (particle.round) {
+            ctx.arc(x, y, size, 0, TAU);
+          } else {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(particle.angle);
+            ctx.fillRect(-size * 1.8, -size * 0.32, size * 3.6, size * 0.64);
+            ctx.restore();
+          }
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      drawBall(layout) {
+        if (!this.result) return;
+        const ctx = this.ctx;
+        const trajectory = this.result.surfaces[this.key].trajectory;
+        const sample = sampleAt(trajectory, this.playhead);
+        if (!sample) return;
+        const p = this.mapPoint(sample, layout);
+        const ground = this.mapPoint({ x: sample.x, y: 0, z: sample.z }, layout);
+        const height = Math.max(0, sample.y - PHYSICS.radius);
+        const shadowScale = clamp(1 - height / 18, 0.42, 1);
+        const top = this.mode === 'top';
+        ctx.save();
+
+        ctx.fillStyle = `rgba(4,14,9,${top ? 0.34 : 0.12 + 0.16 * shadowScale})`;
+        ctx.beginPath();
+        if (top) ctx.arc(ground.x + 2.2, ground.y + 3, 8.2 * shadowScale, 0, TAU);
+        else ctx.ellipse(ground.x, ground.y + 1, 9 * shadowScale, 2.8 * shadowScale, 0, 0, TAU);
+        ctx.fill();
+
+        const bounceTimes = [this.result.firstBounce?.t, this.result.surfaces[this.key].secondBounce?.t].filter(value => value !== null && value !== undefined);
+        let compression = 0;
+        for (const bounceTime of bounceTimes) {
+          const delta = Math.abs(this.playhead - bounceTime);
+          if (delta < 0.14) compression = Math.max(compression, 1 - delta / 0.14);
+        }
+        const radius = top ? 7.4 : clamp(Math.min(this.width / 55, this.height / 42), 4.6, 7.2);
+        ctx.translate(p.x, p.y);
+
+        if (top) {
+          ctx.fillStyle = 'rgba(255,255,240,.94)';
+          ctx.beginPath();
+          ctx.arc(0, 0, radius + 2.6, 0, TAU);
+          ctx.fill();
+          if (compression > 0) {
+            ctx.globalAlpha = compression * 0.9;
+            ctx.strokeStyle = '#f7f6e8';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(0, 0, radius + 5 + compression * 5, 0, TAU);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+        }
+        ctx.fillStyle = '#f3df4f';
+        ctx.strokeStyle = '#142e2b';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * (1 + compression * (top ? 0.20 : 0.46)), radius * (1 - compression * (top ? 0.12 : 0.40)), 0, 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,214,.92)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(-radius * 0.18, -radius * 0.12, radius * 0.70, -1.2, 1.25);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawHover(layout) {
+        if (!this.hover) return;
+        const ctx = this.ctx;
+        const p = this.mapPoint(this.hover.sample, layout);
+        const top = this.mode === 'top';
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = top ? 'rgba(7,18,13,.7)' : 'rgba(255,255,255,.85)';
+        ctx.lineWidth = 3.4;
+        ctx.setLineDash([3, 4]);
+        ctx.beginPath();
+        if (top) {
+          ctx.moveTo(p.x, layout.top);
+          ctx.lineTo(p.x, layout.bottom);
+        } else {
+          ctx.moveTo(p.x, layout.top);
+          ctx.lineTo(p.x, layout.ground);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = top ? '#f7f6e8' : this.meta.color;
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = top ? '#142c24' : this.meta.color;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.8, 0, TAU);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      drawLabels() {
+        const ctx = this.ctx;
+        const top = this.mode === 'top';
+        ctx.save();
+        if (top) {
+          ctx.shadowColor = 'rgba(4,14,9,.55)';
+          ctx.shadowBlur = 3;
+          ctx.shadowOffsetY = 1;
+        }
+        ctx.fillStyle = top ? 'rgba(255,255,235,.82)' : 'rgba(24,37,31,0.42)';
+        ctx.font = '700 8px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(top ? 'TOP / 横版俯视' : 'SIDE / 侧视', 14, 19);
+        ctx.textAlign = 'right';
+        ctx.fillText(this.meta.english.toUpperCase(), this.width - 14, 19);
+        ctx.restore();
+      }
+
+      hexToRgba(hex, alpha) {
+        const value = hex.replace('#', '');
+        const r = parseInt(value.slice(0, 2), 16);
+        const g = parseInt(value.slice(2, 4), 16);
+        const b = parseInt(value.slice(4, 6), 16);
+        return `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      draw() {
+        if (!this.width || !this.height) return;
+        const ctx = this.ctx;
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+        ctx.clearRect(0, 0, this.width, this.height);
+        const layout = this.getLayout();
+        this.drawGrid(layout);
+        this.drawCourt(layout);
+        this.drawTrajectory(layout);
+        this.drawApexLabel(layout);
+        this.drawSurfaceMarks(layout);
+        this.drawMarkers(layout);
+        this.drawImpactEffects(layout);
+        this.drawParticles(layout);
+        this.drawBall(layout);
+        this.drawHover(layout);
+        this.drawLabels();
+      }
+
+      nearestSample(clientX, clientY) {
+        if (!this.result) return null;
+        const rect = this.canvas.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        const layout = this.getLayout();
+        let best = null;
+        let bestDistance = 24 * 24;
+        const trajectory = this.result.surfaces[this.key].trajectory;
+        for (let i = 0; i < trajectory.length; i += 2) {
+          const sample = trajectory[i];
+          const point = this.mapPoint(sample, layout);
+          const distance = (point.x - px) ** 2 + (point.y - py) ** 2;
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = { sample, index: i, x: point.x, y: point.y };
+          }
+        }
+        if (trajectory.length > 1) {
+          const sample = trajectory[trajectory.length - 1];
+          const point = this.mapPoint(sample, layout);
+          const distance = (point.x - px) ** 2 + (point.y - py) ** 2;
+          if (distance < bestDistance) best = { sample, index: trajectory.length - 1, x: point.x, y: point.y };
+        }
+        return best;
+      }
+    }
+
+    const state = {
+      shot: cloneShot(DEFAULT_SHOT),
+      result: null,
+      playhead: 0,
+      playing: false,
+      speed: 1,
+      view: 'top',
+      completed: false,
+      lastTimestamp: null,
+      renderers: {}
+    };
+
+    const dom = {
+      angle: document.getElementById('angle'),
+      power: document.getElementById('power'),
+      speed: document.getElementById('speed'),
+      speedNumber: document.getElementById('speedNumber'),
+      spin: document.getElementById('spin'),
+      angleValue: document.getElementById('angleValue'),
+      powerValue: document.getElementById('powerValue'),
+      speedValue: document.getElementById('speedValue'),
+      spinValue: document.getElementById('spinValue'),
+      mappingNote: document.getElementById('mappingNote'),
+      hitBtn: document.getElementById('hitBtn'),
+      pauseBtn: document.getElementById('pauseBtn'),
+      frameBtn: document.getElementById('frameBtn'),
+      replayBtn: document.getElementById('replayBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      timeline: document.getElementById('timeline'),
+      timecode: document.getElementById('timecode'),
+      resultState: document.getElementById('resultState'),
+      netResult: document.getElementById('netResult'),
+      firstResult: document.getElementById('firstResult'),
+      launchResult: document.getElementById('launchResult')
+    };
+
+    function formatPower(value) {
+      return Math.abs(value - Math.round(value)) < 0.05 ? String(Math.round(value)) : value.toFixed(1);
+    }
+
+    function updateRangeFill(input) {
+      const min = Number(input.min);
+      const max = Number(input.max);
+      const value = Number(input.value);
+      const percent = max > min ? (value - min) / (max - min) * 100 : 0;
+      input.style.setProperty('--fill', `${clamp(percent, 0, 100)}%`);
+    }
+
+    function syncControls() {
+      const shot = state.shot;
+      dom.angle.value = String(shot.angle);
+      dom.power.value = String(shot.power);
+      dom.speed.value = String(shot.speed);
+      dom.speedNumber.value = shot.speed.toFixed(2);
+      dom.spin.value = String(shot.spin);
+      dom.angleValue.innerHTML = `${Math.round(shot.angle)}<small>°</small>`;
+      dom.powerValue.innerHTML = `${formatPower(shot.power)}<small>%</small>`;
+      dom.speedValue.innerHTML = `${shot.speed.toFixed(2)}<small>m/s</small>`;
+      const spinDirection = shot.spin > 0 ? '下旋' : shot.spin < 0 ? '上旋' : '无旋转';
+      dom.spinValue.innerHTML = `${Math.round(shot.spin)}<small>rpm · ${spinDirection}</small>`;
+      dom.mappingNote.textContent = `力量映射：v = 4 + 24 × 力量比例 · ${formatPower(shot.power)}% → ${shot.speed.toFixed(2)} m/s`;
+      for (const input of [dom.angle, dom.power, dom.speed, dom.spin, dom.timeline]) updateRangeFill(input);
+      for (const key of Object.keys(SURFACE_META)) {
+        const eInput = document.getElementById(`${key}E`);
+        const muInput = document.getElementById(`${key}Mu`);
+        eInput.value = shot.surfaces[key].e.toFixed(2);
+        muInput.value = shot.surfaces[key].mu.toFixed(2);
+        document.getElementById(`${key}Foot`).textContent = `e ${shot.surfaces[key].e.toFixed(2)} · μ ${shot.surfaces[key].mu.toFixed(2)}`;
+      }
+    }
+
+    function explainSurface(key, result) {
+      const surfaceResult = result.surfaces[key];
+      if (!surfaceResult.metrics) return '当前击球未形成一落，因此没有可比较的反弹数据。';
+      const params = result.shot.surfaces[key];
+      const averageE = Object.values(result.shot.surfaces).reduce((sum, item) => sum + item.e, 0) / 3;
+      const averageMu = Object.values(result.shot.surfaces).reduce((sum, item) => sum + item.mu, 0) / 3;
+      const eText = params.e > averageE + 0.03
+        ? '较高 e 增强法向反弹'
+        : params.e < averageE - 0.03
+          ? '较低 e 削弱法向反弹'
+          : 'e 带来中等法向反弹';
+      const impulse = surfaceResult.metrics.impulse;
+      const tangentMagnitude = Math.hypot(impulse.tangentX, impulse.tangentZ);
+      const frictionSaturated = tangentMagnitude >= impulse.frictionLimit - 1e-9;
+      const muText = frictionSaturated
+        ? 'μ 达到上限，切向冲量明显改写水平速度与旋转'
+        : params.mu > averageMu + 0.05
+          ? 'μ 较高但未到上限，本次切向冲量仍由接触滑移决定'
+          : params.mu < averageMu - 0.05
+            ? 'μ 较低且未到上限，本次切向冲量仍由接触滑移决定'
+            : 'μ 未到上限，本次切向冲量由接触滑移决定';
+      const distance = surfaceResult.metrics.distanceToSecond;
+      return `${eText}，${muText}；本次一落至二落 ${distance === null ? '未形成' : `${distance.toFixed(2)} m`}。`;
+    }
+
+    function metricMarkup(value, digits, unit) {
+      return value === null || value === undefined ? '—' : `${value.toFixed(digits)}<small>${unit}</small>`;
+    }
+
+    function updateResultUI() {
+      const result = state.result;
+      if (!result) return;
+      const netText = result.net.cleared
+        ? `过网 · 净空 ${result.net.clearance.toFixed(2)} m`
+        : result.net.reason === '下网'
+          ? `下网 · ${result.net.clearance.toFixed(2)} m`
+          : result.net.reason;
+      dom.netResult.textContent = netText;
+      dom.firstResult.textContent = result.firstBounce
+        ? `${statusText(result.firstBounce.landing)} · x ${result.firstBounce.x.toFixed(2)} m`
+        : `未触地 · ${result.net.reason}`;
+      dom.launchResult.textContent = `${result.launchSpeed.toFixed(2)} m/s · ${result.shot.angle}°`;
+
+      for (const key of Object.keys(SURFACE_META)) {
+        const surfaceResult = result.surfaces[key];
+        const status = document.getElementById(`${key}Status`);
+        const bad = !result.firstBounce || result.firstBounce.landing !== 'in' || (surfaceResult.secondBounce && surfaceResult.secondBounce.landing !== 'in');
+        status.classList.toggle('bad', Boolean(bad));
+        if (!result.firstBounce) {
+          status.textContent = result.net.reason === '下网' ? '下网 · 未触地' : result.net.reason;
+        } else {
+          const secondText = surfaceResult.secondBounce ? statusText(surfaceResult.secondBounce.landing) : '未形成';
+          status.textContent = `一落${statusText(result.firstBounce.landing)} · 二落${secondText}`;
+        }
+        document.getElementById(`${key}Height`).innerHTML = metricMarkup(surfaceResult.metrics?.reboundHeight, 2, 'm');
+        document.getElementById(`${key}Speed`).innerHTML = metricMarkup(surfaceResult.metrics?.postBounceHorizontalSpeed, 2, 'm/s');
+        document.getElementById(`${key}Distance`).innerHTML = metricMarkup(surfaceResult.metrics?.distanceToSecond, 2, 'm');
+        document.getElementById(`${key}Explain`).textContent = explainSurface(key, result);
+      }
+      dom.resultState.textContent = state.completed ? '播放完成' : '计算预览';
+      dom.resultState.classList.toggle('complete', state.completed);
+    }
+
+    function updateTransport() {
+      dom.pauseBtn.disabled = !state.playing && (state.playhead <= 0.000001 || state.playhead >= state.result.duration - 0.000001);
+      dom.pauseBtn.textContent = state.playing ? '暂停' : '继续';
+      dom.timeline.value = String(state.result.duration > 0 ? state.playhead / state.result.duration * 1000 : 0);
+      updateRangeFill(dom.timeline);
+      dom.timecode.textContent = `${state.playhead.toFixed(3)} / ${state.result.duration.toFixed(3)} s`;
+    }
+
+    function renderAll() {
+      for (const renderer of Object.values(state.renderers)) {
+        renderer.playhead = state.playhead;
+        renderer.draw();
+      }
+      updateTransport();
+    }
+
+    function recompute({ resetPlayback = true } = {}) {
+      state.result = simulateShot(state.shot);
+      if (resetPlayback) {
+        state.playhead = 0;
+        state.playing = false;
+        state.completed = false;
+        state.lastTimestamp = null;
+      } else {
+        state.playhead = clamp(state.playhead, 0, state.result.duration);
+        state.completed = state.playhead >= state.result.duration - 0.000001;
+      }
+      for (const renderer of Object.values(state.renderers)) renderer.setResult(state.result);
+      syncControls();
+      updateResultUI();
+      renderAll();
+    }
+
+    function setPlaying(playing) {
+      if (playing && state.playhead >= state.result.duration - 0.000001) state.playhead = 0;
+      state.playing = playing;
+      state.lastTimestamp = null;
+      if (playing) state.completed = false;
+      updateResultUI();
+      updateTransport();
+    }
+
+    function hit() {
+      recompute({ resetPlayback: true });
+      setPlaying(true);
+    }
+
+    function pause() {
+      setPlaying(false);
+    }
+
+    function replay() {
+      state.playhead = 0;
+      state.completed = false;
+      setPlaying(true);
+      renderAll();
+    }
+
+    function stepFrame() {
+      setPlaying(false);
+      state.playhead = Math.min(state.result.duration, state.playhead + 1 / 60);
+      if (state.playhead >= state.result.duration - 0.000001) state.completed = true;
+      updateResultUI();
+      renderAll();
+    }
+
+    function resetPreset() {
+      state.shot = cloneShot(DEFAULT_SHOT);
+      state.speed = 1;
+      document.querySelectorAll('[data-speed]').forEach(button => button.classList.toggle('active', Number(button.dataset.speed) === 1));
+      recompute({ resetPlayback: true });
+    }
+
+    function setView(view) {
+      state.view = view === 'top' ? 'top' : 'side';
+      document.querySelectorAll('[data-view]').forEach(button => { button.classList.toggle('active', button.dataset.view === state.view); button.setAttribute('aria-pressed', String(button.dataset.view === state.view)); });
+      for (const renderer of Object.values(state.renderers)) {
+        renderer.mode = state.view;
+        renderer.hover = null;
+        renderer.pinned = false;
+        renderer.tooltip.classList.remove('visible');
+        renderer.draw();
+      }
+    }
+
+    function applyShotPatch(patch, { resetPlayback = true } = {}) {
+      const next = cloneShot(state.shot);
+      if (patch.angle !== undefined) next.angle = Number(patch.angle);
+      if (patch.spin !== undefined) next.spin = Number(patch.spin);
+      if (patch.speed !== undefined) next.speed = Number(patch.speed);
+      else if (patch.power !== undefined) next.speed = 4 + 24 * Number(patch.power) / 100;
+      if (patch.power !== undefined && patch.speed === undefined) next.power = Number(patch.power);
+      if (patch.surfaces) {
+        for (const key of Object.keys(next.surfaces)) {
+          if (patch.surfaces[key]?.e !== undefined) next.surfaces[key].e = Number(patch.surfaces[key].e);
+          if (patch.surfaces[key]?.mu !== undefined) next.surfaces[key].mu = Number(patch.surfaces[key].mu);
+        }
+      }
+      state.shot = normalizeShot(next);
+      recompute({ resetPlayback });
+    }
+
+    function eventLabel(sample) {
+      const labels = {
+        launch: '离拍',
+        flight: '空中飞行',
+        net: '过网截面',
+        bounce1: '第一次触地 · 碰撞前',
+        bounce1Post: '第一次触地 · 碰撞后',
+        bounceFlight: '反弹飞行',
+        bounce2: '第二次触地'
+      };
+      return labels[sample.event] || '轨迹样本';
+    }
+
+    function showTooltip(renderer, nearest) {
+      const sample = nearest.sample;
+      const spinDirection = sample.spinRpm > 0.5 ? '下旋' : sample.spinRpm < -0.5 ? '上旋' : '无旋转';
+      renderer.tooltip.innerHTML = `
+        <strong>${eventLabel(sample)}</strong>
+        <div class="tip-grid">
+          <span>时间</span><span>${sample.t.toFixed(3)} s</span>
+          <span>位置 x / y</span><span>${sample.x.toFixed(2)} / ${sample.y.toFixed(2)} m</span>
+          <span>速率</span><span>${sample.speed.toFixed(2)} m/s</span>
+          <span>水平速度</span><span>${sample.horizontalSpeed.toFixed(2)} m/s</span>
+          <span>旋转</span><span>${Math.round(sample.spinRpm)} rpm · ${spinDirection}</span>
+        </div>`;
+      renderer.tooltip.classList.add('visible');
+      const wrap = renderer.canvas.parentElement;
+      const tipWidth = renderer.tooltip.offsetWidth;
+      const tipHeight = renderer.tooltip.offsetHeight;
+      let left = nearest.x + 12;
+      if (left + tipWidth > renderer.width - 8) left = nearest.x - tipWidth - 12;
+      left = clamp(left, 8, Math.max(8, renderer.width - tipWidth - 8));
+      let top = nearest.y + 12;
+      if (top + tipHeight > renderer.height - 8) top = nearest.y - tipHeight - 12;
+      top = clamp(top, 8, Math.max(8, renderer.height - tipHeight - 8));
+      renderer.tooltip.style.left = `${left}px`;
+      renderer.tooltip.style.top = `${top}px`;
+    }
+
+    function hideTooltip(renderer) {
+      renderer.hover = null;
+      renderer.tooltip.classList.remove('visible');
+      renderer.draw();
+    }
+
+    function bindRendererEvents(renderer) {
+      renderer.canvas.addEventListener('pointermove', event => {
+        if (renderer.pinned) return;
+        const nearest = renderer.nearestSample(event.clientX, event.clientY);
+        if (!nearest) {
+          if (renderer.hover) hideTooltip(renderer);
+          return;
+        }
+        renderer.hover = nearest;
+        showTooltip(renderer, nearest);
+        renderer.draw();
+      });
+      renderer.canvas.addEventListener('pointerleave', () => {
+        if (!renderer.pinned) hideTooltip(renderer);
+      });
+      renderer.canvas.addEventListener('click', event => {
+        const nearest = renderer.nearestSample(event.clientX, event.clientY);
+        if (!nearest) {
+          renderer.pinned = false;
+          hideTooltip(renderer);
+          return;
+        }
+        if (renderer.pinned && renderer.hover && Math.abs(renderer.hover.sample.t - nearest.sample.t) < 1e-6) {
+          renderer.pinned = false;
+          hideTooltip(renderer);
+          return;
+        }
+        renderer.pinned = true;
+        renderer.hover = nearest;
+        showTooltip(renderer, nearest);
+        renderer.draw();
+      });
+    }
+
+    function bindControls() {
+      dom.angle.addEventListener('input', () => applyShotPatch({ angle: Number(dom.angle.value) }));
+      dom.power.addEventListener('input', () => applyShotPatch({ power: Number(dom.power.value) }));
+      dom.speed.addEventListener('input', () => applyShotPatch({ speed: Number(dom.speed.value) }));
+      dom.speedNumber.addEventListener('change', () => {
+        const value = Number(dom.speedNumber.value);
+        if (Number.isFinite(value)) applyShotPatch({ speed: value });
+        else syncControls();
+      });
+      dom.spin.addEventListener('input', () => applyShotPatch({ spin: Number(dom.spin.value) }));
+      dom.hitBtn.addEventListener('click', hit);
+      dom.pauseBtn.addEventListener('click', () => state.playing ? pause() : setPlaying(true));
+      dom.frameBtn.addEventListener('click', stepFrame);
+      dom.replayBtn.addEventListener('click', replay);
+      dom.resetBtn.addEventListener('click', resetPreset);
+      dom.timeline.addEventListener('input', () => {
+        const ratio = Number(dom.timeline.value) / 1000;
+        setPlaying(false);
+        state.playhead = state.result.duration * ratio;
+        state.completed = state.playhead >= state.result.duration - 0.000001;
+        updateResultUI();
+        renderAll();
+      });
+      document.querySelectorAll('[data-speed]').forEach(button => {
+        button.addEventListener('click', () => {
+          state.speed = Number(button.dataset.speed);
+          document.querySelectorAll('[data-speed]').forEach(item => item.classList.toggle('active', item === button));
+        });
+      });
+      document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
+      document.querySelectorAll('[data-param]').forEach(input => {
+        input.addEventListener('change', () => {
+          const [key, param] = input.dataset.param.split('.');
+          const value = Number(input.value);
+          if (!Number.isFinite(value)) {
+            syncControls();
+            return;
+          }
+          applyShotPatch({ surfaces: { [key]: { [param]: value } } }, { resetPlayback: false });
+        });
+      });
+    }
+
+    function tick(timestamp) {
+      if (state.playing && state.result) {
+        if (state.lastTimestamp === null) state.lastTimestamp = timestamp;
+        const delta = Math.min(0.05, Math.max(0, (timestamp - state.lastTimestamp) / 1000));
+        state.lastTimestamp = timestamp;
+        state.playhead = Math.min(state.result.duration, state.playhead + delta * state.speed);
+        if (state.playhead >= state.result.duration - 0.000001) {
+          state.playhead = state.result.duration;
+          state.playing = false;
+          state.completed = true;
+          updateResultUI();
+        }
+        renderAll();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function snapshot() {
+      return {
+        shot: cloneShot(state.shot),
+        playhead: state.playhead,
+        duration: state.result.duration,
+        playing: state.playing,
+        speed: state.speed,
+        view: state.view,
+        completed: state.completed,
+        net: state.result.net,
+        firstBounce: state.result.firstBounce ? {
+          t: state.result.firstBounce.t,
+          x: state.result.firstBounce.x,
+          y: state.result.firstBounce.y,
+          z: state.result.firstBounce.z,
+          landing: state.result.firstBounce.landing
+        } : null,
+        surfaces: Object.fromEntries(Object.entries(state.result.surfaces).map(([key, value]) => [key, {
+          metrics: value.metrics,
+          secondBounce: value.secondBounce ? { t: value.secondBounce.t, x: value.secondBounce.x, z: value.secondBounce.z, landing: value.secondBounce.landing } : null,
+          samples: value.trajectory.length,
+          duration: value.duration
+        }]))
+      };
+    }
+
+    function routePage() {
+      const model = location.hash === '#model';
+      if (model && state.result) setPlaying(false);
+      document.getElementById('experimentPage').hidden = model;
+      document.getElementById('modelPage').hidden = !model;
+      document.querySelectorAll('[data-page]').forEach(link => {
+        if (link.dataset.page === (model ? 'model' : 'experiment')) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      window.scrollTo(0, 0);
+      if (!model) requestAnimationFrame(() => Object.values(state.renderers).forEach(renderer => renderer.resize()));
+    }
+
+    function init() {
+      for (const key of Object.keys(SURFACE_META)) {
+        const canvas = document.getElementById(`${key}Canvas`);
+        const tooltip = document.getElementById(`${key}Tip`);
+        const renderer = new CourtRenderer(key, canvas, tooltip);
+        state.renderers[key] = renderer;
+        bindRendererEvents(renderer);
+      }
+      bindControls();
+      recompute({ resetPlayback: true });
+      window.addEventListener('hashchange', routePage);
+      routePage();
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(() => {
+          for (const renderer of Object.values(state.renderers)) renderer.resize();
+        });
+        observer.observe(document.getElementById('courts'));
+      } else {
+        window.addEventListener('resize', () => {
+          for (const renderer of Object.values(state.renderers)) renderer.resize();
+        });
+      }
+      window.OBTC = {
+        constants: { PHYSICS, COURT, DEFAULT_SHOT },
+        simulate: params => simulateShot(params),
+        snapshot,
+        getResult: () => state.result,
+        getRendererInfo: key => {
+          const renderer = state.renderers[key];
+          return renderer ? {
+            mode: renderer.mode,
+            width: renderer.width,
+            height: renderer.height,
+            layout: renderer.getLayout(),
+            cacheKey: renderer.courtCache?.key || null,
+            particleCount: renderer.particles.length
+          } : null;
+        },
+        projectSample: (key, time) => {
+          const renderer = state.renderers[key];
+          const sample = sampleAt(state.result.surfaces[key].trajectory, time);
+          return sample ? renderer.mapPoint(sample) : null;
+        },
+        setParams: applyShotPatch,
+        hit,
+        pause,
+        replay,
+        step: stepFrame,
+        reset: resetPreset,
+        setView,
+        setSpeed: value => {
+          state.speed = clamp(Number(value) || 1, 0.1, 2);
+          document.querySelectorAll('[data-speed]').forEach(button => button.classList.toggle('active', Number(button.dataset.speed) === state.speed));
+        }
+      };
+      document.body.dataset.ready = 'true';
+      requestAnimationFrame(tick);
+    }
+
+    init();
+  </script>
+</body>
+</html>

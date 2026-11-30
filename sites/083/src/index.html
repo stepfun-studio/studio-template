@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>银杏树下 · 微缩电话亭</title>
+<style>
+  :root{--ink:#40372e;--muted:#8b7c6b;--paper:#f7f0e5;--red:#b83b2f;--line:rgba(93,72,51,.16);--glass:rgba(255,252,246,.72)}
+  *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#eee4d5;color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  canvas{display:block;touch-action:none} button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ui{position:fixed;inset:0;pointer-events:none;z-index:5}.ui>*{pointer-events:auto}
+  .brand{position:absolute;left:30px;top:26px;max-width:310px}.eyebrow{font-size:10px;letter-spacing:.24em;color:var(--muted);margin-bottom:9px;font-weight:600}
+  h1{font-family:Georgia,"Songti SC",serif;font-weight:500;font-size:28px;letter-spacing:.06em;margin:0 0 6px}.subtitle{font-size:11px;letter-spacing:.16em;color:var(--muted)}
+  .env{position:absolute;right:26px;top:24px;display:flex;gap:10px;align-items:flex-start}.group{padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(80,58,35,.07)}
+  .group-label{font-size:9px;letter-spacing:.14em;color:var(--muted);padding:5px 8px 3px}.segments{display:flex;gap:2px}.segments button{border:0;background:transparent;padding:8px 11px;border-radius:9px;font-size:12px;white-space:nowrap;transition:.2s}.segments button:hover{background:rgba(184,59,47,.07)}.segments button.active{background:#b83b2f;color:#fff8ed;box-shadow:0 3px 10px rgba(139,44,34,.22)}
+  .bottom{position:absolute;left:26px;right:26px;bottom:24px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}.status-wrap{max-width:390px}.status{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border-radius:30px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);font-size:12px;box-shadow:0 6px 22px rgba(72,51,31,.07)}.dot{width:6px;height:6px;background:#c04a38;border-radius:50%;box-shadow:0 0 0 4px rgba(192,74,56,.1)}.hint{font-size:10px;color:var(--muted);margin:9px 0 0 14px;letter-spacing:.04em}
+  .actions{display:flex;gap:8px}.action{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(12px);border-radius:12px;padding:11px 14px;font-size:12px;transition:.2s}.action:hover{background:#fffaf2;transform:translateY(-1px)}.action.primary{background:#b83b2f;border-color:#b83b2f;color:#fff}.action[hidden]{display:none}
+  .compass{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:9px;letter-spacing:.2em;color:var(--muted);opacity:.75}
+  .toast{position:absolute;left:50%;top:100px;transform:translate(-50%,-8px);padding:10px 17px;border-radius:30px;background:rgba(56,44,34,.86);color:#fff8ec;font-size:12px;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(37,29,23,.28);backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:.4s}.modal.show{opacity:1;visibility:visible}.card{width:min(390px,calc(100vw - 44px));padding:38px 30px 30px;text-align:center;background:#fbf5ea;color:#40372e;border:1px solid rgba(255,255,255,.8);border-radius:24px;box-shadow:0 30px 90px rgba(42,29,18,.22);transform:translateY(14px);transition:.4s}.modal.show .card{transform:none}.card .ring{width:52px;height:52px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:#f0e2cf;color:#b83b2f;font-size:23px}.card h2{font-family:Georgia,"Songti SC",serif;font-weight:600;font-size:22px;margin:0 0 12px;color:#3a3028}.card p{font-size:15px;line-height:1.8;margin:0 0 24px;color:#5b4c40;font-weight:500}.card button{border:0;border-radius:12px;background:#b83b2f;color:white;padding:12px 25px;font-size:13px}
+  .loading{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#eee4d5;transition:opacity .7s}.loading.done{opacity:0;pointer-events:none}.loader{text-align:center}.loader .mark{font-family:Georgia,serif;font-size:34px;color:#b83b2f;letter-spacing:.12em}.loader p{font-size:11px;letter-spacing:.18em;color:#8b7c6b;margin-top:14px}.loader .bar{width:130px;height:2px;background:rgba(184,59,47,.13);margin:18px auto;overflow:hidden}.loader .bar:after{content:"";display:block;width:50%;height:100%;background:#b83b2f;animation:load 1.1s ease-in-out infinite}@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+  body.night{--ink:#f3e9d9;--muted:#b7ab9b;--glass:rgba(31,39,47,.7);--line:rgba(235,222,202,.16)}body.night .action:hover{background:rgba(255,255,255,.12)}
+  @media(max-width:760px){.brand{left:18px;top:18px}.eyebrow{font-size:8px;margin-bottom:6px}h1{font-size:21px}.subtitle{font-size:9px}.env{right:14px;top:14px;flex-direction:column;gap:6px}.group{padding:3px;border-radius:11px}.group-label{display:none}.segments button{padding:7px 9px;font-size:11px}.bottom{left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));align-items:flex-end}.status{font-size:11px;padding:10px 12px}.hint{font-size:9px;margin-left:8px}.actions{flex-direction:column}.action{padding:10px 12px;font-size:11px}.compass{display:none}.toast{top:126px;white-space:nowrap}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div class="loading" id="loading"><div class="loader"><div class="mark">TELEPHONE</div><div class="bar"></div><p>正在布置庭院</p></div></div>
+<div class="ui">
+  <header class="brand"><div class="eyebrow">A LITTLE CALL, A LITTLE WORLD</div><h1>银杏树下</h1><div class="subtitle">微缩电话亭 · 庭院花草版</div></header>
+  <div class="env">
+    <div class="group"><div class="group-label">光线 / LIGHT</div><div class="segments" id="lightControl"><button class="active" data-value="day">白天</button><button data-value="night">夜晚</button></div></div>
+    <div class="group"><div class="group-label">天气 / WEATHER</div><div class="segments" id="weatherControl"><button class="active" data-value="clear">晴天</button><button data-value="rain">雨天</button><button data-value="snow">雪天</button></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="bottom">
+    <div class="status-wrap"><div class="status"><span class="dot"></span><span id="statusText">轻点电话亭，推门进去</span></div><div class="hint" id="hint">拖动环绕 · 滚轮 / 双指缩放</div></div>
+    <div class="actions"><button class="action" id="resetBtn">重置视角</button><button class="action primary" id="exitBtn" hidden>回到庭院</button></div>
+  </div>
+  <div class="compass">360° GARDEN VIEW</div>
+  <div class="modal" id="ending"><div class="card"><div class="ring">☎</div><h2>电话接通了</h2><p>你好，今天过得怎么样？</p><button id="restartBtn">再打一次</button></div></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// === 基础工具 ===
+const $ = s => document.querySelector(s);
+const clamp = THREE.MathUtils.clamp;
+const lerp = THREE.MathUtils.lerp;
+let seed = 20261129;
+function rand(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+const rr = (a,b) => a + (b-a)*rand();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xeee4d5);
+scene.fog = new THREE.Fog(0xeee4d5, 17, 38);
+const camera = new THREE.PerspectiveCamera(innerWidth<760?45:39, innerWidth/innerHeight, .08, 80);
+const renderer = new THREE.WebGLRenderer({antialias:true, alpha:false});
+const mobileQuality=innerWidth<760;
+renderer.setPixelRatio(Math.min(devicePixelRatio,mobileQuality?1.5:2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// 场景与光照方向基本静态，阴影按需更新，避免每帧重绘整张阴影图
+renderer.shadowMap.autoUpdate=false;
+renderer.shadowMap.needsUpdate=true;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = .065;
+controls.minDistance = 5; controls.maxDistance = 17;
+controls.maxPolarAngle = Math.PI*.485; controls.minPolarAngle = .18;
+controls.target.set(0,1.45,0);
+const overview = new THREE.Vector3(innerWidth < 760 ? 7.8 : 6.9, innerWidth < 760 ? 6.1 : 5.15, innerWidth < 760 ? 9.8 : 8.3);
+camera.position.copy(overview); controls.update();
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.18,.5,1.22);
+// 手机端保留招牌自发光，关闭多遍辉光以降低 GPU 填充压力
+bloom.enabled=!mobileQuality;
+composer.addPass(bloom); composer.addPass(new OutputPass());
+
+// === 灯光 ===
+const hemi = new THREE.HemisphereLight(0xfff4df,0x8a9a68,2.0); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe4b8,3.2);
+sun.position.set(-5,9,6); sun.castShadow = true;
+sun.shadow.mapSize.set(mobileQuality?1024:2048,mobileQuality?1024:2048); sun.shadow.camera.left=-7; sun.shadow.camera.right=7;
+sun.shadow.camera.top=7; sun.shadow.camera.bottom=-7; sun.shadow.camera.near=.5; sun.shadow.camera.far=24;
+sun.shadow.normalBias=.035; sun.shadow.bias=-.0002; scene.add(sun);
+const fill = new THREE.DirectionalLight(0xc8dcff,.65); fill.position.set(5,4,-5); scene.add(fill);
+const boothLight = new THREE.PointLight(0xffb95e,0,3.6,2); boothLight.position.set(.35,2.58,-.02); scene.add(boothLight);
+const phoneFill = new THREE.PointLight(0xdce8ff,0,1.9,2); phoneFill.position.set(.35,1.95,.28); scene.add(phoneFill);
+
+// === 材质 ===
+const M = {
+  red:new THREE.MeshStandardMaterial({color:0xb92f23,roughness:.36,metalness:.22}),
+  redDark:new THREE.MeshStandardMaterial({color:0x7e211a,roughness:.45,metalness:.2}),
+  redLight:new THREE.MeshStandardMaterial({color:0xd34530,roughness:.34,metalness:.18}),
+  brass:new THREE.MeshStandardMaterial({color:0xc7a35c,roughness:.3,metalness:.78}),
+  glass:new THREE.MeshPhysicalMaterial({color:0xd7e6de,roughness:.1,metalness:.06,transparent:true,opacity:.24,transmission:0,thickness:.03,ior:1.45,depthWrite:false,side:THREE.DoubleSide}),
+  wood:new THREE.MeshStandardMaterial({color:0x9a6339,roughness:.72}),
+  woodLight:new THREE.MeshStandardMaterial({color:0xbc8853,roughness:.68}),
+  bark:new THREE.MeshStandardMaterial({color:0x76543b,roughness:.95}),
+  stone:new THREE.MeshStandardMaterial({color:0x99988b,roughness:.86}),
+  dirt:new THREE.MeshStandardMaterial({color:0x816044,roughness:1,dithering:true}),
+  turf:new THREE.MeshStandardMaterial({color:0x5f7b42,roughness:1,dithering:true}),
+  silver:new THREE.MeshStandardMaterial({color:0xaeb4b1,roughness:.4,metalness:.56}),
+  dark:new THREE.MeshStandardMaterial({color:0x242a29,roughness:.42,metalness:.25}),
+  key:new THREE.MeshStandardMaterial({color:0x555b58,roughness:.42,metalness:.3}),
+  cream:new THREE.MeshStandardMaterial({color:0xf4e7c8,roughness:.55}),
+  snow:new THREE.MeshStandardMaterial({color:0xf5f7f2,roughness:.88,transparent:true,opacity:0,depthWrite:false}),
+};
+function mesh(geo,mat,x=0,y=0,z=0,parent=scene){const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o;}
+function box(w,h,d,mat,x=0,y=0,z=0,parent=scene,r=0){return mesh(r?new RoundedBoxGeometry(w,h,d,3,r):new THREE.BoxGeometry(w,h,d),mat,x,y,z,parent);}
+function pane(w,h,mat,x,y,z,parent=scene,rotY=0){const o=mesh(new THREE.PlaneGeometry(w,h),mat,x,y,z,parent);o.rotation.y=rotY;o.castShadow=false;o.receiveShadow=false;o.renderOrder=2;return o;}
+function cyl(rt,rb,h,mat,x=0,y=0,z=0,parent=scene,seg=20){return mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat,x,y,z,parent);}
+function tube(points,r,mat,parent=scene,seg=32){return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),seg,r,7,false),mat,0,0,0,parent);}
+function canvasTexture(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
+function labelPlane(text,w,h,parent,x,y,z,bg='#f4e7c8',fg='#4b3c2e',font='bold 70px Georgia'){
+  const t=canvasTexture(512,160,(c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.fillStyle=fg;c.font=font;c.textAlign='center';c.textBaseline='middle';c.fillText(text,W/2,H/2+4);});
+  const p=mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t}),x,y,z,parent);p.castShadow=false;return p;
+}
+
+// === 草地与泥土底座 ===
+const groundShape = new THREE.Shape();
+const edgePoints=[];
+for(let i=0;i<84;i++){const a=i/84*Math.PI*2;const r=3.75+Math.sin(a*3+.7)*.27+Math.sin(a*7)*.13+rr(-.07,.07);const x=Math.cos(a)*r*1.12,z=Math.sin(a)*r*.9;edgePoints.push(new THREE.Vector2(x,z));if(i===0)groundShape.moveTo(x,z);else groundShape.lineTo(x,z);}groundShape.closePath();
+// 顶面从中心向边缘缓慢下沉，与泥土侧壁连成连续斜坡
+const dirtRings=[[.97,-.20],[.90,-.36],[.72,-.58]],dirtPos=[],dirtIdx=[];
+for(const [scale,y] of dirtRings)for(const p of edgePoints)dirtPos.push(p.x*scale,y,p.y*scale);
+for(let r=0;r<dirtRings.length-1;r++)for(let i=0;i<edgePoints.length;i++){const n=(i+1)%edgePoints.length,a=r*edgePoints.length+i,b=r*edgePoints.length+n,c=(r+1)*edgePoints.length+n,d=(r+1)*edgePoints.length+i;dirtIdx.push(a,b,c,a,c,d);}
+const dirtCenter=dirtPos.length/3;dirtPos.push(0,-.58,0);const bottomStart=(dirtRings.length-1)*edgePoints.length;for(let i=0;i<edgePoints.length;i++)dirtIdx.push(dirtCenter,bottomStart+i,bottomStart+(i+1)%edgePoints.length);
+const dirtGeo=new THREE.BufferGeometry();dirtGeo.setAttribute('position',new THREE.Float32BufferAttribute(dirtPos,3));dirtGeo.setIndex(dirtIdx);dirtGeo.computeVertexNormals();mesh(dirtGeo,M.dirt);
+const grassTex=canvasTexture(1024,1024,(c,W,H)=>{c.fillStyle='#7d9653';c.fillRect(0,0,W,H);for(let i=0;i<18000;i++){const v=Math.floor(rr(75,145));c.fillStyle=`rgba(${v-18},${v+24},${v-45},${rr(.12,.45)})`;c.fillRect(rand()*W,rand()*H,rr(1,4),rr(1,5));}let ts=918273;const tr=()=>{ts=(ts*1664525+1013904223)>>>0;return ts/4294967296;};for(let i=0;i<32000;i++){const v=Math.floor(70+tr()*80);c.fillStyle=`rgba(${v-12},${v+26},${v-38},${.08+tr()*.28})`;c.fillRect(tr()*W,tr()*H,1+tr()*2,1+tr()*3);}});
+grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping;grassTex.repeat.set(.55,.55);
+const grassBumpTex=canvasTexture(512,512,(c,W,H)=>{const img=c.createImageData(W,H);let bs=37491;for(let i=0;i<img.data.length;i+=4){bs=(bs*1664525+1013904223)>>>0;const v=90+(bs>>>24)%110;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}c.putImageData(img,0,0);});grassBumpTex.colorSpace=THREE.NoColorSpace;grassBumpTex.wrapS=grassBumpTex.wrapT=THREE.RepeatWrapping;grassBumpTex.repeat.set(.55,.55);
+const grassMat=new THREE.MeshStandardMaterial({map:grassTex,bumpMap:grassBumpTex,bumpScale:.028,color:0xb3c17b,roughness:.96,dithering:true});
+const grassPos=[0,.05,0],grassUV=[0,0],grassIdx=[],grassRings=[.25,.5,.75,1];
+for(const scale of grassRings)for(const p of edgePoints){const x=p.x*scale,z=p.y*scale,y=.05-.07*scale*scale;grassPos.push(x,y,z);grassUV.push(x*.55,z*.55);}
+for(let i=0;i<edgePoints.length;i++)grassIdx.push(0,1+(i+1)%edgePoints.length,1+i);
+for(let r=0;r<grassRings.length-1;r++)for(let i=0;i<edgePoints.length;i++){const n=(i+1)%edgePoints.length,a=1+r*edgePoints.length+i,b=1+r*edgePoints.length+n,c=1+(r+1)*edgePoints.length+n,d=1+(r+1)*edgePoints.length+i;grassIdx.push(a,b,c,a,c,d);}
+const grassGeo=new THREE.BufferGeometry();grassGeo.setAttribute('position',new THREE.Float32BufferAttribute(grassPos,3));grassGeo.setAttribute('uv',new THREE.Float32BufferAttribute(grassUV,2));grassGeo.setIndex(grassIdx);grassGeo.computeVertexNormals();mesh(grassGeo,grassMat);
+// 草皮侧壁：加厚绿色表层，再斜接到泥土
+const turfRings=[[1,-.02],[.985,-.10],[.97,-.20]],turfPos=[],turfIdx=[];
+for(const [scale,y] of turfRings)for(const p of edgePoints)turfPos.push(p.x*scale,y,p.y*scale);
+for(let r=0;r<turfRings.length-1;r++)for(let i=0;i<edgePoints.length;i++){const n=(i+1)%edgePoints.length,a=r*edgePoints.length+i,b=r*edgePoints.length+n,c=(r+1)*edgePoints.length+n,d=(r+1)*edgePoints.length+i;turfIdx.push(a,b,c,a,c,d);}
+const turfGeo=new THREE.BufferGeometry();turfGeo.setAttribute('position',new THREE.Float32BufferAttribute(turfPos,3));turfGeo.setIndex(turfIdx);turfGeo.computeVertexNormals();mesh(turfGeo,M.turf);
+function groundHeight(x,z){const rho=clamp(Math.sqrt((x/4.05)**2+(z/3.28)**2),0,1);return .05-.07*rho*rho;}
+const floorMat=new THREE.MeshStandardMaterial({color:0xeee4d5,roughness:1});const floor=mesh(new THREE.PlaneGeometry(200,200),floorMat,0,-.61,0);floor.rotation.x=-Math.PI/2;floor.castShadow=false;
+// 积雪着色器：雪量与噪声共同决定斑驳积雪
+const snowUniform={value:0};
+const snowGroundMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uSnow:snowUniform},vertexShader:`varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uSnow;varying vec3 vP;float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){float n=hash(floor(vP.xz*18.))*.55+sin(vP.x*3.+vP.z*4.)*.15+.25;float a=smoothstep(.63-n*.35,.82-n*.35,uSnow)*.94;gl_FragColor=vec4(.94,.96,.93,a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});
+const snowGround=mesh(grassGeo.clone(),snowGroundMat,0,.018,0);snowGround.castShadow=false;snowGround.renderOrder=1;
+// 积雪覆盖底座上段坡面，形成白色缓坡；亭前区域由同一遮罩清除
+const skirtRings=[[1.003,-.002],[.97,-.12],[.90,-.28]],skirtPos=[],skirtIdx=[];
+for(const [scale,y] of skirtRings)for(const p of edgePoints)skirtPos.push(p.x*scale,y,p.y*scale);
+for(let r=0;r<skirtRings.length-1;r++)for(let i=0;i<edgePoints.length;i++){const n=(i+1)%edgePoints.length,a=r*edgePoints.length+i,b=r*edgePoints.length+n,c=(r+1)*edgePoints.length+n,d=(r+1)*edgePoints.length+i;skirtIdx.push(a,b,c,a,c,d);}
+const skirtGeo=new THREE.BufferGeometry();skirtGeo.setAttribute('position',new THREE.Float32BufferAttribute(skirtPos,3));skirtGeo.setIndex(skirtIdx);skirtGeo.computeVertexNormals();
+const snowSkirtMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uSnow:snowUniform},vertexShader:`varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uSnow;varying vec3 vP;void main(){float a=uSnow*.94;gl_FragColor=vec4(.94,.96,.93,a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});
+const snowSkirt=mesh(skirtGeo,snowSkirtMat);snowSkirt.castShadow=false;snowSkirt.renderOrder=2;
+// 泥土边缘散落小石块
+const pebbleGeo=new THREE.DodecahedronGeometry(.08,0);const pebbles=new THREE.InstancedMesh(pebbleGeo,M.stone,70);const dummy=new THREE.Object3D();
+for(let i=0;i<70;i++){const p=edgePoints[Math.floor(rand()*edgePoints.length)],py=rr(-.52,-.10),ps=lerp(.72,1.0,clamp((py+.58)/.48,0,1));dummy.position.set(p.x*ps+rr(-.05,.05),py,p.y*ps+rr(-.05,.05));dummy.rotation.set(rand()*3,rand()*3,rand()*3);dummy.scale.set(rr(.5,1.4),rr(.35,.8),rr(.6,1.4));dummy.updateMatrix();pebbles.setMatrixAt(i,dummy.matrix);}scene.add(pebbles);
+
+// === 电话亭 ===
+const booth=new THREE.Group();booth.position.set(.35,0,.05);scene.add(booth);booth.userData.action='enter';
+const W=1.7,D=1.6,H=2.86;
+box(1.82,.22,1.72,M.redDark,0,.13,0,booth,.035);
+box(1.7,.12,1.6,M.red,0,.29,0,booth,.02);
+// 四角柱与顶梁
+for(const x of [-.8,.8])for(const z of [-.75,.75])box(.15,2.62,.15,M.red,x,1.61,z,booth,.02);
+for(const y of [.42,1.22,2.77]){box(1.7,.12,.12,M.red,0,y,.75,booth,.012);box(1.7,.12,.12,M.red,0,y,-.75,booth,.012);box(.12,.12,1.5,M.red,-.8,y,0,booth,.012);box(.12,.12,1.5,M.red,.8,y,0,booth,.012);}
+// 背墙与侧墙：红色下裙板 + 分格玻璃
+box(1.5,.83,.07,M.red,0,.82,-.745,booth,.01);
+pane(1.43,1.43,M.glass,0,1.99,-.746,booth);
+box(.07,1.43,.07,M.red,0,1.99,-.73,booth);
+for(const x of [-.805,.805]){
+  box(.065,.83,1.42,M.red,x,.82,0,booth,.01);
+  pane(1.4,1.43,M.glass,x,1.99,0,booth,Math.PI/2);
+  box(.075,1.5,.07,M.red,x,1.99,0,booth,.01);
+  box(.08,.08,1.45,M.red,x,1.98,0,booth,.01);
+}
+// 正面右侧固定窗
+box(.64,.83,.08,M.red,.43,.82,.747,booth,.01);
+pane(.58,1.43,M.glass,.43,1.99,.752,booth);
+box(.64,.08,.08,M.red,.43,1.98,.745,booth,.01);
+// 门框与门扇：门扇收回至墙面附近，门旁立柱与四角柱同色同材质
+box(.13,2.62,.15,M.red,.135,1.61,.75,booth,.02);
+box(1.0,.12,.10,M.red,-.35,2.78,.77,booth,.014);
+const door=new THREE.Group();door.position.set(-.72,.32,.795);booth.add(door);
+box(.78,.84,.055,M.red,.39,.43,0,door,.015);
+// 六块玻璃分别落在实际窗格内，补齐原来上方漏掉的一整条玻璃
+for(const x of [.2175,.5625])for(const [y,h] of [[1.089,.387],[1.515,.355],[2.036,.578]])pane(.30,h,M.glass,x,y,.004,door);
+for(const x of [.035,.745])box(.065,2.34,.06,M.red,x,1.19,0,door,.012);
+for(const y of [.02,.87,1.72,2.36])box(.78,.07,.065,M.red,.39,y,.003,door,.012);
+box(.045,1.49,.05,M.red,.39,1.615,.012,door,.008);
+box(.72,.055,.06,M.red,.39,1.31,.012,door,.008);
+// 把手安装在下方的实心红色门板上，不再悬在玻璃上
+box(.055,.22,.06,M.brass,.67,.50,.055,door,.015);
+const handle=cyl(.025,.025,.14,M.brass,.67,.51,.10,door,12);handle.rotation.x=Math.PI/2;
+// 圆角拱形桶顶：正面为弧顶，前后延伸，俯视为圆角矩形
+const roofShape=new THREE.Shape();
+roofShape.moveTo(-.97,0);roofShape.lineTo(.97,0);roofShape.lineTo(.97,.14);
+roofShape.bezierCurveTo(.90,.62,-.90,.62,-.97,.14);roofShape.closePath();
+const roofGeo=new THREE.ExtrudeGeometry(roofShape,{depth:1.66,steps:1,bevelEnabled:true,bevelSegments:4,bevelSize:.045,bevelThickness:.045,curveSegments:24});
+roofGeo.translate(0,0,-.83);
+const roof=mesh(roofGeo,M.red,0,2.86,0,booth);
+const archCurve=new THREE.CubicBezierCurve3(new THREE.Vector3(.97,3.0,0),new THREE.Vector3(.90,3.48,0),new THREE.Vector3(-.90,3.48,0),new THREE.Vector3(-.97,3.0,0));
+for(const z of [-.875,.875])tube(archCurve.getPoints(36).map(p=>new THREE.Vector3(p.x,p.y,z)),.035,M.redDark,booth,40);
+for(const x of [-.97,.97])box(.09,.11,1.76,M.redDark,x,2.94,0,booth,.02);
+const roofSnowGeo=roofGeo.clone();roofSnowGeo.scale(1.018,1.025,1.018);
+const roofSnow=mesh(roofSnowGeo,M.snow,0,2.872,0,booth);roofSnow.castShadow=false;roofSnow.renderOrder=2;
+// 灯牌移到拱顶正面顶部，避开下方门框横梁与立柱
+box(1.0,.245,.085,M.redDark,0,3.09,.905,booth,.025);
+const signTex=canvasTexture(1536,384,(c,W,H)=>{c.fillStyle='#f3e6c6';c.fillRect(0,0,W,H);c.strokeStyle='#b89d6c';c.lineWidth=14;c.strokeRect(16,16,W-32,H-32);c.fillStyle='#41362a';c.font='bold 184px Georgia';c.textAlign='center';c.textBaseline='middle';c.fillText('TELEPHONE',W/2,H/2+8);});
+const signMat=new THREE.MeshStandardMaterial({map:signTex,emissiveMap:signTex,emissive:0xffd58b,emissiveIntensity:.05,roughness:.5});
+const sign=mesh(new THREE.PlaneGeometry(.91,.185),signMat,0,3.09,.95,booth);sign.castShadow=false;
+// 亭内暖灯
+const lampMat=new THREE.MeshStandardMaterial({color:0xffe2a3,emissive:0xffb44f,emissiveIntensity:.2});
+cyl(.19,.24,.07,M.brass,0,2.79,0,booth);cyl(.16,.16,.025,lampMat,0,2.745,0,booth);
+
+// === BT 风格壁挂电话 ===
+const phone=new THREE.Group();phone.position.set(0,1.88,-.60);booth.add(phone);
+box(.7,1.02,.2,M.silver,0,0,0,phone,.055);
+box(.59,.87,.018,new THREE.MeshStandardMaterial({color:0xc4c9c4,metalness:.55,roughness:.38}),0,-.015,.112,phone,.025);
+labelPlane('BT',.12,.065,phone,-.21,.36,.127,'#c4c9c4','#35494e','bold 72px Arial');
+const displayTex=canvasTexture(1024,336,()=>{});const display=mesh(new THREE.PlaneGeometry(.37,.12),new THREE.MeshBasicMaterial({map:displayTex,toneMapped:false}),.055,.275,.134,phone);display.castShadow=false;
+function drawDisplay(text){const c=displayTex.image.getContext('2d');c.fillStyle='#9eaf83';c.fillRect(0,0,1024,336);c.fillStyle='#314437';c.font='bold 142px monospace';c.textAlign='right';c.textBaseline='middle';c.fillText(text.slice(-11),968,174);c.fillStyle='rgba(49,68,55,.18)';for(let y=0;y<336;y+=9)c.fillRect(0,y,1024,1);displayTex.needsUpdate=true;}drawDisplay('');
+// 听筒
+const handset=new THREE.Group();handset.position.set(-.235,.015,.20);phone.add(handset);handset.userData.action='handset';
+const hg=mesh(new THREE.CapsuleGeometry(.052,.29,5,12),M.dark,0,0,0,handset);hg.scale.z=.85;
+for(const y of [-.225,.225]){const e=mesh(new THREE.CapsuleGeometry(.073,.07,5,14),M.dark,0,y,.005,handset);e.rotation.z=Math.PI/2;e.scale.z=.9;}
+box(.115,.075,.02,new THREE.MeshStandardMaterial({color:0x353b39,roughness:.7}),0,.225,-.064,handset,.012);
+box(.115,.075,.02,new THREE.MeshStandardMaterial({color:0x353b39,roughness:.7}),0,-.225,-.064,handset,.012);
+// 实体数字键
+const keys=[];const keyLabels=['1','2','3','4','5','6','7','8','9','*','0','#'];
+keyLabels.forEach((label,i)=>{const col=i%3,row=Math.floor(i/3);const x=-.055+col*.122,y=.075-row*.092;const k=box(.098,.071,.045,M.key,x,y,.151,phone,.012);k.userData.action='key';k.userData.label=label;k.userData.baseZ=k.position.z;k.userData.press=-1;const t=canvasTexture(256,256,(c,W,H)=>{c.clearRect(0,0,W,H);c.fillStyle='#f5f3e9';c.font='bold 156px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(label,W/2,H/2+7);});const km=new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false});const p=mesh(new THREE.PlaneGeometry(.065,.055),km,0,0,.027,k);p.castShadow=false;p.userData.action='key';p.userData.keyRef=k;p.userData.label=label;keys.push(k);});
+// 电话线
+let cord;function updateCord(){const start=new THREE.Vector3(-.18,-.43,.13),end=handset.position.clone().add(new THREE.Vector3(-.015,-.27,0));const pts=[];for(let i=0;i<=70;i++){const t=i/70,p=start.clone().lerp(end,t);const a=t*Math.PI*18;p.x+=Math.cos(a)*.026;p.z+=Math.sin(a)*.026;p.y-=Math.sin(t*Math.PI)*.08;pts.push(p);}const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),90,.009,5,false);if(cord){cord.geometry.dispose();cord.geometry=g;}else cord=mesh(g,M.dark,0,0,0,phone);}updateCord();
+
+// === 银杏树 ===
+const tree=new THREE.Group();tree.position.set(-1.85,0,-.55);scene.add(tree);
+tube([new THREE.Vector3(0,0,0),new THREE.Vector3(.08,.8,.02),new THREE.Vector3(-.06,1.65,0),new THREE.Vector3(.14,2.5,.05)],.14,M.bark,tree,20);
+for(let i=0;i<7;i++){const a=i/7*Math.PI*2;tube([new THREE.Vector3(0,.08,0),new THREE.Vector3(Math.cos(a)*.28,.05,Math.sin(a)*.28),new THREE.Vector3(Math.cos(a)*.62,-.01,Math.sin(a)*.62)],.045,M.bark,tree,10);}
+const branchEnds=[];
+for(let i=0;i<8;i++){const a=i*2.4,y=1.55+i*.14,r=.55+rand()*.35;const end=new THREE.Vector3(Math.cos(a)*r,y+.75,Math.sin(a)*r);branchEnds.push(end);tube([new THREE.Vector3(0,y-.45,0),new THREE.Vector3(end.x*.45,y+.1,end.z*.45),end],.045,M.bark,tree,14);}
+const treeSnow=new THREE.InstancedMesh(new THREE.SphereGeometry(.16,8,6),M.snow,18);treeSnow.castShadow=false;treeSnow.renderOrder=2;
+for(let i=0;i<18;i++){const e=branchEnds[i%branchEnds.length];dummy.position.set(e.x+rr(-.16,.16),e.y+rr(.22,.58),e.z+rr(-.16,.16));dummy.rotation.set(rand()*3,rand()*3,rand()*3);dummy.scale.set(rr(.9,1.5),rr(.22,.38),rr(.9,1.4));dummy.updateMatrix();treeSnow.setMatrixAt(i,dummy.matrix);}tree.add(treeSnow);
+const leafShape=new THREE.Shape();leafShape.moveTo(0,0);leafShape.bezierCurveTo(-.08,.08,-.34,.18,-.35,.4);leafShape.bezierCurveTo(-.35,.58,-.15,.65,0,.53);leafShape.bezierCurveTo(.15,.65,.35,.58,.35,.4);leafShape.bezierCurveTo(.34,.18,.08,.08,0,0);
+const leafGeo=new THREE.ShapeGeometry(leafShape,5);const leafMat=new THREE.MeshStandardMaterial({color:0xe8bd3e,roughness:.82,side:THREE.DoubleSide});
+const canopy=new THREE.InstancedMesh(leafGeo,leafMat,760);canopy.castShadow=true;canopy.receiveShadow=true;
+for(let i=0;i<760;i++){const e=branchEnds[Math.floor(rand()*branchEnds.length)];const a=rand()*Math.PI*2,r=Math.sqrt(rand())*.58;dummy.position.set(e.x+Math.cos(a)*r,e.y+rr(-.28,.42),e.z+Math.sin(a)*r);dummy.rotation.set(rr(-1.4,1.4),rand()*Math.PI*2,rand()*Math.PI*2);const s=rr(.55,1.05);dummy.scale.set(s,s,s);dummy.updateMatrix();canopy.setMatrixAt(i,dummy.matrix);canopy.setColorAt(i,new THREE.Color().setHSL(rr(.105,.145),rr(.62,.86),rr(.43,.61)));}
+// 将伸入电话亭体积的银杏叶向左避让，保留树冠轮廓同时消除穿插
+canopy.geometry.computeBoundingBox();tree.updateMatrixWorld(true);
+const leafBox=new THREE.Box3(),leafMatrix=new THREE.Matrix4(),leafWorld=new THREE.Matrix4();
+const boothClear=new THREE.Box3(new THREE.Vector3(-.72,0,-.95),new THREE.Vector3(1.38,3.68,1.05));
+for(let i=0;i<canopy.count;i++){canopy.getMatrixAt(i,leafMatrix);leafWorld.multiplyMatrices(tree.matrixWorld,leafMatrix);leafBox.copy(canopy.geometry.boundingBox).applyMatrix4(leafWorld);if(leafBox.intersectsBox(boothClear)){const shift=-.76-leafBox.max.x;leafMatrix.elements[12]+=shift;canopy.setMatrixAt(i,leafMatrix);}}
+canopy.instanceMatrix.needsUpdate=true;tree.add(canopy);
+
+// === 短木凳 ===
+const bench=new THREE.Group();bench.position.set(1.78,0,.6);bench.rotation.y=-.22;scene.add(bench);
+for(let i=0;i<3;i++)box(1.0,.09,.14,M.woodLight,0,.48,-.15+i*.15,bench,.025);
+for(let i=0;i<3;i++){const cap=box(.96,.028,.12,M.snow,0,.535,-.15+i*.15,bench,.018);cap.castShadow=false;cap.renderOrder=2;}
+for(const x of [-.38,.38]){box(.09,.48,.09,M.wood,x,.24,-.12,bench,.012);box(.09,.48,.09,M.wood,x,.24,.12,bench,.012);box(.08,.18,.4,M.wood,x,.35,0,bench,.01);}
+
+// === 踏步石 ===
+const stones=[];[[-.05,1.55,.38,.26,-.08],[-.18,2.0,.42,.3,.12],[-.38,2.48,.46,.32,-.1],[-.62,2.98,.48,.34,.06]].forEach(([x,z,w,d,r])=>{const gy=groundHeight(x,z),s=box(w,.11,d,M.stone,x,gy-.018,z,scene,.045);s.rotation.y=r;stones.push(s);});
+// 雨天的水洼
+const puddles=[];const puddleMat=new THREE.MeshPhysicalMaterial({color:0x8fa6a2,roughness:.06,metalness:.35,transparent:true,opacity:0,depthWrite:false});
+for(const [x,z,s] of [[-1,1.8,.35],[1.25,1.9,.25],[-2.4,.6,.3],[.5,-1.8,.22]]){const p=mesh(new THREE.CircleGeometry(s,24),puddleMat,x,.047,z);p.rotation.x=-Math.PI/2;p.scale.y=.55;p.castShadow=false;p.renderOrder=3;puddles.push(p);}
+
+// === 庭院植被（实例化 · 参考图分层重做） ===
+const shrubMat=new THREE.MeshStandardMaterial({color:0x527044,roughness:.86,side:THREE.DoubleSide});
+const fernMat=new THREE.MeshStandardMaterial({color:0x3e6947,roughness:.9,side:THREE.DoubleSide});
+const bladeMat=new THREE.MeshStandardMaterial({color:0x78934c,roughness:.96,side:THREE.DoubleSide});
+const groundcoverMat=new THREE.MeshStandardMaterial({color:0x65864e,roughness:.92,side:THREE.DoubleSide});
+const veinMat=new THREE.MeshStandardMaterial({color:0x8da768,roughness:.88,side:THREE.DoubleSide});
+// 宽卵形叶片
+const broadShape=new THREE.Shape();broadShape.moveTo(0,0);broadShape.bezierCurveTo(-.14,.06,-.32,.2,-.30,.43);broadShape.bezierCurveTo(-.28,.63,-.10,.72,0,.62);broadShape.bezierCurveTo(.10,.72,.28,.63,.30,.43);broadShape.bezierCurveTo(.32,.2,.14,.06,0,0);
+const broadGeo=new THREE.ShapeGeometry(broadShape,8);
+// 叶脉：中央脉与四对侧脉，真实几何随叶片一起变形
+function ribbonGeometry(quads){const pos=[];for(const q of quads){const [a,b,c,d]=q;pos.push(...a,...b,...c,...a,...c,...d);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;}
+const veinQuads=[[[ -.006,0,.006],[.006,0,.006],[.006,.58,.006],[-.006,.58,.006]]];
+for(let j=1;j<=4;j++){const y=.10+j*.105,w=.13*(1-j*.13);for(const side of [-1,1])veinQuads.push([[0,y,.007],[side*w,y+.055,.007],[side*w,y+.075,.007],[0,y+.022,.007]]);}
+const veinGeo=ribbonGeometry(veinQuads);
+// 蕨叶：中央叶轴 + 8 对渐细小叶
+const fernQuads=[[[ -.005,0,0],[.005,0,0],[.005,.58,.015],[-.005,.58,.015]]];
+for(let j=0;j<8;j++){const y=.07+j*.055,w=.15*(1-j/10);for(const side of [-1,1])fernQuads.push([[0,y,.005],[side*w,y+.035,.012],[side*w*.82,y+.082,.018],[0,y+.026,.008]]);}
+const fernGeo=ribbonGeometry(fernQuads);
+// 弯曲草叶
+const bladeQuads=[];for(let j=0;j<4;j++){const y0=j*.11,y1=(j+1)*.11,w0=.018*(1-j*.18),w1=.018*(1-(j+1)*.18),z0=j*.012,z1=(j+1)*.012;bladeQuads.push([[-w0,y0,z0],[w0,y0,z0],[w1,y1,z1],[-w1,y1,z1]]);}
+const bladeGeo=ribbonGeometry(bladeQuads);
+// 低矮地被小叶
+const groundLeafShape=new THREE.Shape();groundLeafShape.moveTo(0,0);groundLeafShape.bezierCurveTo(-.12,.04,-.16,.14,0,.23);groundLeafShape.bezierCurveTo(.16,.14,.12,.04,0,0);
+const groundGeo=new THREE.ShapeGeometry(groundLeafShape,6);
+const shrubs=new THREE.InstancedMesh(broadGeo,shrubMat,1400),veins=new THREE.InstancedMesh(veinGeo,veinMat,1400),ferns=new THREE.InstancedMesh(fernGeo,fernMat,520);
+const blades=new THREE.InstancedMesh(bladeGeo,bladeMat,1800),groundcover=new THREE.InstancedMesh(groundGeo,groundcoverMat,620);
+shrubs.castShadow=true;veins.castShadow=false;ferns.castShadow=true;blades.castShadow=true;groundcover.castShadow=true;shrubs.receiveShadow=ferns.receiveShadow=groundcover.receiveShadow=true;
+let si=0,fi=0,bi=0,gi=0;
+function insideGround(x,z){return (x/4.05)**2+(z/3.28)**2<.96;}
+function segmentDistance(px,pz,ax,az,bx,bz){const dx=bx-ax,dz=bz-az,t=clamp(((px-ax)*dx+(pz-az)*dz)/(dx*dx+dz*dz),0,1);return Math.hypot(px-(ax+t*dx),pz-(az+t*dz));}
+function blocked(x,z,pad=.08){
+  if(x>-.70-pad&&x<1.40+pad&&z>-1.02-pad&&z<1.14+pad)return true;
+  if(segmentDistance(x,z,-.05,1.55,-.62,2.98)<.43+pad)return true;
+  if(x>1.10-pad&&x<2.46+pad&&z>.20-pad&&z<1.02+pad)return true;
+  for(const [sx,sz] of [[-.05,1.55],[-.18,2.0],[-.38,2.48],[-.62,2.98]])if(Math.hypot(x-sx,z-sz)<.30+pad)return true;
+  return false;
+}
+function plant(x,z,s=1,fern=false){
+  const n=fern?5:7+Math.floor(rand()*3);
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+rr(-.22,.22);dummy.position.set(x+Math.cos(a)*rr(.02,.08),groundHeight(x,z)+rr(.02,.08),z+Math.sin(a)*rr(.02,.08));dummy.rotation.set(rr(-1.12,-.32),a,rr(-.14,.14));const sc=s*rr(.68,1.18);dummy.scale.set(sc,sc,sc);dummy.updateMatrix();
+    if(fern&&fi<ferns.instanceMatrix.count){ferns.setMatrixAt(fi++,dummy.matrix);}else if(si<shrubs.instanceMatrix.count){shrubs.setMatrixAt(si,dummy.matrix);veins.setMatrixAt(si,dummy.matrix);shrubs.setColorAt(si,new THREE.Color().setHSL(rr(.22,.30),rr(.38,.58),rr(.28,.43)));si++;}
+  }
+}
+const beds=[[-2.7,-.8,1.05,22,1.15],[-2.35,.85,.9,16,.95],[-1.45,-1.7,1.0,20,1.25],[0,-1.85,1.1,22,1.3],[1.55,-1.4,1.1,22,1.2],[2.6,-.5,.9,18,1.05],[2.5,1.05,.8,15,.85],[1.3,1.6,.7,12,.7],[-1.75,1.5,.8,15,.75],[-2.9,.25,.7,13,.85]];
+beds.forEach(([x,z,r,count,scale],bed)=>{for(let j=0;j<count;j++){const a=rand()*Math.PI*2,rad=Math.sqrt(rand())*r,px=x+Math.cos(a)*rad,pz=z+Math.sin(a)*rad;if(!insideGround(px,pz)||blocked(px,pz,.12))continue;const fern=bed<7&&rand()<.34;plant(px,pz,scale*rr(.72,1.18),fern);}});
+// 前景地被与草叶
+for(let i=0;i<1800;i++){const a=rand()*Math.PI*2,r=Math.sqrt(rand())*3.7,x=Math.cos(a)*r*1.06,z=Math.sin(a)*r*.88;if(!insideGround(x,z)||blocked(x,z,.06))continue;const rear=z<-.7;dummy.position.set(x,groundHeight(x,z)+.01,z);dummy.rotation.set(rr(-.22,.22),rand()*Math.PI*2,rr(-.28,.28));const s=rr(.55,rear?1.85:1.25);dummy.scale.set(s,s,s);dummy.updateMatrix();blades.setMatrixAt(bi,dummy.matrix);blades.setColorAt(bi,new THREE.Color().setHSL(rr(.20,.27),rr(.35,.55),rr(.30,.46)));bi++;}
+for(let i=0;i<620;i++){const a=rand()*Math.PI*2,r=Math.sqrt(rand())*3.65,x=Math.cos(a)*r*1.05,z=Math.sin(a)*r*.87;if(!insideGround(x,z)||blocked(x,z,.04))continue;dummy.position.set(x,groundHeight(x,z)+.012,z);dummy.rotation.set(rr(-1.15,-.35),rand()*Math.PI*2,rr(-.2,.2));const s=rr(.45,.95);dummy.scale.set(s,s,s);dummy.updateMatrix();groundcover.setMatrixAt(gi,dummy.matrix);groundcover.setColorAt(gi,new THREE.Color().setHSL(rr(.22,.29),rr(.35,.52),rr(.30,.44)));gi++;}
+shrubs.count=veins.count=si;ferns.count=fi;blades.count=bi;groundcover.count=gi;scene.add(shrubs,veins,ferns,blades,groundcover);
+// 奶白雏菊与浅黄小花：实例化花茎、花瓣与花心
+const petalGeo=new THREE.SphereGeometry(.043,8,6),petalMat=new THREE.MeshStandardMaterial({color:0xfff8e5,roughness:.82});
+const petals=new THREE.InstancedMesh(petalGeo,petalMat,1200),centers=new THREE.InstancedMesh(new THREE.SphereGeometry(.028,8,6),new THREE.MeshStandardMaterial({color:0xe4b94d,roughness:.86}),240);
+const stemGeo=new THREE.CylinderGeometry(.006,.009,1,5),stems=new THREE.InstancedMesh(stemGeo,shrubMat,240);petals.castShadow=centers.castShadow=stems.castShadow=false;let pi=0,ci=0,sti=0;
+const flowerPalette=[0xfff8e8,0xfff8e8,0xfff8e8,0xfff8e8,0xffb8d2,0xffb8d2,0xd9b7f2,0xd9b7f2,0xffe58a,0xffe58a];
+const flowerSpots=[[-1.25,1.55],[-2.55,1.0],[-2.75,-.25],[1.5,1.55],[2.25,.85],[2.55,-.55],[.95,-1.75],[-.75,-1.95],[-2.2,-1.3],[1.75,-1.5],[-3.0,.4],[2.8,.25]];
+for(let i=0;i<240;i++){let x,z,ok=false;for(let t=0;t<12;t++){const spot=flowerSpots[i%flowerSpots.length];x=spot[0]+rr(-.5,.5);z=spot[1]+rr(-.42,.42);if(insideGround(x,z)&&!blocked(x,z,.10)){ok=true;break;}}if(!ok)continue;const h=rr(.16,.38),s=rr(.72,1.22),col=new THREE.Color(flowerPalette[i%flowerPalette.length]),base=groundHeight(x,z);
+  dummy.position.set(x,base+h/2,z);dummy.rotation.set(0,0,rr(-.08,.08));dummy.scale.set(1,h,1);dummy.updateMatrix();stems.setMatrixAt(sti++,dummy.matrix);
+  for(let p=0;p<5;p++){const a=p/5*Math.PI*2;dummy.position.set(x+Math.cos(a)*.043*s,base+h,z+Math.sin(a)*.043*s);dummy.rotation.set(0,-a,0);dummy.scale.set(s,s*.42*s,s);dummy.updateMatrix();petals.setMatrixAt(pi,dummy.matrix);petals.setColorAt(pi++,col);}
+  dummy.position.set(x,base+h+.012,z);dummy.rotation.set(0,0,0);dummy.scale.set(s,s*.55,s);dummy.updateMatrix();centers.setMatrixAt(ci++,dummy.matrix);
+}
+petals.count=pi;centers.count=ci;stems.count=sti;scene.add(stems,petals,centers);
+// 体积避让：移除叶尖仍伸入电话亭、长凳或踏步石通道的实例
+const gardenColliders=[
+ new THREE.Box3(new THREE.Vector3(-.60,-.02,-.85),new THREE.Vector3(1.30,3.58,.95)),
+ new THREE.Box3(new THREE.Vector3(1.08,-.02,.18),new THREE.Vector3(2.48,.68,1.04)),
+ new THREE.Box3(new THREE.Vector3(-1.04,-.02,1.0),new THREE.Vector3(.64,.78,3.32))
+];
+function compactGardenMesh(mesh,companion=null){mesh.geometry.computeBoundingBox();const m=new THREE.Matrix4(),w=new THREE.Matrix4(),bb=new THREE.Box3(),col=new THREE.Color();let write=0;for(let read=0;read<mesh.count;read++){mesh.getMatrixAt(read,m);w.multiplyMatrices(mesh.matrixWorld,m);bb.copy(mesh.geometry.boundingBox).applyMatrix4(w);if(gardenColliders.some(c=>bb.intersectsBox(c)))continue;if(write!==read){mesh.setMatrixAt(write,m);if(companion)companion.setMatrixAt(write,m);if(mesh.instanceColor){mesh.getColorAt(read,col);mesh.setColorAt(write,col);}}write++;}mesh.count=write;if(companion)companion.count=write;mesh.instanceMatrix.needsUpdate=true;if(companion)companion.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;}
+compactGardenMesh(shrubs,veins);compactGardenMesh(ferns);compactGardenMesh(blades);compactGardenMesh(groundcover);
+
+// === 天气粒子：自定义着色器 ===
+const rainCount=850,rainSeedCount=1700,rainPos=new Float32Array(rainCount*6),rainOffset=new Float32Array(rainCount*6);
+for(let i=0;i<rainSeedCount;i++){const x=rr(-5,5),y=rr(0,8),z=rr(-4.5,4.5);if(i<rainCount){rainPos.set([x,y,z,x,y,z],i*6);rainOffset.set([0,0,0,-.006,.06,0],i*6);}}
+const rainGeo=new THREE.BufferGeometry();rainGeo.setAttribute('position',new THREE.BufferAttribute(rainPos,3));rainGeo.setAttribute('aOffset',new THREE.BufferAttribute(rainOffset,3));
+const rainTime={value:0};const rainMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:rainTime},vertexShader:`uniform float uTime;attribute vec3 aOffset;void main(){vec3 base=position;base.y=mod(base.y-uTime*1.8,8.);base.x+=sin(uTime*.3)*.08;vec3 p=base+aOffset;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,fragmentShader:`void main(){gl_FragColor=vec4(.72,.83,.87,.24);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});
+const rain=new THREE.LineSegments(rainGeo,rainMat);rain.visible=false;rain.renderOrder=4;scene.add(rain);
+const snowCount=1500,snowPos=new Float32Array(snowCount*3);for(let i=0;i<snowCount;i++)snowPos.set([rr(-5,5),rr(0,8),rr(-4.5,4.5)],i*3);
+const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
+const snowTime={value:0};const flakeMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uTime:snowTime},vertexShader:`uniform float uTime;varying float vA;void main(){vec3 p=position;p.y=mod(p.y-uTime*.65,8.);p.x+=sin(uTime*.7+p.y)*.28;p.z+=cos(uTime*.5+p.x)*.18;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=clamp(34./-mv.z,1.5,5.5);vA=.55+.35*sin(p.x*8.+uTime);gl_Position=projectionMatrix*mv;}`,fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.98,.99,1.,(1.-d*2.)*vA);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`});
+const snow=new THREE.Points(snowGeo,flakeMat);snow.visible=false;snow.renderOrder=4;scene.add(snow);
+
+// === 状态与 UI ===
+const state={light:'day',weather:'clear',mode:'outside',doorOpen:false,offHook:false,digits:'',connected:false,transition:false,snow:0,night:0,paused:false};
+let toastTimer;function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2200);}
+function status(t,hint){$('#statusText').textContent=t;if(hint)$('#hint').textContent=hint;}
+function setupSegment(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state[key]=b.dataset.value;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));if(key==='light'){document.body.classList.toggle('night',state.light==='night');}if(key==='weather'){rain.visible=state.weather==='rain';snow.visible=state.weather==='snow';toast({clear:'晴空回到了庭院',rain:'细雨落在踏步石上',snow:'薄雪轻轻落在银杏叶上'}[state.weather]);}});}
+setupSegment('#lightControl','light');setupSegment('#weatherControl','weather');
+
+// === 相机与门动画 ===
+let tween=null,doorAngle=0,handsetT=0,handsetStart=0,handsetFrom=0,handsetTarget=0,cordTick=0;
+function moveCamera(pos,target,duration,onDone){state.transition=true;controls.enabled=false;tween={from:camera.position.clone(),to:pos.clone(),fromTarget:controls.target.clone(),toTarget:target.clone(),start:performance.now(),duration,onDone};}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function enterBooth(){if(state.transition||state.mode!=='outside')return;state.mode='entering';state.doorOpen=true;camera.fov=innerWidth<760?82:43;camera.updateProjectionMatrix();status('正在推门…','请稍候');const p=booth.position;moveCamera(new THREE.Vector3(p.x,2.15,p.z+4.3),new THREE.Vector3(p.x,1.8,p.z),.95,()=>{moveCamera(new THREE.Vector3(p.x-.06,2.03,p.z+.68),new THREE.Vector3(p.x+(innerWidth<760?-.10:-.02),1.91,p.z-.58),1.25,()=>{state.mode='inside';state.transition=false;controls.enabled=true;controls.minDistance=.95;controls.maxDistance=1.38;controls.minPolarAngle=1.18;controls.maxPolarAngle=1.78;controls.minAzimuthAngle=-.38;controls.maxAzimuthAngle=.38;$('#exitBtn').hidden=false;status(state.offHook?'轻点实体数字键拨号':'轻点听筒，开始拨号','实体按键可连续输入 · 第 11 位接通');});});}
+function exitBooth(){if(state.transition||state.mode!=='inside')return;state.mode='exiting';state.doorOpen=false;camera.fov=innerWidth<760?45:39;camera.updateProjectionMatrix();$('#exitBtn').hidden=true;const p=booth.position;moveCamera(new THREE.Vector3(p.x,2.15,p.z+4.3),new THREE.Vector3(p.x,1.8,p.z),1.0,()=>{moveCamera(overview,new THREE.Vector3(0,1.45,0),1.0,()=>{state.mode='outside';state.transition=false;controls.enabled=true;controls.minDistance=5;controls.maxDistance=17;controls.minPolarAngle=.18;controls.maxPolarAngle=Math.PI*.485;controls.minAzimuthAngle=-Infinity;controls.maxAzimuthAngle=Infinity;status('轻点电话亭，推门进去','拖动环绕 · 滚轮 / 双指缩放');});});}
+function resetView(){if(state.transition)return;if(state.mode==='inside'){const p=booth.position;moveCamera(new THREE.Vector3(p.x-.06,2.03,p.z+.68),new THREE.Vector3(p.x+(innerWidth<760?-.10:-.02),1.91,p.z-.58),.8,()=>{state.transition=false;controls.enabled=true;});}else moveCamera(overview,new THREE.Vector3(0,1.45,0),.9,()=>{state.transition=false;controls.enabled=true;});}
+$('#exitBtn').onclick=exitBooth;$('#resetBtn').onclick=resetView;
+
+// === 拾取与交互 ===
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
+function pick(e){const r=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects([booth],true);return hits.find(h=>{let o=h.object;while(o){if(o.userData.action)return true;if(o===booth)break;o=o.parent;}return false;});}
+function actionOf(obj){let o=obj;while(o){if(o.userData.action)return o.userData;if(o===booth)break;o=o.parent;}return null;}
+renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,id:e.pointerId};});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||down.id!==e.pointerId)return;const dist=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(dist>7||state.transition)return;const hit=pick(e);if(!hit)return;const a=actionOf(hit.object);if(!a)return;
+  if(a.action==='enter'){if(state.mode==='outside')enterBooth();return;}
+  if(a.action==='handset'){if(state.mode!=='inside'){toast('先进入电话亭');return;}if(state.connected)return;handsetFrom=handsetT;handsetStart=performance.now();if(!state.offHook){state.offHook=true;handsetTarget=1;status('听筒已摘下','轻点实体数字键 · 第 11 位自动接通');toast('听筒已摘下，可以拨号了');}else{state.offHook=false;handsetTarget=0;state.digits='';drawDisplay('');status('听筒已放回','轻点听筒再次摘下');toast('听筒已放回');}return;}
+  if(a.action==='key'){const k=a.keyRef||hit.object;if(state.mode!=='inside'){toast('先进入电话亭');return;}if(!state.offHook){toast('请先摘下听筒');return;}if(state.connected)return;k.userData.press=performance.now();if(/\d/.test(a.label)){state.digits+=a.label;drawDisplay(state.digits);if(state.digits.length===11){state.connected=true;status('电话已接通','你好，今天过得怎么样？');setTimeout(()=>$('#ending').classList.add('show'),650);}}}
+});
+renderer.domElement.addEventListener('pointermove',e=>{if(down||state.transition)return;const hit=pick(e);renderer.domElement.style.cursor=hit?'pointer':'grab';});
+$('#restartBtn').onclick=()=>{$('#ending').classList.remove('show');state.connected=false;state.digits='';drawDisplay('');status('听筒已摘下','轻点实体数字键 · 第 11 位自动接通');};
+
+// === 静态网格合批：保持门、听筒、按键独立，合并同材质不变部件 ===
+function mergeStaticChildren(group){
+  const buckets=new Map();
+  for(const child of [...group.children]){
+    if(!child.isMesh||child.isInstancedMesh||child===cord||child.userData.action||Array.isArray(child.material)||child.material.transparent||child.renderOrder!==0)continue;
+    child.updateMatrix();
+    const key=`${child.material.uuid}:${child.castShadow}:${child.receiveShadow}`;
+    if(!buckets.has(key))buckets.set(key,[]);
+    buckets.get(key).push(child);
+  }
+  for(const list of buckets.values()){
+    if(list.length<2)continue;
+    const geometries=list.map(child=>{let geometry=child.geometry.clone();geometry.applyMatrix4(child.matrix);if(geometry.index)geometry=geometry.toNonIndexed();return geometry;});
+    const geometry=mergeGeometries(geometries,false);
+    geometries.forEach(item=>item.dispose());
+    if(!geometry)continue;
+    const combined=new THREE.Mesh(geometry,list[0].material);
+    combined.castShadow=list[0].castShadow;combined.receiveShadow=list[0].receiveShadow;
+    group.add(combined);
+    for(const child of list){group.remove(child);child.geometry.dispose();}
+  }
+}
+[booth,door,handset,phone,tree,bench,scene].forEach(mergeStaticChildren);
+// 加载阶段预编译天气着色器与阴影，避免首次切换时卡顿
+rain.visible=true;snow.visible=true;renderer.compile(scene,camera);if(mobileQuality)renderer.render(scene,camera);else composer.render();rain.visible=false;snow.visible=false;
+
+// === 动画循环 ===
+let doorWasMoving=false,lastDoorShadowUpdate=0;
+const clock=new THREE.Clock();const bgDay=new THREE.Color(0xeee4d5),bgNight=new THREE.Color(0x18222e),floorDay=new THREE.Color(0xeee4d5),floorNight=new THREE.Color(0x1b2631);
+const baseShrub=new THREE.Color(0x527044),snowShrub=new THREE.Color(0xaab5a0),baseFern=new THREE.Color(0x3e6947),snowFern=new THREE.Color(0xb9c4b1),baseLeaf=new THREE.Color(0xffffff),snowLeaf=new THREE.Color(0xf2ead2),baseBlade=new THREE.Color(0x78934c),snowBlade=new THREE.Color(0xb9c4b1),baseGroundcover=new THREE.Color(0x65864e),snowGroundcover=new THREE.Color(0xc2cbb9);
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),1),t=clock.elapsedTime;
+  if(tween){const p=ease(clamp((performance.now()-tween.start)/(tween.duration*1000),0,1));camera.position.lerpVectors(tween.from,tween.to,p);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,p);camera.lookAt(controls.target);if(p>=1){const done=tween.onDone;tween=null;if(done)done();}}
+  if(!tween)controls.update();
+  if(state.paused)return;
+  const previousDoorAngle=doorAngle;doorAngle=lerp(doorAngle,state.doorOpen?-1.72:0,1-Math.exp(-dt*5));door.rotation.y=doorAngle;
+  const doorMoving=Math.abs(doorAngle-previousDoorAngle)>.0005,now=performance.now();
+  if(doorMoving&&now-lastDoorShadowUpdate>120){renderer.shadowMap.needsUpdate=true;lastDoorShadowUpdate=now;}else if(!doorMoving&&doorWasMoving)renderer.shadowMap.needsUpdate=true;
+  doorWasMoving=doorMoving;
+  if(handsetT!==handsetTarget){const raw=clamp((performance.now()-handsetStart)/850,0,1),p=ease(raw);handsetT=lerp(handsetFrom,handsetTarget,p);handset.position.set(lerp(-.235,-.35,handsetT),lerp(.015,-.18,handsetT),.20);handset.rotation.z=lerp(0,-.45,handsetT);if(++cordTick%2===0||raw===1)updateCord();if(raw===1)renderer.shadowMap.needsUpdate=true;}
+  keys.forEach(k=>{if(k.userData.press>0){const p=(performance.now()-k.userData.press)/230;if(p<1)k.position.z=k.userData.baseZ-Math.sin(p*Math.PI)*.028;else{k.position.z=k.userData.baseZ;k.userData.press=-1;}}});
+  state.snow=lerp(state.snow,state.weather==='snow'?1:0,1-Math.exp(-dt*1.8));state.night=lerp(state.night,state.light==='night'?1:0,1-Math.exp(-dt*2));
+  snowUniform.value=state.snow;M.snow.opacity=state.snow*.96;
+  scene.background.lerpColors(bgDay,bgNight,state.night);scene.fog.color.copy(scene.background);floorMat.color.lerpColors(floorDay,floorNight,state.night);
+  hemi.intensity=lerp(2,.52,state.night);sun.intensity=lerp(state.weather==='clear'?3.2:1.35,.12,state.night);fill.intensity=lerp(.65,.46,state.night);
+  sun.color.set(state.weather==='clear'?0xffe4b8:0xd8e2e5);boothLight.intensity=state.night*2.25;phoneFill.intensity=state.night*.42;signMat.emissiveIntensity=lerp(.05,1.85,state.night);lampMat.emissiveIntensity=lerp(.2,1.45,state.night);
+  bloom.strength=lerp(.16,.3,state.night);M.stone.roughness=lerp(.86,.2,state.weather==='rain'?1:0);M.stone.color.set(state.weather==='rain'?0x777d77:0x99988b);puddleMat.opacity=state.weather==='rain'?.42:0;
+  leafMat.color.lerpColors(baseLeaf,snowLeaf,state.snow*.18);
+  rainTime.value=t;snowTime.value=t;
+  if(mobileQuality)renderer.render(scene,camera);else composer.render();
+}
+animate();
+setTimeout(()=>$('#loading').classList.add('done'),500);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);renderer.shadowMap.needsUpdate=true;});
+// 供自动化验收读取
+window.__booth={state,enterBooth,exitBooth,keys,handset,scene,controls,renderer,setView:(p,t)=>{camera.position.fromArray(p);controls.target.fromArray(t);controls.update();},get camera(){return camera;}};
+</script>
+</body>
+</html>

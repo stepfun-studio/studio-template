@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "DeepSeek Harness",
+    "version": "step-5-ga-alpha-c-261120"
+  },
+  "temperature": null,
+  "seed": null,
+  "iterationRounds": 7,
+  "generatedAt": "2026-11-28",
+  "notes": "运行环境未公开温度与固定 seed，因此如实记为 null。作品在浏览器中使用 Math.random() 实时生成粒子分布；迭代轮次按 V7 版本统计。"
+}

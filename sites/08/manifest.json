@@ -1,0 +1,51 @@
+{
+  "id": "08",
+  "title": {
+    "zh": "生成式宇宙艺术画布",
+    "en": "Generative Cosmic Art Canvas"
+  },
+  "domain": "生成艺术 / 交互式 3D 可视化",
+  "theme_cluster": "宇宙、粒子、星团、生成艺术",
+  "interaction_type": "图片与 3D 模型上传、参数调节、镜头穿梭、程序化音效、文件导出",
+  "description": {
+    "zh": "创建一个未来宇宙艺术实验装置。用户通过调整参数和上传自己的图片生成独一无二的宇宙结构，包括星云、粒子旋涡、星系、分形和能量流。这是一个真正可操作的生成艺术工具，每次参数变化都会产生实时视觉反馈。",
+    "en": "Create an artistic experimental installation centered on a futuristic universe. Users can generate unique cosmic structures—such as nebulae, particle vortices, galaxies, fractals, and energy flows—by adjusting parameters and uploading their own images. This is a fully functional generative art tool that provides real-time visual feedback with every change to the parameters."
+  },
+  "keywords": [
+    "WebGL",
+    "生成艺术",
+    "粒子宇宙",
+    "3D 星团",
+    "图片转粒子",
+    "OBJ",
+    "STL",
+    "PLY",
+    "GLB",
+    "GLTF",
+    "Web Audio",
+    "交互设计"
+  ],
+  "author": "DeepSeek Harness",
+  "created_date": "2026-11-29",
+  "files": {
+    "html": "08.html",
+    "entry": "index.html",
+    "prompt": "08.md",
+    "thumbnail": "thumbs/08.jpg",
+    "preview": "preview.mp4",
+    "metadata": "prompt-meta.json",
+    "readme": "README.md"
+  },
+  "preview": {
+    "duration_seconds": 14,
+    "aspect_ratio": "16:9",
+    "resolution": "1280x720"
+  },
+  "compatibility": [
+    "Chrome 最近两个大版本",
+    "Edge 最近两个大版本",
+    "Safari 最近两个大版本",
+    "移动端触控"
+  ],
+  "license": "原创程序化作品；预览源素材为 CC0"
+}

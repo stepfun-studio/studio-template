@@ -1,0 +1,39 @@
+{
+  "id": "04",
+  "title": "末班车之前",
+  "domain": "游戏与玩具 / 城市与日常",
+  "themeCluster": [
+    "E 游戏与玩具",
+    "E 城市与日常"
+  ],
+  "interactionType": [
+    "游戏式"
+  ],
+  "summary": "一座可切换四季与天气的像素微缩小站。玩家扳道岔、拉铃迎车、开关车门，并逐件解锁两座站台的奖励；标志性瞬间是末班车在雪夜停靠，暖光从双开门涌入站台。",
+  "keywords": [
+    "Three.js",
+    "像素风",
+    "微缩场景",
+    "车站",
+    "列车",
+    "四季",
+    "天气",
+    "奖励互动",
+    "温馨小镇"
+  ],
+  "author": "林萌萌",
+  "createdDate": "2026-11-29",
+  "entry": "04.html",
+  "repo_entry": "index.html",
+  "preview": "preview.mp4",
+  "gallery_cover": "preview/cover.png",
+  "gallery_preview_video": "preview/video.mp4",
+  "thumbnail": "thumbs/04.jpg",
+  "prompt": "04.md",
+  "skills": [
+    "threejs-reference-diorama"
+  ],
+  "skillSource": "https://github.com/annac777/xi4u",
+  "skillLicense": "MIT",
+  "externalAssets": false
+}

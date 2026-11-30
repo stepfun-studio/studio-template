@@ -589,6 +589,294 @@
       "tone": "ink",
       "cover": "sites/step-studio/preview/cover.png",
       "previewVideo": "sites/step-studio/preview/video.mp4"
+    },
+    {
+      "id": "t06-poem-receipt",
+      "scene": "tools",
+      "title": {
+        "zh": "诗歌小票机",
+        "en": "Poetry Receipt Machine"
+      },
+      "description": {
+        "zh": "一台原创的复古诗歌小票机，支持写诗、三种排版、字号与间距调整、连续出纸、水平撕票、拖入本地诗夹及 PNG 导出。标志性瞬间是纸面从机身下方真实吐出，带着邮票齿孔被撕下并磁吸归档。",
+        "en": "An original retro poetry receipt machine with three layouts, adjustable typography, continuous paper feeding, horizontal tearing, drag-to-collect interaction, and PNG export. Its signature moment is a perforated poem sliding out of the machine, being torn off, and snapping into a local poetry album."
+      },
+      "dir": "sites/t06-poem-receipt",
+      "tone": "sand",
+      "cover": "sites/t06-poem-receipt/preview/cover.png",
+      "previewVideo": "sites/t06-poem-receipt/preview/video.mp4"
+    },
+    {
+      "id": "007",
+      "scene": "games",
+      "title": {
+        "zh": "栖光",
+        "en": "Dwelling in Light"
+      },
+      "description": {
+        "zh": "房间柔和淡入后，画面会用约5秒快进晨光、正午、暮色与夜灯，再回到秋分15:30的暖木色房间。拖动时间轴可看阳光穿过木格窗，切换春夏秋冬时太阳高度、昼夜长度与窗外植被同步改变；打开布置面板，可更换家具配色并拖动、收纳、放回、旋转家具，移动与摆放会自动避让其他物体。",
+        "en": "After a gentle fade-in, a roughly 5-second preview moves from dawn through noon, dusk, and night before returning to an autumn afternoon. Drag the timeline to watch sunlight cross the lattice window, or switch seasons to change the sun’s altitude, daylight hours, and outdoor vegetation. The decoration panel lets you recolor and rearrange furniture with collision-aware movement, storage, placement, rotation, and reset."
+      },
+      "dir": "sites/007",
+      "tone": "forest",
+      "cover": "sites/007/preview/cover.png",
+      "previewVideo": "sites/007/preview/video.mp4"
+    },
+    {
+      "id": "08",
+      "scene": "games",
+      "title": {
+        "zh": "生成式宇宙艺术画布",
+        "en": "Generative Cosmic Art Canvas"
+      },
+      "description": {
+        "zh": "创建一个未来宇宙艺术实验装置。用户通过调整参数和上传自己的图片生成独一无二的宇宙结构，包括星云、粒子旋涡、星系、分形和能量流。这是一个真正可操作的生成艺术工具，每次参数变化都会产生实时视觉反馈。",
+        "en": "Create an artistic experimental installation centered on a futuristic universe. Users can generate unique cosmic structures—such as nebulae, particle vortices, galaxies, fractals, and energy flows—by adjusting parameters and uploading their own images. This is a fully functional generative art tool that provides real-time visual feedback with every change to the parameters."
+      },
+      "dir": "sites/08",
+      "tone": "ink",
+      "cover": "sites/08/preview/cover.png",
+      "previewVideo": "sites/08/preview/video.mp4"
+    },
+    {
+      "id": "09",
+      "scene": "creative",
+      "title": {
+        "zh": "流动情绪粒子",
+        "en": "Fluid Emotional Particles"
+      },
+      "description": {
+        "zh": "设计并实现《流动情绪粒子》：将抽象情绪转化为动态生成艺术。用户通过选择情绪、调整强度和色彩，让屏幕中的粒子形成不同的流动、扩散、旋转和聚合形态。",
+        "en": "Design and build Fluid Emotional Particles, a generative artwork that transforms abstract emotions into dynamic particle art. Users select an emotion and adjust intensity and color to make particles flow, diffuse, rotate, and coalesce into distinct patterns."
+      },
+      "dir": "sites/09",
+      "tone": "night",
+      "cover": "sites/09/preview/cover.png",
+      "previewVideo": "sites/09/preview/video.mp4"
+    },
+    {
+      "id": "04",
+      "scene": "games",
+      "title": {
+        "zh": "末班车之前",
+        "en": "Before the Last Tram"
+      },
+      "description": {
+        "zh": "设计并实现《末班车之前》：一款原创 Three.js 像素微缩站台 Demo。以冬季雪夜为初始场景，包含 1 号社区站台与 2 号现代站台；玩家可扳道岔、拉铃迎车、开关车门、点击奖励，并在四季与天气变化中观察车站。保留雪夜末班车停靠、暖黄灯光从双开门涌入站台的标志性瞬间。",
+        "en": "Design and build Before the Last Tram, an original Three.js pixel-miniature station demo. Start on a snowy winter night with a community platform and a modern platform. Players switch tracks, ring for the train, open the doors, unlock rewards, and watch the station change through four seasons and weather. Preserve the signature moment when the last tram stops on a snowy night and warm light spills onto the platform through its double doors."
+      },
+      "dir": "sites/04",
+      "tone": "night",
+      "cover": "sites/04/preview/cover.png",
+      "previewVideo": "sites/04/preview/video.mp4"
+    },
+    {
+      "id": "christmas-wonderland",
+      "scene": "games",
+      "title": {
+        "zh": "来棵圣诞树吧！",
+        "en": "Christmas Wonderland"
+      },
+      "description": {
+        "zh": "可以上传自己和朋友的的大头照，变成圣诞树上的装饰品，亲手制作一棵独一无二的圣诞树",
+        "en": "You can upload photos of yourself and your friends to turn them into ornaments for a Christmas tree, creating a one-of-a-kind Christmas tree of your own design."
+      },
+      "dir": "sites/christmas-wonderland",
+      "tone": "night",
+      "cover": "sites/christmas-wonderland/preview/cover.png",
+      "previewVideo": "sites/christmas-wonderland/preview/video.mp4"
+    },
+    {
+      "id": "thelivingcourt",
+      "scene": "sites",
+      "title": {
+        "zh": "草场有时",
+        "en": "The Living Court"
+      },
+      "description": {
+        "zh": "设计并实现《草场有时》：一件以草地网球场生命周期为主题的互动视觉作品。用户通过滚动观察种子发芽、根系延伸与草叶生长，拖动割草机修剪整片草坪并形成条纹，再操作划线车绘制准确白线。随后推进比赛日，观察草色变浅、磨损加剧与白线褪色断裂，并通过赛间养护和赛后翻修完成再生。",
+        "en": "Design and build The Living Court, an interactive visual artwork about the life cycle of a grass tennis court. Scroll through germination, roots and blade growth; drag a reel mower across the full lawn to cut persistent stripes; then guide a line marker along accurate court geometry. Advance through a fortnight of play to see drier, yellower grass, concentrated wear and scuffed white lines, before maintaining and renewing the surface for another season."
+      },
+      "dir": "sites/thelivingcourt",
+      "tone": "forest",
+      "cover": "sites/thelivingcourt/preview/cover.png",
+      "previewVideo": "sites/thelivingcourt/preview/video.mp4"
+    },
+    {
+      "id": "oneballthreecourt",
+      "scene": "tools",
+      "title": {
+        "zh": "一球三场",
+        "en": "One Ball, Three Courts"
+      },
+      "description": {
+        "zh": "设计并实现《一球三场》：一款以网球运动为主题的交互式科学可视化网页。以扁平运动海报风格并置草地、红土与硬地三座横版微缩球场，用户调整同一颗球的仰角、力量与旋转，通过俯视／侧视、慢动作与逐帧播放比较反弹高度、速度与落点。使用原生 JavaScript 与 Canvas 2D，以固定步长 RK4 积分共享首次触地前轨迹，再按教学示例恢复系数与摩擦系数分岔，并加入对角击球、冲击波、草屑、扬尘与滑痕反馈。",
+        "en": "Design and build One Ball, Three Courts, an interactive science-visualization webpage about tennis. In a flat sports-poster style, place grass, clay and hard miniature courts side by side. Users adjust launch angle, power and spin, then compare bounce height, speed and landing positions through top and side views, slow motion and frame stepping. Built with vanilla JavaScript and Canvas 2D, it uses fixed-step RK4 integration for a shared pre-bounce flight, then branches with illustrative restitution and friction parameters, adding diagonal shots, impact waves, grass clips, clay dust and skid marks."
+      },
+      "dir": "sites/oneballthreecourt",
+      "tone": "forest",
+      "cover": "sites/oneballthreecourt/preview/cover.png",
+      "previewVideo": "sites/oneballthreecourt/preview/video.mp4"
+    },
+    {
+      "id": "004",
+      "scene": "creative",
+      "title": {
+        "zh": "收藏大自然",
+        "en": "Nature Collection"
+      },
+      "description": {
+        "zh": "设计并实现《收藏大自然》：一款以自然采集为主题的单文件互动网页。在比屏幕更大的柔软草地上按住划动，采集野花、蘑菇或落叶，松手后收藏依次飞入箩筐；支持三种版本、分类统计、本地最高纪录、物种手绘画像与科普资料卡，没有倒计时和失败。",
+        "en": "Design and build Nature Collection, a single-file nature-collecting webpage. Drag across a soft meadow larger than the screen to gather wildflowers, mushrooms, or fallen leaves, then watch them fly into a basket. Includes three versions, category counts, local best scores, hand-drawn species portraits, and knowledge cards, with no timer or failure."
+      },
+      "dir": "sites/004",
+      "tone": "forest",
+      "cover": "sites/004/preview/cover.png",
+      "previewVideo": "sites/004/preview/video.mp4"
+    },
+    {
+      "id": "001",
+      "scene": "creative",
+      "title": {
+        "zh": "撕一幅风景画",
+        "en": "Tear up a landscape painting"
+      },
+      "description": {
+        "zh": "《撕一幅风景画》是一款离线可玩的手工剪纸拼贴 Demo。玩家可从山坡、草原、河谷、瀑布、麦浪和森林六套主题开始，沿高对比剪线在完整纸面上裁剪，再通过保留、拖放、旋转、缩放和叠放完成作品。标志性时刻是松手后的自动闭环与内部纸片提取，以及六层纸片逐渐组成完整风景的过程。",
+        "en": "“Tearing a Landscape” is an offline, playable demo for handmade paper-cut collages. Players can start with six themes: hills, grasslands, valleys, waterfalls, wheat fields, and forests. You cut along high-contrast lines on the full sheet of paper, then complete your artwork by keeping, dragging, rotating, scaling, and layering the pieces. The iconic moments are the automatic closure and extraction of inner paper pieces when you let go, and the process of six layers gradually forming a complete landscape."
+      },
+      "dir": "sites/001",
+      "tone": "forest",
+      "cover": "sites/001/preview/cover.png",
+      "previewVideo": "sites/001/preview/video.mp4"
+    },
+    {
+      "id": "garden-maze",
+      "scene": "creative",
+      "title": {
+        "zh": "花园寻宝迷踪",
+        "en": "Garden Treasure Maze"
+      },
+      "description": {
+        "zh": "制作提示词与复现说明：使用 HTML、CSS、原生 JavaScript 和 Canvas 2D 创建单文件《花园寻宝迷踪》。五座花园从清晨紫杉园流转到午后果园、秋日花圃、玫瑰黄昏与星光夜园；玩家沿七圈绿篱间的道路寻找牛奶、红苹果、宝箱、旧钥匙和金币，点击小路自动寻路、点击足迹原路返回，并比较实际步数与最短路线。背景以 35% 不透明度平铺宝物图标，随鼠标产生轻微视差与色相变化。全部图形与 Web Audio 音效程序化生成，无外部图片、音频或第三方运行库。",
+        "en": "Prompt and reproduction guide: build Garden Treasure Maze as a single-file HTML, CSS, vanilla JavaScript, and Canvas 2D experience. Five gardens progress from a morning yew maze to a bright orchard, autumn foliage, a rose-colored dusk, and a starry night. Players search for milk, a red apple, a chest, an old key, and a coin among seven concentric hedges, click paths to walk, retrace their steps, and compare their route with the shortest solution. Treasure icons tile the background at 35% opacity with subtle pointer parallax and hue shifts. All graphics and Web Audio sounds are generated in code, with no external images, audio, or third-party runtime libraries."
+      },
+      "dir": "sites/garden-maze",
+      "tone": "forest",
+      "cover": "sites/garden-maze/preview/cover.png",
+      "previewVideo": "sites/garden-maze/preview/video.mp4"
+    },
+    {
+      "id": "11",
+      "scene": "tools",
+      "title": {
+        "zh": "墨迹山河",
+        "en": "INK FLOW"
+      },
+      "description": {
+        "zh": "一个可以亲自作画、控制墨迹、生成山水、创造个人作品的数字水墨工作室。",
+        "en": "A digital ink-wash studio where you can paint by hand, control the flow of ink, generate landscapes, and create your own unique works of art."
+      },
+      "dir": "sites/11",
+      "tone": "sand",
+      "cover": "sites/11/preview/cover.png",
+      "previewVideo": "sites/11/preview/video.mp4"
+    },
+    {
+      "id": "13",
+      "scene": "creative",
+      "title": {
+        "zh": "声音生成艺术花园",
+        "en": "SOUND GARDEN"
+      },
+      "description": {
+        "zh": "用户通过演奏和声音实验创造，每一个音符，都是一颗种子；每一段旋律，都是一座花园。",
+        "en": "Users create through performance and sonic experimentation—every note is a seed, and every melody is a garden."
+      },
+      "dir": "sites/13",
+      "tone": "night",
+      "cover": "sites/13/preview/cover.png",
+      "previewVideo": "sites/13/preview/video.mp4"
+    },
+    {
+      "id": "10",
+      "scene": "sites",
+      "title": {
+        "zh": "汉字的前世今生",
+        "en": "CHARACTER EVOLUTION"
+      },
+      "description": {
+        "zh": "设计并实现《汉字的前世今生》：一款自包含、可离线运行的单文件交互网页。以纸本编辑设计呈现汉字从历史字形到现代结构再进入生成艺术的视觉场景；支持 10,203 字检索、真实笔画中心轨迹与部件拆解、历史时间轴、英文释义、系统语音朗读和 PNG 导出。初始字为「山」，兼容桌面与手机触控，不依赖后端、CDN 或在线字体。",
+        "en": "Design and build Character Evolution, a self-contained offline single-file interactive webpage. Using an editorial paper-and-ink visual language, it presents Chinese characters from historical glyphs through modern structure and into generative art. Support search across 10,203 characters, real stroke-centerline and component deconstruction, a historical timeline, English meanings, system speech, and PNG export. Start with 山, support desktop and mobile touch, and require no backend, CDN, or online fonts."
+      },
+      "dir": "sites/10",
+      "tone": "sea",
+      "cover": "sites/10/preview/cover.png",
+      "previewVideo": "sites/10/preview/video.mp4"
+    },
+    {
+      "id": "15",
+      "scene": "creative",
+      "title": {
+        "zh": "宝石工厂",
+        "en": "GEM ATELIER"
+      },
+      "description": {
+        "zh": "用户扮演一名宝石工匠，从收藏柜中挑选一块天然宝石原矿，亲手进行切割、打磨、抛光、镶嵌，最终制作出一件独一无二的首饰。",
+        "en": "The user takes on the role of a gem artisan, selecting a raw, natural gemstone from a collection cabinet, then personally cutting, grinding, polishing, and setting it to create a one-of-a-kind piece of jewelry."
+      },
+      "dir": "sites/15",
+      "tone": "sand",
+      "cover": "sites/15/preview/cover.png",
+      "previewVideo": "sites/15/preview/video.mp4"
+    },
+    {
+      "id": "12",
+      "scene": "creative",
+      "title": {
+        "zh": "云的工厂",
+        "en": "Cloud Factory"
+      },
+      "description": {
+        "zh": "设计并实现《云的工厂》：一个自包含单文件天气艺术实验室，使用原生 HTML/CSS/JavaScript 与 Canvas 2D 实时生成八种云、大气光照、风场与天气事件；支持风力、湿度、温度、云量和时间交互，并让用户输入英文或中文，生成连续、柔软、不规则、边缘羽化的云字。",
+        "en": "Design and build Cloud Factory, a self-contained weather-art laboratory using native HTML/CSS/JavaScript and Canvas 2D. Render eight cloud families, atmospheric light, wind fields, and weather events in real time; expose wind, humidity, temperature, density, and time controls; and turn English or Chinese input into continuous, soft, irregular, feathered cloud lettering."
+      },
+      "dir": "sites/12",
+      "tone": "lilac",
+      "cover": "sites/12/preview/cover.png",
+      "previewVideo": "sites/12/preview/video.mp4"
+    },
+    {
+      "id": "083",
+      "scene": "games",
+      "title": {
+        "zh": "电话亭",
+        "en": "telephone-booth"
+      },
+      "description": {
+        "zh": "一座藏在银杏树下的红色微缩电话亭，配有分层花草、踏步石与短木凳。观众可切换昼夜和晴雨雪天气，推门进亭、摘下听筒并连续拨号，第 11 位触发接通结局。",
+        "en": "A tiny red phone booth hidden under a ginkgo tree, featuring layered plants, stepping stones, and a short wooden bench. Visitors can switch between day and night, as well as sunny, rainy, or snowy weather. You can push the door open, pick up the receiver, and dial repeatedly—the 11th call triggers the connected ending."
+      },
+      "dir": "sites/083",
+      "tone": "night",
+      "cover": "sites/083/preview/cover.png",
+      "previewVideo": "sites/083/preview/video.mp4"
+    },
+    {
+      "id": "stallstreet",
+      "scene": "creative",
+      "title": {
+        "zh": "Stall Street｜果市有风险",
+        "en": "Stall Street"
+      },
+      "description": {
+        "zh": "制作一个可离线双击运行的单文件 HTML 水果集市互动作品，用苹果摊解释做多、橙子摊解释做空，并提供三轮“今日判断”挑战。使用复古手绘透明分层素材、固定水果槽位、Pointer Events 动画、交易状态机与本地存档，完成知识卡收集和同一价格路径下的结果复盘。",
+        "en": "Create an offline single-file HTML fruit-market game that teaches long and short trades through apple and orange stalls, plus a three-round judgment challenge. Use vintage layered illustrations, fixed fruit slots, Pointer Events animation, transaction state machines, local saves, knowledge cards, and same-price-path comparisons."
+      },
+      "dir": "sites/stallstreet",
+      "tone": "sand",
+      "cover": "sites/stallstreet/preview/cover.png",
+      "previewVideo": "sites/stallstreet/preview/video.mp4"
     }
   ]
 }
