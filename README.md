@@ -63,6 +63,7 @@ Unlisting does not delete source or shut down independently deployed live-demo U
 
 | ID | Scene | Notes |
 | --- | --- | --- |
+| `visual-discovery` | 3D | Offline Wunderkammer hidden-object game with four rooms, eight poetic riddles, museum artifact cards and local progress ([template notes](./sites/visual-discovery/README.md), [verification](./sites/visual-discovery/VERIFICATION.md)) |
 | `developer-apartment` | 3D | Offline Parisian apartment cutaway with eight creator rooms, first-person exploration, a furnishable, shareable attic and a built-in Chinese/English switch ([template notes](./sites/developer-apartment/README.md)) |
 | `miniature-playground` | 3D | Pastel miniature playground with animated attractions, orbit/focus controls and day/dusk lighting ([template notes](./sites/miniature-playground/README.md)) |
 | `monets-garden` | Creative | Painterly journey through Monet's water-lily garden, with five viewpoints, sourced stories and keyboard/touch navigation ([template notes](./sites/monets-garden/README.md), [reusable prompt](./sites/monets-garden/DEVELOPER_PROMPT.md)) |

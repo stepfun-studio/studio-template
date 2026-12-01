@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>3D cabinet · graybox proportions</title>
+<style>body{margin:0;background:#777b7a;font:14px system-ui}#stage{height:100vh}aside{position:fixed;top:24px;left:24px;color:white;pointer-events:none}canvas{display:block;touch-action:none}</style>
+<div id="stage"></div><aside>GRAYBOX / 12 × 7.5 × 1.05<br>Solid back, side walls, shelves, plinth</aside>
+<script src="../assets/room3d.bundle.js"></script><script>window.room=new Cabinet3D(document.querySelector('#stage'),{gray:true});room.setScene(new URLSearchParams(location.search).get('room')||'cabinet');</script></html>

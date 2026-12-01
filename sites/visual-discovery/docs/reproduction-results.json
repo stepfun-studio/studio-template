@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "byteIdenticalFiles": [
+    {
+      "path": "index.html",
+      "byteIdentical": true,
+      "sha256": "659657217f1dc8ba2f142aa6c2c208d5087d68d10e76efbe16eee2f9ac9a838e"
+    },
+    {
+      "path": "classic.html",
+      "byteIdentical": true,
+      "sha256": "3383e2c3319a327cfc35621d8a6d880bd0be524515111adf5c7ccda0074dd1fa"
+    },
+    {
+      "path": "assets/room3d.js",
+      "byteIdentical": true,
+      "sha256": "9ed404022c1cc387311beaaa6f7616d0720554d4251478efb66b53002dec5adc"
+    },
+    {
+      "path": "assets/gallery.js",
+      "byteIdentical": true,
+      "sha256": "415913a78476cffdd28cdf0d73a62da383223a4afd68932613f0cffefd773719"
+    },
+    {
+      "path": "assets/gallery.css",
+      "byteIdentical": true,
+      "sha256": "769798979e047ab44702fb7cb900e68f6981ea813a05804951160d2788f7c1ab"
+    },
+    {
+      "path": "assets/riddles.js",
+      "byteIdentical": true,
+      "sha256": "72eb6bd826002bb782880431b45c703c5ca15760cde5a3aa485a6da08a48b4f9"
+    },
+    {
+      "path": "assets/room3d.bundle.js",
+      "byteIdentical": true,
+      "sha256": "a72d307176017aa6087a8db01e1c7eacf60fb98c31b08c88798888cf4d698ca8"
+    },
+    {
+      "path": "assets/scene3d-data.js",
+      "byteIdentical": true,
+      "sha256": "c5547c62233df86dc712ff186e67725e7fe5d063670fba55bffab203fccf9a19"
+    },
+    {
+      "path": "assets/cabinet.jpg",
+      "byteIdentical": true,
+      "sha256": "ed4131d3545944001cd656e398077cc74167c29c50aceed2152cd91fc900ff92"
+    },
+    {
+      "path": "assets/jewels.jpg",
+      "byteIdentical": true,
+      "sha256": "e61328b8710a0611633cb3722f66d7144fddfad114e33a353d1d2ee86aea388c"
+    },
+    {
+      "path": "assets/armory.jpg",
+      "byteIdentical": true,
+      "sha256": "507620767cf21767c7289026c33bafecbfce35aa14f7dfc18f1c9ebc6ce882cc"
+    },
+    {
+      "path": "assets/banquet.jpg",
+      "byteIdentical": true,
+      "sha256": "5155d687d32e7a0c437f06dc789d4b40bff588dbfc53c20093d11ba6f463a1ba"
+    }
+  ],
+  "sceneDataSemanticallyIdentical": true,
+  "note": "Object metadata property order may vary because the original exporter iterates a Python set."
+}

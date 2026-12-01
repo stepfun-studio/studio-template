@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>珍奇柜 · 经典平面版</title>
+<style>
+  :root{
+    --ink:#2a1d12; --paper:#f4ecd8; --paper2:#eadfc4; --gold:#c9a24a; --gold-hi:#f1d27a;
+    --leather:#2b1a12; --oxblood:#7a2420; --muted:#7b6a55;
+    --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC",serif;
+    --latin:"Baskerville","Hoefler Text","Georgia",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#1a100b radial-gradient(ellipse at 50% 30%, #3a2418 0%, #1a100b 70%);
+    color:var(--paper); font-family:var(--serif); overflow:hidden;
+    -webkit-font-smoothing:antialiased; user-select:none;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .hidden{display:none!important}
+
+  /* ---------- 封面 ---------- */
+  #home{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:2.6vh;padding:3vh 4vw;overflow:auto}
+  .cover-title{text-align:center}
+  .cover-title .kicker{font-family:var(--latin);letter-spacing:.35em;font-size:13px;color:var(--gold);text-transform:uppercase}
+  .cover-title h1{font-size:clamp(40px,min(6vw,8.5vh),84px);font-weight:900;letter-spacing:.12em;margin:.2em 0 .1em;color:var(--paper);
+    text-shadow:0 2px 0 #000, 0 0 40px rgba(201,162,74,.25)}
+  .cover-title p{color:#cdbb9a;font-size:16px;letter-spacing:.08em}
+  .rule{width:220px;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .levels{display:grid;grid-template-columns:repeat(2,auto);gap:3.2vh 3vw;justify-content:center}
+  @media (min-aspect-ratio:2/1){.levels{grid-template-columns:repeat(4,auto)}}
+  .lvl{width:clamp(220px,min(34vw,calc((100vh - 480px) / 2 * 1.5)),420px);text-align:left;background:var(--paper);color:var(--ink);padding:10px 10px 14px;
+    box-shadow:0 20px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.3);transform:rotate(var(--r,0deg));
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s}
+  .lvl:hover{transform:rotate(0) translateY(-6px);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  .lvl:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+  .lvl img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+  .lvl .meta{display:flex;justify-content:space-between;align-items:baseline;padding:10px 4px 0}
+  .lvl .meta b{font-size:19px;letter-spacing:.08em;white-space:nowrap}
+  .lvl .meta{gap:8px}
+  .lvl .meta span{font-family:var(--latin);font-style:italic;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lvl .prog{padding:4px 4px 0;font-size:13px;color:var(--oxblood);letter-spacing:.05em}
+  .cover-foot{font-size:12px;color:#8f7d63;text-align:center;line-height:1.8}
+  .cover-foot button{text-decoration:underline;text-underline-offset:3px;color:#cdbb9a}
+
+  /* ---------- 游戏 ---------- */
+  #game{position:fixed;inset:0;display:grid;grid-template-rows:52px 1fr auto}
+  .bar{display:flex;align-items:center;gap:18px;padding:0 20px;border-bottom:1px solid rgba(201,162,74,.25)}
+  .bar .back{font-size:14px;color:#cdbb9a;display:flex;align-items:center;gap:6px}
+  .bar .back:hover{color:var(--paper)}
+  .bar .ttl{font-size:18px;letter-spacing:.12em}
+  .bar .ttl small{font-family:var(--latin);font-style:italic;color:var(--gold);font-size:13px;letter-spacing:0;margin-left:8px}
+  .bar .sp{flex:1}
+  .stat{font-size:14px;color:#cdbb9a;font-variant-numeric:tabular-nums}
+  .stat b{color:var(--gold-hi);font-weight:700}
+  .tool{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(201,162,74,.4);border-radius:999px;font-size:14px;color:var(--paper);
+    transition:background .15s, border-color .15s, transform .1s}
+  .tool:hover{background:rgba(201,162,74,.14);border-color:var(--gold)}
+  .tool:active{transform:scale(.97)}
+  .tool[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+  .tool:disabled{opacity:.4;cursor:not-allowed}
+  .tool svg{width:16px;height:16px}
+
+  .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:12px 16px 0}
+  .frame{position:relative;box-shadow:0 0 0 1px #000, 0 0 0 7px #4a3020, 0 0 0 8px var(--gold), 0 18px 60px rgba(0,0,0,.7);cursor:crosshair}
+  .frame img{display:block;width:100%;height:100%}
+  .frame svg.marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+  .ring{fill:none;stroke:var(--gold-hi);stroke-width:3;filter:drop-shadow(0 0 4px rgba(0,0,0,.9));stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .7s cubic-bezier(.3,.7,.2,1) forwards}
+  .ring.flash{animation:draw .7s forwards, flash 1.2s ease-in-out 2}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes flash{50%{stroke:#fff;stroke-width:6}}
+  .miss{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,240,210,.85);pointer-events:none;animation:miss .5s ease-out forwards}
+  @keyframes miss{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+  .spark{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 8px var(--gold-hi);pointer-events:none;animation:spark .8s ease-out forwards}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+  .hintveil{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+  .hintveil.on{opacity:1}
+
+  .loupe{position:fixed;width:240px;height:240px;border-radius:50%;pointer-events:none;z-index:20;
+    box-shadow:0 0 0 3px #3a2416, 0 0 0 6px var(--gold), 0 14px 40px rgba(0,0,0,.6), inset 0 0 30px rgba(0,0,0,.35);
+    background-repeat:no-repeat;transform:translate(-50%,-50%)}
+  .frame.zoom{cursor:none}
+
+  /* 谜语书页 */
+  .page{background:var(--paper);color:var(--ink);padding:16px 32px 18px;position:relative;
+    background-image:linear-gradient(180deg,rgba(0,0,0,.06),transparent 8px), radial-gradient(ellipse at 50% 0%, #faf4e4, var(--paper) 70%);
+    display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+  .riddle{font-size:clamp(16px,1.45vw,21px);line-height:1.85;columns:2;column-gap:56px;column-rule:1px solid rgba(42,29,18,.15)}
+  .riddle .ln{break-inside:avoid}
+  .riddle .lead{font-size:12px;letter-spacing:.3em;color:var(--oxblood);font-family:var(--latin);text-transform:uppercase;margin-bottom:2px;column-span:all}
+  .t{cursor:pointer;border-bottom:1.5px dotted rgba(122,36,32,.55);padding:0 1px;transition:color .2s}
+  .t:hover{color:var(--oxblood)}
+  .t.found{color:#9c7a2a;border-bottom-color:transparent;text-decoration:line-through;text-decoration-color:var(--oxblood);text-decoration-thickness:2px}
+  .t.found::after{content:"✓";font-size:.7em;color:var(--oxblood);margin-left:2px;vertical-align:super}
+  .t.pulse{animation:tp .9s ease-in-out 2}
+  @keyframes tp{50%{background:rgba(201,162,74,.35)}}
+  .side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:170px}
+  .count{font-family:var(--latin);font-size:44px;line-height:1;color:var(--oxblood)}
+  .count small{font-size:18px;color:var(--muted)}
+  .side .lbl{font-size:12px;letter-spacing:.2em;color:var(--muted)}
+
+  /* 藏品卡 */
+  .card{position:fixed;right:28px;top:72px;width:330px;background:var(--paper);color:var(--ink);padding:16px 18px 14px;z-index:30;
+    box-shadow:0 20px 50px rgba(0,0,0,.6);border-top:4px solid var(--gold);
+    transform:translateY(-10px);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+  .card.on{transform:none;opacity:1}
+  .card.on .x,.card.on a{pointer-events:auto}
+  .card .k{font-size:11px;letter-spacing:.3em;color:var(--oxblood)}
+  .card h3{font-size:24px;margin:4px 0 2px;letter-spacing:.06em}
+  .card .en{font-family:var(--latin);font-style:italic;color:var(--muted);font-size:14px;margin-bottom:8px}
+  .card p{font-size:14.5px;line-height:1.7}
+  .card .tomb{margin-top:10px;padding-top:8px;border-top:1px solid rgba(42,29,18,.15);font-family:var(--latin);font-size:11.5px;color:var(--muted);line-height:1.5}
+  .card .tomb a{color:var(--oxblood)}
+  .card .x{position:absolute;right:10px;top:8px;font-size:18px;color:var(--muted)}
+
+  /* 弹层 */
+  .modal{position:fixed;inset:0;background:rgba(10,6,3,.72);display:flex;align-items:center;justify-content:center;z-index:40;animation:fade .3s}
+  @keyframes fade{from{opacity:0}}
+  .sheet{background:var(--paper);color:var(--ink);width:min(720px,92vw);max-height:86vh;overflow:auto;padding:34px 40px;box-shadow:0 30px 80px rgba(0,0,0,.7);
+    animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rise{from{transform:translateY(20px);opacity:0}}
+  .sheet h2{font-size:34px;letter-spacing:.12em;text-align:center}
+  .sheet .sub{text-align:center;color:var(--muted);font-family:var(--latin);font-style:italic;margin:4px 0 16px}
+  .stars{text-align:center;font-size:34px;color:var(--gold);letter-spacing:.2em;margin:6px 0 10px}
+  .stars .off{color:#d3c6a6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin:16px 0 22px}
+  .grid figure{background:#fff8e8;padding:8px;text-align:center;font-size:13px;border:1px solid rgba(42,29,18,.1)}
+  .grid img{width:100%;height:84px;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+  .actions{display:flex;gap:12px;justify-content:center}
+  .btn{padding:11px 26px;border-radius:999px;border:1.5px solid var(--ink);font-size:16px;letter-spacing:.1em;transition:background .15s,color .15s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.primary{background:var(--oxblood);border-color:var(--oxblood);color:var(--paper)}
+  .btn.primary:hover{background:#5e1a17}
+  .intro p{font-size:17px;line-height:1.9;text-align:center;margin:8px 0 18px}
+  .howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:4px 0 24px;font-size:14px;text-align:center;color:#4a3b2a}
+  .howto b{display:block;font-size:22px;color:var(--oxblood);font-family:var(--latin)}
+  .credits li{list-style:none;font-family:var(--latin);font-size:13px;line-height:1.5;padding:6px 0;border-bottom:1px solid rgba(42,29,18,.1)}
+  .credits a{color:var(--oxblood)}
+  .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:rgba(20,12,6,.9);color:var(--paper);padding:8px 18px;border-radius:999px;font-size:14px;z-index:35;
+    border:1px solid rgba(201,162,74,.4);animation:fade .2s}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<section id="home">
+  <div class="cover-title">
+    <div class="kicker">A Renaissance Seek &amp; Find</div>
+    <h1>珍奇柜寻物记</h1>
+    <div class="rule"></div>
+    <p>读一首小诗，在五百年前的宝贝堆里，把它们一件件找出来。</p>
+  </div>
+  <div class="levels" id="levels"></div>
+  <div class="cover-foot">
+    所有藏品图像来自克利夫兰艺术博物馆开放获取（CC0 公有领域）。<br>
+    <button id="openCredits">查看藏品出处</button>
+  </div>
+</section>
+
+<!-- 游戏 -->
+<section id="game" class="hidden">
+  <header class="bar">
+    <button class="back" id="backBtn" aria-label="返回目录">‹ 目录</button>
+    <div class="ttl" id="lvTitle"></div>
+    <div class="sp"></div>
+    <div class="stat">用时 <b id="timer">0:00</b></div>
+    <button class="tool" id="hintBtn" title="提示 (H)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+      提示 <span id="hintLeft">3</span>
+    </button>
+    <button class="tool" id="loupeBtn" aria-pressed="false" title="放大镜 (M)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      放大镜
+    </button>
+    <button class="tool" id="soundBtn" aria-pressed="true" title="声音">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+    </button>
+  </header>
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <img id="sceneImg" alt="" draggable="false">
+      <svg class="marks" id="marks"></svg>
+      <svg class="hintveil" id="hintVeil"></svg>
+    </div>
+  </div>
+  <footer class="page">
+    <div class="riddle" id="riddle"></div>
+    <div class="side">
+      <div class="lbl">已找到</div>
+      <div class="count"><span id="found">0</span><small> / <span id="total">0</span></small></div>
+    </div>
+  </footer>
+</section>
+
+<div class="loupe hidden" id="loupe"></div>
+
+<aside class="card" id="card" aria-live="polite">
+  <button class="x" id="cardX" aria-label="关闭">×</button>
+  <div class="k">找到了 · FOUND</div>
+  <h3 id="cZh"></h3>
+  <div class="en" id="cEn"></div>
+  <p id="cNote"></p>
+  <div class="tomb" id="cTomb"></div>
+</aside>
+
+<div id="modalRoot"></div>
+
+<script src="assets/scenes.js"></script>
+<script src="assets/riddles.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const SAVE_KEY = 'wunderkammer.v1';
+  const save = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
+  const persist = () => localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+
+  // ---------- 解码遮罩 ----------
+  for (const key in SCENE_DATA) {
+    const s = SCENE_DATA[key];
+    const m = new Uint8Array(s.maskW * s.maskH);
+    let p = 0;
+    for (let i = 0; i < s.rle.length; i += 2) { m.fill(s.rle[i], p, p + s.rle[i + 1]); p += s.rle[i + 1]; }
+    s.mask = m;
+    s.byIdx = {};
+    s.objects.forEach(o => s.byIdx[o.idx] = o);
+  }
+
+  // ---------- 声音（WebAudio 合成，无外部文件） ----------
+  let actx = null, soundOn = true;
+  function tone(freq, t0, dur, type = 'sine', gain = .18) {
+    if (!soundOn) return;
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq;
+    const t = actx.currentTime + t0;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain, t + .01);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + .05);
+  }
+  const sfx = {
+    found() { tone(1046.5, 0, .9); tone(1568, .08, 1.1, 'sine', .12); tone(2093, .16, 1.2, 'sine', .06); },
+    miss()  { tone(180, 0, .18, 'triangle', .12); },
+    done()  { [523, 659, 784, 1046].forEach((f, i) => tone(f, i * .14, 1.4, 'sine', .14)); },
+    hint()  { tone(880, 0, .5, 'sine', .08); tone(660, .12, .6, 'sine', .08); },
+  };
+
+  // ---------- 谜语套数：每关多套，完成后轮换 ----------
+  const setIdx = lv => ((save[lv.id] && save[lv.id].v) || 0) % lv.sets.length;
+  const withSet = lv => { const v = setIdx(lv); return Object.assign({}, lv, lv.sets[v], { v }); };
+
+  // ---------- 封面 ----------
+  function renderHome() {
+    const box = $('#levels'); box.innerHTML = '';
+    LEVELS.forEach((lv, i) => {
+      const st = save[lv.id] || {};
+      const cur = withSet(lv);
+      const n = (st.found || []).length, tot = Object.keys(cur.targets).length;
+      const b = document.createElement('button');
+      b.className = 'lvl'; b.style.setProperty('--r', (i % 2 ? 1.2 : -1.4) + 'deg');
+      b.innerHTML = `<img src="${SCENE_DATA[lv.id].image}" alt="">
+        <div class="meta"><b>${lv.no} · ${lv.name}</b><span>${lv.en}</span></div>
+        <div class="prog">${st.done && !n ? '★'.repeat(st.stars || 1) + ' 已完成 · 再翻开换一首新谜语' : n ? `进行中 ${n}/${tot}` : '尚未翻开'}</div>`;
+      b.onclick = () => openLevel(lv.id, true);
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- 关卡状态 ----------
+  let L = null, S = null, state = null, tick = null;
+
+  function openLevel(id, showIntro) {
+    L = withSet(LEVELS.find(l => l.id === id)); S = SCENE_DATA[id];
+    const prev = save[id] && save[id].found && save[id].found.length && save[id].found.every(k => L.targets[k]) ? save[id] : null;
+    state = { found: new Set(prev ? prev.found : []), hints: prev ? prev.hints : 3, misses: prev ? prev.misses : 0, t: prev ? prev.t : 0 };
+    $('#home').classList.add('hidden'); $('#game').classList.remove('hidden');
+    $('#lvTitle').innerHTML = `${L.no} · ${L.name}<small>${L.en}</small>`;
+    $('#sceneImg').src = S.image;
+    $('#marks').setAttribute('viewBox', `0 0 ${S.w} ${S.h}`);
+    $('#hintVeil').setAttribute('viewBox', `0 0 ${S.w} ${S.h}`);
+    $('#marks').innerHTML = '';
+    renderRiddle();
+    layout();
+    state.found.forEach(k => drawRing(k, false));
+    updateStats();
+    clearInterval(tick);
+    tick = setInterval(() => { if (!document.hidden && !$('#modalRoot').children.length) { state.t++; $('#timer').textContent = fmt(state.t); } }, 1000);
+    $('#timer').textContent = fmt(state.t);
+    if (showIntro && !prev) showIntroModal();
+  }
+  const fmt = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+
+  function renderRiddle() {
+    const r = $('#riddle');
+    r.innerHTML = `<div class="lead">Cerca trova · 寻而得之</div>` + L.lines.map(line =>
+      `<div class="ln">${line.map(seg => {
+        const m = seg.match(/^\{(\w+)\}$/);
+        if (!m) return seg;
+        const k = m[1];
+        return `<span class="t${state.found.has(k) ? ' found' : ''}" data-k="${k}">${L.targets[k].text}</span>`;
+      }).join('')}</div>`).join('');
+    r.querySelectorAll('.t').forEach(el => el.onclick = () => {
+      const k = el.dataset.k;
+      if (state.found.has(k)) { showCard(k); const ring = $(`#marks [data-k="${k}"]`); if (ring) { ring.classList.remove('flash'); void ring.getBBox(); ring.classList.add('flash'); } }
+      else toast(`还没找到「${L.targets[k].text}」——在画面里仔细瞧瞧`);
+    });
+    $('#total').textContent = Object.keys(L.targets).length;
+  }
+
+  function updateStats() {
+    $('#found').textContent = state.found.size;
+    $('#hintLeft').textContent = state.hints;
+    $('#hintBtn').disabled = state.hints <= 0 || state.found.size === Object.keys(L.targets).length;
+    save[L.id] = Object.assign(save[L.id] || {}, { v: L.v, found: [...state.found], hints: state.hints, misses: state.misses, t: state.t });
+    persist();
+  }
+
+  // ---------- 布局：画面按 16:10 塞进舞台 ----------
+  function layout() {
+    if (!S) return;
+    const st = $('#stage'), fr = $('#frame');
+    const aw = st.clientWidth - 32, ah = st.clientHeight - 14;
+    const ar = S.w / S.h;
+    let w = aw, h = aw / ar;
+    if (h > ah) { h = ah; w = ah * ar; }
+    fr.style.width = w + 'px'; fr.style.height = h + 'px';
+  }
+  addEventListener('resize', layout);
+
+  // ---------- 命中检测 ----------
+  function hitAt(nx, ny) {
+    const ms = S.maskScale;
+    const mx = Math.floor(nx / ms), my = Math.floor(ny / ms);
+    // 先精确命中，再在 ~12px 半径内宽容查找（小物件更好点）
+    for (let r = 0; r <= 3; r++) {
+      for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+        const x = mx + dx, y = my + dy;
+        if (x < 0 || y < 0 || x >= S.maskW || y >= S.maskH) continue;
+        const idx = S.mask[y * S.maskW + x];
+        if (idx) {
+          const oid = S.byIdx[idx] && S.byIdx[idx].oid;
+          const k = Object.keys(L.targets).find(k => L.targets[k].oids.includes(oid));
+          if (k) return { k, oid, idx };
+          if (r === 0) return { oid, idx };
+        }
+      }
+    }
+    return null;
+  }
+  function toScene(e) {
+    const rc = $('#frame').getBoundingClientRect();
+    return { nx: (e.clientX - rc.left) / rc.width * S.w, ny: (e.clientY - rc.top) / rc.height * S.h, px: e.clientX - rc.left, py: e.clientY - rc.top };
+  }
+
+  $('#frame').addEventListener('click', e => {
+    if (!L) return;
+    const p = toScene(e);
+    $('#card').classList.remove('on');
+    const h = hitAt(p.nx, p.ny);
+    if (h && h.k) {
+      if (state.found.has(h.k)) { showCard(h.k); return; }
+      state.found.add(h.k);
+      L.targets[h.k]._oid = h.oid;
+      drawRing(h.k, true, h.oid);
+      sparks(p.px, p.py);
+      sfx.found();
+      const span = $(`.t[data-k="${h.k}"]`); span.classList.add('found', 'pulse');
+      showCard(h.k, h.oid);
+      updateStats();
+      if (state.found.size === Object.keys(L.targets).length) setTimeout(complete, 1300);
+    } else {
+      state.misses++;
+      const d = document.createElement('div'); d.className = 'miss'; d.style.left = p.px + 'px'; d.style.top = p.py + 'px';
+      $('#frame').appendChild(d); setTimeout(() => d.remove(), 600);
+      sfx.miss(); updateStats();
+    }
+  });
+
+  function objFor(k, oid) {
+    const t = L.targets[k];
+    oid = oid || t._oid || (save[L.id] && save[L.id].oids && save[L.id].oids[k]);
+    const list = S.objects.filter(o => t.oids.includes(o.oid));
+    return list.find(o => o.oid === oid) || list[0];
+  }
+  function drawRing(k, animate, oid) {
+    const o = objFor(k, oid); if (!o) return;
+    save[L.id] = save[L.id] || {}; save[L.id].oids = save[L.id].oids || {}; save[L.id].oids[k] = o.oid;
+    const [x0, y0, x1, y1] = o.bbox;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const rx = (x1 - x0) / 2 + 18, ry = (y1 - y0) / 2 + 18;
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    el.setAttribute('cx', cx); el.setAttribute('cy', cy); el.setAttribute('rx', rx); el.setAttribute('ry', ry);
+    el.setAttribute('class', 'ring'); el.dataset.k = k;
+    const len = Math.PI * (3 * (rx + ry) - Math.sqrt((3 * rx + ry) * (rx + 3 * ry)));
+    el.style.setProperty('--len', len);
+    // 线宽随缩放保持视觉一致
+    el.setAttribute('vector-effect', 'non-scaling-stroke');
+    if (!animate) el.style.animationDuration = '1ms';
+    $('#marks').appendChild(el);
+  }
+  function sparks(x, y) {
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement('div'); s.className = 'spark';
+      const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 50;
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', Math.cos(a) * r + 'px'); s.style.setProperty('--dy', Math.sin(a) * r + 'px');
+      $('#frame').appendChild(s); setTimeout(() => s.remove(), 850);
+    }
+  }
+
+  // ---------- 藏品卡 ----------
+  let cardTimer = null;
+  function showCard(k, oid) {
+    const t = L.targets[k], o = objFor(k, oid), m = OBJ_META[o.oid] || {};
+    $('#cZh').textContent = t.zh;
+    $('#cEn').textContent = `${m.title || ''} · ${m.date || ''}`;
+    $('#cNote').textContent = (t.notes && t.notes[o.oid]) || t.note;
+    $('#cTomb').innerHTML = `${(m.tomb || '').replace(/</g, '&lt;')} <a href="${m.url}" target="_blank" rel="noopener">在博物馆官网查看 ↗</a>`;
+    $('#card').classList.add('on');
+    clearTimeout(cardTimer); cardTimer = setTimeout(() => $('#card').classList.remove('on'), 6000);
+  }
+  $('#cardX').onclick = () => $('#card').classList.remove('on');
+
+  // ---------- 提示 ----------
+  $('#hintBtn').onclick = hint;
+  function hint() {
+    if (state.hints <= 0) return;
+    const left = Object.keys(L.targets).filter(k => !state.found.has(k));
+    if (!left.length) return;
+    const k = left[Math.floor(Math.random() * left.length)];
+    const o = objFor(k);
+    state.hints--; updateStats(); sfx.hint();
+    const [x0, y0, x1, y1] = o.bbox;
+    // 光圈故意偏一点、放大一点：只指方向，不直接点破
+    const r = Math.max(x1 - x0, y1 - y0) * 0.9 + 140;
+    const cx = (x0 + x1) / 2 + (Math.random() - .5) * r * .5, cy = (y0 + y1) / 2 + (Math.random() - .5) * r * .5;
+    const v = $('#hintVeil');
+    v.innerHTML = `<defs><radialGradient id="hg"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+      <mask id="hm"><rect width="${S.w}" height="${S.h}" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#000"/></mask></defs>
+      <rect width="${S.w}" height="${S.h}" fill="rgba(10,5,2,.62)" mask="url(#hm)"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#hg)"/>`;
+    v.classList.add('on');
+    const span = $(`.t[data-k="${k}"]`); span.classList.remove('pulse'); void span.offsetWidth; span.classList.add('pulse');
+    toast(`提示：「${L.targets[k].text}」就在亮光附近`);
+    setTimeout(() => v.classList.remove('on'), 2600);
+  }
+
+  // ---------- 放大镜 ----------
+  let zoom = false;
+  const Z = 2.6;
+  function setZoom(on) {
+    zoom = on; $('#loupeBtn').setAttribute('aria-pressed', on); $('#frame').classList.toggle('zoom', on);
+    if (!on) $('#loupe').classList.add('hidden');
+  }
+  $('#loupeBtn').onclick = () => setZoom(!zoom);
+  $('#frame').addEventListener('mousemove', e => {
+    if (!zoom) return;
+    const lp = $('#loupe'), rc = $('#frame').getBoundingClientRect();
+    lp.classList.remove('hidden');
+    lp.style.left = e.clientX + 'px'; lp.style.top = e.clientY + 'px';
+    lp.style.backgroundImage = `url(${S.image})`;
+    lp.style.backgroundSize = `${rc.width * Z}px ${rc.height * Z}px`;
+    const x = (e.clientX - rc.left) * Z - 120, y = (e.clientY - rc.top) * Z - 120;
+    lp.style.backgroundPosition = `${-x}px ${-y}px`;
+  });
+  $('#frame').addEventListener('mouseleave', () => $('#loupe').classList.add('hidden'));
+
+  $('#soundBtn').onclick = () => { soundOn = !soundOn; $('#soundBtn').setAttribute('aria-pressed', soundOn); };
+  $('#backBtn').onclick = goHome;
+  function goHome() {
+    clearInterval(tick); setZoom(false); $('#card').classList.remove('on');
+    $('#game').classList.add('hidden'); $('#home').classList.remove('hidden'); L = null; renderHome();
+  }
+  addEventListener('keydown', e => {
+    if (!L || $('#modalRoot').children.length) return;
+    if (e.key === 'm' || e.key === 'M') setZoom(!zoom);
+    if (e.key === 'h' || e.key === 'H') hint();
+    if (e.key === 'Escape') { if (zoom) setZoom(false); else $('#card').classList.remove('on'); }
+  });
+
+  // ---------- 弹层 ----------
+  function modal(html, bind) {
+    const root = $('#modalRoot');
+    root.innerHTML = `<div class="modal"><div class="sheet">${html}</div></div>`;
+    bind && bind(root);
+    root.querySelector('.modal').addEventListener('click', e => { if (e.target.classList.contains('modal') && root.dataset.dismiss !== 'no') close(); });
+  }
+  function close() { $('#modalRoot').innerHTML = ''; }
+  function toast(msg) {
+    document.querySelectorAll('.toast').forEach(t => t.remove());
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+
+  function showIntroModal() {
+    modal(`<h2>${L.no} · ${L.name}</h2><div class="sub">${L.en}${L.sets.length > 1 ? ` · 第 ${L.v + 1} / ${L.sets.length} 首谜语` : ''}</div>
+      <div class="intro"><p>${L.intro}</p></div>
+      <div class="howto"><div><b>i</b>读下方的小诗</div><div><b>ii</b>在画面里点出诗里的宝贝</div><div><b>iii</b>卡住了？用放大镜或提示</div></div>
+      <div class="actions"><button class="btn primary" id="go">开始寻找</button></div>`,
+      r => r.querySelector('#go').onclick = close);
+  }
+
+  function complete() {
+    clearInterval(tick); $('#card').classList.remove('on');
+    const stars = 1 + (state.hints >= 2 ? 1 : 0) + (state.misses <= 8 ? 1 : 0);
+    const old = save[L.id] || {};
+    // 完成后轮到下一首谜语：再玩一次时要找的东西不一样
+    save[L.id] = { done: true, stars: Math.max(stars, old.stars || 0), best: Math.min(state.t, old.best || Infinity), v: (L.v + 1) % L.sets.length };
+    persist(); sfx.done();
+    const idx = LEVELS.findIndex(l => l.id === L.id), next = LEVELS[idx + 1];
+    const items = Object.keys(L.targets).map(k => {
+      const o = objFor(k);
+      return `<figure><img src="tools/cut/${o.oid}.png" alt=""><figcaption>${L.targets[k].zh}</figcaption></figure>`;
+    }).join('');
+    modal(`<h2>全部找到了！</h2><div class="sub">${L.name} · 用时 ${fmt(state.t)} · 点错 ${state.misses} 次</div>
+      <div class="stars">${[0, 1, 2].map(i => `<span class="${i < stars ? '' : 'off'}">★</span>`).join('')}</div>
+      <div class="grid">${items}</div>
+      <div class="actions"><button class="btn" id="again">${L.sets.length > 1 ? '换一首谜语再玩' : '再玩一次'}</button><button class="btn" id="home2">回目录</button>
+      ${next ? `<button class="btn primary" id="next">翻到${next.no} ›</button>` : ''}</div>`, r => {
+        r.querySelector('#again').onclick = () => { close(); openLevel(L.id, true); };
+        r.querySelector('#home2').onclick = () => { close(); goHome(); };
+        if (next) r.querySelector('#next').onclick = () => { close(); openLevel(next.id, true); };
+      });
+  }
+
+  $('#openCredits').onclick = () => {
+    const ids = Object.keys(OBJ_META);
+    modal(`<h2>藏品出处</h2><div class="sub">Image credits · The Cleveland Museum of Art, Open Access (CC0)</div>
+      <ul class="credits">${ids.map(k => { const m = OBJ_META[k]; return `<li>${(m.tomb || m.title).replace(/</g, '&lt;')} <a href="${m.url}" target="_blank" rel="noopener">↗</a></li>`; }).join('')}</ul>
+      <div class="actions" style="margin-top:18px"><button class="btn" id="cl">关闭</button></div>`, r => r.querySelector('#cl').onclick = close);
+  };
+
+  renderHome();
+  // 调试/验收用：?level=cabinet 直接进入
+  const q = new URLSearchParams(location.search).get('level');
+  if (q && SCENE_DATA[q]) openLevel(q, false);
+  window.__game = { hitAt: (x, y) => hitAt(x, y), get state() { return state; }, get scene() { return S; }, get level() { return L; } };
+})();
+</script>
+</body>
+</html>
