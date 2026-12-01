@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "developer-apartment",
+      "scene": "games",
+      "title": {
+        "zh": "开发者公寓 · 九个房间的共创时刻",
+        "en": "Developer Apartment · Nine Rooms of Creation"
+      },
+      "description": {
+        "zh": "制作一栋可交互的巴黎奥斯曼公寓三维剖面微缩模型，让作家、工程师、设计师、游戏制作人、音乐制作人、导演、建筑师和科学家各住一层，每间房拥有独立画风与共创动画。支持拖动旋转、缩放、点楼层聚焦、剖面与立面切换，以及第一人称走进房间。把精装顶楼留给观众：浅青绿卷草纹墙纸、嵌墙圆窗与晚霞窗景，通过分类家具库按真实尺寸布置空间，支持收起、推荐布置与带布局的分享链接。提供自由角度拍照、推荐摄影机位、手动录像、整栋九层自动巡游和单层四站路线。看完九间房后，让巴黎街角收进办公桌上的微缩模型。采用暖纸色背景、克制的标注与程序化几何和贴图，适配桌面及手机布局，提供中文与英文两版页面并可一键切换，交付可在子目录中独立运行的前端页面。",
+        "en": "Create an interactive cutaway miniature of a Parisian Haussmann apartment building. Give a writer, engineer, designer, game maker, musician, director, architect and scientist one floor each, with a distinct visual style and creative animation. Support orbiting, zooming, selecting floors, switching between cutaway and facade, and first-person room exploration. Leave a finished attic for visitors: seafoam botanical wallpaper, recessed round windows and sunset views, with a categorized furniture catalog, size-aware placement, removal, a recommended arrangement and layout-bearing share links. Offer free-angle photos, recommended camera spots, manual recording, a guided nine-floor building tour and four-stop room routes. After all nine rooms have been visited, reveal the Paris street as a miniature on an office desk. Use warm paper backgrounds, restrained annotations and procedural geometry and textures, with desktop and mobile layouts, Chinese and English versions with a one-click language switch, and self-contained frontend pages that support subdirectory deployment."
+      },
+      "dir": "sites/developer-apartment",
+      "tone": "sand",
+      "cover": "sites/developer-apartment/preview/cover.png",
+      "previewVideo": "sites/developer-apartment/preview/video.mp4"
+    },
+    {
       "id": "pixel-loom",
       "scene": "creative",
       "title": {
