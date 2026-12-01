@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "visual-discovery",
+      "scene": "games",
+      "title": {
+        "zh": "视觉大发现 · 珍奇柜寻物",
+        "en": "Visual Discovery · Wunderkammer"
+      },
+      "description": {
+        "zh": "制作一个文艺复兴珍奇柜主题的离线 3D 寻物游戏，以深绿展厅、木质展柜、黄铜细节和纸质手札呈现四间陈列室：珍奇柜、珍宝匣、兵器库与盛宴长桌。用 Three.js 构建实体柜体，将博物馆开放藏品照片作为 2.5D 透明分层；提供八套诗谜和 86 个寻物目标任务，支持拖动旋转、滚轮和按钮缩放、正面观察、复位、线索选择与三次提示。找到藏品后显示知识卡，完成后展示藏品合集、计时与星级，可换诗谜或进入下一关。保留藏品来源档案、音效开关、浏览器本地存档和经典平面版，适配桌面与手机布局；交付完整本地资源及可编辑源码，无需后端、API Key 或运行时 CDN。",
+        "en": "Create an offline 3D hidden-object game set in a Renaissance cabinet of curiosities. Use dark-green galleries, wooden cabinets, brass details and a paper journal across four rooms: the Cabinet of Curiosities, Jewel Casket, Armory and Banquet Table. Build solid cabinets with Three.js and layer open-access museum photographs as transparent 2.5D objects. Include eight poetic riddles and 86 target tasks, with drag rotation, wheel and button zoom, frontal inspection, reset, clue selection and three hints per riddle. Reveal artifact information cards on discovery and a collection, time and star rating on completion, with another riddle or next-room navigation. Include museum source credits, sound controls, local browser saves and a classic flat version. Support desktop and mobile layouts and deliver editable source with all local runtime resources, requiring no backend, API key or runtime CDN."
+      },
+      "dir": "sites/visual-discovery",
+      "tone": "forest",
+      "cover": "sites/visual-discovery/preview/cover.png",
+      "previewVideo": "sites/visual-discovery/preview/video.mp4"
+    },
+    {
       "id": "developer-apartment",
       "scene": "games",
       "title": {

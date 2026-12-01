@@ -1,0 +1,95 @@
+{
+  "passed": 22,
+  "results": [
+    {
+      "label": "Real pointer click finds a visible object",
+      "passed": true
+    },
+    {
+      "label": "Drag rotates without finding or missing an object",
+      "passed": true
+    },
+    {
+      "label": "Wheel handler zooms the exhibit",
+      "passed": true
+    },
+    {
+      "label": "Physical hint click spends one charge",
+      "passed": true
+    },
+    {
+      "label": "Reload restores found objects and hints",
+      "passed": true
+    },
+    {
+      "label": "Timer advances in seconds",
+      "passed": true,
+      "elapsed": 2
+    },
+    {
+      "label": "Timer pauses behind a dialog",
+      "passed": true
+    },
+    {
+      "label": "Escape closes the modal",
+      "passed": true
+    },
+    {
+      "label": "Completion next-room button navigates",
+      "passed": true
+    },
+    {
+      "label": "HTTP opening loads all layers",
+      "passed": true
+    },
+    {
+      "label": "No external runtime requests",
+      "passed": true
+    },
+    {
+      "label": "Room renders: jewels",
+      "passed": true
+    },
+    {
+      "label": "Room renders: armory",
+      "passed": true
+    },
+    {
+      "label": "Room renders: banquet",
+      "passed": true
+    },
+    {
+      "label": "Rendered geometry view: front",
+      "passed": true
+    },
+    {
+      "label": "Rendered geometry view: left",
+      "passed": true
+    },
+    {
+      "label": "Rendered geometry view: right",
+      "passed": true
+    },
+    {
+      "label": "Rendered geometry view: back",
+      "passed": true
+    },
+    {
+      "label": "1280px layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "Laptop hint button is visible",
+      "passed": true
+    },
+    {
+      "label": "390px layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "label": "No browser page errors",
+      "passed": true,
+      "output": ""
+    }
+  ]
+}

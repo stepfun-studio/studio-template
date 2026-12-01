@@ -1,0 +1,13 @@
+{
+  "name": "wunderkammer-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild assets/room3d.js --bundle --format=iife --target=es2020 --minify --outfile=assets/room3d.bundle.js",
+    "start": "python3 -m http.server 8766 --bind 127.0.0.1",
+    "verify": "node --check assets/gallery.js && node --check assets/room3d.js && node tools/check-project.cjs"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.25.11" }
+}
