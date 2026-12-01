@@ -78,22 +78,6 @@
       "previewVideo": "sites/pixel-loom/preview/video.mp4"
     },
     {
-      "id": "starfall",
-      "scene": "creative",
-      "title": {
-        "zh": "星落成曲",
-        "en": "StarFall"
-      },
-      "description": {
-        "zh": "制作一件可以在水面上谱曲的音画交互作品：用户放置的每颗星星同时是一个音符、一次落水动作和一道涟漪。横向位置决定节奏，纵向位置选择六种合成声部。四小节循环让简单的点击逐渐长成一段可见、可听的旋律。\n\n隐藏的 6×8 网格：横向 8 个节奏步，纵向 6 种声音。点击/触摸添加，再次点击同一位置取消。星星坠落、落水、发声、闪光与涟漪同步。96 BPM 默认速度、四小节循环、Cm–A♭–E♭–B♭ 默认和弦。水波必须驱动底部照片的运动、局部折射与透视变化，而不是只叠加圆环。Compose 面板默认收起，提供 Harmony、Tempo、Resonance 与恢复默认。播放中修改和弦或速度时不能出现重复触发、重音丢失或时间漂移。WebGL 不可用时保留 Canvas 2D 降级。支持鼠标、触控与 prefers-reduced-motion。支持的浏览器可录制并导出音画。",
-        "en": "Create an audiovisual artwork for composing on water: every star the user places is simultaneously a note, a falling object and a ripple. Horizontal position sets the rhythm; vertical position selects one of six synthesized voices. A four-bar loop turns simple clicks into a visible, audible melody.\n\nUse a hidden 6×8 grid with eight horizontal rhythm steps and six vertical voices. Click or tap to add a note, and tap the same position again to remove it. Synchronize the star's fall, impact, sound, flash and ripples. Default to 96 BPM and a four-bar Cm–A♭–E♭–B♭ chord progression. Waves must move, locally refract and change the perspective of the underlying photograph, rather than merely overlaying rings. Keep the Compose panel collapsed initially, with Harmony, Tempo, Resonance and reset controls. Changing chords or tempo during playback must not cause duplicate triggers, missing accents or timing drift. Provide a Canvas 2D fallback when WebGL is unavailable, mouse and touch controls, and prefers-reduced-motion support. Allow audiovisual recording and export in supported browsers."
-      },
-      "dir": "sites/starfall",
-      "tone": "sea",
-      "cover": "sites/starfall/preview/cover.png",
-      "previewVideo": "sites/starfall/preview/video.mp4"
-    },
-    {
       "id": "07",
       "scene": "creative",
       "title": {
