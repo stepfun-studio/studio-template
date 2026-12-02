@@ -1,0 +1,15 @@
+{
+  "template_id": "15",
+  "title": "宝石工坊",
+  "author": "查娜",
+  "review_record_id": "reczz28fhNYYhgap",
+  "submission_record_id": "reczz28fhNUZcGMU",
+  "source_archive": "015.zip",
+  "source_archive_sha256": "2f4c2580d3f7f455ef0336cf522edbaa76bdb3f0804a0049f9b5486e0be5b28f",
+  "submitted_entry": "015.html",
+  "submitted_entry_sha256": "14927b774d05c9ee983a146605739ed48ff668d00f6d034d3d5700f8d8d4cac9",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "The existing index.html is byte-identical to this approved submission; retain the implementation and add provenance and fresh verification."
+  ]
+}
