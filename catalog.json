@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "style-fitting-room",
+      "scene": "tools",
+      "title": {
+        "zh": "风格试衣间",
+        "en": "Style Fitting Room"
+      },
+      "description": {
+        "zh": "上传照片或选用内置样例，对比十二种本地风格、调整效果并导出图片。",
+        "en": "Upload a photo or use a built-in sample to compare twelve local styles, adjust effects and export images."
+      },
+      "dir": "sites/style-fitting-room",
+      "tone": "sand",
+      "cover": "sites/style-fitting-room/preview/cover.png",
+      "previewVideo": "sites/style-fitting-room/preview/video.mp4"
+    },
+    {
       "id": "the-starry-night",
       "scene": "games",
       "title": {
