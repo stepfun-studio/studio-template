@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "below-sea-level",
+      "scene": "games",
+      "title": {
+        "zh": "海平面以下 Below Sea Level",
+        "en": "Below Sea Level"
+      },
+      "description": {
+        "zh": "在纸艺低地村庄中操作风车、泵站与闸门，观察教学水位模拟中的防洪原理。",
+        "en": "Operate a windmill, pump and sluice in a papercraft village to explore flood protection through a simplified water-level simulation."
+      },
+      "dir": "sites/below-sea-level",
+      "tone": "sea",
+      "cover": "sites/below-sea-level/preview/cover.png",
+      "previewVideo": "sites/below-sea-level/preview/video.mp4"
+    },
+    {
       "id": "visual-discovery",
       "scene": "games",
       "title": {
