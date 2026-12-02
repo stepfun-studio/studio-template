@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "always-blossom",
+      "scene": "creative",
+      "title": {
+        "zh": "Always Blossom",
+        "en": "Always Blossom"
+      },
+      "description": {
+        "zh": "挑选花材、调整配色与构图，创作并保存自己的三维花艺作品。",
+        "en": "Choose flowers, adjust colors and composition, and save your own three-dimensional floral arrangement."
+      },
+      "dir": "sites/always-blossom",
+      "tone": "sand",
+      "cover": "sites/always-blossom/preview/cover.png",
+      "previewVideo": "sites/always-blossom/preview/video.mp4"
+    },
+    {
       "id": "the-starry-night",
       "scene": "games",
       "title": {
