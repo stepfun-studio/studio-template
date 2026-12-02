@@ -1,0 +1,16 @@
+{
+  "template_id": "intertidal",
+  "title": "潮间带",
+  "author": "林萌萌",
+  "review_record_id": "reczz28gERHdowce",
+  "submission_record_id": "reczz28gERD1ygjV",
+  "source_archive": "潮间带.zip",
+  "source_archive_sha256": "de9c1cecee0a405caf0f575bc5219e750140d61e30e2ac4591419c17bb554428",
+  "submitted_entry": "潮间带.html",
+  "submitted_entry_sha256": "74f6568dba8e360a46d5f304dcad946b878090b648bbb0e7f910e5816b2b8de6",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "index.html is a byte-identical copy of the submitted 潮间带.html.",
+    "Gallery video remuxed to silent H.264 MP4 with faststart, preserving recorded frames. Frame at 2.5 seconds from the submitted preview recording."
+  ]
+}
