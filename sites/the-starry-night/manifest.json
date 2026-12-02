@@ -1,0 +1,326 @@
+{
+  "title": "The Starry Night",
+  "version": "12",
+  "entry_point": "index.html",
+  "offline": true,
+  "runtime_network_requests": 0,
+  "submission": {
+    "producer": "cat77",
+    "category": "3D",
+    "interaction_type": "空间漫游与探索收集",
+    "form": "submission-form.md",
+    "metadata": "submission-info.json"
+  },
+  "build": {
+    "command": "python source/build.py index.html",
+    "python": "standard library only",
+    "output_bytes": 9550775,
+    "output_sha256": "81b69788400237f5daede3ae2bf23acf38f55aba09cdfb4bc035ecbaec20c0a7",
+    "encoding": "UTF-8 without BOM",
+    "newlines": "CRLF as emitted by the builder on Windows"
+  },
+  "validation": {
+    "summary": {
+      "passed": 52,
+      "failed": 0,
+      "total": 52
+    },
+    "browser": {
+      "engine": "Chromium",
+      "version": "159.0.8154.6",
+      "headless": true,
+      "renderer": "ANGLE SwiftShader (software WebGL 2)"
+    },
+    "first_screen_ready_seconds": 5.437138699926436,
+    "viewports": [
+      "960x640",
+      "390x760",
+      "760x390"
+    ],
+    "report": "validation/report.json",
+    "self_check": "validation/self-check.md"
+  },
+  "preview": {
+    "cover": "preview/cover.png",
+    "video": "preview/video.mp4",
+    "video_seconds": 12,
+    "video_aspect_ratio": "16:9",
+    "video_resolution": "1280x720"
+  },
+  "assets": {
+    "three_js": "r170, MIT",
+    "painting": "Public domain Google Art Project reproduction via Wikimedia Commons",
+    "fonts": "Local system fallbacks only",
+    "audio": "None"
+  },
+  "pending_real_device": [
+    "Physical iOS/Android GPU performance and thermal behavior",
+    "OS-level safe-area insets on notched devices",
+    "Native multi-touch cancellation and gesture arbitration",
+    "Real speaker output is intentionally absent; the experience is silent by design"
+  ],
+  "manifest_excludes_self": true,
+  "file_count": 52,
+  "files": [
+    {
+      "path": "001.md",
+      "bytes": 7724,
+      "sha256": "cba052e8e0e9d2067256d1fa9400df0b77b1dfe91135db821cbdf1740cb3a2df"
+    },
+    {
+      "path": "index.html",
+      "bytes": 9550775,
+      "sha256": "81b69788400237f5daede3ae2bf23acf38f55aba09cdfb4bc035ecbaec20c0a7"
+    },
+    {
+      "path": "preview/cover.png",
+      "bytes": 1047183,
+      "sha256": "1744b02634158a0e83f7a1b84444a85ada0650374f7f5ee63971298be7af8335"
+    },
+    {
+      "path": "preview/video.mp4",
+      "bytes": 3890534,
+      "sha256": "aa202a2bde6b989f8e7f5068f1c8aaffaf694ee3ed85553c44e66d56e27fbfcb"
+    },
+    {
+      "path": "prompt-meta.json",
+      "bytes": 1070,
+      "sha256": "bbbf4f604d6abd9037a792484c1878fa02b50e6f6e2e2afbb4eac18eab5bc04b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2939,
+      "sha256": "18cf099185ad0c42d6f5d44d10861b9c4b8e0f3637db4fab50c21ba6a6310b35"
+    },
+    {
+      "path": "source/app.js",
+      "bytes": 24460,
+      "sha256": "1e9d395897539b0200fa6e0bc2d1510af7f509a006c6060f398afb4d6b41fb61"
+    },
+    {
+      "path": "source/build.py",
+      "bytes": 2094,
+      "sha256": "831f82fd6d060ef0c3e785fcd46e9a425f69cd1b3eb7cb5e4fca15d52b6961cd"
+    },
+    {
+      "path": "source/burst.js",
+      "bytes": 28246,
+      "sha256": "4192f4ebd8b03286396305f8ef5bb40936b31c442b883ad83d8c5d33a0e22a48"
+    },
+    {
+      "path": "source/edge-flight.js",
+      "bytes": 6867,
+      "sha256": "6e7955d9f5ba2a68bbf7693a16d256c03197358372a955e42b998d7cc1b6f3d4"
+    },
+    {
+      "path": "source/ivy.js",
+      "bytes": 3591,
+      "sha256": "9a5b08b544c51b8c84703fd0346eabcab88ccb97729e1e0f5ef83100ffe13ded"
+    },
+    {
+      "path": "source/lane.js",
+      "bytes": 18884,
+      "sha256": "55b8b3905c90b4badf4f58575716f470e8367b4eefe7240850df595f8bfaf8fc"
+    },
+    {
+      "path": "source/light.js",
+      "bytes": 10778,
+      "sha256": "29d0bf69d8004113461ac2d1769ee9a56da9a7274bde2af0060ce2ee180846a8"
+    },
+    {
+      "path": "source/page.html",
+      "bytes": 6036,
+      "sha256": "1f19c1256c591ba4ea75b2ed96579f5185624ca687d88bf96cf5306ebf125f16"
+    },
+    {
+      "path": "source/pigment.js",
+      "bytes": 1803,
+      "sha256": "5582e790665b8f7cc6af237ddcb0433884d116683de6b9d260389cc659b14c6e"
+    },
+    {
+      "path": "source/README.txt",
+      "bytes": 4659,
+      "sha256": "8e6b6b79e0dc6443c5b349c4383cf309a509bb6327d1364ab410b415563b1a33"
+    },
+    {
+      "path": "source/relief.js",
+      "bytes": 25789,
+      "sha256": "0902455e0aebb860640d4dfb77344a97d4913d4c956c41c42835a78a83d2ed1a"
+    },
+    {
+      "path": "source/sky.js",
+      "bytes": 3949269,
+      "sha256": "5167ef576c301a33664a70cba15250ff88090997bd7dfa0aac3a472fbbe003d0"
+    },
+    {
+      "path": "source/splat-samples.js",
+      "bytes": 10356,
+      "sha256": "acb6ab19fd587212689070f16c04e8296c3d70031b072847b723588d8703414f"
+    },
+    {
+      "path": "source/splats.js",
+      "bytes": 34654,
+      "sha256": "1023888089c0c925469c5ebfa900c3d339e3f1b87dcb32466078b60cffe12df2"
+    },
+    {
+      "path": "source/starry-night.webp",
+      "bytes": 808078,
+      "sha256": "3a859b64cd80f5a7e1b5daeee287a86171ff2d3600c4341750ddf7dfe9b3107e"
+    },
+    {
+      "path": "source/street.js",
+      "bytes": 16992,
+      "sha256": "0c4153664f5846e65099db0cb76d0549c2594131c841670e63bd1cb93c879711"
+    },
+    {
+      "path": "source/style.css",
+      "bytes": 10024,
+      "sha256": "9c8bd5accbb0597ae1535b82a4dd23fc0e63180821ab9e56a41d56c52e2aae80"
+    },
+    {
+      "path": "source/vendor/THREE-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    },
+    {
+      "path": "source/vendor/three.module.js",
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    {
+      "path": "source/view.js",
+      "bytes": 8727,
+      "sha256": "6387ac2bdbded2556892bf8ffb8d3fee42aeffcb56464edb14654b66c7f91baa"
+    },
+    {
+      "path": "source/visit.js",
+      "bytes": 14515,
+      "sha256": "15b3851e9be944183c90edc570e2815d8e46093d7c074edfb98e3399e118c702"
+    },
+    {
+      "path": "source/world.js",
+      "bytes": 2930198,
+      "sha256": "358532f7d1a2f14b81a38a0771d7ee5222458a470af25d09236d245ef55a1f95"
+    },
+    {
+      "path": "submission-form.md",
+      "bytes": 9826,
+      "sha256": "402dcae100e0c28ff7aaa66153412a8f8e463122a5f7cc9d684f994ef3d8c9b1"
+    },
+    {
+      "path": "submission-info.json",
+      "bytes": 1459,
+      "sha256": "7066861bad2152673261a2f55dcd641cc428639db01815cb03e207ac40a616df"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 2174,
+      "sha256": "46be23a86dc1774c98d4683018e192f35dc1454ed71399579b7c39ea42bc73ef"
+    },
+    {
+      "path": "thumbs/01-painting.png",
+      "bytes": 278895,
+      "sha256": "083758a88542c95642f5e20f885baac871263147f0eee9e5785df1ef078bfb5d"
+    },
+    {
+      "path": "thumbs/02-lantern.png",
+      "bytes": 265803,
+      "sha256": "3738f691787d8b29ece738527dbcb9a9b702c6fdb66483f4d720c3818131eeae"
+    },
+    {
+      "path": "thumbs/03-mobile.png",
+      "bytes": 65456,
+      "sha256": "9a459873f917c29bf7a00c543becfd9e13dfd96507a83db2ac9f28cee75a3104"
+    },
+    {
+      "path": "validation/check_starry_night.py",
+      "bytes": 22514,
+      "sha256": "e9293d446a148eca109d1100429181f068b52ac997dcc528367a65f01b16591a"
+    },
+    {
+      "path": "validation/report.json",
+      "bytes": 14618,
+      "sha256": "3d5ce08f6681afc0ff554f9eb9507ea1e31c47d73eb3e3871e2b156d61ed222f"
+    },
+    {
+      "path": "validation/screenshots/desktop-01-guided.png",
+      "bytes": 847259,
+      "sha256": "de6753c3343ba488e66e0de371d050f2bbaf68ab44685dfb670c0f48f7041179"
+    },
+    {
+      "path": "validation/screenshots/desktop-02-particles-side.png",
+      "bytes": 1312853,
+      "sha256": "56b4f890ed66217b5c7c06fe1eea6d2aa25ddf727561fed8dadc1a281c94d65f"
+    },
+    {
+      "path": "validation/screenshots/desktop-03-reassembled.png",
+      "bytes": 730431,
+      "sha256": "daec6e89461b5a8b8d72acdba4889e5cda84b9e91204a1a1af46d65c91ca703b"
+    },
+    {
+      "path": "validation/screenshots/desktop-04-village.png",
+      "bytes": 696208,
+      "sha256": "593f0cc605be3f45bb5e3af52b14cbc4de40ce39c9607989d22992321a38cb3e"
+    },
+    {
+      "path": "validation/screenshots/desktop-05-lantern.png",
+      "bytes": 717200,
+      "sha256": "ea538746bda2e469a52aaa4ec01595e244d49ba1bd24cd8e08f7141349976d05"
+    },
+    {
+      "path": "validation/screenshots/desktop-06-bread.png",
+      "bytes": 702705,
+      "sha256": "cb9537e0901303159f02021459d79851a2fac7985fb9682d5e4fc9ebed26241c"
+    },
+    {
+      "path": "validation/screenshots/desktop-07-cooper.png",
+      "bytes": 658610,
+      "sha256": "f7657f16804ee9176786291fe2077829500a0306a3ccdef1fccdb1f4a87299bd"
+    },
+    {
+      "path": "validation/screenshots/desktop-08-edge-scatter.png",
+      "bytes": 1274126,
+      "sha256": "076fc16876fd5b9572559871a8fb59a538a1c4529bec3e61f66fa1bd4d7f561f"
+    },
+    {
+      "path": "validation/screenshots/mobile-01-guided.png",
+      "bytes": 801525,
+      "sha256": "8288ced929dfb1e25ccf0a267d8f7f9000b9904093d46f0f4a16a545d09191b1"
+    },
+    {
+      "path": "validation/screenshots/mobile-02-village-joystick.png",
+      "bytes": 994308,
+      "sha256": "04617e9107edbec79456423e0053606ee4193895dae95fff06b3fcabc04e8bdd"
+    },
+    {
+      "path": "validation/screenshots/mobile-03-lantern.png",
+      "bytes": 1142202,
+      "sha256": "62d8299606b5df3aa9c85d82df53a4c8c4de76ff26030d2cb1ab79ebb76e2952"
+    },
+    {
+      "path": "validation/screenshots/mobile-04-landscape-guided.png",
+      "bytes": 1102020,
+      "sha256": "2e1157e03335cb71b86629f7001ac98888bb6b8d862488cee8b7c27bdbd5cb7f"
+    },
+    {
+      "path": "validation/screenshots/mobile-05-landscape-village.png",
+      "bytes": 1214271,
+      "sha256": "d0b3944f6d236610367cae68123bb376a3602807a8b150a616ebcba3ae48edc8"
+    },
+    {
+      "path": "validation/screenshots/preview-video-frame.png",
+      "bytes": 957038,
+      "sha256": "0784d9691f3cda7b25c16b879482ad01d138c12a3842bb5da242d13802136bc0"
+    },
+    {
+      "path": "validation/screenshots/reduced-01-reassembled.png",
+      "bytes": 843660,
+      "sha256": "ea47abd21c4c3a8207b795400ac3323b817b7ba492f03e2cd507092c9ad2b926"
+    },
+    {
+      "path": "validation/self-check.md",
+      "bytes": 3675,
+      "sha256": "545c7fbf74637a77599b34d152c1faa73c16f0123d44b2d36753f68c388d4742"
+    }
+  ]
+}

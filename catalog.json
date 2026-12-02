@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "the-starry-night",
+      "scene": "games",
+      "title": {
+        "zh": "The Starry Night",
+        "en": "The Starry Night"
+      },
+      "description": {
+        "zh": "从梵高《星月夜》的粒子画面走入可探索村庄，体验灯笼、面包与木桶工坊。",
+        "en": "Step from Van Gogh's Starry Night into a walkable village with lantern, bread and cooper workshops."
+      },
+      "dir": "sites/the-starry-night",
+      "tone": "night",
+      "cover": "sites/the-starry-night/preview/cover.png",
+      "previewVideo": "sites/the-starry-night/preview/video.mp4"
+    },
+    {
       "id": "visual-discovery",
       "scene": "games",
       "title": {
