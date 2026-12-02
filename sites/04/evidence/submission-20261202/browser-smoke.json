@@ -1,0 +1,85 @@
+{
+  "id": "04",
+  "checks": {
+    "desktop": {
+      "bodyText": "末班车之前 · 站台通告\n下一班\n2号站台\n当前选择\n1号站台\n22:21\n拉铃，让电车进站\n已选 1 号站台 · 拉铃迎车\n道岔 1\n拉铃\n门\n发车",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "末班车之前 · Before the Last Tram",
+      "url": "http://127.0.0.1:8769/sites/04/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 24.200933,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "末班车之前 · 站台通告\n2号站台\n1号站台\n22:24\n拉铃，让电车进站\n已选 1 号站台 · 拉铃迎车\n道岔 1\n拉铃\n门\n发车",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "末班车之前 · Before the Last Tram",
+      "url": "http://127.0.0.1:8769/sites/04/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": [],
+    "source_entry": {
+      "bodyText": "末班车之前 · 站台通告\n下一班\n2号站台\n当前选择\n1号站台\n22:20\n拉铃，让电车进站\n已选 1 号站台 · 拉铃迎车\n道岔 1\n拉铃\n门\n发车\n末班车之前\n正在点亮站台…",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "末班车之前 · Before the Last Tram",
+      "url": "http://127.0.0.1:8769/sites/04/source.html",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "source_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}
