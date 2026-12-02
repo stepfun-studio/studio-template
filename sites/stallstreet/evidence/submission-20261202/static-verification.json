@@ -1,0 +1,16 @@
+{
+  "id": "stallstreet",
+  "json_files": 4,
+  "scripts": 4,
+  "missing_refs": [],
+  "external_refs": [],
+  "syntax_errors": [],
+  "media": {
+    "duration": "7.900000",
+    "video_bytes": 680893,
+    "cover_bytes": 353038,
+    "codec": "h264",
+    "audio": false
+  },
+  "passed": true
+}

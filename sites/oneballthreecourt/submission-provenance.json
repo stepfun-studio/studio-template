@@ -1,0 +1,15 @@
+{
+  "template_id": "oneballthreecourt",
+  "title": "One Ball, Three Courts / 一球三场",
+  "author": "彭荃艺",
+  "review_record_id": "reczz28gHb7r5jUN",
+  "submission_record_id": "reczz28gHb4OKCh4",
+  "source_archive": "oneballthreecourt.zip",
+  "source_archive_sha256": "a99e6a750da8f2b9c479964a02211478d20ee3a5faca37582ab9954634019c53",
+  "submitted_entry": "oneballthreecourt.html",
+  "submitted_entry_sha256": "43f1525d154cd74f9a0f8e361cf2b3a166f0cccbac75018750ac98535604d67b",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "Keep the existing self-contained index.html; add source.html with the submitted css/ and js/ for editable source."
+  ]
+}

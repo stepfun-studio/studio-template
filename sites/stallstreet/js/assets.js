@@ -1,0 +1,21 @@
+window.STALLSTREET_ASSETS = Object.freeze({
+  "stall-apple": "assets/embedded/stall-apple.webp",
+  "stall-orange": "assets/embedded/stall-orange.webp",
+  "stamp-long": "assets/embedded/stamp-long.webp",
+  "stamp-short": "assets/embedded/stamp-short.webp",
+  "bunting": "assets/embedded/bunting.webp",
+  "apple-script-sign": "assets/embedded/apple-script-sign.webp",
+  "apple-stall-base-v2": "assets/embedded/apple-stall-base-v2.webp",
+  "apple-vendor-v2": "assets/embedded/apple-vendor-v2.webp",
+  "apple-fruit-v2": "assets/embedded/apple-fruit-v2.webp",
+  "orange-stall-base-v2": "assets/embedded/orange-stall-base-v2.webp",
+  "orange-vendor-v2": "assets/embedded/orange-vendor-v2.webp",
+  "orange-fruit-v2": "assets/embedded/orange-fruit-v2.webp",
+  "shared-counter-v2": "assets/embedded/shared-counter-v2.webp",
+  "shared-basket-base-v2": "assets/embedded/shared-basket-base-v2.webp",
+  "shared-basket-front-v2": "assets/embedded/shared-basket-front-v2.webp",
+  "weather-sun": "assets/embedded/weather-sun.webp",
+  "basket": "assets/embedded/basket.webp",
+  "market-seal": "assets/embedded/market-seal.webp",
+  "pointer": "assets/embedded/pointer.webp"
+});

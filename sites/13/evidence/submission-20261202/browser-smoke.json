@@ -1,0 +1,65 @@
+{
+  "id": "13",
+  "checks": {
+    "desktop": {
+      "bodyText": "SOUND GARDEN\n\n每一个音符，都是一颗种子\n\n声音未启动\n静音\n↺\n花园\n声波\n混合\n\n选择花园配方，或点击音阶种下第一颗声音\n\n空灵\n云雾\n脉冲\n野声\n\n选择一种配方，再用音阶种下声音\n\n0 朵花\nGARDEN MODE\n\nSOUND & GROWTH\n\n声音实验室\n音色\nPure\nPure\nBell\nPad\nPluck\n外部声源\n合成器\n麦克风\n本地音频\n系统 / 标签页\n停止外部声源\n监听外部声源\n\n外部声音将实时生成花园；麦克风默认不回放以避免啸叫。\n\n音阶\nC Major\n大调\n小调\n五声\n根音 C\n根音 C♯\n根音 D\n根音 D♯\n根音 E\n根音 F\n根音 F♯\n根音 G\n根音 G♯\n根音 A\n根音 A♯\n根音 B\n自动结构\n圆瓣花\n尖瓣花\n多层花\n螺旋花\n放射花\n几何花\n波形\nSine\nSine\nTri\nSaw\nSquare\n节奏\n96 BPM\nBPM\n慢速\n中速\n快速\n节拍器\n音量\n62%\n花园密度\n28 朵\n花园管理\n动态中\n✧ 随机一朵\n↻ 重新生成\n↶ 撤销\nⅡ 暂停动态\n清空花园\n音阶演奏\nSCALE PLAY\nOCT 3\nC MAJOR\n−\n八度\nC\nC3\nD\nD3\nE\nE3\nF\nF3\nG\nG3\nA\nA3\nB\nB3\n+\n八度\n键盘 A S D F G H J 演奏 · Z / X 切换八度\n点击花朵可查看声音档案\nAN INTERACTIVE SOUND ECOSYSTEM\nSOUND GARDEN\n\n声音花园\n\n每一个音符，都是一颗种子。\n让声音在这里生长为光、形态与记忆。\n\n进入声音花园\n建议佩戴耳机 · 声音将在进入后启用",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "SOUND GARDEN — 声音花园",
+      "url": "http://127.0.0.1:8769/sites/13/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 12,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "SOUND GARDEN\n静音\n↺\n花园\n声波\n混合\n\n选择花园配方，或点击音阶种下第一颗声音\n\n空灵\n云雾\n脉冲\n野声\n\n选择一种配方，再用音阶种下声音\n\n0 朵花\nGARDEN MODE\n☷\n调音\n\nSOUND & GROWTH\n\n声音实验室\n×\n音色\nPure\nPure\nBell\nPad\nPluck\n外部声源\n合成器\n麦克风\n本地音频\n系统 / 标签页\n停止外部声源\n监听外部声源\n\n外部声音将实时生成花园；麦克风默认不回放以避免啸叫。\n\n音阶\nC Major\n大调\n小调\n五声\n根音 C\n根音 C♯\n根音 D\n根音 D♯\n根音 E\n根音 F\n根音 F♯\n根音 G\n根音 G♯\n根音 A\n根音 A♯\n根音 B\n自动结构\n圆瓣花\n尖瓣花\n多层花\n螺旋花\n放射花\n几何花\n波形\nSine\nSine\nTri\nSaw\nSquare\n节奏\n96 BPM\nBPM\n慢速\n中速\n快速\n节拍器\n音量\n62%\n花园密度\n28 朵\n花园管理\n动态中\n✧ 随机一朵\n↻ 重新生成\n↶ 撤销\nⅡ 暂停动态\n清空花园\n音阶演奏\nOCT 3\nC MAJOR\n−\n八度\nC\nC3\nD\nD3\nE\nE3\nF\nF3\nG\nG3\nA\nA3\nB\nB3\n+\n八度\n点击花朵可查看声音档案\nAN INTERACTIVE SOUND ECOSYSTEM\nSOUND GARDEN\n\n声音花园\n\n每一个音符，都是一颗种子。\n让声音在这里生长为光、形态与记忆。\n\n进入声音花园\n建议佩戴耳机 · 声音将在进入后启用",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "SOUND GARDEN — 声音花园",
+      "url": "http://127.0.0.1:8769/sites/13/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}
