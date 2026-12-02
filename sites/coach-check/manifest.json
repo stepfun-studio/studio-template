@@ -1,0 +1,32 @@
+{
+  "id": "CoachCheck",
+  "title": "教练，你什么成分？ Coach Check",
+  "description": "一款以足球教练为原型的情境趣味测试，将更衣室管理、临场决策与媒体应对变成不需要足球专业知识也能参与的幽默选择题，让玩家从“场外指挥”走上教练席。玩家通过 12 道题，在组织方式、理念坚持、情绪表达与决策方式四个维度形成执教偏好，与六位知名教练的风格原型进行匹配，解锁人物卡并了解相关真实足球故事。作品采用 HTML、CSS 与 JavaScript 构建，以多维评分和距离匹配生成结果，结合 SVG 矢量肖像、界面过渡动画与 Canvas 卡片导出，形成可互动、可分享的体验。",
+  "description_en": "Coach Check is a playful scenario quiz that puts armchair managers in the dugout, turning dressing-room dilemmas, matchday decisions and awkward press conferences into choices that require no football expertise. Across 12 questions, players explore four coaching preferences, discover their closest match among six iconic managers, and unlock an illustrated portrait card alongside stories from football history. Built with HTML, CSS and JavaScript, the experience combines multidimensional scoring and distance-based matching with SVG portraits, animated transitions and Canvas-powered card export.",
+  "keywords": [
+    "足球",
+    "教练风格",
+    "情境测试",
+    "趣味人格测试",
+    "更衣室管理",
+    "足球文化",
+    "几何肖像",
+    "人物卡片",
+    "多维评分",
+    "交互叙事",
+    "Football",
+    "Coaching Style",
+    "Personality Quiz",
+    "Dressing Room",
+    "Football Managers",
+    "SVG Illustration",
+    "Interactive Storytelling",
+    "Creative Coding"
+  ],
+  "author": "彭荃艺",
+  "entry": "CoachCheck.html",
+  "source_entry": "index.html",
+  "thumbnail": "thumbs/CoachCheck.jpg",
+  "preview": "preview.mp4",
+  "prompt": "CoachCheck.md"
+}
