@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "sugar-crystal-city",
+      "scene": "creative",
+      "title": {
+        "zh": "糖晶都市",
+        "en": "Sugar Crystal City"
+      },
+      "description": {
+        "zh": "拖拽一颗果冻微缩城市，调节昼夜、天气与颜色，观察城市和球壳的实时变化。",
+        "en": "Drag a jelly-like miniature city and explore real-time changes in daylight, weather and color."
+      },
+      "dir": "sites/sugar-crystal-city",
+      "tone": "lilac",
+      "cover": "sites/sugar-crystal-city/preview/cover.png",
+      "previewVideo": "sites/sugar-crystal-city/preview/video.mp4"
+    },
+    {
       "id": "the-starry-night",
       "scene": "games",
       "title": {

@@ -1,0 +1,124 @@
+{
+  "template_id": "sugar-crystal-city",
+  "title": "糖晶都市",
+  "author": "姚泓辰",
+  "review_record_id": "reczz28gLLTjFNLH",
+  "submission_record_id": "reczz28gLLMRdcDF",
+  "attachments": [
+    {
+      "file_token": "LcVdbk3P0oTJa8xz2Uzc1Kucnfb",
+      "name": "糖晶都市-Demo提交包.zip",
+      "size": 9957024
+    }
+  ],
+  "submitted_entry": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/自包含HTML/糖晶都市-自包含.html",
+  "submitted_entry_sha256": "f8d555c33f089f7c9f3488e876e027ae3d65c5e05e97e8149c5ba400042b2665",
+  "base_commit": "5e66d0c51a9b82d24a170c99775c46e70ba19917",
+  "source_files": [
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/.gitignore",
+      "destination": "source/.gitignore",
+      "sha256": "6c7d15d2ab1a0b51ebcae7e88b9ad01f0713d0833bc2dbe8f3bcc7a81b66b344"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/build.mjs",
+      "destination": "source/build.mjs",
+      "sha256": "ad0f61daceefedb1e1a87830e0a54b210322cac7c474a80ed959824be2d76c38"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/dist/assets/app.css",
+      "destination": "source/dist/assets/app.css",
+      "sha256": "a6bc04d93c66130e45c22135636e1673ab2771bcc25bb17e7bd85f5462d975e0"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/dist/assets/app.js",
+      "destination": "source/dist/assets/app.js",
+      "sha256": "bf9ae1946f1289c98ad11f60844f4cc0486e20e4e809ed95dfcc582fdeecdb07"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/dist/index.html",
+      "destination": "source/dist/index.html",
+      "sha256": "1e390c6e8b085006b8122c5bf210522a41a394f0aae9caa766a958eadda56f41"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/index.template.html",
+      "destination": "source/index.template.html",
+      "sha256": "1e390c6e8b085006b8122c5bf210522a41a394f0aae9caa766a958eadda56f41"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/package-lock.json",
+      "destination": "source/package-lock.json",
+      "sha256": "a6dc2d0b85cdf5be28c4e14d413c962e8d68c77a0ad31baec7dbaf96dddee70a"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/package.json",
+      "destination": "source/package.json",
+      "sha256": "0be1c78c0d9baa2097d3ea5e6d25a8f4eb9d5e29018f77cc7977877d8c1a9573"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/README.md",
+      "destination": "source/README.md",
+      "sha256": "33e549aa2fa2ce9e6571fbb4f00f87effc711f9efecc5d8833e87b400a548fe6"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/server.mjs",
+      "destination": "source/server.mjs",
+      "sha256": "1a776a65b7b505508f57cd22116ef784a089b091daca584e3f6b035189828f4a"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/city.js",
+      "destination": "source/src/city.js",
+      "sha256": "02f04ca2d74870feaf279f0934eb0d5fa47e9b85c5978b02907e2b6c0b6aa4f4"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/interaction.js",
+      "destination": "source/src/interaction.js",
+      "sha256": "31b7929a5fb00fd63768e2592ab654fa289c0afdecd9a32f3afb7bf5a3968ad7"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/main.js",
+      "destination": "source/src/main.js",
+      "sha256": "bc400b56e3358497501403a4773ccbf59e3041d9671a362ea662ef81a5156278"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/style.css",
+      "destination": "source/src/style.css",
+      "sha256": "26263c9c4904e2f3a5caaff9fbb02fe60aad18e2810f5407c211a19c2ed7aedd"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/ui.js",
+      "destination": "source/src/ui.js",
+      "sha256": "c272f8a684275dc60b9c47d878b3dc1bc1854c0401628d012965fda8688d2f29"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/weather.js",
+      "destination": "source/src/weather.js",
+      "sha256": "a8c9a59b38acbbd11ef659992f42a12479464616498315745b5d4883aaa70098"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/src/world.js",
+      "destination": "source/src/world.js",
+      "sha256": "1a0f2cf8baf6fd8e9bd1eae89a01adec290afd64e1b2f58bb33c4d95b9e0828f"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/tests/record-demo.mjs",
+      "destination": "source/tests/record-demo.mjs",
+      "sha256": "fc3fb7146adbeac65c966a503ae51c55a71061bb935be66fad64955c932d90c0"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/tests/smoke.mjs",
+      "destination": "source/tests/smoke.mjs",
+      "sha256": "c540883f54ab6f77e75632b6857a9167be4313752e469537d0b21de79268f006"
+    },
+    {
+      "source": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/03_源文件+运行/项目源码/THREE-LICENSE.txt",
+      "destination": "source/THREE-LICENSE.txt",
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    }
+  ],
+  "preview_sources": {
+    "cover": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/01_预览素材/糖晶都市-封面.png",
+    "video": "糖晶都市-Demo提交包.zip!/糖晶都市-Demo提交包-含Skills-2026-12-01/01_预览素材/糖晶都市-核心交互-15秒内.mp4"
+  },
+  "retrieval": "downloaded attachment and nested ZIP members"
+}
