@@ -1,0 +1,70 @@
+{
+  "id": "stallstreet",
+  "checks": {
+    "desktop": {
+      "bodyText": "水果集市\nTHE FRUIT EXCHANGE\n水果集市\n知识图鉴\n0/2\n声音 关\nWELCOME TO STALL STREET\n今天，想赚哪一颗水果的钱？\n\n你是来集市的顾客。走访两个摊位，亲手试试做多与做空如何改变收益和风险。\n\n今日开市\nLONG\n先买下，再等一个更好的价钱。\nLONG 做多\n苹果摊\n苹果\n$5.00\n/ 个\n走近摊位\nSHORT\n先借来卖掉，再期待便宜买回。\nSHORT 做空\n橙子\n$10.00\n/ 个\n走近摊位\n两个摊位 · 两种交易思路 · 零门槛实验\n今日判断 · 三轮挑战\n学会两种交易，再自己判断\n\n苹果和橙子都可以做多或做空，也可以观望。每轮从 $100 开始，价格路径固定，预报只是线索。\n\n进入今日判断\n01\n选一个摊位\n点击插画中的水果摊，走近摊主。\n02\n试一个交易实验\n跟随摊主完成买入或卖空流程。\n03\n完成两种思路\n掌握做多与做空，理解收益和风险。\n我的市场笔记\n0 / 2 个实验已完成\n手绘市场 · 轻松实验 · 小心风险\nEST. 2026 · STALL STREET",
+      "canvases": [],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "THE FRUIT EXCHANGE — Stall Street",
+      "url": "http://127.0.0.1:8769/sites/stallstreet/#/market",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 7.9,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        960,
+        540
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "水果集市\n水果集市\n知识图鉴\n0/2\n声音 关\nWELCOME TO STALL STREET\n今天，想赚哪一颗水果的钱？\n\n你是来集市的顾客。走访两个摊位，亲手试试做多与做空如何改变收益和风险。\n\n今日开市\nLONG\n苹果摊\n苹果\n$5.00\n/ 个\n走近摊位\nSHORT\n橙子\n$10.00\n/ 个\n走近摊位\n两个摊位 · 两种交易思路 · 零门槛实验\n今日判断 · 三轮挑战\n学会两种交易，再自己判断\n\n苹果和橙子都可以做多或做空，也可以观望。每轮从 $100 开始，价格路径固定，预报只是线索。\n\n进入今日判断\n01\n选一个摊位\n点击插画中的水果摊，走近摊主。\n02\n试一个交易实验\n跟随摊主完成买入或卖空流程。\n03\n完成两种思路\n掌握做多与做空，理解收益和风险。\n我的市场笔记\n0 / 2 个实验已完成\n手绘市场 · 轻松实验 · 小心风险",
+      "canvases": [],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "THE FRUIT EXCHANGE — Stall Street",
+      "url": "http://127.0.0.1:8769/sites/stallstreet/#/market",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": [],
+    "source_entry": {
+      "bodyText": "水果集市\nTHE FRUIT EXCHANGE\n水果集市\n知识图鉴\n0/2\n声音 关\nWELCOME TO STALL STREET\n今天，想赚哪一颗水果的钱？\n\n你是来集市的顾客。走访两个摊位，亲手试试做多与做空如何改变收益和风险。\n\n今日开市\nLONG\n先买下，再等一个更好的价钱。\nLONG 做多\n苹果摊\n苹果\n$5.00\n/ 个\n走近摊位\nSHORT\n先借来卖掉，再期待便宜买回。\nSHORT 做空\n橙子\n$10.00\n/ 个\n走近摊位\n两个摊位 · 两种交易思路 · 零门槛实验\n今日判断 · 三轮挑战\n学会两种交易，再自己判断\n\n苹果和橙子都可以做多或做空，也可以观望。每轮从 $100 开始，价格路径固定，预报只是线索。\n\n进入今日判断\n01\n选一个摊位\n点击插画中的水果摊，走近摊主。\n02\n试一个交易实验\n跟随摊主完成买入或卖空流程。\n03\n完成两种思路\n掌握做多与做空，理解收益和风险。\n我的市场笔记\n0 / 2 个实验已完成\n手绘市场 · 轻松实验 · 小心风险\nEST. 2026 · STALL STREET",
+      "canvases": [],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "THE FRUIT EXCHANGE — Stall Street",
+      "url": "http://127.0.0.1:8769/sites/stallstreet/source.html#/market",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "source_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}
