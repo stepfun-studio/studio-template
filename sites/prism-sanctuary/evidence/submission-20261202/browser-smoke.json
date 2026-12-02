@@ -1,0 +1,65 @@
+{
+  "id": "prism-sanctuary",
+  "checks": {
+    "desktop": {
+      "bodyText": "PRISM SANCTUARY\n棱镜圣殿\nOPTICAL ARCHITECTURE\nSTUDY / 005\nEXPERIMENT\n01 / SPECTRAL HALL\n艺术模式\n分析模式\n导出\nEXPERIMENTS / 03\n01\nSPECTRAL HALL\n光谱大厅\n02\nMIRROR CORRIDOR\n镜面回廊\n03\nCAPTIVE LIGHT\n光的囚室\nLIGHT AS MATERIAL\n几何塑造光，光显现几何。\n\nCANVAS 2D / RAY TRACED\n01 / SPECTRAL HALL\n光谱大厅\nWHITE LIGHT · CAUCHY DISPERSION\n光在棱镜中展开为空间。\n拖动 光源 / 建筑对象　·　空白拖动 平移　·　Alt + 拖动 环绕\n滚轮 缩放　·　切换视图模式可 360° 拖动观看\nVIEW 100% / YAW -38° / PITCH 54°\nINSTRUMENT PANEL\n三角棱镜 / PRISM\nGLASS · CONVEX POLYGON · PRISM-MAIN\n参数模式\n先体验三个核心参数\n基础\n高级\nLIGHT SOURCE / 光源\n01\n白光 / WHITE\n单色 / MONO\n亮度 / INTENSITY\n86%\nMATERIAL / 材料\n02\n色散系数 B\n0.012 μm²\nGEOMETRY / 几何\n03\n旋转 / ROTATION\n−5.0°\n恢复对象\nLIVE OPTICS\nλ\n550 nm\nn(λ)\n1.520\nθc\n41.14°\nRAYS\n9\nREFLECT\n0\nREFRACT\n18\nTIR\n0\nGEOMETRY SOLVED",
+      "canvases": [
+        {
+          "height": 684,
+          "width": 760
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "棱镜圣殿 · Prism Sanctuary",
+      "url": "http://127.0.0.1:8769/sites/prism-sanctuary/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 14,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "PRISM SANCTUARY\n艺术\n分析\n01\nSPECTRAL HALL\n光谱大厅\n02\nMIRROR CORRIDOR\n镜面回廊\n03\nCAPTIVE LIGHT\n光的囚室\n01 / SPECTRAL HALL\n光谱大厅\nWHITE LIGHT · CAUCHY DISPERSION\n光在棱镜中展开为空间。\n拖动 光源 / 建筑对象　·　空白拖动 平移　·　Alt + 拖动 环绕\n\nINSTRUMENT PANEL\n三角棱镜 / PRISM\n参数模式\n先体验三个核心参数\n基础\n高级\nLIGHT SOURCE / 光源\n01\n白光 / WHITE\n单色 / MONO\n亮度 / INTENSITY\n86%\nMATERIAL / 材料\n02\n色散系数 B\n0.012 μm²\nGEOMETRY / 几何\n03\n旋转 / ROTATION\n−5.0°\n恢复对象\nλ\n550 nm\nn(λ)\n1.520\nθc\n41.14°\nRAYS\n9\nREFLECT\n0\nREFRACT\n18\nTIR\n0\nFIELD GUIDE / 005\n把光当作建筑材料\n操作指南\n光学科普\n01\n编辑建筑\n\n拖动光源或建筑对象改变位置；选中后拖动圆形手柄旋转或缩放。\n\n02\n360° 环绕\n\n切换到视图模式后直接拖动画面，水平旋转一圈，垂直拖动调整俯仰。编辑模式也可按 Alt 拖动。\n\n03\n缩放与平移\n\n滚轮或双指捏合缩放；右键拖动平移。视图工具可左右旋转 15° 或恢复默认镜头。\n\n04\n分析与保存\n\nA / S 切换分析 / 艺术模式；通过导出菜单保存 PNG 或可继续编辑的 JSON。\n\n右侧参数默认只显示亮度、色散与旋转三个核心控件。想要微调方向、波长、折射率或渲染选项时，点击“高级”展开完整参数。\n\n查看光学科普\n开始探索",
+      "canvases": [
+        {
+          "height": 640,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "棱镜圣殿 · Prism Sanctuary",
+      "url": "http://127.0.0.1:8769/sites/prism-sanctuary/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

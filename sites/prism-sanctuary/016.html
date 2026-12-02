@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080A0E">
+<meta name="description" content="棱镜圣殿 · Prism Sanctuary — 一座可以被亲手操纵的光学建筑。">
+<title>棱镜圣殿 · Prism Sanctuary</title>
+<style>
+:root{
+  --bg:#080A0E; --space:#11161D; --graphite:#252D36; --glass:#9AB7CC;
+  --text:#F2F6FA; --muted:#A3B0BD; --dim:#7C8B99; --line:rgba(154,183,204,.24);
+  --line-strong:rgba(154,183,204,.46); --panel:rgba(13,18,24,.96);
+  --white:#F5F8FF; --accent:#B9D6E8; --danger:#E39A9A;
+  --mono:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden}
+body{font-size:14px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+button:disabled,input:disabled,select:disabled{opacity:.35;cursor:not-allowed}
+::selection{background:rgba(120,149,170,.3)}
+.svg-defs{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{height:100%;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:72px minmax(0,1fr) 44px}
+.topbar{display:flex;align-items:center;gap:24px;min-width:0;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(8,10,14,.96);z-index:30}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand>div:last-child{min-width:0}
+.brand-mark{width:31px;height:34px;position:relative;flex:none}
+.brand-mark:before,.brand-mark:after{content:"";position:absolute;inset:2px 4px;border:1px solid var(--glass);transform:skewY(-24deg)}
+.brand-mark:after{inset:8px 9px;border-color:rgba(245,248,255,.72);transform:skewY(24deg)}
+.brand-name{font-size:14px;letter-spacing:.17em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-cn{margin-top:4px;font-size:11px;letter-spacing:.28em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.issue{font:11px/1.5 var(--mono);color:var(--dim);letter-spacing:.06em;padding-left:20px;border-left:1px solid var(--line);white-space:nowrap}
+.top-scene{display:flex;align-items:center;gap:10px;font:11px var(--mono);letter-spacing:.1em;color:var(--muted);margin-left:auto;white-space:nowrap}
+.top-scene strong{color:var(--text);font-weight:500}
+.top-actions{display:flex;align-items:center;gap:8px;flex:none}
+.segmented{display:flex;border:1px solid var(--line);padding:2px;gap:2px;background:rgba(255,255,255,.015)}
+.segmented button{padding:7px 11px;color:var(--muted);font-size:11px;letter-spacing:.06em;white-space:nowrap;transition:background .18s,color .18s}
+.segmented button.active{background:rgba(120,149,170,.14);color:var(--text)}
+.icon-btn{width:32px;height:32px;display:grid;place-items:center;color:var(--muted);border:1px solid transparent;transition:color .18s,border-color .18s,background .18s}
+.icon-btn:hover{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.025)}
+.text-btn{height:32px;padding:0 11px;border:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:.06em;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.text-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.export-wrap{position:relative}
+.export-menu{position:absolute;right:0;top:40px;width:210px;background:#0D1218;border:1px solid var(--line-strong);box-shadow:0 18px 50px rgba(0,0,0,.45);padding:5px;z-index:80}
+.export-menu button{width:100%;display:flex;align-items:center;gap:10px;padding:11px 10px;text-align:left;color:var(--muted);font-size:11px}
+.export-menu button:hover{background:rgba(120,149,170,.1);color:var(--text)}
+.export-menu small{display:block;font:9px var(--mono);color:var(--dim);margin-top:3px}
+.workspace{min-height:0;display:grid;grid-template-columns:216px minmax(0,1fr) 304px;position:relative}
+.scene-rail{border-right:1px solid var(--line);background:rgba(10,13,18,.82);padding:26px 14px 18px;display:flex;flex-direction:column;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2b3540 transparent;z-index:20}
+.rail-label{font:10px var(--mono);letter-spacing:.16em;color:var(--dim);padding:0 10px 16px}
+.scene-nav{display:flex;flex-direction:column;gap:6px}
+.scene-btn{position:relative;display:grid;grid-template-columns:48px 1fr;gap:11px;align-items:center;padding:13px 9px;border:1px solid transparent;text-align:left;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
+.scene-btn:hover{background:rgba(120,149,170,.05);color:var(--text)}
+.scene-btn.active{border-color:var(--line-strong);background:linear-gradient(90deg,rgba(120,149,170,.11),rgba(120,149,170,.025));color:var(--text)}
+.scene-btn.active:before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:2px;background:var(--accent)}
+.scene-thumb{width:48px;height:42px;color:var(--glass);opacity:.72}
+.scene-btn.active .scene-thumb{opacity:1}
+.scene-no{font:10px var(--mono);color:var(--dim);letter-spacing:.1em}
+.scene-en{font-size:11px;letter-spacing:.08em;margin-top:4px;white-space:nowrap}
+.scene-cn{font-size:11px;color:var(--dim);margin-top:4px;letter-spacing:.06em}
+.rail-spacer{flex:1}
+.rail-note{border-top:1px solid var(--line);padding:16px 10px 2px;color:var(--dim);font:10px/1.8 var(--mono);letter-spacing:.02em}
+.rail-note b{color:var(--muted);font-weight:400}
+.stage-shell{position:relative;min-width:0;min-height:0;overflow:hidden;background:var(--bg)}
+#stage{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.stage-shell.view-mode #stage{cursor:grab}
+.stage-shell.panning #stage{cursor:grabbing}
+.canvas-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 100px rgba(0,0,0,.34)}
+.scene-caption{position:absolute;left:26px;top:23px;pointer-events:none;max-width:290px}
+.caption-kicker{font:10px var(--mono);letter-spacing:.17em;color:var(--muted);display:flex;align-items:center;gap:9px}
+.caption-kicker:before{content:"";width:22px;height:1px;background:var(--glass)}
+.caption-title{font-size:22px;font-weight:400;letter-spacing:.12em;margin:10px 0 6px}
+.caption-sub{font:10px/1.7 var(--mono);letter-spacing:.04em;color:var(--dim)}
+.view-tools{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;border:1px solid var(--line);background:rgba(8,10,14,.66);backdrop-filter:blur(8px)}
+.view-tools button{width:34px;height:34px;display:grid;place-items:center;color:var(--muted);border-bottom:1px solid var(--line)}
+.view-tools button:last-child{border-bottom:0}
+.view-tools button:hover,.view-tools button.active{color:var(--text);background:rgba(120,149,170,.12)}
+.stage-foot{position:absolute;left:24px;right:22px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;pointer-events:none}
+.interaction-hint{font:10px/1.7 var(--mono);letter-spacing:.02em;color:var(--dim);max-width:440px}
+.interaction-hint b{color:var(--muted);font-weight:400}
+.view-readout{font:10px/1.7 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.analysis-card{position:absolute;left:24px;bottom:62px;width:250px;border:1px solid var(--line);background:rgba(8,10,14,.82);backdrop-filter:blur(10px);padding:12px 13px;pointer-events:none}
+.analysis-card-head{display:flex;justify-content:space-between;font:10px var(--mono);letter-spacing:.08em;color:var(--muted);padding-bottom:9px;border-bottom:1px solid var(--line)}
+.analysis-card-body{font:11px/1.8 var(--mono);color:var(--muted);padding-top:8px;white-space:pre-wrap}
+.analysis-card-body strong{color:var(--text);font-weight:400}
+.toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,12px);padding:10px 15px;border:1px solid var(--line-strong);background:rgba(13,18,24,.96);color:var(--text);font-size:12px;letter-spacing:.02em;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;max-width:min(90%,480px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.error{border-color:rgba(227,154,154,.5);color:#F1C4C4}
+.guide-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:22px;background:rgba(3,5,8,.66);backdrop-filter:blur(9px)}
+.guide-backdrop[hidden]{display:none}
+.guide-card{width:min(620px,100%);max-height:min(88vh,760px);overflow:auto;border:1px solid var(--line-strong);background:linear-gradient(145deg,rgba(18,25,33,.98),rgba(8,12,17,.98));box-shadow:0 30px 90px rgba(0,0,0,.55)}
+.guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px 26px 18px}
+.guide-kicker{font:9px var(--mono);letter-spacing:.2em;color:var(--glass)}
+.guide-head h2{font-size:23px;font-weight:400;letter-spacing:.08em;margin:10px 0 0}
+.guide-tabs{display:flex;gap:22px;padding:0 26px;border-bottom:1px solid var(--line)}
+.guide-tabs button{padding:10px 0 11px;color:var(--dim);font-size:12px;letter-spacing:.06em;border-bottom:1px solid transparent}
+.guide-tabs button.active{color:var(--text);border-bottom-color:var(--glass)}
+.guide-body{padding:22px 26px 8px}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px}
+.guide-grid article{position:relative;padding-left:34px}
+.guide-no{position:absolute;left:0;top:2px;font:9px var(--mono);color:var(--glass)}
+.guide-grid h3,.science-list h3{font-size:13px;font-weight:500;letter-spacing:.05em;margin:0 0 7px;color:var(--text)}
+.guide-grid p,.science-list p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.guide-note{margin:18px 0 0;padding:12px 14px;border-left:2px solid var(--glass);background:rgba(154,183,204,.06);font-size:12px;line-height:1.7;color:var(--muted)}
+kbd{font:9px var(--mono);padding:1px 5px;border:1px solid var(--line-strong);background:#0A0E13;color:var(--text)}
+.science-list{display:grid;gap:18px}
+.science-list article{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.science-list article:last-child{padding-bottom:0;border-bottom:0}
+.science-formula{font:12px/1.7 var(--mono);color:var(--glass)}
+.guide-foot{display:flex;justify-content:space-between;gap:12px;padding:18px 26px 22px;border-top:1px solid var(--line);margin-top:14px}
+.guide-foot .primary{background:rgba(120,149,170,.16);border-color:var(--glass);color:var(--text)}
+@media(max-width:600px){
+  .guide-backdrop{padding:12px}.guide-card{max-height:92vh}.guide-head{padding:20px 18px 14px}.guide-head h2{font-size:19px}
+  .guide-tabs{padding:0 18px}.guide-body{padding:18px 18px 4px}.guide-grid{grid-template-columns:1fr;gap:16px}
+  .science-list article{grid-template-columns:1fr;gap:5px}.guide-foot{padding:14px 18px 18px}.guide-foot .text-btn{font-size:10px}
+}
+.inspector{border-left:1px solid var(--line);background:var(--panel);min-height:0;display:flex;flex-direction:column;z-index:25}
+.inspector-head{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+.inspector-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.inspector-title{font:600 11px var(--mono);letter-spacing:.15em;color:var(--muted)}
+.selection-name{font-size:15px;letter-spacing:.05em;margin-top:9px;color:var(--text)}
+.selection-meta{font:10px var(--mono);color:var(--dim);margin-top:5px;letter-spacing:.03em}
+.panel-handle{display:none}
+.inspector-scroll{overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#2b3540 transparent}
+.parameter-mode{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:rgba(13,18,24,.98)}
+.parameter-mode-copy strong{display:block;font-size:12px;font-weight:500;color:var(--text);letter-spacing:.04em}
+.parameter-mode-copy small{display:block;margin-top:3px;font-size:10px;color:var(--dim)}
+.parameter-mode .mini-seg{width:132px;flex:none}
+.basic-params .advanced-only{display:none!important}
+.basic-params .control-section{padding-top:18px;padding-bottom:19px}
+.basic-params .section-head{margin-bottom:16px}
+.control-section{padding:16px 18px 17px;border-bottom:1px solid var(--line)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.section-title{font:600 10px var(--mono);letter-spacing:.14em;color:var(--muted)}
+.section-index{font:9px var(--mono);color:var(--dim)}
+.control{margin-top:15px}
+.control:first-of-type{margin-top:0}
+.control-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-bottom:9px}
+.control-label output{font:500 12px var(--mono);color:var(--text);letter-spacing:.02em}
+.range{--fill:50%;appearance:none;-webkit-appearance:none;width:100%;height:18px;background:transparent;cursor:pointer;margin:0;display:block}
+.range::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--glass) 0 var(--fill),#39434E var(--fill) 100%)}
+.range::-moz-range-track{height:2px;background:#39434E}
+.range::-moz-range-progress{height:2px;background:var(--glass)}
+.range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:11px;height:11px;margin-top:-4.5px;border-radius:50%;background:var(--text);border:1px solid #0B0E12;box-shadow:0 0 0 2px rgba(154,183,204,.24)}
+.range::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--text);border:1px solid #0B0E12}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted);margin-top:13px}
+.switch{position:relative;width:30px;height:16px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;border:1px solid #35404B;background:#151B22;pointer-events:none;transition:background .18s,border-color .18s}
+.switch span:after{content:"";position:absolute;width:8px;height:8px;left:3px;top:3px;background:#63717E;transition:transform .18s,background .18s}
+.switch input:checked+span{border-color:var(--glass);background:rgba(120,149,170,.16)}
+.switch input:checked+span:after{transform:translateX(14px);background:var(--text)}
+.switch input:focus-visible+span{outline:1px solid var(--accent);outline-offset:3px}
+.mini-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);padding:2px;gap:2px}
+.mini-seg button{padding:8px 4px;color:var(--muted);font-size:11px;letter-spacing:.04em}
+.mini-seg button.active{background:rgba(154,183,204,.16);color:var(--text)}
+.number-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.number-field label{display:block;font:10px var(--mono);color:var(--dim);margin-bottom:6px;letter-spacing:.05em}
+.number-field input,.select{width:100%;height:32px;background:#0A0E13;border:1px solid var(--line);padding:0 8px;font:11px var(--mono);color:var(--text);border-radius:0}
+.select{cursor:pointer;padding-right:4px}
+.select option{background:#0D1218}
+.inline-note{font:10px/1.7 var(--mono);color:var(--dim);margin-top:10px}
+.inline-note.warn{color:#C7A7A7}
+.panel-footer{padding:12px 18px;display:flex;gap:8px;margin-top:auto}
+.panel-footer .text-btn{flex:1;justify-content:center}
+.telemetry{border-top:1px solid var(--line);display:flex;align-items:center;background:rgba(8,10,14,.98);z-index:35;overflow:hidden}
+.telemetry-title{font:8px var(--mono);letter-spacing:.16em;color:var(--dim);padding:0 18px;white-space:nowrap}
+.stat{display:flex;align-items:baseline;gap:8px;padding:0 18px;border-left:1px solid var(--line);height:18px;white-space:nowrap}
+.stat-label{font:9px var(--mono);letter-spacing:.06em;color:var(--dim)}
+.stat-value{font:11px var(--mono);color:var(--text)}
+.stat-value.accent{color:var(--accent)}
+.telemetry-spacer{flex:1}
+.live-dot{width:4px;height:4px;border-radius:50%;background:#8FB7A2;box-shadow:0 0 7px rgba(143,183,162,.5);margin-right:7px;display:inline-block}
+.live-label{font:8px var(--mono);letter-spacing:.1em;color:var(--dim);padding-right:18px;white-space:nowrap}
+.mobile-only{display:none}
+@media(max-width:1220px){
+  .workspace{grid-template-columns:184px minmax(0,1fr) 282px}
+  .issue{display:none}.brand{min-width:220px}.topbar{gap:14px;padding:0 16px}
+  .scene-rail{padding-left:9px;padding-right:9px}.scene-btn{grid-template-columns:40px 1fr;gap:8px;padding:11px 7px}.scene-thumb{width:40px;height:38px}
+  .stat{padding:0 12px}.telemetry-title{padding:0 12px}
+}
+@media(max-width:980px){
+  .app{grid-template-rows:64px minmax(0,1fr) 40px}
+  .topbar{padding:0 14px;gap:10px}.brand{min-width:0;flex:1}.brand-name{font-size:11px}.brand-cn{font-size:9px}
+  .top-scene{display:none}.top-actions{gap:5px}.top-actions .segmented button{padding:7px 8px}.top-actions .text-btn span{display:none}
+  .workspace{display:block;position:relative}
+  .scene-rail{position:absolute;left:0;right:0;top:0;height:56px;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;background:rgba(8,10,14,.9);overflow-x:auto;overflow-y:hidden;z-index:22}
+  .rail-label,.rail-note,.scene-cn{display:none}.scene-nav{flex-direction:row;gap:6px;height:100%}.scene-btn{flex:1;grid-template-columns:34px 1fr;padding:5px 8px;min-width:0}.scene-thumb{width:34px;height:32px}.scene-en{font-size:9px;margin-top:2px;overflow:hidden;text-overflow:ellipsis}.scene-no{font-size:8px}.scene-btn.active:before{left:8px;right:8px;top:auto;bottom:-1px;width:auto;height:2px}
+  .stage-shell{height:100%;padding-top:56px;padding-bottom:56px}.scene-caption{left:18px;top:72px}.caption-title{font-size:18px}.view-tools{top:70px;right:12px}
+  .inspector{position:fixed;left:0;right:0;bottom:40px;height:min(70vh,620px);border-left:0;border-top:1px solid var(--line-strong);transform:translateY(calc(100% - 56px));transition:transform .25s ease;z-index:45;box-shadow:0 -18px 50px rgba(0,0,0,.35)}
+  body.panel-open .inspector{transform:translateY(0)}
+  .inspector-head{padding:11px 18px;cursor:pointer;position:relative;padding-right:52px}.inspector-head:before{content:"";position:absolute;top:7px;left:50%;width:34px;height:2px;background:#3A4652;transform:translateX(-50%)}
+  .inspector-title-row{align-items:center}.selection-name{font-size:12px;margin-top:5px}.selection-meta{display:none}.panel-handle{display:grid;place-items:center;position:absolute;right:14px;top:14px;width:30px;height:30px;color:var(--muted);border:1px solid var(--line)}
+  .inspector-scroll{display:grid;grid-template-columns:1fr 1fr;align-items:start}.control-section{height:100%;border-right:1px solid var(--line)}.panel-footer{grid-column:1/-1;margin:0}
+  .analysis-card{left:16px;bottom:114px;width:230px}.stage-foot{left:16px;right:14px;bottom:72px}.interaction-hint{font-size:9px}.view-readout{display:none}.toast{bottom:82px}
+  .telemetry-title,.live-label{display:none}.stat{padding:0 10px}.stat-label{font-size:8px}.stat-value{font-size:10px}
+}
+@media(max-width:600px){
+  .app{grid-template-rows:58px minmax(0,1fr) 38px}
+  .topbar{padding:0 10px}.brand-mark{width:24px;height:28px}.brand{gap:7px}.brand-name{font-size:9px;letter-spacing:.08em}.brand-cn{display:none}
+  .top-actions .segmented button{font-size:9px;padding:6px}.top-actions .segmented button .long{display:none}.top-actions .icon-btn{width:28px;height:30px}.top-actions #redoBtn{display:none}.top-actions .text-btn{height:30px;padding:0 8px}
+  .scene-rail{height:52px;padding:5px 7px}.stage-shell{padding-top:52px}.scene-btn{grid-template-columns:26px 1fr;padding:4px 5px;gap:5px}.scene-thumb{width:26px;height:28px}.scene-en{font-size:8px;letter-spacing:.03em}.scene-no{font-size:7px}
+  .scene-caption{left:14px;top:65px;max-width:210px}.caption-kicker{font-size:8px}.caption-title{font-size:16px;margin-top:8px}.caption-sub{font-size:8px}.view-tools{top:63px;right:9px}.view-tools button{width:31px;height:31px}
+  .analysis-card{display:none}.stage-foot{bottom:65px}.interaction-hint{max-width:260px;font-size:9px}.interaction-hint .desktop-hint{display:none}
+  .inspector{bottom:38px;height:min(76vh,680px)}.inspector-scroll{display:block}.control-section{border-right:0}.panel-footer{position:sticky;bottom:0;background:var(--panel)}
+  .telemetry{overflow-x:auto;scrollbar-width:none}.telemetry::-webkit-scrollbar{display:none}.stat{padding:0 9px;height:16px}.stat-label{font-size:8px}.stat-value{font-size:10px}.stat.optional{display:none}
+  .toast{bottom:76px;font-size:11px}.export-menu{right:-2px;top:37px;width:204px}
+}
+@media(max-width:360px){
+  .brand-name{display:none}.brand{gap:0}.topbar{gap:6px;padding:0 8px}.top-actions{gap:3px}.top-actions .segmented button{padding:6px 5px}
+}
+@media(min-width:981px) and (max-height:560px){
+  .app{grid-template-rows:56px minmax(0,1fr) 36px}
+  .scene-rail{padding:12px 10px}.rail-label{padding-bottom:10px}.rail-note{display:none}.scene-btn{padding:9px 7px}
+  .inspector-head{padding:12px 16px 10px}.control-section{padding-top:12px;padding-bottom:12px}
+}
+@media(max-width:980px) and (max-height:500px){
+  .app{grid-template-rows:50px minmax(0,1fr) 32px}
+  .topbar{padding:0 10px}.brand-mark{width:23px;height:26px}.brand-cn{display:none}
+  .scene-rail{height:44px;padding:4px 8px}.stage-shell{padding-top:44px;padding-bottom:44px}
+  .scene-caption{display:none}.view-tools{top:50px;right:8px}.view-tools button{width:28px;height:28px}
+  .stage-foot{bottom:49px}.interaction-hint{font-size:8px}.analysis-card{display:none}.toast{bottom:56px}
+  .inspector{bottom:32px;height:82vh;transform:translateY(calc(100% - 44px))}.inspector-head{padding:6px 16px;height:44px;min-height:44px}.selection-name{font-size:11px;margin-top:3px}.telemetry{height:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="basic-params">
+<svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 7 5 5-5 5"/><path d="M20 12h-9a6 6 0 0 0-6 6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 8"/><path d="M4 4v6h6"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/><path d="M5 13v7h14v-7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><circle cx="8" cy="9" r="1.5"/><path d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M5 15v6h14v-6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5"/><path d="M20 9V4h-5"/><path d="M4 15v5h5"/><path d="M20 15v5h-5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 8"/><path d="M20 4v6h-6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4-1 11-11-3-3L5 16z"/><path d="m14 7 3 3"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6a2 2 0 0 1 4 0v5"/><path d="M12 11V4a2 2 0 0 1 4 0v7"/><path d="M16 11V6a2 2 0 0 1 4 0v9c0 4-3 6-7 6-3 0-5-2-7-5l-2-3a2 2 0 0 1 3-2l1 1"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.7-2.5 2-2.5 3.5"/><path d="M12 16.5h.01"/></symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-30 12 12)"/><path d="m18 3 2 2-2 2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></symbol>
+</svg>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <div><div class="brand-name">PRISM SANCTUARY</div><div class="brand-cn">棱镜圣殿</div></div>
+    </div>
+    <div class="issue">OPTICAL ARCHITECTURE<br>STUDY / 005</div>
+    <div class="top-scene"><span>EXPERIMENT</span><strong id="topSceneName">01 / SPECTRAL HALL</strong></div>
+    <div class="top-actions">
+      <div class="segmented" aria-label="观察模式">
+        <button id="sanctuaryModeBtn" class="active" type="button">艺术<span class="long">模式</span></button>
+        <button id="analysisModeBtn" type="button">分析<span class="long">模式</span></button>
+      </div>
+      <button id="helpBtn" class="icon-btn" type="button" title="操作指南与光学科普" aria-label="操作指南与光学科普"><svg class="icon"><use href="#i-help"/></svg></button>
+      <button id="undoBtn" class="icon-btn" type="button" title="撤销 Ctrl+Z" aria-label="撤销"><svg class="icon"><use href="#i-undo"/></svg></button>
+      <button id="redoBtn" class="icon-btn" type="button" title="重做 Ctrl+Shift+Z" aria-label="重做"><svg class="icon"><use href="#i-redo"/></svg></button>
+      <button id="resetBtn" class="icon-btn" type="button" title="重置当前场景" aria-label="重置当前场景"><svg class="icon"><use href="#i-reset"/></svg></button>
+      <div class="export-wrap">
+        <button id="exportBtn" class="text-btn" type="button" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-export"/></svg><span>导出</span></button>
+        <div id="exportMenu" class="export-menu" role="menu" hidden>
+          <button id="exportPngBtn" type="button" role="menuitem"><svg class="icon"><use href="#i-image"/></svg><span>导出 PNG<small>高分辨率艺术画面</small></span></button>
+          <button id="exportJsonBtn" type="button" role="menuitem"><svg class="icon"><use href="#i-code"/></svg><span>导出场景 JSON<small>保存全部可编辑状态</small></span></button>
+          <button id="importJsonBtn" type="button" role="menuitem"><svg class="icon"><use href="#i-import"/></svg><span>导入场景 JSON<small>恢复并继续创作</small></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <nav class="scene-rail" aria-label="实验场景">
+      <div class="rail-label">EXPERIMENTS / 03</div>
+      <div class="scene-nav">
+        <button class="scene-btn active" type="button" data-scene="spectral">
+          <svg class="scene-thumb" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M4 34h40M8 8v26M40 8v26" stroke="currentColor" stroke-opacity=".25"/><path d="m23 7 10 25H13L23 7Z" stroke="currentColor"/><path d="M2 21h17m8 0 17-7M27 22l17 1M27 23l17 9" stroke="currentColor" stroke-opacity=".65"/></svg>
+          <span><span class="scene-no">01</span><span class="scene-en" style="display:block">SPECTRAL HALL</span><span class="scene-cn" style="display:block">光谱大厅</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="corridor">
+          <svg class="scene-thumb" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M4 34h40M8 8v26M40 8v26" stroke="currentColor" stroke-opacity=".25"/><path d="m13 10 8 8-8 8 15 6-8 7m8-21 8 8-8 8" stroke="currentColor"/><circle cx="13" cy="10" r="1.5" fill="currentColor"/></svg>
+          <span><span class="scene-no">02</span><span class="scene-en" style="display:block">MIRROR CORRIDOR</span><span class="scene-cn" style="display:block">镜面回廊</span></span>
+        </button>
+        <button class="scene-btn" type="button" data-scene="captive">
+          <svg class="scene-thumb" viewBox="0 0 48 42" fill="none" aria-hidden="true"><path d="M4 34h40M8 8v26M40 8v26" stroke="currentColor" stroke-opacity=".25"/><rect x="15" y="5" width="18" height="32" stroke="currentColor"/><path d="m19 11 12 8-12 8 10 6" stroke="currentColor" stroke-opacity=".75"/></svg>
+          <span><span class="scene-no">03</span><span class="scene-en" style="display:block">CAPTIVE LIGHT</span><span class="scene-cn" style="display:block">光的囚室</span></span>
+        </button>
+      </div>
+      <div class="rail-spacer"></div>
+      <div class="rail-note"><b>LIGHT AS MATERIAL</b><br>几何塑造光，光显现几何。<br><br>CANVAS 2D / RAY TRACED</div>
+    </nav>
+    <main class="stage-shell" id="stageShell">
+      <canvas id="stage" tabindex="0" aria-label="棱镜圣殿光学建筑画布。编辑模式可拖动对象；视图模式拖动可 360 度环绕；滚轮缩放，右键拖动平移。" aria-describedby="canvasHelp"></canvas>
+      <div class="canvas-vignette"></div>
+      <div class="scene-caption">
+        <div class="caption-kicker" id="captionKicker">01 / SPECTRAL HALL</div>
+        <h1 class="caption-title" id="captionTitle">光谱大厅</h1>
+        <div class="caption-sub" id="captionSub">WHITE LIGHT · CAUCHY DISPERSION<br>光在棱镜中展开为空间。</div>
+      </div>
+      <div class="view-tools" aria-label="视图工具">
+        <button id="editModeBtn" class="active" type="button" title="编辑模式" aria-label="编辑模式"><svg class="icon"><use href="#i-edit"/></svg></button>
+        <button id="viewModeBtn" type="button" title="环绕观看模式：拖动旋转 360°" aria-label="环绕观看模式"><svg class="icon"><use href="#i-orbit"/></svg></button>
+        <button id="rotateViewLeftBtn" type="button" title="视图左旋 15°" aria-label="视图左旋十五度"><svg class="icon"><use href="#i-left"/></svg></button>
+        <button id="rotateViewRightBtn" type="button" title="视图右旋 15°" aria-label="视图右旋十五度"><svg class="icon"><use href="#i-right"/></svg></button>
+        <button id="resetViewBtn" type="button" title="恢复默认视图" aria-label="恢复默认视图"><svg class="icon"><use href="#i-fit"/></svg></button>
+      </div>
+      <div class="analysis-card" id="analysisCard" hidden>
+        <div class="analysis-card-head"><span>OPTICAL EVENT</span><span id="analysisLambda">λ 550 nm</span></div>
+        <div class="analysis-card-body" id="analysisEvent">等待光线碰撞…</div>
+      </div>
+      <div class="stage-foot">
+        <div class="interaction-hint" id="canvasHelp"><b>拖动</b> 光源 / 建筑对象　·　<b>空白拖动</b> 平移　·　<b>Alt + 拖动</b> 环绕<br><span class="desktop-hint"><b>滚轮</b> 缩放　·　切换视图模式可 360° 拖动观看</span></div>
+        <div class="view-readout" id="viewReadout">VIEW 100% / 0°</div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+    <aside class="inspector" id="inspector" aria-label="光学参数面板">
+      <div class="inspector-head" id="panelHandle">
+        <div class="inspector-title-row"><div class="inspector-title">INSTRUMENT PANEL</div><button class="panel-handle" id="panelToggle" type="button" aria-label="展开或收起参数面板" aria-expanded="false"><svg class="icon"><use href="#i-left"/></svg></button></div>
+        <div class="selection-name" id="selectionName">三角棱镜 / PRISM</div>
+        <div class="selection-meta" id="selectionMeta">GLASS · CONVEX POLYGON</div>
+      </div>
+      <div class="inspector-scroll">
+        <div class="parameter-mode">
+          <div class="parameter-mode-copy"><strong>参数模式</strong><small id="parameterModeHint">先体验三个核心参数</small></div>
+          <div class="mini-seg" aria-label="参数模式"><button id="basicModeBtn" class="active" type="button" aria-pressed="true">基础</button><button id="advancedModeBtn" type="button" aria-pressed="false">高级</button></div>
+        </div>
+        <section class="control-section">
+          <div class="section-head"><span class="section-title">LIGHT SOURCE / 光源</span><span class="section-index">01</span></div>
+          <div class="mini-seg" aria-label="光源模式"><button id="whiteLightBtn" class="active" type="button">白光 / WHITE</button><button id="monoLightBtn" type="button">单色 / MONO</button></div>
+          <div class="switch-row advanced-only"><span>光源启用</span><label class="switch"><input id="lightEnabled" type="checkbox" checked aria-label="启用光源"><span></span></label></div>
+          <div class="control advanced-only"><label class="control-label" for="direction"><span>方向 / DIRECTION</span><output id="directionOut">−4.0°</output></label><input class="range" id="direction" type="range" min="-180" max="180" step="0.1" value="-4"></div>
+          <div class="control advanced-only"><label class="control-label" for="wavelength"><span>波长 / WAVELENGTH</span><output id="wavelengthOut">550 nm</output></label><input class="range" id="wavelength" type="range" min="380" max="700" step="1" value="550"></div>
+          <div class="control"><label class="control-label" for="intensity"><span>亮度 / INTENSITY</span><output id="intensityOut">86%</output></label><input class="range" id="intensity" type="range" min="0" max="100" step="1" value="86"></div>
+          <div class="control advanced-only"><label class="control-label" for="beamWidth"><span>视觉宽度 / WIDTH</span><output id="beamWidthOut">1.4</output></label><input class="range" id="beamWidth" type="range" min="0.5" max="5" step="0.1" value="1.4"></div>
+        </section>
+        <section class="control-section">
+          <div class="section-head"><span class="section-title">MATERIAL / 材料</span><span class="section-index">02</span></div>
+          <div class="control advanced-only"><label class="control-label" for="ior"><span>参考折射率 n₅₅₀</span><output id="iorOut">1.52</output></label><input class="range" id="ior" type="range" min="1" max="2.5" step="0.01" value="1.52"></div>
+          <div class="control"><label class="control-label" for="dispersion"><span>色散系数 B</span><output id="dispersionOut">0.012 μm²</output></label><input class="range" id="dispersion" type="range" min="0" max="0.02" step="0.001" value="0.012"></div>
+          <div class="inline-note advanced-only" id="materialNote">n(λ) = A + B / λ²<br>有效折射率约束：n(λ) ≥ 1.00</div>
+        </section>
+        <section class="control-section">
+          <div class="section-head"><span class="section-title">GEOMETRY / 几何</span><span class="section-index">03</span></div>
+          <div class="number-grid advanced-only">
+            <div class="number-field"><label for="posX">POSITION X</label><input id="posX" type="number" min="80" max="1120" step="1" value="610"></div>
+            <div class="number-field"><label for="posY">POSITION Y</label><input id="posY" type="number" min="60" max="700" step="1" value="380"></div>
+          </div>
+          <div class="control"><label class="control-label" for="rotation"><span>旋转 / ROTATION</span><output id="rotationOut">−5.0°</output></label><input class="range" id="rotation" type="range" min="-180" max="180" step="0.1" value="-5"></div>
+          <div class="control advanced-only"><label class="control-label" for="scale"><span>尺寸 / SCALE</span><output id="scaleOut">1.05×</output></label><input class="range" id="scale" type="range" min="0.3" max="2.5" step="0.01" value="1.05"></div>
+          <div class="number-grid advanced-only" id="mediumSizeFields" hidden>
+            <div class="number-field"><label for="mediumWidth">WIDTH</label><input id="mediumWidth" type="number" min="120" max="900" step="1" value="500"></div>
+            <div class="number-field"><label for="mediumHeight">HEIGHT</label><input id="mediumHeight" type="number" min="120" max="620" step="1" value="600"></div>
+          </div>
+          <div class="control advanced-only" id="objectMaterialRow" hidden><label class="control-label" for="objectMaterial"><span>表面材质</span></label><select id="objectMaterial" class="select"><option value="mirror">镜面 / MIRROR</option><option value="glass">透明玻璃 / GLASS</option></select></div>
+          <div class="panel-footer" style="padding:14px 0 0"><button id="resetObjectBtn" class="text-btn" type="button"><svg class="icon"><use href="#i-reset"/></svg>恢复对象</button></div>
+        </section>
+        <section class="control-section advanced-only">
+          <div class="section-head"><span class="section-title">DISPERSION / 色散</span><span class="section-index">04</span></div>
+          <div class="control"><label class="control-label" for="focusWavelength"><span>分析波长 / FOCUS λ</span><output id="focusIndexOut">n 1.520</output></label><select id="focusWavelength" class="select" aria-label="分析波长"></select></div>
+          <div class="inline-note" id="dispersionNote">9 波长独立追踪 · 400—680 nm</div>
+        </section>
+        <section class="control-section advanced-only">
+          <div class="section-head"><span class="section-title">RENDERING / 渲染</span><span class="section-index">05</span></div>
+          <div class="control"><label class="control-label" for="maxEvents"><span>最大传播事件</span><output id="maxEventsOut">12</output></label><input class="range" id="maxEvents" type="range" min="1" max="24" step="1" value="12"></div>
+          <div class="switch-row"><span>空间网格</span><label class="switch"><input id="gridToggle" type="checkbox" checked aria-label="显示空间网格"><span></span></label></div>
+          <div class="switch-row"><span>光束辉光</span><label class="switch"><input id="glowToggle" type="checkbox" checked aria-label="显示光束辉光"><span></span></label></div>
+          <div class="switch-row"><span>法线与角度标注</span><label class="switch"><input id="annotationsToggle" type="checkbox" checked aria-label="显示法线与角度标注"><span></span></label></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+  <footer class="telemetry" aria-label="实时物理遥测">
+    <div class="telemetry-title">LIVE OPTICS</div>
+    <div class="stat"><span class="stat-label">λ</span><span class="stat-value accent" id="statWavelength">550 nm</span></div>
+    <div class="stat"><span class="stat-label">n(λ)</span><span class="stat-value" id="statIndex">1.520</span></div>
+    <div class="stat"><span class="stat-label">θc</span><span class="stat-value" id="statCritical">41.14°</span></div>
+    <div class="stat"><span class="stat-label">RAYS</span><span class="stat-value" id="statRays">9</span></div>
+    <div class="stat"><span class="stat-label">REFLECT</span><span class="stat-value" id="statReflect">0</span></div>
+    <div class="stat"><span class="stat-label">REFRACT</span><span class="stat-value" id="statRefract">18</span></div>
+    <div class="stat"><span class="stat-label">TIR</span><span class="stat-value" id="statTir">0</span></div>
+    <div class="telemetry-spacer"></div>
+    <div class="live-label"><span class="live-dot"></span>GEOMETRY SOLVED</div>
+  </footer>
+</div>
+<input id="importFile" type="file" accept="application/json,.json" hidden>
+<div class="guide-backdrop" id="guideOverlay" hidden>
+  <section class="guide-card" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <header class="guide-head">
+      <div><div class="guide-kicker">FIELD GUIDE / 005</div><h2 id="guideTitle">把光当作建筑材料</h2></div>
+      <button class="icon-btn" id="guideCloseBtn" type="button" title="关闭指南" aria-label="关闭指南"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="guide-tabs" role="tablist" aria-label="指南分类">
+      <button id="guideTabControls" class="active" type="button" role="tab" aria-selected="true" aria-controls="guideControls">操作指南</button>
+      <button id="guideTabScience" type="button" role="tab" aria-selected="false" aria-controls="guideScience">光学科普</button>
+    </div>
+    <div class="guide-body" id="guideControls" role="tabpanel" aria-labelledby="guideTabControls">
+      <div class="guide-grid">
+        <article><span class="guide-no">01</span><h3>编辑建筑</h3><p>拖动光源或建筑对象改变位置；选中后拖动圆形手柄旋转或缩放。</p></article>
+        <article><span class="guide-no">02</span><h3>360° 环绕</h3><p>切换到视图模式后直接拖动画面，水平旋转一圈，垂直拖动调整俯仰。编辑模式也可按 <kbd>Alt</kbd> 拖动。</p></article>
+        <article><span class="guide-no">03</span><h3>缩放与平移</h3><p>滚轮或双指捏合缩放；右键拖动平移。视图工具可左右旋转 15° 或恢复默认镜头。</p></article>
+        <article><span class="guide-no">04</span><h3>分析与保存</h3><p><kbd>A</kbd> / <kbd>S</kbd> 切换分析 / 艺术模式；通过导出菜单保存 PNG 或可继续编辑的 JSON。</p></article>
+      </div>
+      <p class="guide-note">右侧参数默认只显示亮度、色散与旋转三个核心控件。想要微调方向、波长、折射率或渲染选项时，点击“高级”展开完整参数。</p>
+    </div>
+    <div class="guide-body" id="guideScience" role="tabpanel" aria-labelledby="guideTabScience" hidden>
+      <div class="science-list">
+        <article><span class="science-formula">θᵢ = θᵣ</span><div><h3>镜面反射</h3><p>光碰到镜面时，入射角等于反射角。旋转镜面会改变整条反射路径。</p></div></article>
+        <article><span class="science-formula">n₁ sin θ₁ = n₂ sin θ₂</span><div><h3>折射与色散</h3><p>光穿过玻璃时方向改变。不同波长折射率略有差异，因此白光被分解为九条真实计算的光谱。</p></div></article>
+        <article><span class="science-formula">θᵢ &gt; θc</span><div><h3>全内反射</h3><p>光从高折射率介质射向空气时，若入射角大于临界角，就会完全反射回介质内部。</p></div></article>
+      </div>
+    </div>
+    <footer class="guide-foot">
+      <button id="guideScienceBtn" class="text-btn" type="button">查看光学科普</button>
+      <button id="guideStartBtn" class="text-btn primary" type="button">开始探索</button>
+    </footer>
+  </section>
+</div>
+<script>
+(() => {
+'use strict';
+
+const $ = (id) => document.getElementById(id);
+const TAU = Math.PI * 2;
+const DEG = Math.PI / 180;
+const RAD = 180 / Math.PI;
+const WAVELENGTHS = [400, 430, 460, 490, 520, 550, 580, 620, 680];
+const ROOM = [[90,50],[1110,50],[1130,70],[1130,690],[1110,710],[90,710],[70,690],[70,70]];
+const ROOM_BOUNDS = { minX: 70, maxX: 1130, minY: 50, maxY: 710 };
+const SCENE_META = {
+  spectral: { no:'01', en:'SPECTRAL HALL', cn:'光谱大厅', sub:'WHITE LIGHT · CAUCHY DISPERSION<br>光在棱镜中展开为空间。' },
+  corridor: { no:'02', en:'MIRROR CORRIDOR', cn:'镜面回廊', sub:'VECTOR REFLECTION · MULTIPLE BOUNCES<br>光在镜面之间建立秩序。' },
+  captive: { no:'03', en:'CAPTIVE LIGHT', cn:'光的囚室', sub:'TOTAL INTERNAL REFLECTION · CRITICAL ANGLE<br>光被结构捕获，也被结构释放。' }
+};
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const finite = (v) => typeof v === 'number' && Number.isFinite(v);
+const add = (a,b) => ({x:a.x+b.x, y:a.y+b.y});
+const sub = (a,b) => ({x:a.x-b.x, y:a.y-b.y});
+const mul = (a,s) => ({x:a.x*s, y:a.y*s});
+const dot = (a,b) => a.x*b.x + a.y*b.y;
+const cross = (a,b) => a.x*b.y - a.y*b.x;
+const length = (a) => Math.hypot(a.x,a.y);
+const normalize = (a) => { const l = length(a); return l > 1e-12 ? {x:a.x/l,y:a.y/l} : {x:1,y:0}; };
+const reflect = (i,n) => sub(i, mul(n, 2*dot(i,n)));
+const rotatePoint = (p,a) => ({x:p.x*Math.cos(a)-p.y*Math.sin(a), y:p.x*Math.sin(a)+p.y*Math.cos(a)});
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const fmt = (v, d=1) => finite(v) ? v.toFixed(d).replace('-', '−') : '—';
+const escapeText = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function maxDispersionFor(ior){
+  const denom = 1/(0.7*0.7) - 1/(0.55*0.55);
+  return clamp((ior - 1) / Math.max(denom, 1e-9), 0, 0.02);
+}
+
+function effectiveIndex(wavelength, ior, dispersion){
+  const um = clamp(wavelength,380,700) / 1000;
+  return Math.max(1, ior + dispersion * (1/(um*um) - 1/(0.55*0.55)));
+}
+
+function criticalAngle(n1,n2){
+  if(!(n1 > n2 + 1e-9)) return null;
+  return Math.asin(clamp(n2/n1,0,1));
+}
+
+function refractVector(incident, normal, n1, n2){
+  const i = normalize(incident);
+  let n = normalize(normal);
+  if(dot(i,n) > 0) n = mul(n,-1);
+  const cosi = clamp(-dot(n,i),0,1);
+  const eta = n1/n2;
+  const k = 1 - eta*eta*(1-cosi*cosi);
+  if(k < -1e-10 && n1 > n2){
+    return { dir: normalize(reflect(i,n)), tir:true, cosi, eta, k };
+  }
+  const root = Math.sqrt(Math.max(0,k));
+  let out;
+  if(Math.abs(n1-n2) < 1e-10){
+    out = i;
+  }else{
+    out = normalize(add(mul(i,eta), mul(n, eta*cosi-root)));
+  }
+  return { dir: out, tir:false, cosi, eta, k };
+}
+
+function wavelengthToRGB(wavelength){
+  let r=0,g=0,b=0;
+  const w = clamp(wavelength,380,780);
+  if(w < 440){ r = (440-w)/60; b = 1; }
+  else if(w < 490){ g = (w-440)/50; b = 1; }
+  else if(w < 510){ g = 1; b = (510-w)/20; }
+  else if(w < 580){ r = (w-510)/70; g = 1; }
+  else if(w < 645){ r = 1; g = (645-w)/65; }
+  else { r = 1; }
+  let factor = 1;
+  if(w < 420) factor = 0.55 + 0.45*(w-380)/40;
+  else if(w > 700) factor = 0.55 + 0.45*(780-w)/80;
+  const gamma = 0.8;
+  return [r,g,b].map(v => Math.round(255*Math.pow(clamp(v,0,1)*factor,gamma)));
+}
+
+function pointInPolygon(p, poly){
+  let inside = false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const a=poly[i], b=poly[j];
+    if(((a.y>p.y)!==(b.y>p.y)) && (p.x < (b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)) inside=!inside;
+  }
+  return inside;
+}
+
+function raySegment(origin, dir, a, b){
+  const e = sub(b,a);
+  const den = cross(dir,e);
+  if(Math.abs(den) < 1e-10) return null;
+  const ap = sub(a,origin);
+  const t = cross(ap,e)/den;
+  const u = cross(ap,dir)/den;
+  if(t > 1e-7 && u >= -1e-8 && u <= 1+1e-8) return {t,u,point:add(origin,mul(dir,t))};
+  return null;
+}
+
+function polygonArea(poly){
+  let area=0;
+  for(let i=0;i<poly.length;i++){ const a=poly[i], b=poly[(i+1)%poly.length]; area += a.x*b.y-b.x*a.y; }
+  return area/2;
+}
+
+function polygonsOverlap(a,b){
+  for(const poly of [a,b]){
+    for(let i=0;i<poly.length;i++){
+      const p=poly[i], q=poly[(i+1)%poly.length];
+      const axis={x:-(q.y-p.y),y:q.x-p.x};
+      let minA=Infinity,maxA=-Infinity,minB=Infinity,maxB=-Infinity;
+      for(const v of a){ const d=dot(v,axis); minA=Math.min(minA,d); maxA=Math.max(maxA,d); }
+      for(const v of b){ const d=dot(v,axis); minB=Math.min(minB,d); maxB=Math.max(maxB,d); }
+      if(maxA < minB-1e-7 || maxB < minA-1e-7) return false;
+    }
+  }
+  return true;
+}
+
+function localPoints(obj){
+  if(obj.type === 'prism'){
+    return [{x:0,y:-obj.height*0.52},{x:obj.width*0.483,y:obj.height*0.43},{x:-obj.width*0.483,y:obj.height*0.43}];
+  }
+  if(obj.type === 'medium'){
+    return [{x:-obj.width/2,y:-obj.height/2},{x:obj.width/2,y:-obj.height/2},{x:obj.width/2,y:obj.height/2},{x:-obj.width/2,y:obj.height/2}];
+  }
+  if(obj.material === 'glass'){
+    return [{x:-7,y:-obj.height/2},{x:7,y:-obj.height/2},{x:7,y:obj.height/2},{x:-7,y:obj.height/2}];
+  }
+  return [{x:0,y:-obj.height/2},{x:0,y:obj.height/2}];
+}
+
+function worldPoints(obj){
+  const c={x:obj.x,y:obj.y};
+  return localPoints(obj).map(p => add(c, mul(rotatePoint(p,obj.rotation),obj.scale)));
+}
+
+function geometryFitsRoom(points){
+  return points.every(p => finite(p.x) && finite(p.y) && p.x >= ROOM_BOUNDS.minX+3 && p.x <= ROOM_BOUNDS.maxX-3 && p.y >= ROOM_BOUNDS.minY+3 && p.y <= ROOM_BOUNDS.maxY-3);
+}
+
+let geometryCache = new Map();
+function buildGeometryMap(sourceState){
+  const map=new Map();
+  for(const obj of sourceState.objects){
+    const points = worldPoints(obj);
+    const center = points.reduce((s,p)=>({x:s.x+p.x/points.length,y:s.y+p.y/points.length}),{x:0,y:0});
+    const segments = [];
+    const count = obj.type==='mirror' && obj.material==='mirror' ? 2 : points.length;
+    for(let i=0;i<count;i++){
+      const a=points[i], b=points[(i+1)%count];
+      const e=sub(b,a); let n=normalize({x:e.y,y:-e.x});
+      const mid=mul(add(a,b),.5);
+      if(dot(n,sub(mid,center))<0) n=mul(n,-1);
+      segments.push({a,b,n,kind:obj.material==='mirror'?'mirror':'glass',objectId:obj.id});
+    }
+    const radius = Math.max(...points.map(p=>length(sub(p,center))));
+    map.set(obj.id,{points,center,segments,radius,obj});
+  }
+  return map;
+}
+function rebuildGeometryCache(){ geometryCache=buildGeometryMap(state); }
+
+const roomSegments = ROOM.map((a,i)=>({a:{x:a[0],y:a[1]},b:{x:ROOM[(i+1)%ROOM.length][0],y:ROOM[(i+1)%ROOM.length][1]},kind:'boundary',objectId:null,n:null}));
+
+function findMediumAt(p,sourceState=state,cache=geometryCache){
+  for(const obj of sourceState.objects){
+    if(obj.material!=='glass') continue;
+    const g=cache.get(obj.id);
+    if(g && pointInPolygon(p,g.points)) return obj.id;
+  }
+  return null;
+}
+
+function nearestCollision(origin,dir,cache=geometryCache){
+  let best=null;
+  const consider=(seg)=>{
+    const hit=raySegment(origin,dir,seg.a,seg.b);
+    if(hit && (!best || hit.t < best.t)) best={...hit,...seg};
+  };
+  for(const seg of roomSegments) consider(seg);
+  for(const g of cache.values()) for(const seg of g.segments) consider(seg);
+  return best;
+}
+
+function traceScene(sourceState=state){
+  const rays=[];
+  const stats={rayCount:0,reflect:0,refract:0,tir:0,boundary:0,events:0,finite:true};
+  if(!sourceState.light.enabled) return {rays,stats,focusRay:null};
+  const localGeometry=buildGeometryMap(sourceState);
+  const wavelengths = sourceState.light.mode==='white' ? WAVELENGTHS : [sourceState.light.wavelength];
+  for(const wavelength of wavelengths){
+    const rgb=wavelengthToRGB(wavelength);
+    const ray={wavelength,rgb,points:[{x:sourceState.light.x,y:sourceState.light.y}],events:[],energy:1,length:0,mediumId:null};
+    let pos={x:sourceState.light.x,y:sourceState.light.y};
+    let dir={x:Math.cos(sourceState.light.angle),y:Math.sin(sourceState.light.angle)};
+    let mediumId=findMediumAt(pos,sourceState,localGeometry);
+    let guard=0;
+    while(ray.events.length < sourceState.optics.maxEvents && ray.energy >= sourceState.optics.minEnergy && ray.length < sourceState.optics.maxLength && guard++ < 32){
+      const hit=nearestCollision(pos,dir,localGeometry);
+      if(!hit) break;
+      const remainingLength=sourceState.optics.maxLength-ray.length;
+      if(hit.t>remainingLength){
+        pos=add(pos,mul(dir,Math.max(0,remainingLength)));
+        ray.points.push({x:pos.x,y:pos.y}); ray.length=sourceState.optics.maxLength; break;
+      }
+      const travel=Math.max(0,hit.t);
+      pos={x:hit.point.x,y:hit.point.y};
+      ray.points.push({x:pos.x,y:pos.y});
+      ray.length += travel;
+      const event={type:'boundary',objectId:hit.objectId,point:{x:pos.x,y:pos.y},normal:hit.n?{x:hit.n.x,y:hit.n.y}:null,incoming:{x:dir.x,y:dir.y},outgoing:null,incidentAngle:null,outgoingAngle:null,criticalAngle:null,n1:null,n2:null,energyAfter:0};
+      if(hit.kind==='boundary'){
+        stats.boundary++; stats.events++; ray.events.push(event); ray.energy=0; break;
+      }
+      if(hit.kind==='mirror'){
+        const n=hit.n;
+        dir=normalize(reflect(dir,n));
+        event.type='reflect'; event.normal={x:n.x,y:n.y}; event.outgoing={x:dir.x,y:dir.y};
+        event.incidentAngle=Math.acos(clamp(-dot(event.incoming,n),0,1));
+        event.outgoingAngle=Math.acos(clamp(dot(dir,n),0,1));
+        ray.energy*=0.9; event.energyAfter=ray.energy; stats.reflect++;
+      }else{
+        const inside = mediumId===hit.objectId;
+        const obj=sourceState.objects.find(o=>o.id===hit.objectId);
+        const ng=obj?effectiveIndex(wavelength,sourceState.material.ior,sourceState.material.dispersion):1;
+        const n1=inside?ng:1, n2=inside?1:ng;
+        let n={x:hit.n.x,y:hit.n.y};
+        if(dot(dir,n)>0) n=mul(n,-1);
+        const result=refractVector(dir,n,n1,n2);
+        dir=result.dir;
+        event.normal={x:n.x,y:n.y}; event.outgoing={x:dir.x,y:dir.y};
+        event.incidentAngle=Math.acos(clamp(result.cosi,0,1));
+        event.outgoingAngle=result.tir?event.incidentAngle:Math.acos(clamp(dot(dir,n),0,1));
+        event.n1=n1; event.n2=n2; event.criticalAngle=criticalAngle(n1,n2);
+        if(result.tir){
+          event.type='tir'; ray.energy*=0.97; stats.tir++;
+        }else{
+          event.type='refract'; mediumId=inside?null:hit.objectId; ray.energy*=0.985; stats.refract++;
+        }
+        event.energyAfter=ray.energy;
+      }
+      ray.events.push(event); stats.events++;
+      pos=add(pos,mul(dir,sourceState.optics.offset));
+      if(!finite(pos.x)||!finite(pos.y)||!finite(dir.x)||!finite(dir.y)){ stats.finite=false; break; }
+    }
+    if(!ray.points.every(p=>finite(p.x)&&finite(p.y))) stats.finite=false;
+    rays.push(ray); stats.rayCount++;
+  }
+  const focusRay=rays.find(r=>Math.abs(r.wavelength-sourceState.focusWavelength)<0.1)||rays[0]||null;
+  return {rays,stats,focusRay};
+}
+
+function createPreset(scene){
+  const base={
+    version:1, scene, focusWavelength:550,
+    light:{x:175,y:345,angle:-4*DEG,enabled:true,mode:'white',wavelength:550,intensity:.86,width:1.4},
+    material:{ior:1.52,dispersion:.012},
+    optics:{maxEvents:12,minEnergy:.025,maxLength:5000,epsilon:.05,offset:.08},
+    render:{mode:'sanctuary',grid:true,glow:true,annotations:true},
+    view:{x:600,y:380,zoom:1,rotation:0,pitch:54*DEG},
+    selectedId:'prism-main', objects:[]
+  };
+  if(scene==='spectral'){
+    base.objects=[{id:'prism-main',type:'prism',x:610,y:380,rotation:-5*DEG,scale:1.05,width:300,height:280,material:'glass'}];
+  }else if(scene==='corridor'){
+    base.light={...base.light,x:150,y:200,angle:0};
+    base.selectedId='mirror-1';
+    base.objects=[
+      {id:'mirror-1',type:'mirror',x:390,y:200,rotation:-45*DEG,scale:1,width:14,height:150,material:'mirror'},
+      {id:'mirror-2',type:'mirror',x:390,y:420,rotation:-45*DEG,scale:1,width:14,height:150,material:'mirror'},
+      {id:'mirror-3',type:'mirror',x:700,y:420,rotation:-45*DEG,scale:1,width:14,height:150,material:'mirror'},
+      {id:'mirror-4',type:'mirror',x:700,y:640,rotation:-45*DEG,scale:1,width:14,height:150,material:'mirror'},
+      {id:'mirror-5',type:'mirror',x:1000,y:640,rotation:45*DEG,scale:1,width:14,height:150,material:'mirror'},
+      {id:'mirror-6',type:'mirror',x:1000,y:420,rotation:-45*DEG,scale:1,width:14,height:150,material:'mirror'}
+    ];
+  }else{
+    base.light={...base.light,x:540,y:330,angle:48*DEG};
+    base.selectedId='chamber-main';
+    base.objects=[{id:'chamber-main',type:'medium',x:620,y:390,rotation:0,scale:1,width:500,height:600,material:'glass'}];
+  }
+  return base;
+}
+
+function num(v,fallback,min,max){
+  return finite(v)?clamp(v,min,max):fallback;
+}
+
+function normalizeState(input,strict=false){
+  if(!input || typeof input!=='object' || Array.isArray(input)) throw new Error('场景根节点必须是对象');
+  const scene=['spectral','corridor','captive'].includes(input.scene)?input.scene:'spectral';
+  const s=createPreset(scene);
+  const light=input.light&&typeof input.light==='object'?input.light:{};
+  s.light={
+    x:num(light.x,s.light.x,80,1120), y:num(light.y,s.light.y,60,700),
+    angle:finite(light.angle)?wrapAngle(light.angle):s.light.angle,
+    enabled:typeof light.enabled==='boolean'?light.enabled:s.light.enabled,
+    mode:light.mode==='mono'?'mono':'white', wavelength:Math.round(num(light.wavelength,550,380,700)),
+    intensity:num(light.intensity,s.light.intensity,0,1), width:num(light.width,s.light.width,.5,5)
+  };
+  const material=input.material&&typeof input.material==='object'?input.material:{};
+  s.material.ior=num(material.ior,1.52,1,2.5);
+  s.material.dispersion=num(material.dispersion,.012,0,maxDispersionFor(s.material.ior));
+  const optics=input.optics&&typeof input.optics==='object'?input.optics:{};
+  s.optics={maxEvents:Math.round(num(optics.maxEvents,12,1,24)),minEnergy:num(optics.minEnergy,.025,.001,.2),maxLength:num(optics.maxLength,5000,500,10000),epsilon:num(optics.epsilon,.05,.001,.2),offset:num(optics.offset,.08,.02,.3)};
+  const render=input.render&&typeof input.render==='object'?input.render:{};
+  s.render={mode:render.mode==='analysis'?'analysis':'sanctuary',grid:render.grid!==false,glow:render.glow!==false,annotations:render.annotations!==false};
+  const view=input.view&&typeof input.view==='object'?input.view:{};
+  s.view={x:num(view.x,600,0,1200),y:num(view.y,380,0,760),zoom:num(view.zoom,1,.45,3),rotation:finite(view.rotation)?wrapAngle(view.rotation):0,pitch:num(view.pitch,54*DEG,25*DEG,75*DEG)};
+  if(Array.isArray(input.objects)){
+    const ids=new Set(); const objects=[];
+    for(const raw of input.objects.slice(0,12)){
+      if(!raw || typeof raw!=='object' || !['prism','mirror','medium'].includes(raw.type)){ if(strict) throw new Error('包含无效对象类型'); else continue; }
+      const id=typeof raw.id==='string' && /^[a-zA-Z0-9_-]{1,48}$/.test(raw.id)?raw.id:`object-${objects.length+1}`;
+      if(ids.has(id)){ if(strict) throw new Error('对象 ID 重复'); else continue; }
+      ids.add(id);
+      objects.push({
+        id,type:raw.type,x:num(raw.x,600,70,1130),y:num(raw.y,380,50,710),
+        rotation:finite(raw.rotation)?wrapAngle(raw.rotation):0,scale:num(raw.scale,1,.3,2.5),
+        width:num(raw.width,raw.type==='medium'?500:300,20,900),height:num(raw.height,raw.type==='medium'?600:280,20,680),
+        material:raw.material==='mirror'?'mirror':'glass'
+      });
+    }
+    if(strict && objects.length!==input.objects.length) throw new Error('对象数量或 ID 校验失败');
+    s.objects=objects;
+  }
+  if(!s.objects.length){ if(strict) throw new Error('场景至少需要一个建筑对象'); s.objects=createPreset(scene).objects; }
+  s.selectedId=s.objects.some(o=>o.id===input.selectedId)?input.selectedId:s.objects[0].id;
+  s.focusWavelength=Math.round(num(input.focusWavelength,550,380,700));
+  if(s.light.mode==='white' && !WAVELENGTHS.includes(s.focusWavelength)) s.focusWavelength=550;
+  if(s.light.mode==='mono') s.focusWavelength=s.light.wavelength;
+  if(strict){
+    for(const obj of s.objects){
+      const pts=worldPoints(obj);
+      if(!geometryFitsRoom(pts)) throw new Error(`对象 ${obj.id} 超出建筑边界`);
+      if(obj.type==='prism' && obj.material!=='glass') throw new Error('棱镜必须使用透明材质');
+      if(obj.type==='medium' && obj.material!=='glass') throw new Error('透明介质必须使用玻璃材质');
+    }
+    const glasses=s.objects.filter(o=>o.material==='glass');
+    for(let i=0;i<glasses.length;i++) for(let j=i+1;j<glasses.length;j++){
+      if(polygonsOverlap(worldPoints(glasses[i]),worldPoints(glasses[j]))) throw new Error('透明介质不允许重叠');
+    }
+  }
+  return s;
+}
+
+let state=createPreset('spectral');
+let currentTrace=null;
+let geometryDirty=true;
+let renderQueued=false;
+let lastFrameTime=0;
+const history=[];
+const redoStack=[];
+let transaction=null;
+let interactionMode='edit';
+let drag=null;
+let pointers=new Map();
+let pinch=null;
+let toastTimer=0;
+let viewport={w:1,h:1,dpr:1};
+let selectionHandles={};
+
+const BEAM_Z = 62;
+const v3 = (x,y,z=0) => ({x,y,z});
+const add3 = (a,b) => v3(a.x+b.x,a.y+b.y,a.z+b.z);
+const sub3 = (a,b) => v3(a.x-b.x,a.y-b.y,a.z-b.z);
+const mul3 = (a,s) => v3(a.x*s,a.y*s,a.z*s);
+const dot3 = (a,b) => a.x*b.x+a.y*b.y+a.z*b.z;
+const cross3 = (a,b) => v3(a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x);
+const norm3 = (a) => { const l=Math.hypot(a.x,a.y,a.z); return l>1e-9?mul3(a,1/l):v3(0,0,1); };
+
+function getViewTransform(w,h,exporting=false){
+  const aspect=Math.max(.2,w/h);
+  const vfov=42*DEG;
+  const hfov=2*Math.atan(Math.tan(vfov/2)*aspect);
+  const fitDistance=(680/.95)/Math.sin(Math.min(vfov,hfov)/2);
+  const distance=fitDistance/state.view.zoom;
+  const yaw=-38*DEG+state.view.rotation;
+  const pitch=state.view.pitch;
+  const target=v3(state.view.x,state.view.y,35);
+  const cam=v3(
+    target.x+Math.sin(yaw)*Math.cos(pitch)*distance,
+    target.y-Math.cos(yaw)*Math.cos(pitch)*distance,
+    target.z+Math.sin(pitch)*distance
+  );
+  const forward=norm3(sub3(target,cam));
+  const right=norm3(cross3(forward,v3(0,0,1)));
+  const up=cross3(right,forward);
+  const f=h/(2*Math.tan(vfov/2));
+  return {w,h,cx:w/2,cy:h/2+(exporting?0:8),cam,forward,right,up,f,distance,yaw,pitch,target,aspect,vfov,scale:f/distance};
+}
+
+function project3D(p,t){
+  const rel=sub3(p,t.cam);
+  const depth=dot3(rel,t.forward);
+  if(depth<1) return null;
+  const x=dot3(rel,t.right), y=dot3(rel,t.up);
+  return {x:t.cx+t.f*x/depth,y:t.cy-t.f*y/depth,depth,scale:t.f/depth};
+}
+
+function worldToScreen(p,t=null){
+  const v=t||getViewTransform(viewport.w,viewport.h,false);
+  return project3D(v3(p.x,p.y,p.z??BEAM_Z),v)||{x:v.cx,y:v.cy,depth:v.distance,scale:v.scale};
+}
+
+function screenToWorld(p,t=null,planeZ=BEAM_Z){
+  const v=t||getViewTransform(viewport.w,viewport.h,false);
+  const nx=(p.x-v.cx)/v.f, ny=-(p.y-v.cy)/v.f;
+  const dir=norm3(add3(v.forward,add3(mul3(v.right,nx),mul3(v.up,ny))));
+  if(Math.abs(dir.z)<1e-6) return {x:v.target.x,y:v.target.y};
+  const k=(planeZ-v.cam.z)/dir.z;
+  return {x:v.cam.x+dir.x*k,y:v.cam.y+dir.y*k};
+}
+
+function panByScreenDelta(dx,dy,t){
+  const a=screenToWorld({x:t.cx,y:t.cy},t,0);
+  const b=screenToWorld({x:t.cx+dx,y:t.cy+dy},t,0);
+  state.view.x-=b.x-a.x; state.view.y-=b.y-a.y;
+}
+
+function polygonPath(ctx,points,close=true){
+  if(!points.length) return;
+  ctx.beginPath(); ctx.moveTo(points[0].x,points[0].y);
+  for(let i=1;i<points.length;i++) ctx.lineTo(points[i].x,points[i].y);
+  if(close) ctx.closePath();
+}
+
+function roundedRectPath(ctx,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2); ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.closePath();
+}
+
+function path3D(ctx,points,t,close=true,z=null){
+  const pts=points.map(p=>project3D(v3(p.x,p.y,z??p.z??0),t)).filter(Boolean);
+  if(pts.length<2) return false;
+  polygonPath(ctx,pts,close); return true;
+}
+
+function fill3(ctx,points,t,fill,stroke=null,lw=1,z=null){
+  if(!path3D(ctx,points,t,true,z)) return;
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+}
+
+function stroke3(ctx,points,t,stroke,lw=1,z=null,dash=null){
+  if(!path3D(ctx,points,t,false,z)) return;
+  ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.stroke();ctx.setLineDash([]);
+}
+
+function faceDepth(points,t){
+  let d=0,n=0;
+  for(const p of points){const q=project3D(p,t);if(q){d+=q.depth;n++;}}
+  return n?d/n:Infinity;
+}
+
+function shade(hex,factor){
+  const h=hex.replace('#','');
+  const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+  return `rgb(${clamp(Math.round(r*factor),0,255)},${clamp(Math.round(g*factor),0,255)},${clamp(Math.round(b*factor),0,255)})`;
+}
+
+let noisePattern=null;
+let architectureCache=null;
+let architectureCacheKey='';
+function getNoisePattern(ctx){
+  if(noisePattern) return noisePattern;
+  const n=document.createElement('canvas');n.width=n.height=96;
+  const nc=n.getContext('2d'),img=nc.createImageData(96,96);let seed=73821;
+  for(let i=0;i<img.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const v=seed>>>24;img.data[i]=img.data[i+1]=img.data[i+2]=v;img.data[i+3]=255;}
+  nc.putImageData(img,0,0);noisePattern=ctx.createPattern(n,'repeat');return noisePattern;
+}
+
+function drawBackground(ctx,w,h){
+  const bg=ctx.createLinearGradient(0,0,0,h);
+  bg.addColorStop(0,'#05070A');bg.addColorStop(.55,'#0A0F15');bg.addColorStop(1,'#05070A');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+  const glow=ctx.createRadialGradient(w*.52,h*.42,0,w*.52,h*.42,Math.max(w,h)*.62);
+  glow.addColorStop(0,'rgba(72,101,124,.28)');glow.addColorStop(.5,'rgba(27,42,56,.12)');glow.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+}
+
+function drawBox(ctx,t,cx,cy,w,d,h,z0,colors={}){
+  const x0=cx-w/2,x1=cx+w/2,y0=cy-d/2,y1=cy+d/2,z1=z0+h;
+  const p=[v3(x0,y0,z0),v3(x1,y0,z0),v3(x1,y1,z0),v3(x0,y1,z0),v3(x0,y0,z1),v3(x1,y0,z1),v3(x1,y1,z1),v3(x0,y1,z1)];
+  const faces=[
+    {i:[4,5,6,7],c:colors.top||'#303A45'},
+    {i:[0,1,5,4],c:colors.front||'#1B232C'},
+    {i:[1,2,6,5],c:colors.right||'#222C36'},
+    {i:[2,3,7,6],c:colors.back||'#171E26'},
+    {i:[3,0,4,7],c:colors.left||'#202933'}
+  ].map(f=>({...f,depth:faceDepth(f.i.map(i=>p[i]),t)})).sort((a,b)=>b.depth-a.depth);
+  for(const f of faces) fill3(ctx,f.i.map(i=>p[i]),t,f.c,'rgba(120,149,170,.16)',.7);
+}
+
+function drawWallSegment(ctx,t,a,b,width,height){
+  const e=sub(b,a),n=normalize({x:e.y,y:-e.x});
+  const ao=add(a,mul(n,width)),bo=add(b,mul(n,width));
+  const A=v3(a.x,a.y,0),B=v3(b.x,b.y,0),AO=v3(ao.x,ao.y,0),BO=v3(bo.x,bo.y,0);
+  const A1=v3(a.x,a.y,height),B1=v3(b.x,b.y,height),AO1=v3(ao.x,ao.y,height),BO1=v3(bo.x,bo.y,height);
+  const faces=[
+    {p:[A,B,B1,A1],c:'#202A34'},{p:[AO,BO,BO1,AO1],c:'#2B3641'},
+    {p:[A1,B1,BO1,AO1],c:'#414D59'}
+  ].map(f=>({...f,depth:faceDepth(f.p,t)})).sort((a,b)=>b.depth-a.depth);
+  for(const f of faces) fill3(ctx,f.p,t,f.c,'rgba(145,178,202,.30)',.8);
+}
+
+function drawCylinder(ctx,t,cx,cy,r,h,z0,top='#222C36',side='#161D25'){
+  const bottom=[],topPts=[];
+  for(let i=0;i<32;i++){const a=i/32*TAU;bottom.push(v3(cx+Math.cos(a)*r,cy+Math.sin(a)*r,z0));topPts.push(v3(cx+Math.cos(a)*r,cy+Math.sin(a)*r,z0+h));}
+  const faces=[];
+  for(let i=0;i<32;i++){const j=(i+1)%32;faces.push({p:[bottom[i],bottom[j],topPts[j],topPts[i]],c:i%2?side:shade(side,1.12),depth:faceDepth([bottom[i],bottom[j],topPts[j],topPts[i]],t)});}
+  faces.sort((a,b)=>b.depth-a.depth);
+  for(const f of faces) fill3(ctx,f.p,t,f.c,'rgba(120,149,170,.08)',.4);
+  fill3(ctx,topPts,t,top,'rgba(150,188,211,.32)',.9);
+}
+
+function drawFloor(ctx,t){
+  const room=ROOM.map(p=>v3(p[0],p[1],0));
+  const sides=[];
+  for(let i=0;i<room.length;i++){
+    const a=room[i],b=room[(i+1)%room.length];
+    sides.push({p:[a,b,v3(b.x,b.y,-30),v3(a.x,a.y,-30)],depth:faceDepth([a,b,v3(b.x,b.y,-30),v3(a.x,a.y,-30)],t)});
+  }
+  sides.sort((a,b)=>b.depth-a.depth);
+  for(const s of sides) fill3(ctx,s.p,t,'#0B1016','rgba(120,149,170,.12)',.6);
+  const c=v3(600,380,0);
+  fill3(ctx,room,t,'#17212B','rgba(145,178,202,.52)',1.2);
+  const inner=room.map(p=>v3(lerp(c.x,p.x,.982),lerp(c.y,p.y,.982),1));
+  fill3(ctx,inner,t,'#1A2530',null,0);
+  const top=project3D(v3(600,380,0),t),bottom=project3D(v3(600,710,0),t);
+  if(top&&bottom){
+    const g=ctx.createLinearGradient(0,top.y,0,bottom.y);
+    g.addColorStop(0,'rgba(64,84,101,.42)');g.addColorStop(.55,'rgba(31,44,56,.20)');g.addColorStop(1,'rgba(7,11,16,.42)');
+    path3D(ctx,inner,t,true,1);ctx.fillStyle=g;ctx.fill();
+  }
+}
+
+function drawGrid(ctx,t){
+  if(!state.render.grid) return;
+  ctx.save();path3D(ctx,ROOM.map(p=>v3(p[0],p[1],2)),t,true,2);ctx.clip();
+  for(let x=70;x<=1130;x+=40) stroke3(ctx,[v3(x,50,2),v3(x,710,2)],t,(x-70)%200===0?'rgba(151,185,208,.24)':'rgba(133,166,188,.085)',.7,2);
+  for(let y=50;y<=710;y+=40) stroke3(ctx,[v3(70,y,2),v3(1130,y,2)],t,(y-50)%200===0?'rgba(151,185,208,.24)':'rgba(133,166,188,.085)',.7,2);
+  ctx.restore();
+}
+
+function drawArchitecture(ctx,t){
+  drawFloor(ctx,t);drawGrid(ctx,t);
+  for(let i=0;i<ROOM.length;i++){
+    const a={x:ROOM[i][0],y:ROOM[i][1]},b={x:ROOM[(i+1)%ROOM.length][0],y:ROOM[(i+1)%ROOM.length][1]};
+    drawWallSegment(ctx,t,a,b,13,34);
+  }
+  const corners=[[90,50],[1130,70],[1110,710],[70,690]];
+  for(const [x,y] of corners){
+    drawBox(ctx,t,x,y,24,24,128,0,{top:'#4A5866',front:'#242F3A',right:'#303C48',back:'#1C252E',left:'#28333E'});
+    stroke3(ctx,[v3(x+12,y+12,10),v3(x+12,y+12,118)],t,'rgba(198,225,241,.34)',1.1);
+  }
+  for(let i=0;i<corners.length;i++){
+    const a=corners[i],b=corners[(i+1)%corners.length];
+    stroke3(ctx,[v3(a[0],a[1],128),v3(b[0],b[1],128)],t,'rgba(151,185,208,.44)',1.35,128);
+  }
+  if(state.scene==='spectral'){drawCylinder(ctx,t,610,380,176,7,0,'#2C3945','#18212A');drawFloorPool(ctx,t,610,380,235,'rgba(126,178,208,.10)');}
+  if(state.scene==='captive'){drawBox(ctx,t,620,390,536,636,6,0,{top:'#25313C',front:'#151D25',right:'#1C2731',back:'#111920',left:'#1A242D'});drawFloorPool(ctx,t,620,390,300,'rgba(126,178,208,.08)');}
+}
+
+function drawFloorPool(ctx,t,cx,cy,r,color){
+  const pts=[];for(let i=0;i<=32;i++){const a=i/32*TAU;pts.push(v3(cx+Math.cos(a)*r,cy+Math.sin(a)*r,3));}
+  const c=project3D(v3(cx,cy,3),t);if(!c)return;
+  const g=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,r*t.scale);
+  g.addColorStop(0,color);g.addColorStop(.55,color.replace(/[\d.]+\)$/,'0.035)'));g.addColorStop(1,'rgba(0,0,0,0)');
+  path3D(ctx,pts,t,true,3);ctx.fillStyle=g;ctx.fill();
+}
+
+const dustMotes=(()=>{let seed=9417;const a=[];for(let i=0;i<72;i++){seed=(seed*1664525+1013904223)>>>0;const x=90+(seed%980);seed=(seed*1664525+1013904223)>>>0;const y=60+(seed%610);seed=(seed*1664525+1013904223)>>>0;const z=18+(seed%150);a.push(v3(x,y,z));}return a;})();
+function drawDust(ctx,t){
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<dustMotes.length;i++){
+    const p=project3D(dustMotes[i],t);if(!p)continue;
+    const a=.05+.08*(.5+.5*Math.sin(i*2.17));
+    ctx.fillStyle=`rgba(185,214,232,${a})`;ctx.beginPath();ctx.arc(p.x,p.y,clamp(p.scale*1.4,.35,1.1),0,TAU);ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawCachedArchitecture(ctx,w,h,t){
+  const key=[state.scene,state.render.grid?1:0,w,h,viewport.dpr,t.yaw,t.pitch,t.cam.x,t.cam.y,t.cam.z,t.target.x,t.target.y,t.zoom||state.view.zoom].map(v=>typeof v==='number'?v.toFixed(4):v).join('|');
+  if(architectureCache&&architectureCacheKey===key){ctx.drawImage(architectureCache,0,0,w,h);return;}
+  if(!architectureCache) architectureCache=document.createElement('canvas');
+  const pw=Math.max(1,Math.round(w*viewport.dpr)),ph=Math.max(1,Math.round(h*viewport.dpr));
+  if(architectureCache.width!==pw||architectureCache.height!==ph){architectureCache.width=pw;architectureCache.height=ph;}
+  const c=architectureCache.getContext('2d');c.setTransform(viewport.dpr,0,0,viewport.dpr,0,0);c.clearRect(0,0,w,h);
+  drawBackground(c,w,h);drawArchitecture(c,t);drawDust(c,t);
+  architectureCacheKey=key;ctx.drawImage(architectureCache,0,0,w,h);
+}
+
+function isInteracting(){ return !!drag||!!pinch; }
+
+function drawFloorLight(ctx,t){
+  if(!currentTrace||!state.light.enabled||!state.render.glow||isInteracting()) return;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(const ray of currentTrace.rays){
+    const rgb=ray.rgb.join(',');
+    for(let i=0;i<ray.points.length-1;i++){
+      const a=ray.points[i],b=ray.points[i+1];
+      stroke3(ctx,[v3(a.x,a.y,3),v3(b.x,b.y,3)],t,`rgba(${rgb},${.05*state.light.intensity})`,state.light.width*5.2,3);
+    }
+  }
+  ctx.restore();
+}
+
+function drawObjectShadows(ctx,t){
+  if(isInteracting()) return;
+  ctx.save();ctx.fillStyle='rgba(0,0,0,.34)';
+  for(const obj of state.objects){
+    const g=geometryCache.get(obj.id);if(!g)continue;
+    const pts=g.points.map(p=>v3(p.x+22,p.y+30,2));
+    if(obj.type==='mirror'&&obj.material==='mirror'){
+      stroke3(ctx,pts,t,'rgba(0,0,0,.38)',22,2);
+    }else if(path3D(ctx,pts,t,true,2)) ctx.fill();
+  }
+  ctx.restore();
+}
+
+function glassHeight(obj){ return obj.type==='prism'?128:obj.type==='medium'?158:104; }
+
+function drawGlass(ctx,t,g,obj,overlay=false){
+  const pts=g.points,h=glassHeight(obj);
+  const faces=[];
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length];
+    const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+    const n=normalize({x:b.y-a.y,y:-(b.x-a.x)});
+    const toCam=sub3(t.cam,v3(mid.x,mid.y,h/2));
+    const front=dot3(v3(n.x,n.y,0),toCam)>0;
+    const p=[v3(a.x,a.y,2),v3(b.x,b.y,2),v3(b.x,b.y,h),v3(a.x,a.y,h)];
+    faces.push({p,front,depth:faceDepth(p,t)});
+  }
+  faces.sort((a,b)=>b.depth-a.depth);
+  if(!overlay){
+    for(const f of faces){
+      const a=project3D(f.p[0],t),b=project3D(f.p[3],t);if(!a||!b)continue;
+      const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      grad.addColorStop(0,f.front?'rgba(52,88,112,.28)':'rgba(31,54,72,.13)');
+      grad.addColorStop(.55,f.front?'rgba(137,194,224,.15)':'rgba(77,119,148,.07)');
+      grad.addColorStop(1,f.front?'rgba(205,235,250,.22)':'rgba(112,163,193,.10)');
+      fill3(ctx,f.p,t,grad,'rgba(164,208,234,.32)',.75);
+    }
+    const top=pts.map(p=>v3(p.x,p.y,h));
+    fill3(ctx,top,t,'rgba(164,216,242,.16)','rgba(205,235,250,.88)',1.2,h);
+    const beam=pts.map(p=>v3(p.x,p.y,BEAM_Z));
+    stroke3(ctx,[...beam,beam[0]],t,'rgba(173,216,238,.20)',.7,BEAM_Z);
+  }else{
+    ctx.save();ctx.globalCompositeOperation='screen';
+    for(const f of faces){
+      if(!f.front)continue;
+      const a=project3D(f.p[0],t),b=project3D(f.p[3],t);if(!a||!b)continue;
+      const grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      grad.addColorStop(0,'rgba(120,180,215,0)');grad.addColorStop(.48,'rgba(190,229,248,.05)');grad.addColorStop(.56,'rgba(220,242,255,.10)');grad.addColorStop(.72,'rgba(120,180,215,0)');
+      fill3(ctx,f.p,t,grad,null,0);
+    }
+    ctx.restore();
+    const top=pts.map(p=>v3(p.x,p.y,h));
+    stroke3(ctx,[...top,top[0]],t,'rgba(220,242,255,.96)',1.3,h);
+  }
+  for(let i=0;i<pts.length;i++){
+    const a=pts[i],b=pts[(i+1)%pts.length];
+    stroke3(ctx,[v3(a.x,a.y,2),v3(a.x,a.y,h)],t,'rgba(169,211,234,.50)',.85);
+    stroke3(ctx,[v3(a.x,a.y,2),v3(b.x,b.y,2)],t,'rgba(130,173,199,.30)',.7,2);
+    if(obj.type==='medium'){
+      for(const z of [h*.34,h*.67]) stroke3(ctx,[v3(a.x,a.y,z),v3(b.x,b.y,z)],t,'rgba(145,190,215,.13)',.55,z);
+    }
+  }
+}
+
+function drawMirror(ctx,t,g,obj){
+  const a=g.points[0],b=g.points[1],d=normalize(sub(b,a)),n={x:-d.y,y:d.x};
+  drawBox(ctx,t,a.x,a.y,10,10,14,0,{top:'#394550',front:'#171E26',right:'#222C36'});
+  drawBox(ctx,t,b.x,b.y,10,10,14,0,{top:'#394550',front:'#171E26',right:'#222C36'});
+  const off=mul(n,2.5);
+  const p=[v3(a.x+off.x,a.y+off.y,10),v3(b.x+off.x,b.y+off.y,10),v3(b.x+off.x,b.y+off.y,112),v3(a.x+off.x,a.y+off.y,112)];
+  const s=p.map(q=>project3D(q,t));if(s.some(q=>!q))return;
+  const grad=ctx.createLinearGradient(s[0].x,s[0].y,s[2].x,s[2].y);
+  grad.addColorStop(0,'#18222C');grad.addColorStop(.28,'#5C7284');grad.addColorStop(.5,'#D2E1EA');grad.addColorStop(.56,'#4B6172');grad.addColorStop(1,'#111A22');
+  fill3(ctx,p,t,grad,'rgba(232,243,250,.92)',1.25);
+  ctx.save();path3D(ctx,p,t,true);ctx.clip();
+  const sheen=ctx.createLinearGradient(s[0].x,s[0].y,s[1].x,s[3].y);
+  sheen.addColorStop(0,'rgba(255,255,255,0)');sheen.addColorStop(.42,'rgba(230,243,250,0)');sheen.addColorStop(.5,'rgba(230,243,250,.20)');sheen.addColorStop(.58,'rgba(230,243,250,0)');sheen.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sheen;ctx.fillRect(0,0,t.w,t.h);ctx.restore();
+  stroke3(ctx,[v3(a.x,a.y,BEAM_Z),v3(b.x,b.y,BEAM_Z)],t,'rgba(205,229,242,.28)',.65,BEAM_Z);
+}
+
+function drawObjects(ctx,t){
+  const list=[...state.objects].sort((a,b)=>{
+    const ga=geometryCache.get(a.id),gb=geometryCache.get(b.id);
+    return faceDepth([v3(gb.center.x,gb.center.y,50)],t)-faceDepth([v3(ga.center.x,ga.center.y,50)],t);
+  });
+  for(const obj of list){
+    const g=geometryCache.get(obj.id);if(!g)continue;
+    if(state.scene==='corridor'&&obj.type==='mirror') stroke3(ctx,[v3(g.points[0].x,g.points[0].y,2),v3(g.points[1].x,g.points[1].y,2)],t,'rgba(120,149,170,.16)',4,2);
+    if(obj.material==='glass')drawGlass(ctx,t,g,obj,false);else drawMirror(ctx,t,g,obj);
+  }
+}
+
+function drawGlassOverlay(ctx,t){
+  const list=[...state.objects].filter(o=>o.material==='glass').sort((a,b)=>{
+    const ga=geometryCache.get(a.id),gb=geometryCache.get(b.id);
+    return faceDepth([v3(ga.center.x,ga.center.y,50)],t)-faceDepth([v3(gb.center.x,gb.center.y,50)],t);
+  });
+  for(const obj of list){const g=geometryCache.get(obj.id);if(g)drawGlass(ctx,t,g,obj,true);}
+}
+
+function drawVolumetric(ctx,t){
+  if(!currentTrace||!state.light.enabled||!state.render.glow||isInteracting())return;
+  const ray=currentTrace.focusRay;if(!ray||ray.points.length<2)return;
+  const a=ray.points[0],b=ray.points[1],d=normalize(sub(b,a)),n={x:-d.y,y:d.x};
+  const quad=[add(a,mul(n,5)),add(b,mul(n,30)),add(b,mul(n,-30)),add(a,mul(n,-5))].map(p=>v3(p.x,p.y,BEAM_Z));
+  const sa=project3D(quad[0],t),sb=project3D(quad[1],t);if(!sa||!sb)return;
+  const g=ctx.createLinearGradient(sa.x,sa.y,sb.x,sb.y);
+  g.addColorStop(0,`rgba(205,229,244,${.075*state.light.intensity})`);g.addColorStop(.45,`rgba(175,208,232,${.035*state.light.intensity})`);g.addColorStop(1,'rgba(150,190,220,0)');
+  ctx.save();fill3(ctx,quad,t,g,null,0);ctx.restore();
+}
+
+function drawBeams(ctx,t){
+  if(!currentTrace||!state.light.enabled)return;
+  const width=state.light.width;
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation='lighter';
+  for(const ray of currentTrace.rays){
+    const focus=currentTrace.focusRay===ray;
+    const modeAlpha=(state.render.mode==='analysis'&&!focus)?0.30:1;
+    const rgb=ray.rgb.join(',');const pts=ray.points.map(p=>project3D(v3(p.x,p.y,BEAM_Z),t));
+    for(let i=0;i<pts.length-1;i++){
+      const a=pts[i],b=pts[i+1];if(!a||!b)continue;
+      const energy=i===0?1:(ray.events[i-1]?.energyAfter??1);
+      const alpha=state.light.intensity*energy*modeAlpha;
+      const sc=(a.scale+b.scale)/2;
+      const core=clamp(width*.40*sc/.52,.68,3.6);
+      if(state.render.glow&&isInteracting()){
+        ctx.strokeStyle=`rgba(${rgb},${alpha*.16})`;ctx.lineWidth=core*3.2;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }else if(state.render.glow){
+        ctx.strokeStyle=`rgba(${rgb},${alpha*.05})`;ctx.lineWidth=core*9;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        ctx.strokeStyle=`rgba(${rgb},${alpha*.12})`;ctx.lineWidth=core*3.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        ctx.strokeStyle=`rgba(${rgb},${alpha*.23})`;ctx.lineWidth=core*1.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+      }
+      ctx.strokeStyle=`rgba(${rgb},${alpha*.94})`;ctx.lineWidth=core;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+    for(let i=0;i<ray.events.length;i++){
+      const e=ray.events[i],p=project3D(v3(e.point.x,e.point.y,BEAM_Z),t);if(!p)continue;
+      const boundary=e.type==='boundary';const r=(boundary?24:11)*p.scale/.52+width*2;
+      if(isInteracting()){
+        ctx.fillStyle=`rgba(${rgb},${state.light.intensity*(boundary?.7:.35)*modeAlpha})`;ctx.beginPath();ctx.arc(p.x,p.y,boundary?2+width*.22:1.25,0,TAU);ctx.fill();continue;
+      }
+      const g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
+      g.addColorStop(0,`rgba(${rgb},${state.light.intensity*(boundary?.42:.20)*modeAlpha})`);
+      g.addColorStop(.3,`rgba(${rgb},${state.light.intensity*(boundary?.14:.06)*modeAlpha})`);g.addColorStop(1,`rgba(${rgb},0)`);
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);ctx.fill();
+      if(boundary){ctx.fillStyle=`rgba(${rgb},${.8*state.light.intensity})`;ctx.beginPath();ctx.arc(p.x,p.y,1.8+width*.22,0,TAU);ctx.fill();}
+    }
+  }
+  ctx.restore();
+}
+
+function sourceHandleWorld(){return add({x:state.light.x,y:state.light.y},{x:Math.cos(state.light.angle)*76,y:Math.sin(state.light.angle)*76,z:BEAM_Z});}
+
+function drawLight(ctx,t){
+  const p={x:state.light.x,y:state.light.y},enabled=state.light.enabled;
+  drawCylinder(ctx,t,p.x,p.y,18,7,0,'#2A3540','#121920');
+  const base=project3D(v3(p.x,p.y,8),t),head=project3D(v3(p.x,p.y,BEAM_Z),t);if(!base||!head)return;
+  ctx.save();ctx.strokeStyle='rgba(150,183,204,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(base.x,base.y);ctx.lineTo(head.x,head.y);ctx.stroke();
+  for(const r of [26,40]){const ring=[];for(let i=0;i<=40;i++){const a=i/40*TAU;ring.push(v3(p.x+Math.cos(a)*r,p.y+Math.sin(a)*r,3));}stroke3(ctx,ring,t,'rgba(120,149,170,.18)',.7,3);}
+  if(enabled&&!isInteracting()){const g=ctx.createRadialGradient(head.x,head.y,0,head.x,head.y,30);g.addColorStop(0,'rgba(245,248,255,.55)');g.addColorStop(.2,'rgba(185,214,232,.16)');g.addColorStop(1,'rgba(185,214,232,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(head.x,head.y,30,0,TAU);ctx.fill();}
+  ctx.strokeStyle=enabled?'rgba(232,237,242,.9)':'rgba(119,133,148,.45)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(head.x,head.y,8,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(head.x,head.y,3.2,0,TAU);ctx.fillStyle=enabled?'#F5F8FF':'#4B5967';ctx.fill();
+  const h=sourceHandleWorld(),hs=project3D(v3(h.x,h.y,BEAM_Z),t);if(!hs)return;
+  ctx.setLineDash([3,5]);ctx.strokeStyle=enabled?'rgba(185,214,232,.48)':'rgba(119,133,148,.22)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(head.x,head.y);ctx.lineTo(hs.x,hs.y);ctx.stroke();ctx.setLineDash([]);
+  const a=Math.atan2(hs.y-head.y,hs.x-head.x);ctx.beginPath();ctx.moveTo(hs.x,hs.y);ctx.lineTo(hs.x-Math.cos(a-.42)*8,hs.y-Math.sin(a-.42)*8);ctx.moveTo(hs.x,hs.y);ctx.lineTo(hs.x-Math.cos(a+.42)*8,hs.y-Math.sin(a+.42)*8);ctx.stroke();
+  if(state.selectedId==='light'||state.render.mode==='analysis'){ctx.beginPath();ctx.arc(hs.x,hs.y,4.5,0,TAU);ctx.fillStyle='#0B1016';ctx.fill();ctx.strokeStyle='rgba(232,237,242,.85)';ctx.stroke();}
+  ctx.restore();
+}
+
+function getHandleWorldPositions(obj){
+  const g=geometryCache.get(obj.id),r=g?g.radius:100;
+  return {rotate:{...add({x:obj.x,y:obj.y},rotatePoint({x:0,y:-r-27},obj.rotation)),z:5},scale:{...add({x:obj.x,y:obj.y},rotatePoint({x:r+24,y:0},obj.rotation)),z:5}};
+}
+
+function drawSelection(ctx,t){
+  const obj=selectedObject();if(!obj)return;const g=geometryCache.get(obj.id);if(!g)return;
+  const handles=getHandleWorldPositions(obj);selectionHandles=handles;
+  ctx.save();ctx.strokeStyle='rgba(185,214,232,.62)';ctx.lineWidth=1;ctx.setLineDash([5,5]);
+  if(obj.type==='mirror'&&obj.material==='mirror')stroke3(ctx,[v3(g.points[0].x,g.points[0].y,5),v3(g.points[1].x,g.points[1].y,5)],t,'rgba(185,214,232,.62)',1,5,[5,5]);
+  else path3D(ctx,g.points.map(p=>v3(p.x,p.y,5)),t,true,5),ctx.stroke();
+  ctx.setLineDash([]);ctx.strokeStyle='rgba(185,214,232,.32)';ctx.lineWidth=.8;
+  stroke3(ctx,[v3(obj.x,obj.y,5),v3(handles.rotate.x,handles.rotate.y,5)],t,'rgba(185,214,232,.32)',.8,5);
+  stroke3(ctx,[v3(obj.x,obj.y,5),v3(handles.scale.x,handles.scale.y,5)],t,'rgba(185,214,232,.32)',.8,5);
+  for(const [key,p] of Object.entries(handles)){const s=project3D(v3(p.x,p.y,5),t);if(!s)continue;ctx.beginPath();ctx.arc(s.x,s.y,5,0,TAU);ctx.fillStyle=key==='rotate'?'#B9D6E8':'#0B1016';ctx.fill();ctx.strokeStyle='rgba(232,237,242,.92)';ctx.lineWidth=1;ctx.stroke();}
+  const c=project3D(v3(obj.x,obj.y,5),t);if(c){ctx.beginPath();ctx.arc(c.x,c.y,2.3,0,TAU);ctx.fillStyle='rgba(232,237,242,.85)';ctx.fill();}
+  ctx.restore();
+}
+
+function drawAngleArc(ctx,e,t){
+  if(!e.normal||e.incidentAngle==null)return;
+  const n=e.normal,toSource=mul(e.incoming,-1),a0=Math.atan2(n.y,n.x),a1=Math.atan2(toSource.y,toSource.x),delta=wrapAngle(a1-a0);
+  const arc=[];for(let i=0;i<=18;i++){const a=a0+delta*i/18;arc.push(v3(e.point.x+Math.cos(a)*24,e.point.y+Math.sin(a)*24,BEAM_Z));}
+  stroke3(ctx,arc,t,'rgba(185,214,232,.55)',.8,BEAM_Z);
+}
+
+function drawAnalysisWorld(ctx,t){
+  if(state.render.mode!=='analysis'||!state.render.annotations||!currentTrace?.focusRay)return;
+  ctx.save();
+  currentTrace.focusRay.events.slice(0,7).forEach(e=>{
+    if(!e.normal)return;const n=e.normal;
+    stroke3(ctx,[v3(e.point.x-n.x*38,e.point.y-n.y*38,BEAM_Z),v3(e.point.x+n.x*38,e.point.y+n.y*38,BEAM_Z)],t,'rgba(185,214,232,.48)',.8,BEAM_Z,[3,4]);
+    const p=project3D(v3(e.point.x,e.point.y,BEAM_Z),t);if(!p)return;
+    ctx.strokeStyle=e.type==='tir'?'rgba(190,167,232,.9)':e.type==='reflect'?'rgba(185,214,232,.9)':'rgba(143,196,176,.9)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,3.4,0,TAU);ctx.stroke();drawAngleArc(ctx,e,t);
+  });ctx.restore();
+}
+
+function eventText(e,index){
+  const type=e.type==='reflect'?'R':e.type==='refract'?'T':e.type==='tir'?'TIR':'EDGE';
+  if(e.type==='boundary')return `${String(index+1).padStart(2,'0')}  EDGE / 建筑边界`;
+  if(e.type==='reflect')return `${String(index+1).padStart(2,'0')}  R  ${fmt(e.incidentAngle*RAD)}° = ${fmt(e.outgoingAngle*RAD)}°`;
+  if(e.type==='refract')return `${String(index+1).padStart(2,'0')}  T  ${fmt(e.incidentAngle*RAD)}° → ${fmt(e.outgoingAngle*RAD)}°`;
+  return `${String(index+1).padStart(2,'0')}  TIR  ${fmt(e.incidentAngle*RAD)}° > ${fmt(e.criticalAngle*RAD)}°`;
+}
+
+function drawAnalysisScreen(ctx,w,h,t){
+  if(state.render.mode!=='analysis'||!state.render.annotations||!currentTrace?.focusRay)return;
+  ctx.save();ctx.font='9px "Cascadia Code",Consolas,monospace';ctx.textBaseline='middle';
+  currentTrace.focusRay.events.slice(0,5).forEach((e,i)=>{
+    const p=worldToScreen(e.point,t),text=eventText(e,i),tw=ctx.measureText(text).width;
+    let x=p.x+13,y=p.y-18+(i%2)*17;if(x+tw+16>w-12)x=p.x-tw-29;x=clamp(x,10,w-tw-26);y=clamp(y,58,h-58);
+    roundedRectPath(ctx,x,y,tw+16,20,2);ctx.fillStyle='rgba(8,10,14,.90)';ctx.fill();ctx.strokeStyle='rgba(120,149,170,.28)';ctx.lineWidth=.7;ctx.stroke();
+    ctx.fillStyle=e.type==='tir'?'#C7B5E8':e.type==='refract'?'#9CCDB6':'#B9D6E8';ctx.fillText(text,x+8,y+10);
+  });ctx.restore();
+}
+
+function drawExportSignature(ctx,w,h){
+  ctx.save();ctx.strokeStyle='rgba(120,149,170,.25)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(58,h-66);ctx.lineTo(w-58,h-66);ctx.stroke();
+  ctx.fillStyle='rgba(232,237,242,.82)';ctx.font='500 15px "Segoe UI",sans-serif';ctx.fillText('PRISM SANCTUARY',58,h-39);
+  ctx.fillStyle='rgba(119,133,148,.85)';ctx.font='10px "Cascadia Code",Consolas,monospace';ctx.textAlign='right';ctx.fillText(`${SCENE_META[state.scene].no} / ${SCENE_META[state.scene].en}  ·  OPTICAL ARCHITECTURE / 005`,w-58,h-39);ctx.restore();
+}
+
+function drawAtmosphere(ctx,w,h){
+  const v=ctx.createRadialGradient(w*.5,h*.48,Math.min(w,h)*.22,w*.5,h*.48,Math.max(w,h)*.72);
+  v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(.78,'rgba(0,0,0,.08)');v.addColorStop(1,'rgba(0,0,0,.48)');
+  ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+}
+
+function drawScene(ctx,w,h,exporting=false){
+  const t=getViewTransform(w,h,exporting);
+  if(exporting){drawBackground(ctx,w,h);drawArchitecture(ctx,t);drawDust(ctx,t);}
+  else drawCachedArchitecture(ctx,w,h,t);
+  drawFloorLight(ctx,t);
+  drawObjectShadows(ctx,t);
+  drawObjects(ctx,t);
+  drawVolumetric(ctx,t);
+  drawBeams(ctx,t);
+  drawGlassOverlay(ctx,t);
+  drawLight(ctx,t);
+  if(!exporting){drawSelection(ctx,t);drawAnalysisWorld(ctx,t);}
+  drawAtmosphere(ctx,w,h);
+  if(!exporting){
+    if(!isInteracting()){ctx.save();ctx.globalAlpha=.022;ctx.fillStyle=getNoisePattern(ctx);ctx.fillRect(0,0,w,h);ctx.restore();}
+    drawAnalysisScreen(ctx,w,h,t);
+  }else drawExportSignature(ctx,w,h);
+  return t;
+}
+
+function renderMain(){
+  const canvas=$('stage'); const ctx=canvas.getContext('2d');
+  ctx.setTransform(viewport.dpr,0,0,viewport.dpr,0,0);
+  ctx.clearRect(0,0,viewport.w,viewport.h);
+  drawScene(ctx,viewport.w,viewport.h,false);
+  renderQueued=false;
+}
+
+function requestRender(){
+  if(renderQueued) return;
+  renderQueued=true;
+  requestAnimationFrame(() => { renderMain(); });
+}
+
+function resizeCanvas(){
+  const canvas=$('stage'); const rect=canvas.getBoundingClientRect();
+  const w=Math.max(1,rect.width), h=Math.max(1,rect.height);
+  let dpr=Math.min(window.devicePixelRatio||1,1.5);
+  const maxPixels=4600000;
+  if(w*h*dpr*dpr>maxPixels) dpr=Math.sqrt(maxPixels/(w*h));
+  viewport={w,h,dpr};
+  canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
+  requestRender();
+}
+
+function updateAnalysisCard(){
+  const card=$('analysisCard');
+  card.hidden=state.render.mode!=='analysis';
+  if(!currentTrace?.focusRay){ $('analysisEvent').textContent='光源已关闭 / LIGHT OFF'; return; }
+  const ray=currentTrace.focusRay;
+  const n=effectiveIndex(ray.wavelength,state.material.ior,state.material.dispersion);
+  const c=criticalAngle(n,1);
+  const last=ray.events[ray.events.length-1];
+  $('analysisLambda').textContent=`λ ${ray.wavelength} nm`;
+  let text=`n(λ) = ${n.toFixed(4)}\nθc = ${c?fmt(c*RAD,2)+'°':'不存在'}\nEVENTS = ${ray.events.length}`;
+  if(last) text+=`\nLAST = ${last.type.toUpperCase()}`;
+  $('analysisEvent').textContent=text;
+}
+
+function snapshot(){ return JSON.stringify(state); }
+
+function beginTransaction(){ if(transaction===null) transaction=snapshot(); }
+
+function endTransaction(){
+  if(transaction===null) return;
+  const before=transaction; transaction=null;
+  if(before!==snapshot()){
+    history.push(before); if(history.length>40) history.shift();
+    redoStack.length=0;
+  }
+  updateUI();
+}
+
+function commit(label,fn){
+  beginTransaction();
+  try{ fn(); }finally{ endTransaction(); }
+  refresh();
+}
+
+function setByPath(obj,path,value){
+  const parts=path.split('.'); let cur=obj;
+  for(let i=0;i<parts.length-1;i++) cur=cur[parts[i]];
+  cur[parts[parts.length-1]]=value;
+}
+
+function getByPath(obj,path){ return path.split('.').reduce((o,k)=>o?.[k],obj); }
+
+function constrainState(){
+  state.light.x=clamp(state.light.x,80,1120); state.light.y=clamp(state.light.y,60,700);
+  state.light.angle=wrapAngle(state.light.angle); state.light.wavelength=Math.round(clamp(state.light.wavelength,380,700));
+  state.light.intensity=clamp(state.light.intensity,0,1); state.light.width=clamp(state.light.width,.5,5);
+  state.material.ior=clamp(state.material.ior,1,2.5);
+  state.material.dispersion=clamp(state.material.dispersion,0,maxDispersionFor(state.material.ior));
+  state.optics.maxEvents=Math.round(clamp(state.optics.maxEvents,1,24));
+  state.view.zoom=clamp(state.view.zoom,.45,3);
+  if(state.light.mode==='mono') state.focusWavelength=state.light.wavelength;
+  else if(!WAVELENGTHS.includes(state.focusWavelength)) state.focusWavelength=550;
+}
+
+function selectedObject(){ return state.objects.find(o=>o.id===state.selectedId)||null; }
+
+function validateObjectChange(obj){
+  const pts=worldPoints(obj);
+  if(!geometryFitsRoom(pts)) return '对象超出建筑边界';
+  if(obj.material==='glass'){
+    for(const other of state.objects){
+      if(other.id===obj.id || other.material!=='glass') continue;
+      if(polygonsOverlap(pts,worldPoints(other))) return '透明介质不允许重叠';
+    }
+  }
+  return null;
+}
+
+function tryObjectMutation(id,fn,quiet=false){
+  const obj=state.objects.find(o=>o.id===id); if(!obj) return false;
+  const before=clone(obj);
+  fn(obj); constrainState();
+  const error=validateObjectChange(obj);
+  if(error){ Object.assign(obj,before); if(!quiet) toast(error,true); updateUI(); return false; }
+  geometryDirty=true;
+  return true;
+}
+
+let refreshQueued=false;
+let refreshNeedsUI=false;
+let refreshNeedsTrace=true;
+function scheduleRefresh(updateUI=true,retrace=true){
+  refreshNeedsUI=refreshNeedsUI||updateUI; refreshNeedsTrace=refreshNeedsTrace||retrace;
+  if(refreshQueued) return;
+  refreshQueued=true;
+  requestAnimationFrame(()=>{
+    refreshQueued=false;
+    const ui=refreshNeedsUI,trace=refreshNeedsTrace;
+    refreshNeedsUI=false;refreshNeedsTrace=true;
+    refresh(ui,trace);
+  });
+}
+
+function refresh(syncUI=true,retrace=true){
+  if(geometryDirty){ rebuildGeometryCache(); geometryDirty=false; }
+  if(retrace) currentTrace=traceScene(state);
+  if(syncUI) updateUI();
+  requestRender();
+}
+
+function syncRange(id,value){
+  const el=$(id); if(!el) return;
+  el.value=String(value);
+  const min=parseFloat(el.min)||0, max=parseFloat(el.max)||100;
+  const pct=clamp((parseFloat(el.value)-min)/(max-min)*100,0,100);
+  el.style.setProperty('--fill',`${pct}%`);
+}
+
+let focusOptionsKey='';
+function updateFocusOptions(){
+  const select=$('focusWavelength');
+  const values=state.light.mode==='white'?WAVELENGTHS:[state.light.wavelength];
+  const key=`${state.light.mode}:${state.light.wavelength}`;
+  if(key!==focusOptionsKey){
+    select.replaceChildren(...values.map(v=>{ const o=document.createElement('option'); o.value=String(v); o.textContent=`${v} nm`; return o; }));
+    focusOptionsKey=key;
+  }
+  select.value=String(state.focusWavelength);
+  select.disabled=state.light.mode!=='white';
+}
+
+function updateViewReadout(){
+  $('viewReadout').textContent=`VIEW ${Math.round(state.view.zoom*100)}% / YAW ${Math.round((-38+state.view.rotation*RAD))}° / PITCH ${Math.round(state.view.pitch*RAD)}°`;
+}
+
+function updateInteractionHint(){
+  $('canvasHelp').innerHTML=interactionMode==='view'
+    ? '<b>拖动画面</b> 360° 环绕　·　<b>滚轮 / 双指</b> 缩放　·　<b>右键拖动</b> 平移<br><span class="desktop-hint">垂直拖动调整俯仰　·　切回编辑模式操纵对象</span>'
+    : '<b>拖动</b> 光源 / 建筑对象　·　<b>空白拖动</b> 平移　·　<b>Alt + 拖动</b> 环绕<br><span class="desktop-hint"><b>滚轮</b> 缩放　·　切换视图模式可 360° 拖动观看</span>';
+}
+
+function updateUI(){
+  const meta=SCENE_META[state.scene];
+  document.querySelectorAll('.scene-btn').forEach(b=>b.classList.toggle('active',b.dataset.scene===state.scene));
+  $('topSceneName').textContent=`${meta.no} / ${meta.en}`;
+  $('captionKicker').textContent=`${meta.no} / ${meta.en}`;
+  $('captionTitle').textContent=meta.cn;
+  $('captionSub').innerHTML=meta.sub;
+  $('sanctuaryModeBtn').classList.toggle('active',state.render.mode==='sanctuary');
+  $('analysisModeBtn').classList.toggle('active',state.render.mode==='analysis');
+  $('sanctuaryModeBtn').setAttribute('aria-pressed',String(state.render.mode==='sanctuary'));
+  $('analysisModeBtn').setAttribute('aria-pressed',String(state.render.mode==='analysis'));
+  $('stageShell').classList.toggle('view-mode',interactionMode==='view');
+  $('editModeBtn').classList.toggle('active',interactionMode==='edit');
+  $('viewModeBtn').classList.toggle('active',interactionMode==='view');
+  updateInteractionHint();
+  $('whiteLightBtn').classList.toggle('active',state.light.mode==='white');
+  $('monoLightBtn').classList.toggle('active',state.light.mode==='mono');
+  $('lightEnabled').checked=state.light.enabled;
+  syncRange('direction',state.light.angle*RAD); $('directionOut').textContent=`${fmt(state.light.angle*RAD)}°`;
+  syncRange('wavelength',state.light.wavelength); $('wavelengthOut').textContent=`${state.light.wavelength} nm`;
+  $('wavelength').disabled=state.light.mode==='white';
+  syncRange('intensity',state.light.intensity*100); $('intensityOut').textContent=`${Math.round(state.light.intensity*100)}%`;
+  syncRange('beamWidth',state.light.width); $('beamWidthOut').textContent=state.light.width.toFixed(1);
+  syncRange('ior',state.material.ior); $('iorOut').textContent=state.material.ior.toFixed(2);
+  const maxB=maxDispersionFor(state.material.ior);
+  $('dispersion').max=String(maxB);
+  syncRange('dispersion',state.material.dispersion); $('dispersionOut').textContent=`${state.material.dispersion.toFixed(3)} μm²`;
+  const n400=effectiveIndex(400,state.material.ior,state.material.dispersion), n700=effectiveIndex(700,state.material.ior,state.material.dispersion);
+  $('materialNote').textContent=`n(λ) = A + B / λ² · 当前范围 ${n400.toFixed(3)}—${n700.toFixed(3)}`;
+  const obj=selectedObject(); const lightSelected=state.selectedId==='light';
+  if(lightSelected){
+    $('selectionName').textContent='点光源 / LIGHT SOURCE';
+    $('selectionMeta').textContent='DIRECTIONAL EMITTER · DRAG TO MOVE';
+  }else if(obj){
+    const names={prism:'三角棱镜 / PRISM',mirror:obj.material==='glass'?'玻璃镜面 / GLASS PANEL':'悬浮镜面 / MIRROR',medium:'透明介质 / MEDIUM'};
+    $('selectionName').textContent=names[obj.type];
+    $('selectionMeta').textContent=`${obj.material.toUpperCase()} · ${obj.type==='mirror'?'LINE / PANEL':'CONVEX POLYGON'} · ${obj.id.toUpperCase()}`;
+  }else{
+    $('selectionName').textContent='未选择对象 / NONE'; $('selectionMeta').textContent='单击画布中的建筑对象进行选择';
+  }
+  const target=lightSelected?state.light:obj;
+  $('posX').value=target?Math.round(target.x):''; $('posY').value=target?Math.round(target.y):'';
+  $('posX').disabled=!target; $('posY').disabled=!target;
+  $('rotation').disabled=!obj; $('scale').disabled=!obj; $('resetObjectBtn').disabled=!target;
+  syncRange('rotation',obj?obj.rotation*RAD:0); $('rotationOut').textContent=obj?`${fmt(obj.rotation*RAD)}°`:'—';
+  syncRange('scale',obj?obj.scale:1); $('scaleOut').textContent=obj?`${obj.scale.toFixed(2)}×`:'—';
+  $('mediumSizeFields').hidden=!obj||obj.type!=='medium';
+  if(obj&&obj.type==='medium'){ $('mediumWidth').value=String(Math.round(obj.width)); $('mediumHeight').value=String(Math.round(obj.height)); }
+  $('objectMaterialRow').hidden=!obj||obj.type!=='mirror';
+  if(obj&&obj.type==='mirror') $('objectMaterial').value=obj.material;
+  updateFocusOptions();
+  const focusN=effectiveIndex(state.focusWavelength,state.material.ior,state.material.dispersion);
+  $('focusIndexOut').textContent=`n ${focusN.toFixed(3)}`;
+  $('dispersionNote').textContent=state.light.mode==='white'?'9 波长独立追踪 · 400—680 nm':'单色光 · 1 波长独立追踪';
+  syncRange('maxEvents',state.optics.maxEvents); $('maxEventsOut').textContent=String(state.optics.maxEvents);
+  $('gridToggle').checked=state.render.grid; $('glowToggle').checked=state.render.glow; $('annotationsToggle').checked=state.render.annotations;
+  const stats=currentTrace?.stats||{rayCount:0,reflect:0,refract:0,tir:0};
+  $('statWavelength').textContent=`${state.focusWavelength} nm`;
+  $('statIndex').textContent=focusN.toFixed(3);
+  const glassObj=obj?.material==='glass'?obj:state.objects.find(o=>o.material==='glass');
+  const crit=glassObj?criticalAngle(focusN,1):null;
+  $('statCritical').textContent=crit?`${fmt(crit*RAD,2)}°`:'—';
+  $('statRays').textContent=String(stats.rayCount);
+  $('statReflect').textContent=String(stats.reflect);
+  $('statRefract').textContent=String(stats.refract);
+  $('statTir').textContent=String(stats.tir);
+  $('undoBtn').disabled=history.length===0; $('redoBtn').disabled=redoStack.length===0;
+  updateViewReadout();
+  $('panelToggle').setAttribute('aria-expanded',String(document.body.classList.contains('panel-open')));
+  $('panelToggle').style.transform=document.body.classList.contains('panel-open')?'rotate(-90deg)':'rotate(90deg)';
+  updateAnalysisCard();
+}
+
+function toast(message,error=false){
+  const el=$('toast'); el.textContent=message; el.classList.toggle('error',error); el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+function selectObject(id){ state.selectedId=id; updateUI(); requestRender(); }
+
+function selectScene(scene){
+  if(!SCENE_META[scene] || scene===state.scene) return;
+  commit(`scene:${scene}`,()=>{ state=createPreset(scene); geometryDirty=true; });
+  toast(`${SCENE_META[scene].cn} / ${SCENE_META[scene].en}`);
+}
+
+function setMode(mode){
+  if(state.render.mode===mode) return;
+  commit(`mode:${mode}`,()=>{ state.render.mode=mode; });
+}
+
+function setInteractionMode(mode){ interactionMode=mode; updateUI(); requestRender(); if(mode==='view') toast('拖动画面即可 360° 环绕，右键拖动平移'); }
+
+function undo(){
+  endTransaction();
+  if(!history.length) return;
+  redoStack.push(snapshot()); state=JSON.parse(history.pop()); geometryDirty=true; refresh(); toast('已撤销');
+}
+function redo(){
+  if(!redoStack.length) return;
+  history.push(snapshot()); state=JSON.parse(redoStack.pop()); geometryDirty=true; refresh(); toast('已重做');
+}
+
+function resetScene(){
+  commit('reset',()=>{ state=createPreset(state.scene); geometryDirty=true; });
+  toast('已恢复场景默认参数');
+}
+
+function resetSelectedObject(){
+  if(state.selectedId==='light'){
+    commit('reset-light',()=>{ state.light=createPreset(state.scene).light; }); toast('已恢复默认光源'); return;
+  }
+  const preset=createPreset(state.scene).objects.find(o=>o.id===state.selectedId);
+  if(!preset) return;
+  commit('reset-object',()=>{ const i=state.objects.findIndex(o=>o.id===state.selectedId); state.objects[i]=clone(preset); geometryDirty=true; });
+  toast('已恢复对象默认参数');
+}
+
+function resetView(){ state.view={x:600,y:380,zoom:1,rotation:0,pitch:54*DEG}; updateUI(); requestRender(); }
+
+function bindRange(id,path,scale=1){
+  const el=$(id);
+  el.addEventListener('pointerdown',beginTransaction);
+  el.addEventListener('keydown',beginTransaction);
+  el.addEventListener('input',()=>{
+    beginTransaction(); setByPath(state,path,parseFloat(el.value)*scale); constrainState(); scheduleRefresh();
+  });
+  el.addEventListener('change',()=>{ endTransaction(); refresh(); });
+  el.addEventListener('blur',endTransaction);
+}
+
+function setSelectedPosition(axis,value){
+  if(!finite(value)) return;
+  if(state.selectedId==='light'){ state.light[axis]=clamp(value,axis==='x'?80:60,axis==='x'?1120:700); }
+  else if(selectedObject()) tryObjectMutation(state.selectedId,o=>{ o[axis]=value; });
+}
+
+bindRange('direction','light.angle',DEG);
+bindRange('wavelength','light.wavelength',1);
+bindRange('intensity','light.intensity',.01);
+bindRange('beamWidth','light.width',1);
+bindRange('ior','material.ior',1);
+bindRange('dispersion','material.dispersion',1);
+bindRange('maxEvents','optics.maxEvents',1);
+
+$('posX').addEventListener('change',e=>commit('pos-x',()=>setSelectedPosition('x',parseFloat(e.target.value))));
+$('posY').addEventListener('change',e=>commit('pos-y',()=>setSelectedPosition('y',parseFloat(e.target.value))));
+$('rotation').addEventListener('pointerdown',beginTransaction);
+$('rotation').addEventListener('keydown',beginTransaction);
+$('rotation').addEventListener('input',e=>{ beginTransaction(); const obj=selectedObject(); if(obj) tryObjectMutation(obj.id,o=>{o.rotation=parseFloat(e.target.value)*DEG;},true); scheduleRefresh(); });
+$('rotation').addEventListener('change',()=>{ endTransaction(); refresh(); });
+$('scale').addEventListener('pointerdown',beginTransaction);
+$('scale').addEventListener('keydown',beginTransaction);
+$('scale').addEventListener('input',e=>{ beginTransaction(); const obj=selectedObject(); if(obj) tryObjectMutation(obj.id,o=>{o.scale=parseFloat(e.target.value);},true); scheduleRefresh(); });
+$('scale').addEventListener('change',()=>{ endTransaction(); refresh(); });
+$('mediumWidth').addEventListener('change',e=>{ const obj=selectedObject(); if(obj?.type==='medium') commit('medium-width',()=>tryObjectMutation(obj.id,o=>{o.width=parseFloat(e.target.value);})); });
+$('mediumHeight').addEventListener('change',e=>{ const obj=selectedObject(); if(obj?.type==='medium') commit('medium-height',()=>tryObjectMutation(obj.id,o=>{o.height=parseFloat(e.target.value);})); });
+$('objectMaterial').addEventListener('change',e=>{ const obj=selectedObject(); if(obj?.type==='mirror') commit('object-material',()=>tryObjectMutation(obj.id,o=>{o.material=e.target.value;})); });
+
+$('whiteLightBtn').addEventListener('click',()=>commit('white',()=>{ state.light.mode='white'; state.focusWavelength=550; }));
+$('monoLightBtn').addEventListener('click',()=>commit('mono',()=>{ state.light.mode='mono'; state.focusWavelength=state.light.wavelength; }));
+$('lightEnabled').addEventListener('change',e=>commit('light-enabled',()=>{state.light.enabled=e.target.checked;}));
+$('gridToggle').addEventListener('change',e=>commit('grid',()=>{state.render.grid=e.target.checked;}));
+$('glowToggle').addEventListener('change',e=>commit('glow',()=>{state.render.glow=e.target.checked;}));
+$('annotationsToggle').addEventListener('change',e=>commit('annotations',()=>{state.render.annotations=e.target.checked;}));
+$('focusWavelength').addEventListener('change',e=>commit('focus',()=>{state.focusWavelength=parseInt(e.target.value,10);}));
+$('sanctuaryModeBtn').addEventListener('click',()=>setMode('sanctuary'));
+$('analysisModeBtn').addEventListener('click',()=>setMode('analysis'));
+$('editModeBtn').addEventListener('click',()=>setInteractionMode('edit'));
+$('viewModeBtn').addEventListener('click',()=>setInteractionMode('view'));
+$('rotateViewLeftBtn').addEventListener('click',()=>{state.view.rotation=wrapAngle(state.view.rotation-15*DEG);updateUI();requestRender();});
+$('rotateViewRightBtn').addEventListener('click',()=>{state.view.rotation=wrapAngle(state.view.rotation+15*DEG);updateUI();requestRender();});
+$('resetViewBtn').addEventListener('click',resetView);
+$('undoBtn').addEventListener('click',undo); $('redoBtn').addEventListener('click',redo);
+$('resetBtn').addEventListener('click',resetScene); $('resetObjectBtn').addEventListener('click',resetSelectedObject);
+document.querySelectorAll('.scene-btn').forEach(b=>b.addEventListener('click',()=>selectScene(b.dataset.scene)));
+
+function clientPoint(e){ const r=$('stage').getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
+function eventWorld(e,planeZ=BEAM_Z){ return screenToWorld(clientPoint(e),null,planeZ); }
+
+function distanceToSegment(p,a,b){
+  const ab=sub(b,a); const t=clamp(dot(sub(p,a),ab)/Math.max(dot(ab,ab),1e-9),0,1);
+  return length(sub(p,add(a,mul(ab,t))));
+}
+
+function pickObject(p){
+  const source={x:state.light.x,y:state.light.y};
+  if(length(sub(p,source))<19) return 'light';
+  for(let i=state.objects.length-1;i>=0;i--){
+    const obj=state.objects[i], g=geometryCache.get(obj.id); if(!g) continue;
+    if(obj.type==='mirror'&&obj.material==='mirror'){
+      if(distanceToSegment(p,g.points[0],g.points[1])<11) return obj.id;
+    }else if(pointInPolygon(p,g.points) || g.segments.some(s=>distanceToSegment(p,s.a,s.b)<8)) return obj.id;
+  }
+  return null;
+}
+
+function nearHandle(p,handle,tolerance=15){
+  const z=handle.z??BEAM_Z;
+  const s=worldToScreen({x:handle.x,y:handle.y,z});
+  const q=worldToScreen({x:p.x,y:p.y,z});
+  return length(sub(s,q))<=tolerance;
+}
+
+function startPinch(){
+  const pts=[...pointers.values()];
+  if(pts.length<2) return;
+  if(transaction!==null) endTransaction();
+  const center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+  pinch={distance:Math.max(1,length(sub(pts[0],pts[1]))),center,zoom:state.view.zoom,anchor:screenToWorld(center,null,0)};
+  drag=null;
+}
+
+function movePinch(){
+  if(!pinch || pointers.size<2) return;
+  const pts=[...pointers.values()];
+  const center={x:(pts[0].x+pts[1].x)/2,y:(pts[0].y+pts[1].y)/2};
+  const dist=Math.max(1,length(sub(pts[0],pts[1])));
+  state.view.zoom=clamp(pinch.zoom*dist/pinch.distance,.45,3);
+  const t=getViewTransform(viewport.w,viewport.h,false);
+  const anchorScreen=worldToScreen({x:pinch.anchor.x,y:pinch.anchor.y,z:0},t);
+  const dx=center.x-anchorScreen.x, dy=center.y-anchorScreen.y;
+  panByScreenDelta(dx,dy,t);
+  updateViewReadout(); scheduleRefresh(false,false);
+}
+
+$('stage').addEventListener('pointerdown',e=>{
+  if(e.button!==0&&e.button!==1&&e.button!==2) return;
+  e.preventDefault(); $('stage').focus({preventScroll:true}); $('stage').setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,clientPoint(e));
+  if(pointers.size===2){ startPinch(); return; }
+  const p=eventWorld(e); const t=getViewTransform(viewport.w,viewport.h,false);
+  if(e.button===1||e.button===2){
+    drag={type:'pan',last:clientPoint(e)}; $('stageShell').classList.add('panning'); return;
+  }
+  if(interactionMode==='view'||e.altKey){
+    drag={type:'orbit-view',startX:e.clientX,startY:e.clientY,rotation:state.view.rotation,pitch:state.view.pitch};
+    $('stageShell').classList.add('panning'); return;
+  }
+  const sh=sourceHandleWorld();
+  if(nearHandle(p,sh,16)){ selectObject('light'); beginTransaction(); drag={type:'light-rotate'}; return; }
+  const obj=selectedObject();
+  if(obj){
+    const handles=getHandleWorldPositions(obj);
+    const floorP=eventWorld(e,5);
+    if(nearHandle(p,handles.rotate)){ beginTransaction(); drag={type:'object-rotate',id:obj.id,startAngle:Math.atan2(floorP.y-obj.y,floorP.x-obj.x),rotation:obj.rotation}; return; }
+    if(nearHandle(p,handles.scale)){ beginTransaction(); drag={type:'object-scale',id:obj.id,startDistance:Math.max(1,length(sub(floorP,{x:obj.x,y:obj.y}))),scale:obj.scale}; return; }
+  }
+  const hit=pickObject(p);
+  if(hit){
+    selectObject(hit); beginTransaction();
+    if(hit==='light') drag={type:'light-move'};
+    else{ const o=state.objects.find(o=>o.id===hit),floorP=eventWorld(e,5); drag={type:'object-move',id:hit,offset:sub(floorP,{x:o.x,y:o.y})}; }
+  }else{
+    drag={type:'pan',last:clientPoint(e)};
+    $('stageShell').classList.add('panning');
+  }
+});
+
+$('stage').addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId,clientPoint(e));
+  if(pointers.size>=2){ movePinch(); return; }
+  if(!drag) return;
+  const p=eventWorld(e);
+  if(drag.type==='pan'){
+    const now=clientPoint(e); const dx=now.x-drag.last.x, dy=now.y-drag.last.y;
+    const t=getViewTransform(viewport.w,viewport.h,false);
+    panByScreenDelta(dx,dy,t); drag.last=now; scheduleRefresh(false,false);
+  }else if(drag.type==='orbit-view'||drag.type==='rotate-view'){
+    state.view.rotation=wrapAngle(drag.rotation+(e.clientX-drag.startX)*.006);
+    if(drag.type==='orbit-view') state.view.pitch=clamp(drag.pitch+(e.clientY-drag.startY)*.004,25*DEG,75*DEG);
+    updateViewReadout(); scheduleRefresh(false,false);
+  }else if(drag.type==='light-move'){
+    state.light.x=clamp(p.x,80,1120); state.light.y=clamp(p.y,60,700); scheduleRefresh(false);
+  }else if(drag.type==='light-rotate'){
+    state.light.angle=wrapAngle(Math.atan2(p.y-state.light.y,p.x-state.light.x)); scheduleRefresh(false);
+  }else if(drag.type==='object-move'){
+    const obj=state.objects.find(o=>o.id===drag.id); if(!obj) return; const floorP=eventWorld(e,5);
+    tryObjectMutation(obj.id,o=>{o.x=floorP.x-drag.offset.x;o.y=floorP.y-drag.offset.y;},true); scheduleRefresh(false);
+  }else if(drag.type==='object-rotate'){
+    const obj=state.objects.find(o=>o.id===drag.id); if(!obj) return; const floorP=eventWorld(e,5);
+    const angle=Math.atan2(floorP.y-obj.y,floorP.x-obj.x);
+    tryObjectMutation(obj.id,o=>{o.rotation=wrapAngle(drag.rotation+wrapAngle(angle-drag.startAngle));},true); scheduleRefresh(false);
+  }else if(drag.type==='object-scale'){
+    const obj=state.objects.find(o=>o.id===drag.id); if(!obj) return; const floorP=eventWorld(e,5);
+    const dist=length(sub(floorP,{x:obj.x,y:obj.y}));
+    tryObjectMutation(obj.id,o=>{o.scale=clamp(drag.scale*dist/drag.startDistance,.3,2.5);},true); scheduleRefresh(false);
+  }
+});
+
+function endPointer(e){
+  pointers.delete(e.pointerId);
+  if(pointers.size<2) pinch=null;
+  if(drag && !['pan','rotate-view','orbit-view'].includes(drag.type)) endTransaction();
+  drag=null; $('stageShell').classList.remove('panning');
+  try{ $('stage').releasePointerCapture(e.pointerId); }catch(_){}
+  refresh();
+}
+$('stage').addEventListener('pointerup',endPointer);
+$('stage').addEventListener('pointercancel',endPointer);
+$('stage').addEventListener('contextmenu',e=>e.preventDefault());
+$('stage').addEventListener('wheel',e=>{
+  e.preventDefault();
+  const p=clientPoint(e),before=screenToWorld(p,null,0);
+  state.view.zoom=clamp(state.view.zoom*Math.exp(-e.deltaY*.0015),.45,3);
+  const t=getViewTransform(viewport.w,viewport.h,false);
+  const anchorScreen=worldToScreen({x:before.x,y:before.y,z:0},t);
+  panByScreenDelta(p.x-anchorScreen.x,p.y-anchorScreen.y,t);
+  updateViewReadout(); scheduleRefresh(false,false);
+},{passive:false});
+
+function downloadBlob(blob,name){
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function createExportCanvas(){
+  const c=document.createElement('canvas'); c.width=2200; c.height=1500;
+  const ctx=c.getContext('2d'); drawScene(ctx,c.width,c.height,true); return c;
+}
+
+function exportPNG(){
+  const c=createExportCanvas();
+  c.toBlob(blob=>{ if(blob){ downloadBlob(blob,`prism-sanctuary-${state.scene}.png`); toast('PNG 已导出 · 2200 × 1500'); } else toast('PNG 导出失败',true); },'image/png');
+}
+
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  downloadBlob(blob,`prism-sanctuary-${state.scene}.json`); toast('场景 JSON 已导出');
+}
+
+function closeExportMenu(){ $('exportMenu').hidden=true; $('exportBtn').setAttribute('aria-expanded','false'); }
+$('exportBtn').addEventListener('click',e=>{ e.stopPropagation(); const open=$('exportMenu').hidden; $('exportMenu').hidden=!open; $('exportBtn').setAttribute('aria-expanded',String(open)); });
+$('exportPngBtn').addEventListener('click',()=>{closeExportMenu();exportPNG();});
+$('exportJsonBtn').addEventListener('click',()=>{closeExportMenu();exportJSON();});
+$('importJsonBtn').addEventListener('click',()=>{closeExportMenu();$('importFile').click();});
+document.addEventListener('click',e=>{ if(!e.target.closest('.export-wrap')) closeExportMenu(); });
+$('importFile').addEventListener('change',async e=>{
+  const file=e.target.files?.[0]; e.target.value=''; if(!file) return;
+  try{
+    if(file.size>1024*1024) throw new Error('JSON 文件超过 1 MB');
+    const data=JSON.parse(await file.text());
+    const restored=normalizeState(data,true);
+    commit('import',()=>{state=restored;geometryDirty=true;});
+    toast('场景已导入');
+  }catch(err){ toast(`导入失败：${err.message}`,true); }
+});
+
+const PARAM_MODE_KEY='prism-sanctuary-param-mode-v1';
+function setParameterMode(mode,persist=true){
+  const basic=mode!=='advanced';
+  document.body.classList.toggle('basic-params',basic);
+  $('basicModeBtn').classList.toggle('active',basic); $('advancedModeBtn').classList.toggle('active',!basic);
+  $('basicModeBtn').setAttribute('aria-pressed',String(basic)); $('advancedModeBtn').setAttribute('aria-pressed',String(!basic));
+  $('parameterModeHint').textContent=basic?'先体验三个核心参数':'全部参数与微调选项';
+  if(persist){try{localStorage.setItem(PARAM_MODE_KEY,basic?'basic':'advanced');}catch(_){}}
+}
+$('basicModeBtn').addEventListener('click',()=>setParameterMode('basic'));
+$('advancedModeBtn').addEventListener('click',()=>setParameterMode('advanced'));
+
+const GUIDE_KEY='prism-sanctuary-guide-v1';
+let guideReturnFocus=null;
+function guideSeen(){ try{return localStorage.getItem(GUIDE_KEY)==='1';}catch(_){return false;} }
+function setGuideTab(tab){
+  const controls=tab!=='science';
+  $('guideControls').hidden=!controls; $('guideScience').hidden=controls;
+  $('guideTabControls').classList.toggle('active',controls); $('guideTabScience').classList.toggle('active',!controls);
+  $('guideTabControls').setAttribute('aria-selected',String(controls)); $('guideTabScience').setAttribute('aria-selected',String(!controls));
+  $('guideScienceBtn').textContent=controls?'查看光学科普':'返回操作指南';
+}
+function openGuide(tab='controls'){
+  guideReturnFocus=document.activeElement; $('guideOverlay').hidden=false; setGuideTab(tab);
+  document.body.classList.add('guide-open'); setTimeout(()=>$('guideStartBtn').focus(),30);
+}
+function closeGuide(){
+  $('guideOverlay').hidden=true; document.body.classList.remove('guide-open');
+  try{localStorage.setItem(GUIDE_KEY,'1');}catch(_){}
+  if(guideReturnFocus&&typeof guideReturnFocus.focus==='function') guideReturnFocus.focus({preventScroll:true});
+}
+$('helpBtn').addEventListener('click',()=>openGuide('controls'));
+$('guideCloseBtn').addEventListener('click',closeGuide);
+$('guideStartBtn').addEventListener('click',closeGuide);
+$('guideScienceBtn').addEventListener('click',()=>setGuideTab($('guideControls').hidden?'controls':'science'));
+$('guideTabControls').addEventListener('click',()=>setGuideTab('controls'));
+$('guideTabScience').addEventListener('click',()=>setGuideTab('science'));
+$('guideOverlay').addEventListener('click',e=>{if(e.target===$('guideOverlay'))closeGuide();});
+
+$('panelHandle').addEventListener('click',e=>{ if(e.target.closest('button')) return; document.body.classList.toggle('panel-open'); updateUI(); });
+$('panelToggle').addEventListener('click',()=>{ document.body.classList.toggle('panel-open'); updateUI(); });
+
+document.addEventListener('keydown',e=>{
+  if(!$('guideOverlay').hidden){
+    if(e.key==='Escape'){e.preventDefault();closeGuide();return;}
+    if(e.key==='Tab'){
+      const items=[...$('guideOverlay').querySelectorAll('button:not([disabled])')].filter(el=>el.offsetParent!==null);
+      if(items.length){const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+    }
+    return;
+  }
+  const tag=e.target.tagName;
+  if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA') return;
+  const key=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&key==='z'){ e.preventDefault(); e.shiftKey?redo():undo(); return; }
+  if((e.ctrlKey||e.metaKey)&&key==='y'){ e.preventDefault(); redo(); return; }
+  if(key==='1') selectScene('spectral'); else if(key==='2') selectScene('corridor'); else if(key==='3') selectScene('captive');
+  else if(key==='a') setMode('analysis'); else if(key==='s') setMode('sanctuary');
+  else if(key==='v') setInteractionMode('view'); else if(key==='e') setInteractionMode('edit');
+  else if(key==='escape'){ closeExportMenu(); document.body.classList.remove('panel-open'); updateUI(); }
+  else if(['arrowleft','arrowright','arrowup','arrowdown'].includes(key)){
+    if(!selectedObject()&&state.selectedId!=='light') return;
+    e.preventDefault(); const step=e.shiftKey?10:2;
+    const dx=key==='arrowleft'?-step:key==='arrowright'?step:0;
+    const dy=key==='arrowup'?-step:key==='arrowdown'?step:0;
+    commit('nudge',()=>{ if(state.selectedId==='light'){state.light.x=clamp(state.light.x+dx,80,1120);state.light.y=clamp(state.light.y+dy,60,700);}else{const o=selectedObject();tryObjectMutation(o.id,v=>{v.x+=dx;v.y+=dy;},true);} });
+  }else if(key==='['||key===']'){
+    const o=selectedObject(); if(o) commit('rotate-key',()=>tryObjectMutation(o.id,v=>{v.rotation=wrapAngle(v.rotation+(key==='['?-5:5)*DEG);},true));
+  }else if(key==='+'||key==='='||key==='-'){
+    const o=selectedObject(); if(o) commit('scale-key',()=>tryObjectMutation(o.id,v=>{v.scale=clamp(v.scale+(key==='-'?-.05:.05),.3,2.5);},true));
+  }
+});
+
+const observer=new ResizeObserver(resizeCanvas); observer.observe($('stageShell'));
+window.addEventListener('resize',resizeCanvas);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) requestRender(); });
+
+window.PrismSanctuary={
+  version:'1.2.0',
+  getState:()=>clone(state),
+  getTrace:()=>currentTrace,
+  getDiagnostics:()=>({
+    finite:currentTrace?.stats.finite!==false,
+    events:currentTrace?.stats.events||0,
+    rayCount:currentTrace?.stats.rayCount||0,
+    objectCount:state.objects.length,
+    historyLength:history.length,
+    transactionOpen:transaction!==null,
+    overlaps:state.objects.filter(o=>o.material==='glass').some((o,i,a)=>a.slice(i+1).some(p=>polygonsOverlap(worldPoints(o),worldPoints(p)))),
+    canvas:{cssWidth:viewport.w,cssHeight:viewport.h,pixelWidth:$('stage').width,pixelHeight:$('stage').height,dpr:viewport.dpr},
+    viewport:{width:innerWidth,height:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth}
+  }),
+  setState:(input)=>{ const next=normalizeState(input,true); commit('api-state',()=>{state=next;geometryDirty=true;}); },
+  setParam:(path,value)=>{ commit('api-param',()=>{setByPath(state,path,value);constrainState();}); },
+  selectScene,
+  selectObject,
+  setMode,
+  getParameterMode:()=>document.body.classList.contains('basic-params')?'basic':'advanced',
+  setParameterMode,
+  reset:resetScene,
+  undo,
+  redo,
+  exportJSON,
+  exportPNG,
+  createExportCanvas,
+  worldToScreen:(p)=>worldToScreen(p),
+  screenToWorld:(p,z=BEAM_Z)=>screenToWorld(p,null,z),
+  camera:()=>getViewTransform(viewport.w,viewport.h,false),
+  trace:traceScene,
+  optical:{reflect:reflectVector,refract:refractVector,criticalAngle,effectiveIndex,wavelengthToRGB},
+  geometry:{raySegment,pointInPolygon,polygonsOverlap,worldPoints},
+  constants:{WAVELENGTHS,ROOM}
+};
+
+function reflectVector(i,n){ return normalize(reflect(normalize(i),normalize(n))); }
+
+try{setParameterMode(localStorage.getItem(PARAM_MODE_KEY)||'basic',false);}catch(_){setParameterMode('basic',false);}
+rebuildGeometryCache(); geometryDirty=false; currentTrace=traceScene(state);
+updateUI(); resizeCanvas();
+document.body.dataset.ready='true';
+if(!guideSeen()) setTimeout(()=>openGuide('controls'),450);
+
+})();
+</script>
+</body>
+</html>
