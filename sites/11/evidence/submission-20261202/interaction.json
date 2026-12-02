@@ -1,0 +1,42 @@
+{
+  "id": "11",
+  "interaction": "Random inspiration generates an undoable landscape.",
+  "metrics": {
+    "bodyText": "墨迹山河\nINK FLOW\n\n一笔入山，万象生烟。\n\n自由作画\n山河生成\n随机灵感\nLOCAL STUDIO · 本地创作\n一笔入山\n按住拖动创作，或直接生成山河\n山河初成\n浓墨 · 墨黑 · 68%\n随机灵感\n每一幅都来自新的随机种子，可继续落笔补景\n所有创作仅保存在此设备\n笔墨\nBRUSH\n浓墨\nBOLD\n淡墨\nLIGHT\n飞白\nDRY\n晕染\nBLOOM\n山石皴法\nTEXTURE\n焦墨\nCHARRED\n湿笔\nWET\n点苔\nMOSS\n游丝\nFINE\n色彩\nPIGMENT\n墨黑\n花青\n赭石\n石绿\n朱砂\n墨性\nINK\n墨色浓度\n68%\n笔触大小\n32\n晕染程度\n42%\n工具\nACTIONS\n橡皮擦\n撤销\n重做\n清空\n山水生成\nLANDSCAPE\n生成山河\n辅助意象\n云雾\n远山\n流水\n再来一幅\nSEED\nD8E404\n\n无需重新绘制：系统会按现有笔触的位置、走向、起伏与墨色生成山河，不再随机翻转或重排。\n\n朱砂印章\n保存作品 PNG\n山河已成 · 平远构图，已铺满画布",
+    "canvases": [
+      {
+        "height": 800,
+        "width": 1280
+      },
+      {
+        "height": 875,
+        "width": 1400
+      },
+      {
+        "height": 875,
+        "width": 1400
+      },
+      {
+        "height": 875,
+        "width": 1400
+      },
+      {
+        "height": 875,
+        "width": 1400
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "墨迹山河 · INK FLOW",
+    "url": "http://127.0.0.1:8769/sites/11/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- heading \"墨迹山河\" [level=1, ref=e1043]\n- navigation \"创作模式\" [ref=e1044]\n  - button \"自由作画\" [ref=e1046]\n  - button \"山河生成\" [ref=e1047]\n  - button \"随机灵感\" [ref=e1048]\n- region \"水墨画布\" [ref=e1045]\n- heading \"笔墨\" [level=2, ref=e1049]\n- button \"浓墨 BOLD\" [ref=e1065]\n- button \"淡墨 LIGHT\" [ref=e1066]\n- button \"飞白 DRY\" [ref=e1067]\n- button \"晕染 BLOOM\" [ref=e1068]\n- button \"山石皴法 TEXTURE\" [ref=e1069]\n- button \"焦墨 CHARRED\" [ref=e1070]\n- button \"湿笔 WET\" [ref=e1071]\n- button \"点苔 MOSS\" [ref=e1072]\n- button \"游丝 FINE\" [ref=e1073]\n- heading \"色彩\" [level=2, ref=e1050]\n- button \"墨黑\" [ref=e1074]\n- button \"花青\" [ref=e1075]\n- button \"赭石\" [ref=e1076]\n- button \"石绿\" [ref=e1077]\n- button \"朱砂\" [ref=e1078]\n- heading \"墨性\" [level=2, ref=e1051]\n- slider \"墨色浓度\" [ref=e1052]: 68\n- slider \"笔触大小\" [ref=e1053]: 32\n- slider \"晕染程度\" [ref=e1054]: 42\n- heading \"工具\" [level=2, ref=e1055]\n- button \"橡皮擦\" [ref=e1056]\n- button \"撤销\" [ref=e1057]\n- button \"重做\" [disabled, ref=e1058]\n- button \"清空\" [ref=e1059]\n- heading \"山水生成\" [level=2, ref=e1060]\n- button \"生成山河\" [ref=e1061]\n- button \"云雾\" [ref=e1079]\n- button \"远山\" [ref=e1080]\n- button \"流水\" [ref=e1081]\n- button \"再来一幅\" [ref=e1062]\n- button \"朱砂印章\" [ref=e1063]\n- button \"保存作品 PNG\" [ref=e1064]",
+  "errors": [],
+  "passed": true
+}

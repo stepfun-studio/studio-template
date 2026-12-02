@@ -1,0 +1,16 @@
+{
+  "id": "04",
+  "json_files": 3,
+  "scripts": 6,
+  "missing_refs": [],
+  "external_refs": [],
+  "syntax_errors": [],
+  "media": {
+    "duration": "24.200933",
+    "video_bytes": 8458847,
+    "cover_bytes": 895561,
+    "codec": "h264",
+    "audio": false
+  },
+  "passed": true
+}

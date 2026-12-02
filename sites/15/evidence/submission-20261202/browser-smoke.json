@@ -1,0 +1,193 @@
+{
+  "id": "15",
+  "checks": {
+    "desktop": {
+      "bodyText": "From Earth to Elegance.\n\n中文\nCOLLECTION\n0\n\nTHE MINERAL CABINET\n\nRaw Specimens\nRUBY\n3.42 ct · Q94\nSAPPHIRE\n4.08 ct · Q96\nEMERALD\n3.76 ct · Q92\nAMETHYST\n5.21 ct · Q89\nDIAMOND\n2.84 ct · Q99\nAQUAMARINE\n4.63 ct · Q91\nCITRINE\n5.47 ct · Q88\nOPAL\n3.18 ct · Q93\nGARNET\n3.91 ct · Q90\nMOONSTONE\n4.36 ct · Q92\nTOURMALINE\n4.72 ct · Q95\nPERIDOT\n3.54 ct · Q87\nCURATOR'S NOTE\n\nEvery stone carries a history written in mineral and light. Choose one to bring it to the bench.\n\nATELIER NO. 07 · AWAITING A SPECIMEN\nEVENING LIGHT\nChoose a stone to begin your creation.\n“The hand remembers what the eye discovers.”\n↶ UNDO\nREWORK\nRESTART\n01\nChoose a stone\n\nSELECT · EXTRACT\n\nBEGIN AT THE CABINET\nChoose one of twelve natural specimens. Each has its own crystal structure, color and polishing character.\nTHE COLLECTION\n12 specimens\n\nClick a mineral to lift it from the cabinet and place it on your workbench.\n\nSELECT A SPECIMEN\n01\nEXTRACT\n02\nCUT\n03\nGRIND\n04\nPOLISH\n05\nDESIGN\n06\nSET\n07\nREVEAL\n\nPERSONAL CABINET\n\nYour Collection\n×\n\nTHE FINAL REVEAL\n\nONE OF A KIND\n\nHandcrafted by You.\n\nNAME YOUR CREATION\nSAVE IMAGE\nCREATE ANOTHER\nVIEW IN COLLECTION\nGEM ATELIER · HANDMADE ARCHIVE\nNO. GA-0000\nStart again?\n\nThis piece will leave the bench. Your saved collection will remain.\n\nKEEP WORKING\nSTART AGAIN",
+      "canvases": [
+        {
+          "height": 42,
+          "width": 42
+        },
+        {
+          "height": 35,
+          "width": 286
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 413,
+          "width": 480
+        },
+        {
+          "height": 280,
+          "width": 360
+        },
+        {
+          "height": 420,
+          "width": 640
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "GEM ATELIER — 宝石工坊",
+      "url": "http://127.0.0.1:8769/sites/15/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 12,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "From Earth to Elegance.\n\n中文\n0\nMINERAL CABINET\nWORK TOOLS\n\nTHE MINERAL CABINET\n\nRaw Specimens\nRUBY\n3.42 ct · Q94\nSAPPHIRE\n4.08 ct · Q96\nEMERALD\n3.76 ct · Q92\nAMETHYST\n5.21 ct · Q89\nDIAMOND\n2.84 ct · Q99\nAQUAMARINE\n4.63 ct · Q91\nCITRINE\n5.47 ct · Q88\nOPAL\n3.18 ct · Q93\nGARNET\n3.91 ct · Q90\nMOONSTONE\n4.36 ct · Q92\nTOURMALINE\n4.72 ct · Q95\nPERIDOT\n3.54 ct · Q87\nATELIER NO. 07 · AWAITING A SPECIMEN\nEVENING LIGHT\nChoose a stone to begin your creation.\n“The hand remembers what the eye discovers.”\n↶ UNDO\nREWORK\nRESTART\n01\nChoose a stone\n\nSELECT · EXTRACT\n\nBEGIN AT THE CABINET\nChoose one of twelve natural specimens. Each has its own crystal structure, color and polishing character.\nTHE COLLECTION\n12 specimens\n\nClick a mineral to lift it from the cabinet and place it on your workbench.\n\nSELECT A SPECIMEN\n01\nEXTRACT\n02\nCUT\n03\nGRIND\n04\nPOLISH\n05\nDESIGN\n06\nSET\n07\nREVEAL\n\nPERSONAL CABINET\n\nYour Collection\n×\n\nTHE FINAL REVEAL\n\nONE OF A KIND\n\nHandcrafted by You.\n\nNAME YOUR CREATION\nSAVE IMAGE\nCREATE ANOTHER\nVIEW IN COLLECTION\nGEM ATELIER · HANDMADE ARCHIVE\nStart again?\n\nThis piece will leave the bench. Your saved collection will remain.\n\nKEEP WORKING\nSTART AGAIN",
+      "canvases": [
+        {
+          "height": 42,
+          "width": 42
+        },
+        {
+          "height": 35,
+          "width": 286
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 96,
+          "width": 96
+        },
+        {
+          "height": 620,
+          "width": 360
+        },
+        {
+          "height": 280,
+          "width": 360
+        },
+        {
+          "height": 420,
+          "width": 640
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "GEM ATELIER — 宝石工坊",
+      "url": "http://127.0.0.1:8769/sites/15/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

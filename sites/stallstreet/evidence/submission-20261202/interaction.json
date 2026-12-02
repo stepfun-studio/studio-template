@@ -1,0 +1,21 @@
+{
+  "id": "stallstreet",
+  "interaction": "Enter the apple stall and expose the long-trade purchase flow.",
+  "metrics": {
+    "bodyText": "水果集市\nTHE FRUIT EXCHANGE\n水果集市\n知识图鉴\n0/2\n声音 关\n返回市场\n第 1 / 2 摊 · 做多\n苹果摊 · 先买入，再期待卖得更贵\n做多\nLONG\n\n摊位、苹果和篮子会随你的操作真实变化。\n\n互动实验\n先挑选苹果\n场景交易\n第一步 · 买入\n第 1 天\n每颗 $5.00\n苹果摊主说\n\n欢迎！今天苹果每颗 $5。你觉得明天会更贵吗？\n\n今日苹果\n$5.00\n每颗\n交易提示\n当前苹果价格\n$5.00\n/ 颗\n顾客钱包\n$100.00\n待支付\n$0.00\n买入单价\n—\n当前状态\n挑选中\n已选数量\n点击苹果或拖进篮子\n−\n0\n+\n待支付金额\n$0.00\n确认买入\n摊主的小提醒\n\n这是简化教学场景，不包含手续费或水果损耗，也不是投资建议。",
+    "canvases": [],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "LONG · Apple Stand — THE FRUIT EXCHANGE",
+    "url": "http://127.0.0.1:8769/sites/stallstreet/#/stall/apple",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- link \"返回水果集市首页\" [ref=e1348]\n- navigation \"主要导航\" [ref=e1349]\n  - link \"水果集市\" [ref=e1354]\n  - link \"知识图鉴 0/2\" [ref=e1355]\n- button \"声音 关\" [ref=e1350]\n- link \"返回市场\" [ref=e1347]\n- heading \"做多 LONG\" [level=1, ref=e1351]\n- heading \"先挑选苹果\" [level=2, ref=e1352]\n- region \"苹果摊互动场景\" [ref=e1353]\n  - button \"选择第 1 颗苹果\" [ref=e1359]\n  - button \"选择第 2 颗苹果\" [ref=e1360]\n  - button \"选择第 3 颗苹果\" [ref=e1361]\n  - button \"选择第 4 颗苹果\" [ref=e1362]\n  - button \"选择第 5 颗苹果\" [ref=e1363]\n  - button \"选择第 6 颗苹果\" [ref=e1364]\n  - button \"选择第 7 颗苹果\" [ref=e1365]\n  - button \"选择第 8 颗苹果\" [ref=e1366]\n  - button \"选择第 9 颗苹果\" [ref=e1367]\n  - button \"选择第 10 颗苹果\" [ref=e1368]\n- button \"减少一颗\" [disabled, ref=e1356]\n- button \"增加一颗\" [ref=e1357]\n- button \"确认买入\" [disabled, ref=e1358]",
+  "errors": [],
+  "passed": true
+}
