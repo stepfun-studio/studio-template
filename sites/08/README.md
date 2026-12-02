@@ -72,3 +72,14 @@
 - 用户上传的图片与 3D 模型仅在当前浏览器内处理。
 - `.cosmos` 星团文件保存在用户本地。
 - 预览视频为静音交互录制；实时音效需在作品内手动开启。
+
+
+## 本次提交接入记录
+
+- 制作人：查娜；审核记录：`reczz28fDwjSN39Q`。
+- 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
+- 仓库入口：`sites/08/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/08/`。
+- 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。
+- 本次检查记录见 `SUBMISSION_VERIFICATION.md`。原交付文档中的既往测试结果属于作者记录；本次验证范围单独列明。
+- 原有作者声明与第三方许可保留；本次不另行授予整体源码许可证。
+- MR 合并后，由目标 Studio 环境负责人使用包含源码、清单与素材的同一已合并完整 SHA 配置 `STUDIO_TEMPLATE_REF`，再进行环境验收。

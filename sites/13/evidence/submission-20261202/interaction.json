@@ -1,0 +1,26 @@
+{
+  "id": "13",
+  "interaction": "Enter the audio garden, play C3, then select the Pulse recipe (132 BPM).",
+  "metrics": {
+    "bodyText": "SOUND GARDEN\n\n每一个音符，都是一颗种子\n\n声音运行中\n静音\n↺\n花园\n声波\n混合\n\n脉冲花园已就绪 · 点击音阶或按 A–J 开始\n\n空灵\n云雾\n脉冲\n野声\n\n脉冲花园 · 跟随快速节拍，重复短促节奏型\n\n1 朵花\nGARDEN MODE\n\nSOUND & GROWTH\n\n声音实验室\n音色\nPluck\nPure\nBell\nPad\nPluck\n外部声源\n合成器\n麦克风\n本地音频\n系统 / 标签页\n停止外部声源\n监听外部声源\n\n外部声音将实时生成花园；麦克风默认不回放以避免啸叫。\n\n音阶\nC Pentatonic\n大调\n小调\n五声\n根音 C\n根音 C♯\n根音 D\n根音 D♯\n根音 E\n根音 F\n根音 F♯\n根音 G\n根音 G♯\n根音 A\n根音 A♯\n根音 B\n自动结构\n圆瓣花\n尖瓣花\n多层花\n螺旋花\n放射花\n几何花\n波形\nSquare\nSine\nTri\nSaw\nSquare\n节奏\n132 BPM\nBPM\n慢速\n中速\n快速\n节拍器\n音量\n62%\n花园密度\n24 朵\n花园管理\n动态中\n✧ 随机一朵\n↻ 重新生成\n↶ 撤销\nⅡ 暂停动态\n清空花园\n音阶演奏\nSCALE PLAY\nOCT 3\nC PENTATONIC\n−\n八度\nC\nC3\nD\nD3\nE\nE3\nF\nG3\nG\nA3\nA\nC4\nB\nD4\n+\n八度\n键盘 A S D F G H J 演奏 · Z / X 切换八度\n点击花朵可查看声音档案\n脉冲花园 · 跟随快速节拍，重复短促节奏型",
+    "canvases": [
+      {
+        "height": 800,
+        "width": 1280
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": true,
+    "overflow": false,
+    "resources": [],
+    "title": "SOUND GARDEN — 声音花园",
+    "url": "http://127.0.0.1:8769/sites/13/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- heading \"SOUND GARDEN\" [level=1, ref=e1678]\n- button \"静音\" [ref=e1679]\n- button \"重置花园\" [ref=e1680]\n- button \"花园\" [ref=e1690]\n- button \"声波\" [ref=e1691]\n- button \"混合\" [ref=e1692]\n- button \"空灵\" [ref=e1693]\n- button \"云雾\" [ref=e1694]\n- button \"脉冲\" [ref=e1695]\n- button \"野声\" [ref=e1696]\n- heading \"声音实验室\" [level=2, ref=e1697]\n- button \"Pure\" [ref=e1714]\n- button \"Bell\" [ref=e1715]\n- button \"Pad\" [ref=e1716]\n- button \"Pluck\" [ref=e1717]\n- button \"麦克风\" [ref=e1698]\n- button \"本地音频\" [ref=e1699]\n- button \"系统 / 标签页\" [ref=e1700]\n- button \"停止外部声源\" [disabled, ref=e1701]\n- switch \"监听外部声源\" [checked=false, disabled, ref=e1702]\n- button \"大调\" [ref=e1718]\n- button \"小调\" [ref=e1719]\n- button \"五声\" [ref=e1720]\n- combobox \"基础音高\" [expanded=false, ref=e1721]: 根音 C\n  - option \"根音 C\" [selected, ref=e1731]\n  - option \"根音 C♯\" [ref=e1732]\n  - option \"根音 D\" [ref=e1733]\n  - option \"根音 D♯\" [ref=e1734]\n  - option \"根音 E\" [ref=e1735]\n  - option \"根音 F\" [ref=e1736]\n  - option \"根音 F♯\" [ref=e1737]\n  - option \"根音 G\" [ref=e1738]\n  - option \"根音 G♯\" [ref=e1739]\n  - option \"根音 A\" [ref=e1740]\n  - option \"根音 A♯\" [ref=e1741]\n  - option \"根音 B\" [ref=e1742]\n- combobox \"花朵结构\" [expanded=false, ref=e1722]: 几何花\n  - option \"自动结构\" [ref=e1743]\n  - option \"圆瓣花\" [ref=e1744]\n  - option \"尖瓣花\" [ref=e1745]\n  - option \"多层花\" [ref=e1746]\n  - option \"螺旋花\" [ref=e1747]\n  - option \"放射花\" [ref=e1748]\n  - option \"几何花\" [selected, ref=e1749]\n- button \"Sine\" [ref=e1723]\n- button \"Tri\" [ref=e1724]\n- button \"Saw\" [ref=e1725]\n- button \"Square\" [ref=e1726]\n- slider \"BPM\" [ref=e1703]: 132\n- spinbutton \"BPM 数值\" [ref=e1727]: 132\n- button \"慢速\" [ref=e1728]\n- button \"中速\" [ref=e1729]\n- button \"快速\" [ref=e1730]\n- switch \"节拍器\" [checked=false, ref=e1704]\n- slider \"音量\" [ref=e1705]: 62\n- slider \"花园密度\" [ref=e1706]: 24\n- button \"✧ 随机一朵\" [ref=e1707]\n- button \"↻ 重新生成\" [ref=e1708]\n- button \"↶ 撤销\" [ref=e1709]\n- button \"Ⅱ 暂停动态\" [ref=e1710]\n- button \"清空花园\" [ref=e1711]\n- region \"音阶演奏\" [ref=e1677]\n  - button \"降低八度\" [ref=e1681]\n  - button \"演奏 C3，按钮 C\" [ref=e1682]\n  - button \"演奏 D3，按钮 D\" [ref=e1683]\n  - button \"演奏 E3，按钮 E\" [ref=e1684]\n  - button \"演奏 G3，按钮 F\" [ref=e1685]\n  - button \"演奏 A3，按钮 G\" [ref=e1686]\n  - button \"演奏 C4，按钮 A\" [ref=e1687]\n  - button \"演奏 D4，按钮 B\" [ref=e1688]\n  - button \"升高八度\" [ref=e1689]",
+  "errors": [],
+  "passed": true
+}

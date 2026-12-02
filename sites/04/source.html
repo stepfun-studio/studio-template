@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#394b58">
+  <meta name="description" content="末班车之前——一座可以亲手调度的三维小站。">
+  <title>末班车之前 · Before the Last Tram</title>
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <main id="app" data-season="winter" data-weather="snow" aria-label="末班车之前，三维电车站台交互体验">
+    <canvas id="scene" aria-label="可拖动观察的三维车站"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="doorLight" class="door-light" aria-hidden="true"></div>
+
+    <header class="station-board" aria-label="站台通告">
+      <div class="board-hanger" aria-hidden="true"><span></span><span></span></div>
+      <div class="board-frame">
+        <div class="board-paper">
+          <div class="board-title">末班车之前 · 站台通告</div>
+          <div class="board-info">
+            <div class="board-item next-stop">
+              <svg class="board-icon" viewBox="0 0 34 34" aria-hidden="true">
+                <rect x="6" y="4" width="22" height="24" fill="#6f8f9a" stroke="currentColor" stroke-width="3"/>
+                <rect x="10" y="8" width="14" height="8" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="23" r="2" fill="currentColor"/><circle cx="22" cy="23" r="2" fill="currentColor"/>
+              </svg>
+              <div class="board-line"><span>下一班</span><strong><b id="nextRoute">1</b>号站台</strong></div>
+            </div>
+            <div class="board-item current-stop">
+              <svg class="board-icon" viewBox="0 0 34 34" aria-hidden="true">
+                <rect x="4" y="8" width="26" height="18" fill="var(--accent)" stroke="currentColor" stroke-width="3"/>
+                <rect x="8" y="12" width="18" height="4" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+                <rect x="8" y="20" width="4" height="6" fill="currentColor"/><rect x="22" y="20" width="4" height="6" fill="currentColor"/>
+              </svg>
+              <div class="board-line"><span>当前选择</span><strong><b id="currentRoute">1</b>号站台</strong></div>
+            </div>
+            <div class="board-time">
+              <div class="time-row">
+                <time id="clockText" datetime="22:18">22:18</time>
+                <span id="seasonIcon" class="season-icon" data-season="winter" aria-label="冬季">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M2 4.5l12 7M14 4.5l-12 7M6 2.5 8 4l2-1.5M6 13.5 8 12l2 1.5M2.5 7 4.5 6l-.5-2.5M13.5 9 11.5 10l.5 2.5M2.5 9 4.5 10l-.5 2.5M13.5 7 11.5 6l.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+                </span>
+              </div>
+              <div id="horizon" class="horizon" data-weather="snow" aria-label="冬天 · 22:18 · 月亮 · 雪天" style="--horizon-top:#526b76;--horizon-bottom:#71828a;">
+                <svg class="orbit-path" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 21 Q50 -9 97 21" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+                </svg>
+                <span id="celestialBody" class="celestial-body is-moon" style="left:76.5%;bottom:12px;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tool-rail" aria-label="场景工具">
+      <button id="soundButton" class="tool-button is-on" type="button" aria-pressed="true" aria-label="声音开关" title="声音">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z" fill="currentColor"/><path class="sound-waves" d="M16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14" fill="none" stroke="currentColor" stroke-width="2"/><path class="sound-mute" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button id="viewButton" class="tool-button" type="button" aria-label="恢复默认机位" title="机位复位">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M6 9v11h12V9M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      </button>
+      <button id="testButton" class="tool-button" type="button" aria-pressed="false" aria-label="切换全奖励测试模式" title="全奖励测试">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.2 6.8.8-5 4.7 1.3 6.8L12 17.3l-6 3.2 1.3-6.8-5-4.7 6.8-.8Z" fill="currentColor"/></svg>
+      </button>
+      <button id="envTestButton" class="tool-button env-test-button" type="button" aria-expanded="false" aria-controls="envTestPanel" aria-label="展开时间与季节测试面板" title="时间与季节测试">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+      </button>
+    </nav>
+
+    <section id="envTestPanel" class="env-test-panel" aria-label="时间与季节测试面板" hidden>
+      <div class="env-panel-heading">
+        <span class="env-panel-title">时间 / 季节</span>
+        <span class="env-weather">天气 · <b id="envWeatherText">雪</b></span>
+      </div>
+      <div class="env-season-grid" role="group" aria-label="选择季节">
+        <button id="envSeasonSpring" class="env-season-button" type="button" data-season="spring" aria-pressed="false">春</button>
+        <button id="envSeasonSummer" class="env-season-button" type="button" data-season="summer" aria-pressed="false">夏</button>
+        <button id="envSeasonAutumn" class="env-season-button" type="button" data-season="autumn" aria-pressed="false">秋</button>
+        <button id="envSeasonWinter" class="env-season-button" type="button" data-season="winter" aria-pressed="true">冬</button>
+      </div>
+      <div class="env-time-heading">
+        <label for="envTimeRange">时间</label>
+        <output id="envTimeLabel" for="envTimeRange">22:18</output>
+      </div>
+      <input id="envTimeRange" class="env-time-range" type="range" min="0" max="24" step="0.1" value="22.3" aria-label="调整场景时间">
+      <button id="envPauseButton" class="env-pause-button" type="button" aria-pressed="false">暂停时间</button>
+    </section>
+
+    <button id="bellHint" class="bell-hint" type="button" aria-label="拉铃，让电车进站">
+      <span class="hint-pulse" aria-hidden="true"></span>
+      <span>拉铃，让电车进站</span>
+    </button>
+
+    <div id="statusText" class="status-text" aria-live="polite">拉铃，迎接下一班列车</div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section class="control-dock" aria-label="车站机械控制">
+      <button id="switchButton" class="pixel-action switch-action is-active" type="button" aria-label="切换道岔站台" aria-pressed="false">
+        <span class="action-glyph switch-glyph" aria-hidden="true">
+          <span class="switch-lever-base">
+            <span class="switch-lever-slot"></span>
+            <span class="switch-lever"><span class="switch-lever-grip"></span></span>
+          </span>
+        </span>
+        <span class="action-label">道岔 <b id="switchRoute">1</b></span>
+      </button>
+      <button id="bellButton" class="pixel-action bell-action is-active" type="button" aria-label="拉铃，呼叫电车">
+        <span class="action-glyph bell-glyph" aria-hidden="true">
+          <svg viewBox="0 0 34 34"><path d="M9 24h16l-2-4v-5a5 5 0 0 0-10 0v5Z" fill="currentColor"/><path d="M14 27c1 2 5 2 6 0M17 5v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        </span>
+        <span class="action-label">拉铃</span>
+      </button>
+      <button id="doorButton" class="pixel-action door-action" type="button" aria-label="开关列车门" aria-pressed="false" disabled>
+        <span class="action-glyph door-glyph" aria-hidden="true"><span class="door-panel door-left"></span><span class="door-panel door-right"></span><span class="door-glow"></span></span>
+        <span class="action-label">门</span>
+      </button>
+      <button id="departButton" class="pixel-action depart-action" type="button" aria-label="列车发车" disabled>
+        <span class="action-glyph train-glyph" aria-hidden="true">
+          <svg viewBox="0 0 38 34"><path d="M7 5h24v20H7Z" fill="currentColor"/><path d="M11 9h16v8H11Z" fill="var(--paper)"/><path d="M11 21h4v4h-4Zm12 0h4v4h-4Z" fill="var(--ink)"/><path d="M4 27h30M10 31l4-4m14 4-4-4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>
+        </span>
+        <span class="action-label">发车</span>
+      </button>
+    </section>
+
+    <div id="loading" class="loading" aria-live="polite">
+      <div class="loading-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="loading-title">末班车之前</div>
+      <div class="loading-copy">正在点亮站台…</div>
+    </div>
+  </main>
+  <script src="./js/three.min.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

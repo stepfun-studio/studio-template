@@ -1,0 +1,90 @@
+{
+  "id": "15",
+  "interaction": "Select Ruby and enter the extraction workflow.",
+  "metrics": {
+    "bodyText": "From Earth to Elegance.\n\n中文\nCOLLECTION\n0\n\nTHE MINERAL CABINET\n\nRaw Specimens\nRUBY\n3.42 ct · Q94\nSAPPHIRE\n4.08 ct · Q96\nEMERALD\n3.76 ct · Q92\nAMETHYST\n5.21 ct · Q89\nDIAMOND\n2.84 ct · Q99\nAQUAMARINE\n4.63 ct · Q91\nCITRINE\n5.47 ct · Q88\nOPAL\n3.18 ct · Q93\nGARNET\n3.91 ct · Q90\nMOONSTONE\n4.36 ct · Q92\nTOURMALINE\n4.72 ct · Q95\nPERIDOT\n3.54 ct · Q87\nCURATOR'S NOTE\n\nA deep red heart, threaded with silk-like inclusions.\n\nATELIER NO. 07 · EXTRACTING THE CRYSTAL\nEVENING LIGHT\nTap rock to chip. Hold to charge. Drag to rotate.\n“The hand remembers what the eye discovers.”\n↶ UNDO\nREWORK\nRESTART\n01\nBreak the rough\n\nEXTRACT · CRACK · REVEAL\n\nBREAK THE ROUGH\nTap the rock to chip it away. Light strikes reveal and enlarge the crystal; heavy strikes break more shell but chip the crystal smaller. Every valid strike also adds facets and changes its outline. Drag across the stone to rotate it.\nEXTRACTION PROGRESS\nRock remains\nCrystal exposure\n0%\nEXPOSURE\n0%\nROCK REGIONS\n20 / 20\nGEM INTEGRITY\n100%\nVALID STRIKES\n0\nCRYSTAL FORM\nRound · 100%\nFACETS\n6\nSTRIKE FORCE\nLIGHT\nTap · light\nHold · heavy\nREAD THE STONE\nCracks begin at the exact contact point. Cleared areas no longer count. Light taps grow the core, heavy blows shrink it, and every valid strike refines its facets; pale flashes mean you are touching the gem itself.\nFREE THE CRYSTAL TO CONTINUE\n01\nEXTRACT\n02\nCUT\n03\nGRIND\n04\nPOLISH\n05\nDESIGN\n06\nSET\n07\nREVEAL\n\nPERSONAL CABINET\n\nYour Collection\n×\n\nTHE FINAL REVEAL\n\nONE OF A KIND\n\nHandcrafted by You.\n\nNAME YOUR CREATION\nSAVE IMAGE\nCREATE ANOTHER\nVIEW IN COLLECTION\nGEM ATELIER · HANDMADE ARCHIVE\nNO. GA-0",
+    "canvases": [
+      {
+        "height": 42,
+        "width": 42
+      },
+      {
+        "height": 35,
+        "width": 286
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 96,
+        "width": 96
+      },
+      {
+        "height": 413,
+        "width": 480
+      },
+      {
+        "height": 280,
+        "width": 360
+      },
+      {
+        "height": 420,
+        "width": 640
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": true,
+    "overflow": false,
+    "resources": [],
+    "title": "GEM ATELIER — 宝石工坊",
+    "url": "http://127.0.0.1:8769/sites/15/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- button \"切换到中文\" [ref=e1158]\n- button \"Open collection\" [ref=e1159]\n- button \"Toggle background music\" [ref=e1160]\n- button \"Toggle sound effects\" [ref=e1161]\n- button \"Volume settings\" [ref=e1162]\n- heading \"Raw Specimens\" [level=1, ref=e1164]\n- button \"RUBY 3.42 ct · Q94\" [ref=e1169]\n- button \"SAPPHIRE 4.08 ct · Q96\" [ref=e1170]\n- button \"EMERALD 3.76 ct · Q92\" [ref=e1171]\n- button \"AMETHYST 5.21 ct · Q89\" [ref=e1172]\n- button \"DIAMOND 2.84 ct · Q99\" [ref=e1173]\n- button \"AQUAMARINE 4.63 ct · Q91\" [ref=e1174]\n- button \"CITRINE 5.47 ct · Q88\" [ref=e1175]\n- button \"OPAL 3.18 ct · Q93\" [ref=e1176]\n- button \"GARNET 3.91 ct · Q90\" [ref=e1177]\n- button \"MOONSTONE 4.36 ct · Q92\" [ref=e1178]\n- button \"TOURMALINE 4.72 ct · Q95\" [ref=e1179]\n- button \"PERIDOT 3.54 ct · Q87\" [ref=e1180]\n- heading \"CURATOR'S NOTE\" [level=3, ref=e1181]\n- region \"Jewelry workbench\" [ref=e1163]\n  - button \"↶ UNDO\" [ref=e1165]\n  - button \"REWORK\" [disabled, ref=e1166]\n  - button \"RESTART\" [ref=e1167]\n- heading \"Break the rough\" [level=2, ref=e1168]\n- button \"FREE THE CRYSTAL TO CONTINUE\" [disabled, ref=e1183]\n- heading \"Start again?\" [level=3, ref=e1155]\n- button \"KEEP WORKING\" [ref=e1156]\n- button \"START AGAIN\" [ref=e1157]",
+  "errors": [],
+  "passed": true
+}

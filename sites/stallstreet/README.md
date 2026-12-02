@@ -81,3 +81,15 @@ stallstreet/
 - 交付包只包含本作品运行与复现所需文件。
 - 不包含密钥、账号信息、个人隐私或桌面杂物。
 - 外部素材的具体来源与授权说明见 `assets/README.md`。
+
+
+## 本次提交接入记录
+
+- 制作人：彭荃艺；审核记录：`reczz28gHkrbss31`。
+- 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
+- 仓库入口：`sites/stallstreet/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/stallstreet/`。
+- 新增可编辑拆分入口 `source.html`，引用同目录 `css/`、`js/` 与原有素材；原 `index.html` 继续作为画廊入口。
+- 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。
+- 本次检查记录见 `SUBMISSION_VERIFICATION.md`。原交付文档中的既往测试结果属于作者记录；本次验证范围单独列明。
+- 原有作者声明与第三方许可保留；本次不另行授予整体源码许可证。
+- MR 合并后，由目标 Studio 环境负责人使用包含源码、清单与素材的同一已合并完整 SHA 配置 `STUDIO_TEMPLATE_REF`，再进行环境验收。

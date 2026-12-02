@@ -1,0 +1,65 @@
+{
+  "id": "08",
+  "checks": {
+    "desktop": {
+      "bodyText": "COSMOS ENGINE\nGENERATE YOUR OWN UNIVERSE\nUNIVERSE\nCASSIOPEIA-0001\nUPLOAD\nRANDOM\nSOUND OFF\n中文\nCOSMOS ENGINE\n\nCREATE YOUR OWN UNIVERSE\n\nCONTROLS\nCONTROL DECK\nLIVE PARAMETERS\nUNIVERSE\nStructure algorithm\nSPIRAL GALAXY\nGLOBULAR CLUSTER\nVOLUMETRIC NEBULA\nDOUBLE SPIRAL\nCOSMIC WEB\nRING CLUSTER\nSTAR STREAM\nSUPERNOVA\nBLACK HOLE\nFRACTAL CLUSTER\nFILAMENT NEBULA\nORGANIC UNIVERSE\nBARRED SPIRAL\nCRYSTAL LATTICE\nGRAVITY WAVE\nCOSMIC TREE\nSTELLAR SHELL\nINTELLIGENT SWARM\nImage universe\n3D STAR CLUSTER\nSAVED CLUSTER\nRandom seed\nLOAD CLUSTER\nSAVE CLUSTER\nStar count\n90,000\nDENSITY\nSTRUCTURE\nAPPEARANCE\nPHYSICS\nCAMERA · XYZ\nTELEMETRY\nVOLUMETRIC NEBULA\nPARTICLES\n90,000 / 90,000\nSPACE\n8.4 × 6.0 × 4.2\nCamera · XYZ\n6.8 / 4.0 / 10.3\nROTATION\n18° / 33° / 0°\nFOV\n52°\nRENDER\n60 FPS\nASSEMBLING · GPU\nFRONT\nTOP\nSIDE\nISO\nGENERATE\nPAUSE\nRESET\nAUTO\nENTER UNIVERSE\nPNG\nSAVE CLUSTER\nDRAG TO ORBIT\nINSIDE UNIVERSE · CLICK EXIT TO RETURN\nDROP IMAGE, 3D MODEL OR CLUSTER\n\nJPG · PNG · WEBP · OBJ · STL · PLY · GLB · GLTF · COSMOS · Processed locally in your browser\n\nIMAGE → UNIVERSE\n\nYour image stays on this device. Choose how its light becomes a three-dimensional star sculpture.\n\nLOCAL SOURCE\nSTAR PORTRAIT\nLuminance depth · facial light sculpture\nNEBULA FORM\nSoft volumetric silhouette\nGALAXY MAP\nWarped galactic image plane\nCOSMIC DUST\nDiffuse drifting particle cloud\nCRYSTAL CLUSTER\nQuantized facets and depth layers\nABSTRACT UNIVERSE\nColor-driven spatial distortion\nCANCEL\nGENERATE UNIVERSE\nSHOW UI\nINITIALIZING COSMOS ENGINE",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "COSMOS ENGINE — Generate Your Own Universe",
+      "url": "http://127.0.0.1:8769/sites/08/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 14,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "COSMOS ENGINE\n中文\nCOSMOS ENGINE\n\nCREATE YOUR OWN UNIVERSE\n\nCONTROLS\nCONTROL DECK\nLIVE PARAMETERS\nUNIVERSE\nStructure algorithm\nSPIRAL GALAXY\nGLOBULAR CLUSTER\nVOLUMETRIC NEBULA\nDOUBLE SPIRAL\nCOSMIC WEB\nRING CLUSTER\nSTAR STREAM\nSUPERNOVA\nBLACK HOLE\nFRACTAL CLUSTER\nFILAMENT NEBULA\nORGANIC UNIVERSE\nBARRED SPIRAL\nCRYSTAL LATTICE\nGRAVITY WAVE\nCOSMIC TREE\nSTELLAR SHELL\nINTELLIGENT SWARM\nImage universe\n3D STAR CLUSTER\nSAVED CLUSTER\nRandom seed\nLOAD CLUSTER\nSAVE CLUSTER\nStar count\n90,000\nDENSITY\nSTRUCTURE\nAPPEARANCE\nPHYSICS\nCAMERA · XYZ\nINSIDE UNIVERSE · CLICK EXIT TO RETURN\nDROP IMAGE, 3D MODEL OR CLUSTER\n\nJPG · PNG · WEBP · OBJ · STL · PLY · GLB · GLTF · COSMOS · Processed locally in your browser\n\nIMAGE → UNIVERSE\n\nYour image stays on this device. Choose how its light becomes a three-dimensional star sculpture.\n\nLOCAL SOURCE\nSTAR PORTRAIT\nLuminance depth · facial light sculpture\nNEBULA FORM\nSoft volumetric silhouette\nGALAXY MAP\nWarped galactic image plane\nCOSMIC DUST\nDiffuse drifting particle cloud\nCRYSTAL CLUSTER\nQuantized facets and depth layers\nABSTRACT UNIVERSE\nColor-driven spatial distortion\nCANCEL\nGENERATE UNIVERSE\nSHOW UI\nINITIALIZING COSMOS ENGINE",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "COSMOS ENGINE — Generate Your Own Universe",
+      "url": "http://127.0.0.1:8769/sites/08/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}
