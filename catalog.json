@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "living-world",
+      "scene": "creative",
+      "title": {
+        "zh": "微境",
+        "en": "Living World"
+      },
+      "description": {
+        "zh": "调节天气、温度与湿度，观察植物、昆虫、水体和风暴在数字生态中变化。",
+        "en": "Explore a procedural ecosystem by adjusting weather, temperature and humidity, with responsive plants, insects, water and storms."
+      },
+      "dir": "sites/living-world",
+      "tone": "forest",
+      "cover": "sites/living-world/preview/cover.png",
+      "previewVideo": "sites/living-world/preview/video.mp4"
+    },
+    {
       "id": "visual-discovery",
       "scene": "games",
       "title": {

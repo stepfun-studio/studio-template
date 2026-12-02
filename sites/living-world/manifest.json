@@ -1,0 +1,36 @@
+{
+  "id": "A living collection",
+  "title": "微境 · Living World",
+  "subtitle": "A living collection",
+  "domain": "交互式数字生态 / 生成艺术",
+  "theme_cluster": [
+    "自然观察",
+    "生态实验",
+    "天气系统",
+    "极端气候",
+    "实时模拟"
+  ],
+  "interaction_type": "实时参数调节、天气切换、龙卷风注入、植物与水体触控观察、风暴后植物再生",
+  "summary": "一座可亲手调节的数字自然博物馆，植物、花卉、昆虫与水体实时回应温度、日照、湿度和 11 种天气。观众可以注入龙卷风，观看被拔起的植物旋入风暴并消失，再等待新芽从原地重新长出。",
+  "keywords": [
+    "微境",
+    "Living World",
+    "交互艺术",
+    "生成艺术",
+    "生态模拟",
+    "天气系统",
+    "龙卷风",
+    "植物再生",
+    "风暴生态",
+    "极端干旱",
+    "极端严寒",
+    "Canvas",
+    "单文件 HTML"
+  ],
+  "author": "查娜",
+  "creation_date": "2026-11-28",
+  "primary_file": "A living collection.html",
+  "prompt_file": "A living collection.md",
+  "thumbnail": "thumbs/A living collection.jpg",
+  "preview": "preview.mp4"
+}
