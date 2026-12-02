@@ -1,0 +1,41 @@
+{
+  "blender": "5.0.0",
+  "input": "C:\\Users\\cat77\\WorkBuddy\\2026-11-28-12-24-37\\Air-Rights-Delivery\\BarHeadedGoose.glb",
+  "root": "Goose",
+  "objects": 78,
+  "meshes": 70,
+  "actions": {
+    "idle": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        72.0
+      ],
+      "slot_count": 5
+    },
+    "walk": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        15.59999942779541
+      ],
+      "slot_count": 7
+    },
+    "bell": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        38.400001525878906
+      ],
+      "slot_count": 5
+    }
+  },
+  "foot_min_z": 0.006370352581143379,
+  "foot_origin_error": 0.006370352581143379,
+  "body_min_x": -0.8130393028259277,
+  "bill_max_x": 0.571080207824707,
+  "bill_axis": "+X in glTF; +X in Blender after Y-up conversion",
+  "environmentImported": true,
+  "rendered": true,
+  "fpsClaim": "None. Source GLB has no verified fps metadata; frame ranges are Blender import scene values only."
+}
