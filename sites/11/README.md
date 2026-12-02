@@ -80,3 +80,14 @@ python3 -m http.server 8080
 - 未使用外部图片、音频、视频、字体、数据集或在线素材。
 - 所有视觉元素与程序化纹理均在 `11.html` 内生成。
 - 作品代码为本项目原创生成，无第三方素材授权依赖。
+
+
+## 本次提交接入记录
+
+- 制作人：查娜；审核记录：`reczz28fWCl9bnIs`。
+- 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
+- 仓库入口：`sites/11/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/11/`。
+- 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。
+- 本次检查记录见 `SUBMISSION_VERIFICATION.md`。原交付文档中的既往测试结果属于作者记录；本次验证范围单独列明。
+- 原有作者声明与第三方许可保留；本次不另行授予整体源码许可证。
+- MR 合并后，由目标 Studio 环境负责人使用包含源码、清单与素材的同一已合并完整 SHA 配置 `STUDIO_TEMPLATE_REF`，再进行环境验收。

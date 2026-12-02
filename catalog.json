@@ -62,6 +62,22 @@
       "previewVideo": "sites/below-sea-level/preview/video.mp4"
     },
     {
+      "id": "the-starry-night",
+      "scene": "games",
+      "title": {
+        "zh": "The Starry Night",
+        "en": "The Starry Night"
+      },
+      "description": {
+        "zh": "从梵高《星月夜》的粒子画面走入可探索村庄，体验灯笼、面包与木桶工坊。",
+        "en": "Step from Van Gogh's Starry Night into a walkable village with lantern, bread and cooper workshops."
+      },
+      "dir": "sites/the-starry-night",
+      "tone": "night",
+      "cover": "sites/the-starry-night/preview/cover.png",
+      "previewVideo": "sites/the-starry-night/preview/video.mp4"
+    },
+    {
       "id": "visual-discovery",
       "scene": "games",
       "title": {
@@ -834,8 +850,8 @@
       "id": "15",
       "scene": "creative",
       "title": {
-        "zh": "宝石工厂",
-        "en": "GEM ATELIER"
+        "zh": "宝石工坊",
+        "en": "Gem Atelier"
       },
       "description": {
         "zh": "制作一个可离线运行的单文件互动网页作品：玩家在温暖、精致的珠宝工坊中，把一块原石加工成独一无二的宝石，再完成切割、研磨、抛光、首饰设计与镶嵌，最终揭示并收藏成品。\n\n原生 HTML / CSS / JavaScript，使用 Canvas 2D、Pointer Events、Web Audio 与 localStorage。所有图形、图标、音效均由代码实时生成；不引用外部图片、字体、音频、CDN 或网络接口。单个 HTML 文件，双击即可运行，无需后端。兼容 Chrome、Edge、Safari 最近两个大版本，支持手机触控。保持单件作品只有一颗宝石，宝石数据从原石阶段到最终收藏不得改变或复制。\n\n主题：复古而优雅的宝石工坊，暖金色灯光、深色木质工作台、天鹅绒垫、工具与珠宝陈列。界面支持中英文切换，移动端无横向溢出。\n\n选择原石：提供多种宝石与岩壳组合。敲碎岩壳：点击或触摸岩壳区域进行敲击；长按蓄力决定轻敲、普通敲击或重敲。轻敲使晶体逐步变大；重敲剥离范围更大，但会使晶体变小；尺寸范围约为初始尺寸的 78%–128%；每次有效敲击都可能改变形状与刻面数量；外壳碎块快速下落、碰撞、扬尘，并配有敲击音效与画面震动。切割：48 个不可重复扇区，切割器必须沿宝石实际轮廓移动；偏离导轨不能推进进度。研磨与抛光：延续同一颗宝石的轮廓、刻面与尺寸。首饰设计：选择戒指、项链或手镯，以及金属、链长、镶口款式。镶嵌：拖拽宝石到镶口，逐颗闭合爪钉；支持撤销与重做。揭示与收藏：展示成品、宝石参数与唯一编号，并保存到本地收藏柜。\n\n支持圆形、椭圆形、梨形、马眼形、祖母绿形、公主方、垫形、心形、蛋面等形状。每颗宝石具有独立的颜色、名称、图标、岩壳 Voronoi 分区与最终轮廓。形状变化需同步影响切割导轨、镶口、爪钉、包边和最终饰品底座。戒指、项链、手镯的底座必须贴合宝石真实轮廓，不能统一使用圆形座。所有关键操作同时支持鼠标与触控。使用确定性随机生成岩壳分区，保证同一原石可复现。收藏数据保存于 localStorage。切割进度不可通过抖动、瞬移或重复路径刷取。所有阶段保持同一颗宝石，最终收藏的形状、刻面与尺寸参数正确。",

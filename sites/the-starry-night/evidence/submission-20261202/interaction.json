@@ -1,0 +1,26 @@
+{
+  "id": "the-starry-night",
+  "interaction": "Activate the moon-scattering control on the rendered WebGL painting.",
+  "metrics": {
+    "bodyText": "The Starry Night\n\nAfter Vincent van Gogh 1889\n\n2 / 9\nLeave route\nGuide\nOrbit the lights\nDrag sideways to look between the cypress and the rooftops.\nOrbit the lights. Drag sideways to look between the cypress and the rooftops.",
+    "canvases": [
+      {
+        "height": 800,
+        "width": 1280
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "The Starry Night",
+    "url": "http://127.0.0.1:8769/sites/the-starry-night/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- main \"The Starry Night interactive painting\" [ref=e1211]\n  - Canvas \"The Starry Night. Click the painting or press G to scatter its glowing particles. Drag to orbit.\" [ref=e1212] focusable [tabindex]\n  - button \"Orbit the field\" [ref=e1225]\n  - heading \"The Starry Night\" [level=1, ref=e1216]\n  - button \"Leave route\" [ref=e1220]\n  - navigation \"Painting controls\" [ref=e1217]\n    - button \"Switch between front and side views\" [ref=e1222]\n    - button \"Return to the original view\" [ref=e1223]\n    - button \"Visit guide and controls\" [ref=e1224]\n  - button \"Zoom in\" [ref=e1218]\n  - button \"Zoom out\" [ref=e1219]",
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="description" content="一颗网球，三种场地。用可调的击球条件观察统一的空中飞行与触地后的分岔。">
+  <title>One Ball, Three Courts — 网球场地科学实验</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="site-nav" aria-label="页面导航"><a class="brand-link" href="#experiment">OB / TC <span>场地实验室</span></a><div><a href="#experiment" data-page="experiment">球场实验</a><a href="#model" data-page="model">模型与参数 ↗</a></div></nav>
+    <div id="experimentPage">
+    <header class="hero">
+      <div>
+        <p class="kicker">Sports Science / Interactive Study 01</p>
+        <h1>One Ball,<br><em>Three Courts.</em></h1>
+      </div>
+      <div class="hero-note">
+        <div class="mini-label"><span class="live-dot"></span>同一击球 · 同步观察</div>
+        <p>同一颗球，同一段空中飞行。<br>差异，从第一次触地开始。</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="control-deck" aria-labelledby="shotHeading">
+        <div class="deck-heading">
+          <h2 id="shotHeading">击球条件 / Shot Setup</h2>
+          <p id="mappingNote">力量映射：v = 4 + 24 × 力量比例 · 39% → 13.36 m/s</p>
+        </div>
+        <div class="shot-grid">
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="angle">离拍仰角</label>
+              <output class="control-value" id="angleValue" for="angle">55<small>°</small></output>
+            </div>
+            <div class="range-wrap"><input id="angle" type="range" min="5" max="85" step="1" value="55" aria-label="离拍仰角"></div>
+            <div class="range-scale"><span>5° 平射</span><span>85° 高挑</span></div>
+            <p class="control-note">相对水平面的出射角；55° 是一记高弧线球。</p>
+          </div>
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="power">力量</label>
+              <output class="control-value" id="powerValue" for="power">39<small>%</small></output>
+            </div>
+            <div class="range-wrap"><input id="power" type="range" min="0" max="100" step="0.1" value="39" style="--range-color:var(--grass)" aria-label="击球力量百分比"></div>
+            <div class="range-scale"><span>0%</span><span>100%</span></div>
+            <p class="control-note">百分比不是物理单位，只用于映射初速度。</p>
+          </div>
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="speed">映射后速度</label>
+              <output class="control-value" id="speedValue" for="speed">13.36<small>m/s</small></output>
+            </div>
+            <div class="range-wrap"><input id="speed" type="range" min="4" max="28" step="0.01" value="13.36" style="--range-color:var(--hard)" aria-label="映射后的初速度"></div>
+            <div class="range-scale"><span>4.00</span><span>28.00 m/s</span></div>
+            <div class="speed-link"><input id="speedNumber" type="number" min="4" max="28" step="0.01" value="13.36" aria-label="手动输入初速度"><span>可直接修改速度，力量会同步换算</span></div>
+          </div>
+          <div class="shot-control">
+            <div class="control-top">
+              <label for="spin">旋转</label>
+              <output class="control-value" id="spinValue" for="spin">1200<small>rpm</small></output>
+            </div>
+            <div class="range-wrap"><input id="spin" type="range" min="-3000" max="3000" step="50" value="1200" style="--range-color:var(--clay)" aria-label="旋转，正值为下旋"></div>
+            <div class="range-scale"><span>−3000 上旋</span><span>+3000 下旋</span></div>
+            <p class="control-note">只模拟绕侧向轴的旋转，不包含侧旋。</p>
+          </div>
+        </div>
+        <div class="transport">
+          <div class="button-row">
+            <button class="btn btn-primary" id="hitBtn" type="button">击球</button>
+            <button class="btn" id="pauseBtn" type="button" disabled>暂停</button>
+            <button class="btn" id="frameBtn" type="button">逐帧</button>
+            <button class="btn" id="replayBtn" type="button">重播</button>
+            <button class="btn btn-quiet" id="resetBtn" type="button">恢复预设</button>
+          </div>
+          <div class="timeline">
+            <input id="timeline" type="range" min="0" max="1000" step="1" value="0" aria-label="播放时间轴">
+            <span class="timecode" id="timecode">0.000 / 0.000 s</span>
+          </div>
+          <div class="speed-buttons" role="group" aria-label="播放速度">
+            <button type="button" data-speed="1" class="active">1×</button>
+            <button type="button" data-speed="0.5">0.5×</button>
+            <button type="button" data-speed="0.25">0.25×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage-section" aria-labelledby="courtHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="courtHeading">三块微缩球场 / The Courts</h2>
+            <p>从近端单打边线向对角方向击球。俯视看球场与落点，侧视看飞行与反弹高度。</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="场地视角">
+            <button type="button" data-view="top" class="active" aria-pressed="true">俯视 · 球场与落点</button>
+            <button type="button" data-view="side" aria-pressed="false">侧视 · 飞行与弹跳</button>
+          </div>
+        </div>
+
+        <div class="courts" id="courts">
+          <article class="court-card" data-surface="grass">
+            <header class="court-header">
+              <div class="court-title"><span class="surface-dot"></span><div><h3>草地</h3><span>Grass</span></div></div>
+              <span class="court-number">01</span>
+            </header>
+            <div class="canvas-wrap">
+              <canvas id="grassCanvas" aria-label="草地球场轨迹动画"></canvas>
+              <div class="canvas-tooltip" id="grassTip" role="status"></div>
+            </div>
+            <footer class="court-footer">
+              <span class="status-chip" id="grassStatus">等待击球</span>
+              <span class="court-foot-note" id="grassFoot">e 0.58 · μ 0.38</span>
+            </footer>
+          </article>
+          <article class="court-card" data-surface="clay">
+            <header class="court-header">
+              <div class="court-title"><span class="surface-dot"></span><div><h3>红土</h3><span>Clay</span></div></div>
+              <span class="court-number">02</span>
+            </header>
+            <div class="canvas-wrap">
+              <canvas id="clayCanvas" aria-label="红土球场轨迹动画"></canvas>
+              <div class="canvas-tooltip" id="clayTip" role="status"></div>
+            </div>
+            <footer class="court-footer">
+              <span class="status-chip" id="clayStatus">等待击球</span>
+              <span class="court-foot-note" id="clayFoot">e 0.72 · μ 0.70</span>
+            </footer>
+          </article>
+          <article class="court-card" data-surface="hard">
+            <header class="court-header">
+              <div class="court-title"><span class="surface-dot"></span><div><h3>硬地</h3><span>Hard</span></div></div>
+              <span class="court-number">03</span>
+            </header>
+            <div class="canvas-wrap">
+              <canvas id="hardCanvas" aria-label="硬地球场轨迹动画"></canvas>
+              <div class="canvas-tooltip" id="hardTip" role="status"></div>
+            </div>
+            <footer class="court-footer">
+              <span class="status-chip" id="hardStatus">等待击球</span>
+              <span class="court-foot-note" id="hardFoot">e 0.82 · μ 0.52</span>
+            </footer>
+          </article>
+        </div>
+        <div class="stage-caption">
+          <span><strong>读图：</strong>实线为已发生轨迹，虚线为预测轨迹；圆环是一落，叉号是二落。悬停或点击弧线读取样本。</span>
+          <span class="legend"><span><i></i>已发生</span><span><i class="dash"></i>预测</span><span><i class="marker"></i>○ 一落 · ✕ 二落</span></span>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-labelledby="resultsHeading">
+        <div class="results-head">
+          <div>
+            <h2 id="resultsHeading">触地之后 / After The Bounce</h2>
+            <p>数值来自同一条确定性计算轨迹，不随播放速度、暂停或重播改变。</p>
+          </div>
+          <span class="result-state" id="resultState">计算预览</span>
+        </div>
+        <div class="common-result">
+          <div><span>过网</span><strong id="netResult">—</strong></div>
+          <div><span>第一次触地</span><strong id="firstResult">—</strong></div>
+          <div><span>统一初速度</span><strong id="launchResult">—</strong></div>
+        </div>
+        <div class="result-grid">
+          <article class="result-card" data-surface="grass">
+            <h3>草地 / Grass</h3>
+            <dl class="metric-list">
+              <div><dt>首次反弹高度</dt><dd id="grassHeight">—</dd></div>
+              <div><dt>反弹后水平速度</dt><dd id="grassSpeed">—</dd></div>
+              <div><dt>一落至二落距离</dt><dd id="grassDistance">—</dd></div>
+            </dl>
+            <p class="result-explain" id="grassExplain">—</p>
+          </article>
+          <article class="result-card" data-surface="clay">
+            <h3>红土 / Clay</h3>
+            <dl class="metric-list">
+              <div><dt>首次反弹高度</dt><dd id="clayHeight">—</dd></div>
+              <div><dt>反弹后水平速度</dt><dd id="claySpeed">—</dd></div>
+              <div><dt>一落至二落距离</dt><dd id="clayDistance">—</dd></div>
+            </dl>
+            <p class="result-explain" id="clayExplain">—</p>
+          </article>
+          <article class="result-card" data-surface="hard">
+            <h3>硬地 / Hard</h3>
+            <dl class="metric-list">
+              <div><dt>首次反弹高度</dt><dd id="hardHeight">—</dd></div>
+              <div><dt>反弹后水平速度</dt><dd id="hardSpeed">—</dd></div>
+              <div><dt>一落至二落距离</dt><dd id="hardDistance">—</dd></div>
+            </dl>
+            <p class="result-explain" id="hardExplain">—</p>
+          </article>
+        </div>
+      </section>
+
+
+    </main>
+
+    </div>
+    <div id="modelPage" hidden>
+      <header class="model-hero"><a href="#experiment">← 返回球场实验</a><p class="kicker">Behind the bounce</p><h1>模型与参数</h1><p>了解这次实验如何计算，也可以调整三块场地的碰撞参数。</p></header>
+      <section class="model-grid" aria-label="模型与场地参数">
+        <details class="model-details" open>
+          <summary>模型说明 / Model Notes</summary>
+          <div class="model-content">
+            <div>
+              <h3>统一球体与飞行</h3>
+              <p>质量 0.057 kg，半径 0.0335 m，重力 9.81 m/s²，空气密度 1.225 kg/m³，阻力系数 0.55。起球高度 0.90 m，位置 x = 0、z = −4.115 m，沿近端单打边线朝对角远端单打边线出射；无风、无侧旋。</p>
+              <span class="formula">Fᴅ = −½ρCᴅA|v|v</span>
+            </div>
+            <div>
+              <h3>旋转升力</h3>
+              <p>Magnus 力垂直于速度与旋转轴。采用 Cʟ = min(0.35, 0.65·r|ω|/|v|)，方向取归一化 ω × v；正 rpm 定义为下旋。空中旋转以 0.035 s⁻¹ 指数衰减。</p>
+              <span class="formula">Fᴍ = ½ρACʟ|v|² · ê</span>
+            </div>
+            <div>
+              <h3>固定步长积分</h3>
+              <p>以 1/240 s 固定步长做 RK4 积分；触地步内用二分法回求精确接触时刻。三块场地共享触地前样本，之后才分别计算碰撞。</p>
+              <span class="formula">Δt = 1/240 s</span>
+            </div>
+            <div>
+              <h3>碰撞与判罚</h3>
+              <p>球视为均质球体，I = ⅖mr²。法向冲量由恢复系数 e 决定，切向冲量由摩擦系数 μ 限制，并同时改变水平速度与旋转。球场 23.77 × 10.97 m，网高 0.914 m；一落越过底线或边线即出界。触网即停，不模拟网带形变。</p>
+              <span class="formula">|Jₜ| ≤ μJₙ</span>
+            </div>
+            <div>
+              <h3>可复现与简化</h3>
+              <p>不使用随机物理、风力或场地隐藏修正。相同输入始终得到相同样本。出界球仍继续计算二跳以便比较，但判罚保持“一落出界”。颗粒反馈使用固定种子，仅影响视觉。</p>
+            </div>
+            <div>
+              <h3>如何阅读结果</h3>
+              <p>“首次反弹高度”从球心触地高度量到二落前最高点；“反弹后水平速度”为碰撞冲量完成瞬间的速率；“一落至二落距离”为两次接地点之间的水平直线距离。</p>
+            </div>
+          </div>
+        </details>
+
+        <aside class="surface-params" aria-labelledby="paramsHeading">
+          <h2 id="paramsHeading">示例场地参数</h2>
+          <p>以下为教学用可调示例，不是温网或任何真实球场的实测数据。</p>
+          <div class="param-row header"><span>场地</span><span>e 恢复</span><span>μ 摩擦</span></div>
+          <div class="param-row" style="--surface:var(--grass)"><label for="grassE"><i></i>草地</label><input id="grassE" data-param="grass.e" type="number" min="0.1" max="0.95" step="0.01" value="0.58"><input id="grassMu" data-param="grass.mu" type="number" min="0" max="1.2" step="0.01" value="0.38"></div>
+          <div class="param-row" style="--surface:var(--clay)"><label for="clayE"><i></i>红土</label><input id="clayE" data-param="clay.e" type="number" min="0.1" max="0.95" step="0.01" value="0.72"><input id="clayMu" data-param="clay.mu" type="number" min="0" max="1.2" step="0.01" value="0.70"></div>
+          <div class="param-row" style="--surface:var(--hard)"><label for="hardE"><i></i>硬地</label><input id="hardE" data-param="hard.e" type="number" min="0.1" max="0.95" step="0.01" value="0.82"><input id="hardMu" data-param="hard.mu" type="number" min="0" max="1.2" step="0.01" value="0.52"></div>
+          <p class="param-note">调整后立即重算轨迹；播放控制不会反向修改参数。</p>
+        </aside>
+      </section>      <p class="model-return"><a class="btn btn-primary" href="#experiment">返回球场，观察变化 →</a></p>
+    </div>
+    <footer>
+      <span><strong>One Ball, Three Courts</strong> · 一颗球，三种触地答案。</span>
+      <span>本地运行 · 无外部依赖 · 固定步长确定性模型</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
