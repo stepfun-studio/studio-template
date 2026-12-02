@@ -90,6 +90,11 @@ npm run build
 
 固定文件 `preview/cover.png` 与 `preview/video.mp4` 在根 `catalog.json` 登记，模板 ID 为 `developer-apartment`，分类为 `games`（画廊显示「3D」），色调 `sand`，登记在模板列表首位。本次重新录制精装阁楼的四站巡游，展示圆窗、生活角落与前窗晚霞。
 
-媒体规格、浏览器检查及命令结果见 [qa/VALIDATION.md](./qa/VALIDATION.md)。视频为真实页面录制，900×1200、30 fps、29 秒，H.264 / yuv420p、无音轨、faststart，约 2.89 MiB；封面为实录第 2 秒的圆窗内景，单独存为 900×1200 PNG，约 352 KiB。两份文件均已完整解码并在浏览器中检查。
+2026-12-02 更新整栋公寓的两端静态封面，均来自真实 HTML 页面的浏览器渲染：
+
+- [电脑端封面](./preview/cover.png)：3200×1800 PNG（16:9），展示展开的公寓、巴黎街景、标题和住户索引；沿用 `catalog.json` 中的默认封面路径。
+- [手机端封面](./preview/cover-mobile.png)：1170×2532 PNG，保留手机页面的标题、介绍、语言切换、街景、住户索引、拍照录像及底部功能。该文件是独立的竖屏素材；当前清单没有手机封面字段，尚不构成画廊的自动移动端切换。
+
+此前的视频及其检查记录见 [qa/VALIDATION.md](./qa/VALIDATION.md)。视频继续使用精装阁楼四站巡游：900×1200、30 fps、29 秒，H.264 / yuv420p、无音轨、faststart，约 2.89 MiB。本次只更新静态封面，视频未重新录制；静态封面现为整栋公寓全景，不再是视频第 2 秒的圆窗内景。
 
 创建或合并 MR 不会自动发布到 Studio。合并后，由目标 Studio 环境负责人选择包含源码、清单与媒体的完整已合并 SHA，更新 `STUDIO_TEMPLATE_REF`，再验收画廊封面、hover/focus 播放、详情/选中预览和视频失败回退，参见[上架流程](../../docs/template-publishing.md)。目标环境与发布负责人由项目维护者在合并时指定。
