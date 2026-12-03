@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#030b14" />
+  <title>水面钢琴 · Aqua Piano</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23040e19'/%3E%3Cpath d='M10 39c8-10 14 10 22 0s14 10 22 0M10 47c8-10 14 10 22 0s14 10 22 0' stroke='%237bdcff' fill='none' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/fonts.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  
+  <script type="importmap">
+    {
+      "imports": {
+      "three": "./vendor/three/build/three.module.js",
+      "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage" aria-label="可演奏的 3D 水面钢琴"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <div class="ui">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke="rgba(131,220,255,.28)"/>
+            <path d="M8 22c4-5 7 5 12 0s8 5 12 0M8 27c4-5 7 5 12 0s8 5 12 0" stroke="#83dcff" stroke-width="1.1" stroke-linecap="round"/>
+            <circle cx="20" cy="13" r="1.6" fill="#dff8ff"/>
+          </svg>
+          <div>
+            <div class="brand-title">AQUA PIANO</div>
+            <div class="brand-sub">水面钢琴 · 声音的形状</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="status" id="audioStatus"><span class="status-dot"></span><span id="audioStatusText">正在加载音色</span></div>
+          <button class="action-btn" id="recordBtn" title="录制按键" aria-label="开始录制">
+            <span class="rec-dot"></span><span id="recordLabel">录制</span>
+          </button>
+          <button class="action-btn" id="playbackBtn" title="回放录制" aria-label="回放录制" disabled>
+            <svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></svg><span>回放</span>
+          </button>
+          <button class="action-btn" id="downloadBtn" title="下载刚录制的视频" aria-label="下载刚录制的视频" disabled>
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v4h16v-4"/></svg><span>下载</span>
+          </button>
+          <button class="icon-btn" id="soundBtn" aria-label="静音" title="静音">
+            <svg id="soundIcon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/></svg>
+          </button>
+          <button class="icon-btn" id="infoBtn" aria-label="演奏说明" title="演奏说明">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="side-caption">WATER · LIGHT · RESONANCE</div>
+
+      <div class="note-readout idle" id="noteReadout">
+        <div class="note-kicker">NOW RESONATING</div>
+        <div class="note-line"><span class="note-name" id="noteName">C4</span><span class="note-freq" id="noteFreq">261.63 Hz</span></div>
+        <svg class="note-wave" viewBox="0 0 112 16" aria-hidden="true"><path id="wavePath" d="M0 8 Q7 2 14 8 T28 8 T42 8 T56 8 T70 8 T84 8 T98 8 T112 8"/></svg>
+      </div>
+
+      <div class="landscape-hint" id="landscapeHint" role="status" aria-live="polite">
+        <div class="landscape-hint-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect x="10" y="5" width="12" height="22" rx="3"/><path d="M14 9h4M15 25h2"/><path d="M5 11a11 11 0 0 1 18-5M27 21a11 11 0 0 1-18 5"/><path d="M5 5v6h6M27 27v-6h-6"/></svg>
+        </div>
+        <div class="landscape-hint-copy">
+          <div class="landscape-hint-title">横屏体验更佳</div>
+          <div class="landscape-hint-sub">琴键更宽 · 水面更完整</div>
+        </div>
+        <button class="landscape-hint-close" id="closeLandscapeHint" aria-label="关闭横屏提示">
+          <svg viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+
+      <div class="bottom-center">
+        <div class="auto-prompt" id="autoPrompt"><i></i><span>点击任意处，开启《冬夜钟声》</span></div>
+        <div class="gesture-hint" id="gestureHint">轻触琴键，让声音在水面漾开</div>
+        <div class="control-dock">
+          <button class="octave-btn" data-octave="0" title="C3–B3 低音区">C3</button>
+          <button class="octave-btn active" data-octave="1" title="C4–B4 中音区">C4</button>
+          <button class="octave-btn" data-octave="2" title="C5–B5 中高音区">C5</button>
+          <button class="octave-btn" data-octave="3" title="C6–C7 高音区">C6</button>
+          <button class="replay-btn" id="replayBtn" title="重新演奏原创《冬夜钟声》">
+            <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="m10 8 6 4-6 4V8Z"/></svg>
+            <span>再演奏一遍</span>
+          </button>
+          <button class="dock-tool" id="midiBtn" title="连接真实电子琴（Web MIDI）" aria-label="连接电子琴">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v7M10 6v7M13 6v7M16 6v7M7 13h9"/></svg>
+            <span id="midiLabel">电子琴</span>
+          </button>
+          <button class="dock-tool" id="importBtn" title="导入 MIDI 或 JSON 曲谱" aria-label="导入曲谱">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 16v4h16v-4"/></svg>
+            <span>导入曲谱</span>
+          </button>
+          <input id="scoreInput" type="file" accept=".mid,.midi,.json,audio/midi,application/json" hidden />
+          <span class="dock-divider"></span>
+          <label class="volume" title="音量">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a5 5 0 0 1 0 6"/></svg>
+            <input id="volume" type="range" min="0" max="100" value="68" aria-label="音量" />
+          </label>
+        </div>
+      </div>
+
+      <div class="keyboard-guide">
+        <span>A — K 演奏<br />W E T Y U 黑键</span>
+        <span class="key-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="loader-inner">
+        <div class="loader-rings"><i></i><i></i><i></i><b></b></div>
+        <div class="loader-title">Aqua Piano</div>
+        <div class="loader-sub">正在唤醒水面</div>
+        <div class="loader-track"><div class="loader-bar" id="loaderBar"></div></div>
+      </div>
+    </div>
+
+    <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="modal-card">
+        <button class="icon-btn modal-close" id="closeInfo" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="modal-eyebrow">HOW TO PLAY</div>
+        <h2 id="infoTitle">让指尖落在水面上</h2>
+        <p>点击或触摸琴键即可演奏。每一声都会按音区唤醒不同形态与色彩的流光，在前景水面留下一圈独立涟漪，上方液态玻璃五线谱会实时标记音高并轻轻跳动。</p>
+        <div class="modal-grid">
+          <div><b>电脑键盘</b><span>A S D F G H J K 白键<br />W E T Y U 黑键</span></div>
+          <div><b>切换音区</b><span>C3 / C4 / C5 / C6 四档<br />快捷键 1 / 2 / 3 / 4</span></div>
+          <div><b>视角</b><span>拖动水面旋转视角<br />滚轮或双指缩放</span></div>
+          <div><b>触屏</b><span>支持多指同时演奏<br />滑动可演奏滑音</span></div>
+          <div><b>真实电子琴</b><span>点击“电子琴”并授权<br />支持 C3–C7 MIDI 输入</span></div>
+          <div><b>曲谱导入</b><span>导入 .mid / .json 曲谱<br />自动播放并呈现特效</span></div>
+        </div>
+        <div class="credits">钢琴采样：Salamander Grand Piano / Alexander Holm，CC BY 3.0。<br />Three.js · Web Audio API · 实时水面反射与粒子特效</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
