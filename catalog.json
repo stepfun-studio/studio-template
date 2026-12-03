@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "starfall",
+      "scene": "creative",
+      "title": {
+        "zh": "STARFALL / 星落成曲",
+        "en": "Starfall"
+      },
+      "description": {
+        "zh": "在水面放置星光与音符，用六种合成声部、和弦与节奏创作循环乐曲。",
+        "en": "Compose on a rippling surface with falling stars, six synthesized voices, chords and adjustable tempo."
+      },
+      "dir": "sites/starfall",
+      "tone": "night",
+      "cover": "sites/starfall/preview/cover.png",
+      "previewVideo": "sites/starfall/preview/video.mp4"
+    },
+    {
       "id": "intertidal",
       "scene": "games",
       "title": {
