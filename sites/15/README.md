@@ -59,7 +59,7 @@ The user takes on the role of a gem artisan, selecting a raw, natural gemstone f
 
 ## 本次提交接入记录
 
-- 制作人：查娜；审核记录：`reczz28fhNYYhgap`。
+- 审核记录：`reczz28fhNYYhgap`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/15/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/15/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

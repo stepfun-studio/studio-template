@@ -105,7 +105,7 @@ delivery/
 
 ## 本次提交接入记录
 
-- 制作人：彭荃艺；审核记录：`reczz28gFVnNpRLB`。
+- 审核记录：`reczz28gFVnNpRLB`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/below-sea-level/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/below-sea-level/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

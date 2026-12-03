@@ -85,7 +85,7 @@ npm test
 
 ## 模板仓库接入
 
-- 制作人：姚泓辰；飞书通过记录：`reczz28gLLTjFNLH`；提交记录：`reczz28gLLMRdcDF`。
+- 飞书通过记录：`reczz28gLLTjFNLH`；提交记录：`reczz28gLLMRdcDF`。
 - 仓库入口：`sites/sugar-crystal-city/index.html`，从仓库根目录执行 `python3 -m http.server 8080` 后访问 `/sites/sugar-crystal-city/`。
 - 原始入口字节保持一致；来源路径、SHA-256 和目录映射见 `submission-provenance.json`。
 - `preview/cover.png`、`preview/video.mp4` 来自作者提交的实际截图和录屏；封面等比缩小，视频静音并启用 faststart。

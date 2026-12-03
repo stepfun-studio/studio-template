@@ -81,7 +81,6 @@
 
 ## Skills 使用
 
-- WorkBuddy 内置「发布为应用」Skill：仅用于部署与分享，不参与作品运行。
 - 未使用图片、音频、视频或 3D 资产生成 Skill。
 - 详细名称与来源见 `skills/README.md`。
 
@@ -124,7 +123,7 @@
 
 ## 本次提交接入记录
 
-- 制作人：林萌萌；审核记录：`reczz28gERHdowce`。
+- 审核记录：`reczz28gERHdowce`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/intertidal/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/intertidal/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

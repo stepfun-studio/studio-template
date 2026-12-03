@@ -43,7 +43,7 @@
 
 ## Skills 说明
 
-制作与自检过程中使用了 WorkBuddy 内置的 `frontend-design`、`webapp-testing`，以及外部开源 Skill `ui-ux-pro-max`（https://github.com/nextlevelbuilder/ui-ux-pro-max-skill ，MIT License）。详细来源与用途见 `skills/README.md`。未使用外部素材。
+制作与自检过程中使用了设计和网页测试 Skills，以及外部开源 Skill `ui-ux-pro-max`（https://github.com/nextlevelbuilder/ui-ux-pro-max-skill ，MIT License）。详细说明见 `skills/README.md`。未使用外部素材。
 
 ## 文件结构
 

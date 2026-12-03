@@ -11,7 +11,7 @@
 - `preview.mp4`：14 秒、16:9、1280×720 交互预览。
 - `preview/cover.png`：独立 PNG 封面。
 - `preview/video.mp4`：H.264、无音轨、faststart 画廊预览视频。
-- `prompt-meta.json`：模型、版本、迭代轮次、生成日期与复现参数。
+- `prompt-meta.json`：生成记录与复现参数。
 - `manifest.json`：作品编号、标题、领域、主题簇、交互类型、简介与关键词。
 - `VALIDATION.md`：仓库校验、媒体补验与源码检查记录。
 - `assets/`：预览视频中使用的原创图片与 3D 源素材。
@@ -38,10 +38,6 @@
 
 ## 复现参数
 
-- 模型：`step-5-ga-alpha-c-261120`
-- 提供方：DeepSeek Harness
-- 采样温度：运行时未暴露，记为 `null`
-- 模型采样 seed：运行时未暴露，记为 `null`
 - 作品默认种子：`COSMOS-7X2A`
 - 迭代轮次：6
 - 生成日期：2026-11-29（Asia/Shanghai）
@@ -76,7 +72,7 @@
 
 ## 本次提交接入记录
 
-- 制作人：查娜；审核记录：`reczz28fDwjSN39Q`。
+- 审核记录：`reczz28fDwjSN39Q`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/08/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/08/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

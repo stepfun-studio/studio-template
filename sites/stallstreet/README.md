@@ -56,7 +56,7 @@ stallstreet/
 
 - **是否使用 Skills**：否。
 - **是否使用外部素材**：是。
-- **图片素材**：作者声明来源为 GPT 生成。交付包附有 V2 透明分层 PNG 原始素材、原始拼板源文件，以及 HTML 实际内嵌的 WebP 派生文件。
+- **图片素材**：据提交说明，图片为 AI 生成。交付包附有 V2 透明分层 PNG 原始素材、原始拼板源文件，以及 HTML 实际内嵌的 WebP 派生文件。
 - **字体**：Fraunces 与 DM Sans 采用 SIL Open Font License 1.1，Special Elite 采用 Apache License 2.0；许可证位于 `assets/licenses/`。
 - **素材明细与来源说明**：见 `assets/README.md`。
 
@@ -64,15 +64,12 @@ stallstreet/
 
 - 请如实勾选 **“是否使用 Skills”**：否。
 - 请如实勾选 **“是否使用外部素材”**：是。
-- 建议在表单备注中写明：**“图片素材由 GPT 生成，来源声明见 assets/README.md；字体为 Fraunces、DM Sans（SIL OFL 1.1）与 Special Elite（Apache 2.0），许可证随包附带。”**
+- 建议在表单备注中写明：**“图片素材由 AI 生成，来源声明见 assets/README.md；字体为 Fraunces、DM Sans（SIL OFL 1.1）与 Special Elite（Apache 2.0），许可证随包附带。”**
 
 ## 复现信息
 
-- 模型：`step-5-ga-alpha-c-261120`
 - 迭代轮次：20
 - 生成日期：2026-11-28
-- 温度：未记录
-- seed：未记录
 
 详细参数见 `prompt-meta.json`，最终版 Prompt 见 `stallstreet.md`。
 
@@ -85,7 +82,7 @@ stallstreet/
 
 ## 本次提交接入记录
 
-- 制作人：彭荃艺；审核记录：`reczz28gHkrbss31`。
+- 审核记录：`reczz28gHkrbss31`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/stallstreet/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/stallstreet/`。
 - 新增可编辑拆分入口 `source.html`，引用同目录 `css/`、`js/` 与原有素材；原 `index.html` 继续作为画廊入口。

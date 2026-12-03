@@ -1,6 +1,6 @@
 # Y2K DIGITAL PLAYGROUND
 
-**千禧年数字玩具宇宙** — an original, offline single-page toy arcade inspired by early-2000s futurism. Author: 查娜.
+**千禧年数字玩具宇宙** — an original, offline single-page toy arcade inspired by early-2000s futurism.
 
 ## Run
 

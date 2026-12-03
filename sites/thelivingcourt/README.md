@@ -31,7 +31,7 @@ thelivingcourt/
 ├── preview.mp4                # 交互预览
 ├── preview/cover.png          # 画廊封面，1280×720
 ├── preview/video.mp4          # 画廊预览视频，H.264 / 16:9 / 无音轨
-├── prompt-meta.json           # 模型与复现参数
+├── prompt-meta.json           # 复现参数
 ├── manifest.json              # 作品元数据
 ├── README.md
 ├── skills/README.md           # 未使用 Skills 的说明
@@ -42,11 +42,11 @@ thelivingcourt/
 
 ### 外部素材
 
-- 来源：制作人提供的 `The-Living-Court-Assets.zip`。
+- 来源：随包提供的 `The-Living-Court-Assets.zip`。
 - 内容：未剪 / 已剪草坪纹理、割草机与划线车 SVG、修剪条纹、碎草、黑麦草剖面、球场几何与施工辅助线。
 - 使用方式：原文件保留在 `assets/`；作品运行时使用内嵌版本。
 - 派生素材：`assets/derived/grass-mown-light.png` 是对原 `grass-mown.png` 的提亮版本。
-- 授权：素材由制作人提供用于本作品；素材包未附单独第三方授权文件，公开展布授权请制作人在 Demo 表单中确认。
+- 授权：素材用于本作品，素材包未附单独第三方授权文件；公开展示前请在 Demo 表单中确认授权。
 
 ### Skills
 
@@ -56,7 +56,7 @@ thelivingcourt/
 
 - 「是否使用 Skills」：**否**
 - 「是否使用外部素材」：**是**
-- 「备注」建议填写：`使用制作人提供的 The-Living-Court-Assets 素材包，包括草坪纹理、工具 SVG 与球场几何；原文件已随交付包附上，公开展示授权请制作人确认。`
+- 「备注」建议填写：`使用随包提供的 The-Living-Court-Assets 素材包，包括草坪纹理、工具 SVG 与球场几何；原文件已随交付包附上，公开展示前请确认授权。`
 
 ## 已知限制
 

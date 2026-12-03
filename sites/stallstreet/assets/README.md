@@ -6,7 +6,7 @@
 
 ## 2. 外部图片素材
 
-作者声明：本次作品图片素材来源为 **GPT 生成**。交付包保留以下文件用于复现与追溯：
+据提交说明，图片素材为 **AI 生成**。交付包保留以下文件用于复现与追溯：
 
 ### V2 透明分层素材
 
@@ -20,7 +20,7 @@
 - `source-sheets/单个素材.png`
 - `source-sheets/摊主素材.png`
 - `source-sheets/摊位素材.png`
-- 来源：作者提供，声明为 GPT 生成。
+- 来源：随交付包提供，声明为 AI 生成。
 - 用途：市场页摊位缩略图、早期素材派生与风格参考。
 
 ### 生成与派生文件
@@ -46,4 +46,4 @@
 
 ## 5. Demo 表单备注建议
 
-> 图片素材由 GPT 生成，来源声明见 assets/README.md；字体为 Fraunces、DM Sans（SIL OFL 1.1）与 Special Elite（Apache 2.0），许可证随包附带。未使用 Skills。
+> 图片素材由 AI 生成，来源声明见 assets/README.md；字体为 Fraunces、DM Sans（SIL OFL 1.1）与 Special Elite（Apache 2.0），许可证随包附带。未使用 Skills。
