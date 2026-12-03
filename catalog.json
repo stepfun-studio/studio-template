@@ -62,6 +62,22 @@
       "previewVideo": "sites/riso-studio/preview/video.mp4"
     },
     {
+      "id": "aqua-piano",
+      "scene": "games",
+      "title": {
+        "zh": "水面钢琴",
+        "en": "Aqua Piano"
+      },
+      "description": {
+        "zh": "在黄昏水面上演奏49键钢琴，以涟漪、流光和五线谱回应触键，支持曲谱导入、录制回放与MIDI输入。",
+        "en": "Play a 49-key piano floating over twilight water, with responsive ripples, flowing light, MIDI input, score import, recording and playback."
+      },
+      "dir": "sites/aqua-piano",
+      "tone": "sea",
+      "cover": "sites/aqua-piano/preview/cover.png",
+      "previewVideo": "sites/aqua-piano/preview/video.mp4"
+    },
+    {
       "id": "yi-ri-tan-footprint",
       "scene": "creative",
       "title": {
@@ -204,22 +220,6 @@
       "tone": "ink",
       "cover": "sites/coach-check/preview/cover.png",
       "previewVideo": "sites/coach-check/preview/video.mp4"
-    },
-    {
-      "id": "starfall",
-      "scene": "creative",
-      "title": {
-        "zh": "STARFALL / 星落成曲",
-        "en": "Starfall"
-      },
-      "description": {
-        "zh": "在水面放置星光与音符，用六种合成声部、和弦与节奏创作循环乐曲。",
-        "en": "Compose on a rippling surface with falling stars, six synthesized voices, chords and adjustable tempo."
-      },
-      "dir": "sites/starfall",
-      "tone": "night",
-      "cover": "sites/starfall/preview/cover.png",
-      "previewVideo": "sites/starfall/preview/video.mp4"
     },
     {
       "id": "intertidal",
