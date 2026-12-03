@@ -1,0 +1,26 @@
+{
+  "title": "海平面以下 Below Sea Level",
+  "description": {
+    "zh": "《海平面以下》以荷兰圩田及水利系统为背景，将低洼村庄、堤坝、沟渠与排水风车转化为可交互的微缩纸艺景观，呈现土地的宜居状态如何依靠人与自然的持续协作。用户通过触发降雨、启动风车提水、拖动闸门排水，观察水在不同高程之间的流动，理解防洪、蓄水与排水的关系。作品采用 Three.js 与 Papercraft 纸艺组件构建斜俯视的 2.5D 场景，结合折痕铰链动画、纸片层叠材质、柔和投影及基于水量守恒的简化模拟，让水利知识成为看得见、可以亲手操作的过程。",
+    "en": "Below Sea Level transforms Dutch polders and their water management systems into an interactive miniature paper landscape, exploring how keeping low-lying land habitable depends on ongoing cooperation between people and nature. Visitors trigger rainfall, activate a drainage windmill and drag a sluice gate to follow water through different elevations, discovering how flood protection, storage and drainage work together. Built with Three.js and Papercraft components, the experience combines a 2.5D view, hinged unfolding animations, layered paper materials and soft shadows with a simplified water balance simulation to make water engineering tangible and approachable."
+  },
+  "keywords": [
+    "荷兰圩田",
+    "海平面以下",
+    "水利工程",
+    "排水风车",
+    "堤坝与水闸",
+    "气候适应",
+    "互动科普",
+    "纸艺微缩景观",
+    "2.5D",
+    "Three.js",
+    "Papercraft",
+    "Dutch Polders",
+    "Water Management",
+    "Interactive Learning",
+    "Paper Diorama",
+    "Water Balance Simulation"
+  ],
+  "author": "彭荃艺"
+}
