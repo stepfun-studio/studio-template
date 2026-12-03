@@ -1,0 +1,15 @@
+{
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "version": "step-5-ga-alpha-c-261120",
+    "harness": "DeepSeek Harness"
+  },
+  "temperature": null,
+  "seed": null,
+  "parameter_notes": "The Harness session did not expose or allow explicit control of temperature or seed; null is recorded instead of guessing. The final artwork is deterministic and does not use runtime randomness.",
+  "iteration_rounds": 6,
+  "iteration_notes": "Counts major user-visible rounds: initial interactive optical sanctuary; 2.5D perspective architectural redesign; 360-degree orbit, pitch, onboarding and science guide; responsive no-overlap layout fixes; drag-performance, progressive-parameter and typography improvements; final delivery packaging.",
+  "generated_date": "2026-11-30",
+  "updated_date": "2026-11-30",
+  "timezone": "Asia/Shanghai"
+}

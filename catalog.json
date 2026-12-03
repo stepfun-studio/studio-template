@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "prism-sanctuary",
+      "scene": "creative",
+      "title": {
+        "zh": "棱镜圣殿 / PRISM SANCTUARY",
+        "en": "Prism Sanctuary"
+      },
+      "description": {
+        "zh": "在光谱圣殿、镜面回廊与光的囚室中编辑光源、棱镜和镜面，探索二维光学与空间艺术。",
+        "en": "Arrange lights, prisms and mirrors across three architectural scenes to explore planar optics in a spatial art installation."
+      },
+      "dir": "sites/prism-sanctuary",
+      "tone": "night",
+      "cover": "sites/prism-sanctuary/preview/cover.png",
+      "previewVideo": "sites/prism-sanctuary/preview/video.mp4"
+    },
+    {
       "id": "below-sea-level",
       "scene": "games",
       "title": {

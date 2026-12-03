@@ -1,0 +1,16 @@
+{
+  "template_id": "prism-sanctuary",
+  "title": "棱镜圣殿 / PRISM SANCTUARY",
+  "author": "查娜",
+  "review_record_id": "reczz28gHyv9fYbQ",
+  "submission_record_id": "reczz28gHyrf7LqY",
+  "source_archive": "016.zip",
+  "source_archive_sha256": "44e29da4bbf49b85df3bd43e39d9b36540c7241a693a32755d1c1f910b29c411",
+  "submitted_entry": "016.html",
+  "submitted_entry_sha256": "14e5c193de4f508d563bb22260484e844ef3d1cf6423a52da6909ae19a357f98",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "index.html is a byte-identical copy of the submitted 016.html.",
+    "Gallery video remuxed to silent H.264 MP4 with faststart, preserving recorded frames. Frame at 2.5 seconds from the submitted preview recording."
+  ]
+}
