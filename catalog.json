@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "air-rights",
+      "scene": "games",
+      "title": {
+        "zh": "航权：斑头雁 / Air Rights — Bar-headed Goose",
+        "en": "Air Rights — Bar-headed Goose"
+      },
+      "description": {
+        "zh": "引导斑头雁穿越雪山建筑、通道与升降台，完成共享空域的空间解谜。",
+        "en": "Guide a bar-headed goose through mountain architecture, passages and lifts in a spatial puzzle about shared airspace."
+      },
+      "dir": "sites/air-rights",
+      "tone": "sand",
+      "cover": "sites/air-rights/preview/cover.png",
+      "previewVideo": "sites/air-rights/preview/video.mp4"
+    },
+    {
       "id": "prism-sanctuary",
       "scene": "creative",
       "title": {
