@@ -1,0 +1,65 @@
+{
+  "id": "living-world",
+  "checks": {
+    "desktop": {
+      "bodyText": "A LIVING COLLECTION · NO. 001\n\n微境\nLIVING WORLD\n环境适宜 · 生命正在舒展\n06:48\n重置生态\nTROPICAL MICRO-ECOSYSTEM\n热带微生态舱\n\nCLOUD FOREST TERRARIUM · OBS 01\n\n晴朗 · 暖光清晰 · 云层缓行\n入夜\n声音关\nSPECIMEN 01 / REAL-TIME ECOLOGY\nLIVE · 实时演算\n点击 云朵 改变天气 · 点击 植物 观察 · 点击 水面 泛起涟漪\n\nENVIRONMENT\n\n环境控制\n\n调节变量，观察生态系统的实时响应。\n\n温度\n22°C\n寒冷\n温和\n炎热\n阳光强度\n64%\n柔和\n适宜\n强烈\n土壤湿度\n58%\n干燥\n湿润\n积水\n太阳数量\n1颗\n0\n1\n3\n龙卷风\n0%\n无\n强风\n风暴\nTEMP\n22°C\nHUM\n58%\nLUX\n64%\nWIND\n0.2\n植物生长指数\n40%\n68\n生态平衡\n稳定\n时间流逝\n1×\n随机天气\n晴朗 · 暖光\n暖光清晰 · 云层缓行 · 实际日照 64%\n切换 ↗\n晴朗\n阴天\n雨天\n雪天\n雾天\n沙暴\n酸雨\n陨石雨\n暴风雪\n台风\n地震\nA QUIET EXPERIMENT IN LIVING SYSTEMS\nCANVAS 2D · 本地实时演算 · 无外部资源",
+      "canvases": [
+        {
+          "height": 650,
+          "width": 861
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "微境 · Living World",
+      "url": "http://127.0.0.1:8769/sites/living-world/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 14.090633,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "A LIVING COLLECTION · NO. 001\n\n微境\nLIVING WORLD\n环境适宜 · 生命正在舒展\n06:49\n重置生态\nTROPICAL MICRO-ECOSYSTEM\n热带微生态舱\n\nCLOUD FOREST TERRARIUM · OBS 01\n\n晴朗 · 暖光清晰 · 云层缓行\n入夜\n声音关\nLIVE · 实时演算\n\nENVIRONMENT\n\n环境控制\n\n调节变量，观察生态系统的实时响应。\n\n温度\n22°C\n寒冷\n温和\n炎热\n阳光强度\n64%\n柔和\n适宜\n强烈\n土壤湿度\n58%\n干燥\n湿润\n积水\n太阳数量\n1颗\n0\n1\n3\n龙卷风\n0%\n无\n强风\n风暴\nTEMP\n22°C\nHUM\n58%\nLUX\n64%\nWIND\n0.2\n植物生长指数\n43%\n69\n生态平衡\n稳定\n时间流逝\n1×\n随机天气\n晴朗 · 暖光\n暖光清晰 · 云层缓行 · 实际日照 64%\n切换 ↗\n晴朗\n阴天\n雨天\n雪天\n雾天\n沙暴\n酸雨\n陨石雨\n暴风雪\n台风\n地震\nA QUIET EXPERIMENT IN LIVING SYSTEMS",
+      "canvases": [
+        {
+          "height": 488,
+          "width": 349
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "微境 · Living World",
+      "url": "http://127.0.0.1:8769/sites/living-world/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

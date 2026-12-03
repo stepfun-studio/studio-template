@@ -1,0 +1,12 @@
+{
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "runtime": "DeepSeek Harness"
+  },
+  "temperature": null,
+  "seed": null,
+  "iteration_rounds": 23,
+  "generation_date": "2026-11-28",
+  "time_zone": "Asia/Shanghai",
+  "parameter_notes": "运行环境未对外暴露温度与 seed 参数；作品中的随机感来自程序化绘制与运行时随机，不依赖固定 seed。迭代轮次按本次会话的用户交互轮次统计。"
+}
