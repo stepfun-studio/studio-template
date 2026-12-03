@@ -48,7 +48,7 @@
 
 ## 开发记录
 
-使用 StepFun 模型完成主体开发；CodeBuddy 编码助手与本地 Node.js/Python 工具链实现；最终采用原生 HTML/CSS/JavaScript、Canvas、Web Audio API、Pointer Events 与 requestAnimationFrame，没有引入框架、CDN、在线字体或远程接口。
+开发使用本地 Node.js/Python 工具链。作品采用原生 HTML/CSS/JavaScript、Canvas、Web Audio API、Pointer Events 与 requestAnimationFrame，没有引入框架、CDN、在线字体或远程接口。
 
 ## 隐私
 
@@ -57,7 +57,7 @@
 
 ## 模板仓库接入
 
-- 制作人：张婷君；飞书通过记录：`reczz28fjT4uSeMG`；提交记录：`reczz28fjSzbYehz`。
+- 飞书通过记录：`reczz28fjT4uSeMG`；提交记录：`reczz28fjSzbYehz`。
 - 仓库入口：`sites/yi-ri-tan-footprint/index.html`，从仓库根目录执行 `python3 -m http.server 8080` 后访问 `/sites/yi-ri-tan-footprint/`。
 - 原始入口字节保持一致；来源路径、SHA-256 和目录映射见 `submission-provenance.json`。
 - `preview/cover.png`、`preview/video.mp4` 来自作者提交的实际截图和录屏；封面等比缩小，视频静音并启用 faststart。

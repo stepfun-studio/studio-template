@@ -1,6 +1,6 @@
 # 天际突袭 · SKY STRIKE 3D
 
-浏览器 3D 空战射击游戏。开源战机模型（CC BY 4.0）+ StepFun TTS 中文语音包，
+浏览器 3D 空战射击游戏。开源战机模型（CC BY 4.0）+ 中文合成语音包，
 three.js r169 + 原生 ES Modules + importmap，**零构建步骤**。
 
 ---
@@ -50,7 +50,7 @@ plane-war/
 │   ├── data-f16.js             F-16 的 base64 GLB（由 .glb 生成，勿手改）
 │   ├── data-l159.js            L-159 的 base64 GLB（同上）
 │   └── vendor/                 three.module.js + GLTFLoader + BufferGeometryUtils（本地化）
-├── audio/vo_*.mp3              StepFun TTS 语音包（12 条）
+├── audio/vo_*.mp3              中文合成语音包（12 条）
 ├── assets/models/*.glb         模型源素材（运行时不再读取，仅保留作源）
 ├── tools/                      开发 / 测试 / 复现工具（见第三节）
 ├── CREDITS.txt                 第三方资源与许可
@@ -165,4 +165,4 @@ zip -r plane-war.zip . -x '.*' -x '__MACOSX*' -x 'assets/models/*' -x 'tools/*' 
 ## 七、许可
 
 代码部分可自由使用。战机模型依据 **CC BY 4.0** 使用，需保留署名；
-语音包由 StepFun TTS 合成；three.js 为 MIT License。详见 `CREDITS.txt`。
+中文语音为合成音频；three.js 为 MIT License。详见 `CREDITS.txt`。

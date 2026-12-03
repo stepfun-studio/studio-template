@@ -98,7 +98,7 @@ oneballthreecourt/
 
 ## 本次提交接入记录
 
-- 制作人：彭荃艺；审核记录：`reczz28gHb7r5jUN`。
+- 审核记录：`reczz28gHb7r5jUN`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/oneballthreecourt/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/oneballthreecourt/`。
 - 新增可编辑拆分入口 `source.html`，引用同目录 `css/`、`js/` 与原有素材；原 `index.html` 继续作为画廊入口。

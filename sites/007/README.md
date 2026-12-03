@@ -51,7 +51,7 @@ Contact shadows follow movable furniture and hide with stored items.
 007.md                    Final prompt
 thumbs/007.jpg             Card thumbnail
 preview.mp4                Interaction preview
-prompt-meta.json           Model and reproduction metadata
+prompt-meta.json           Reproduction metadata
 manifest.json              Work metadata
 README.md                  Run and interaction guide
 source/                    Editable Vite + Three.js project
@@ -67,7 +67,7 @@ preview/video.mp4          Gallery preview video
 - The room, furniture, tea set, trees, flowers, snow, textures, and lighting are generated procedurally.
 - Three.js is inlined in the HTML and follows its corresponding open-source license.
 - The four images in `assets/references/` were provided by the user for layout, material, and seasonal atmosphere reference only. They are not embedded in the final HTML.
-- The production used the WorkBuddy external Skill `img2threejs`; its file and source are included under `skills/img2threejs/`.
+- The external Skill `img2threejs` used during production is included under `skills/img2threejs/`.
 - No online fonts, external image links, audio, backend services, or user data collection are used.
 
 ## Verification

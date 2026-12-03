@@ -1,7 +1,6 @@
 # 微境 · Living World
 
 - **作品编号 / 标识**：A living collection
-- **作者**：查娜
 - **创建日期**：2026-11-28
 - **领域**：交互式数字生态 / 生成艺术
 
@@ -36,20 +35,19 @@
 - `A living collection.md`：最终版 Prompt，已整理多轮需求为一份公开文档。
 - `thumbs/A living collection.jpg`：作品卡片缩略图。
 - `preview.mp4`：14.09 秒、1280×720、16:9 的交互预览视频，展示植物旋入龙卷风、消失与原地再生。
-- `prompt-meta.json`：模型、迭代轮次与生成日期等复现参数。
+- `prompt-meta.json`：生成记录与复现参数。
 - `manifest.json`：作品信息与检索元数据。
 - `README.md`：运行、交互与素材说明。
 
 ## 复现参数
 
-详见 `prompt-meta.json`。运行环境未暴露温度与 seed；作品使用程序化绘制与运行时随机，不依赖固定 seed。
+作品使用程序化绘制与运行时随机，不依赖固定 seed。
 
 ## Skills 与外部素材
 
 - **Skills**：未使用。
 - **外部素材**：未使用。
 - 所有地形、植物、动物、天气粒子、图标与声音均由原生 HTML / CSS / JavaScript / SVG / Canvas / Web Audio 程序化生成。
-- 未向模型提供外部图片、音频或数据集。
 
 ## 素材授权
 
@@ -57,12 +55,12 @@
 
 ## 命名说明
 
-交付规范示例使用三位数字编号；本包按作者要求，将作品标识统一为 `A living collection`，HTML、Prompt 与缩略图保持同名。
+交付规范示例使用三位数字编号；本包的作品标识为 `A living collection`，HTML、Prompt 与缩略图保持同名。
 
 
 ## 本次提交接入记录
 
-- 制作人：查娜；审核记录：`reczz28fmI0i2src`。
+- 审核记录：`reczz28fmI0i2src`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/living-world/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/living-world/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

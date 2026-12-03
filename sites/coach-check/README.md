@@ -77,7 +77,7 @@ python3 -m http.server 8080
 ### 教练卡素材
 
 - 文件：`assets/Touchline_Coach_Cards_SVG_PNG.zip`
-- 来源：作者使用 GPT 生成。
+- 来源：AI 生成。
 - 授权：作者确认允许随本交付包公开分发。
 - 内容：六位教练的 SVG / PNG 风格化肖像、manifest、生成提示词与参考页面。
 - 说明：肖像为风格化插画，不是照片复刻；真实人物参考链接仅用于形象观察与来源记录。
@@ -96,16 +96,11 @@ python3 -m http.server 8080
 
 - 是否使用 Skills：**否**（按交付方要求不记录制作过程中读取的交付辅助 Skill）。
 - 是否使用外部素材：**是**。
-- 备注建议：`教练卡素材由作者使用 GPT 生成，允许随交付包公开分发；原文件已附于 assets/。`
-
-## 作者
-
-彭荃艺
-
+- 备注建议：`教练卡素材由 AI 生成，允许随交付包公开分发；原文件已附于 assets/。`
 
 ## 本次提交接入记录
 
-- 制作人：彭荃艺；审核记录：`reczz28gFOceR0wC`。
+- 审核记录：`reczz28gFOceR0wC`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/coach-check/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/coach-check/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

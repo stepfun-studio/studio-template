@@ -31,7 +31,7 @@ A digital cloud laboratory for exploring how wind, humidity, temperature, densit
 - 无包依赖、后端、外部 API、CDN、在线字体或第三方运行时库。
 - `index.html` 为完整可编辑源码，CSS 与 JavaScript 全部内联。
 - `CloudFactory.md` 为最终版复现 Prompt。
-- `prompt-meta.json` 记录模型版本、温度、seed、迭代轮次与生成日期。
+- `prompt-meta.json` 记录迭代轮次与生成日期等复现信息。
 
 ## 预览素材
 
@@ -53,7 +53,7 @@ A digital cloud laboratory for exploring how wind, humidity, temperature, densit
 - 未使用外部图片、音频、视频、字体文件、数据或第三方素材。
 - 所有天空、云层、光照、风场、图标、界面与动画均为原创程序化绘制。
 - 页面不加载在线字体或 CDN；字形由操作系统提供的本地字体绘制，字体文件未随作品分发。
-- 最终发布许可由作者查娜确认。
+- 最终发布许可由权利方确认。
 
 ## 已知限制
 

@@ -66,7 +66,7 @@ python3 -m http.server 8080
 
 ## 素材与授权
 
-- 粒子引擎、参考画面、设计规格与四个字体文件来自任务随附的 `Emergence-WorkBuddy-Assets.zip`。
+- 粒子引擎、参考画面、设计规格与四个字体文件来自随附素材包，来源详见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 - Bodoni Moda 与 Work Sans 的 SIL Open Font License 保留在 `assets/licenses/`。
 - `FieldDisplay.ttf` 为随包提供，包内未单独附带其许可文件。
 - 页面实现与交互层为本任务原创。

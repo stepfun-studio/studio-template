@@ -401,7 +401,7 @@ Canvas 不透明度及当前画面 RGB 哈希。`tests/preview-browser-check.js`
 
 ## 许可与署名
 
-- 应用代码：StepFun Studio 演示代码（未单独指定许可，沿用仓库惯例）。
+- 应用代码未单独指定许可，沿用仓库惯例。
 - 运行时依赖：[licenses/THIRD-PARTY-LICENSES.md](./licenses/THIRD-PARTY-LICENSES.md)
   —— three / React / @react-three/fiber / @react-three/drei 为 MIT，lucide-react 为 ISC，
   gsap 为 GreenSock Standard "no charge" license；许可文本随仓库提交于 `licenses/`。

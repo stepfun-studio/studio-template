@@ -44,7 +44,7 @@
 
 ### Skills
 
-本作品未调用 Harness Skill Catalog 中的 Skills，详见 `skills/README.md`。
+本作品未使用 Skills，详见 `skills/README.md`。
 
 ## 文件
 
@@ -53,7 +53,7 @@
 - `thumbs/10.jpg`：16:9 缩略图。
 - `preview/video.mp4`：11.78 秒、1280×720、16:9 静音 H.264 交互预览，已启用 faststart。
 - `preview/cover.png`：1280×720、16:9 的独立 PNG 封面。
-- `prompt-meta.json`：模型与生成参数。
+- `prompt-meta.json`：复现参数。
 - `manifest.json`：作品信息。
 - `assets/`：外部数据、SVG、许可与来源清单。
 

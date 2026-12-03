@@ -70,7 +70,7 @@ Physical iOS/Android devices, Safari, hardware GPU frame rate, thermal behavior,
 
 ## 本次提交接入记录
 
-- 制作人：张倍毓；审核记录：`reczz28fxGyzkSgY`。
+- 审核记录：`reczz28fxGyzkSgY`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/the-starry-night/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/the-starry-night/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。

@@ -46,7 +46,7 @@ python3 -m http.server 8080
 ├── index.html               # 网站入口，自包含单文件
 ├── 04.html                  # 同名独立交付版本
 ├── 04.md                    # 最终版复现 Prompt
-├── prompt-meta.json         # 模型与复现参数
+├── prompt-meta.json         # 复现参数
 ├── manifest.json            # 作品信息
 ├── thumbs/04.jpg            # 作品卡片缩略图
 ├── preview.mp4              # 独立交互预览备份

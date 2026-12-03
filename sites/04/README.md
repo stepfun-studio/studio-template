@@ -1,7 +1,6 @@
 # 末班车之前 · Before the Last Tram
 
 - 提交编号：`04`
-- 作者：林萌萌
 - 领域：游戏与玩具 / 城市与日常
 - 主题簇：E 游戏与玩具、E 城市与日常
 - 类型：Three.js 像素微缩场景 / 游戏式交互 Demo
@@ -63,8 +62,8 @@ http://localhost:8000/sites/04/
 ├── preview/
 │   ├── cover.png             # 画廊独立封面，1280×720
 │   └── video.mp4             # 画廊预览视频，与 preview.mp4 内容相同
-├── prompt-meta.json          # 模型、温度、seed、迭代轮次、生成日期
-├── manifest.json             # 编号、标题、领域、主题、作者等元数据
+├── prompt-meta.json          # 复现参数
+├── manifest.json             # 编号、标题、领域、主题等元数据
 ├── README.md
 ├── assets/
 │   └── THREE-LICENSE.txt    # Three.js MIT 授权
@@ -130,7 +129,7 @@ http://localhost:8000/sites/04/
 
 ## 本次提交接入记录
 
-- 制作人：林萌萌；审核记录：`reczz28gETxuWugx`。
+- 审核记录：`reczz28gETxuWugx`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/04/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/04/`。
 - 新增可编辑拆分入口 `source.html`，引用同目录 `css/`、`js/` 与原有素材；原 `index.html` 继续作为画廊入口。

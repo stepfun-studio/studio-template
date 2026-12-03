@@ -44,7 +44,7 @@ python3 -m http.server 8080
 ├── index.html               # 网站入口，自包含单文件
 ├── 11.html                  # 同名独立交付版本
 ├── 11.md                    # 最终版复现 Prompt
-├── prompt-meta.json         # 模型与复现参数
+├── prompt-meta.json         # 复现参数
 ├── manifest.json            # 作品信息
 ├── thumbs/11.jpg            # 作品卡片缩略图
 ├── preview.mp4              # 独立交互预览备份
@@ -84,7 +84,7 @@ python3 -m http.server 8080
 
 ## 本次提交接入记录
 
-- 制作人：查娜；审核记录：`reczz28fWCl9bnIs`。
+- 审核记录：`reczz28fWCl9bnIs`。
 - 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
 - 仓库入口：`sites/11/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/11/`。
 - 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。
