@@ -1,0 +1,65 @@
+{
+  "id": "below-sea-level",
+  "checks": {
+    "desktop": {
+      "bodyText": "Below Sea Level\n\n正在折起这片土地…\n\nBelow Sea Level海平面以下\n\n让低处的村庄保持干燥。一个可以亲手操作的简化纸艺模型。\n\n帮助\n自由观察 · 点击模型互动，拖动空白处转动视角\n再次体验\n知识纸页\n×\n圩田\n风车提水\n蓄水与排水\n今天如何运作\n\n查看 Kinderdijk 官方资料 ↗\n依据荷兰水管理原理构建的简化教学示意，非实测地图。场景中的尺寸、水量与时间为教学参数，不对应具体地点。",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "Below Sea Level / 海平面以下",
+      "url": "http://127.0.0.1:8769/sites/below-sea-level/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1024,
+        576
+      ],
+      "decoded": true,
+      "duration": 23.583333,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "Below Sea Level\n海平面以下\n\n让低处的村庄保持干燥。一个可以亲手操作的简化纸艺模型。\n\n帮助\n自由观察 · 点击模型互动，拖动空白处转动视角\n再次体验\n知识纸页\n×\n圩田\n风车提水\n蓄水与排水\n今天如何运作\n\n查看 Kinderdijk 官方资料 ↗\n依据荷兰水管理原理构建的简化教学示意，非实测地图。场景中的尺寸、水量与时间为教学参数，不对应具体地点。",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "Below Sea Level / 海平面以下",
+      "url": "http://127.0.0.1:8769/sites/below-sea-level/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

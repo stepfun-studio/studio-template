@@ -1,0 +1,51 @@
+{
+  "id": "yi-ri-tan-footprint",
+  "checks": {
+    "desktop": {
+      "bodyText": "当前选择—\n碳排放0.00 g CO₂e\n树木等效—\n自动环游 · 点击或拖动选择物品\n数据来源",
+      "canvases": [],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "一日碳足迹",
+      "url": "http://127.0.0.1:8772/sites/yi-ri-tan-footprint/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 9.033333,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1440,
+        810
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "当前选择—\n碳排放0.00 g CO₂e\n树木等效—\n自动环游 · 点击或拖动选择物品\n数据来源",
+      "canvases": [],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "一日碳足迹",
+      "url": "http://127.0.0.1:8772/sites/yi-ri-tan-footprint/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "passed": true
+}

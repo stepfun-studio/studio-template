@@ -1,0 +1,109 @@
+{
+  "routeSimulation": "passed",
+  "completedSeconds": 69.84,
+  "visited": [
+    "start",
+    "entry",
+    "step",
+    "turn",
+    "end",
+    "drive",
+    "detour",
+    "detour2",
+    "detour3",
+    "observe",
+    "lift",
+    "upper",
+    "bridgeEnd",
+    "corner",
+    "up",
+    "wait",
+    "across",
+    "back",
+    "back2",
+    "down",
+    "side",
+    "low",
+    "brake",
+    "bell"
+  ],
+  "gateMatrix": "passed",
+  "restart": "passed",
+  "gooseClearanceHits": 9,
+  "clearanceSamples": [
+    {
+      "edge": "entry-step",
+      "point": [
+        -9.98,
+        5.9,
+        2
+      ]
+    },
+    {
+      "edge": "entry-step",
+      "point": [
+        -9.77,
+        6.04,
+        2
+      ]
+    },
+    {
+      "edge": "across-back",
+      "point": [
+        10.11,
+        14.01,
+        -8.5
+      ]
+    },
+    {
+      "edge": "across-back",
+      "point": [
+        9.68,
+        13.76,
+        -8.5
+      ]
+    },
+    {
+      "edge": "across-back",
+      "point": [
+        9.46,
+        13.63,
+        -8.5
+      ]
+    },
+    {
+      "edge": "back2-down",
+      "point": [
+        6.8,
+        10.95,
+        -5
+      ]
+    },
+    {
+      "edge": "back2-down",
+      "point": [
+        7,
+        10.8,
+        -5
+      ]
+    },
+    {
+      "edge": "low-side",
+      "point": [
+        10,
+        6.81,
+        3.74
+      ]
+    },
+    {
+      "edge": "low-side",
+      "point": [
+        10,
+        6.63,
+        3.92
+      ]
+    }
+  ],
+  "aircraftClearanceHits": 0,
+  "note": "Goose clearance is a sampled body envelope; real-browser visual inspection remains required."
+}

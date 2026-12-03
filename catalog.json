@@ -46,6 +46,166 @@
   ],
   "templates": [
     {
+      "id": "yi-ri-tan-footprint",
+      "scene": "creative",
+      "title": {
+        "zh": "一日碳足迹",
+        "en": "A Day of Carbon Footprints"
+      },
+      "description": {
+        "zh": "通过交通、打字、手写、饮食与照明互动，观察日常行为的碳排放模拟反馈。",
+        "en": "Explore simulated carbon footprints through everyday transport, typing, handwriting, food and lighting interactions."
+      },
+      "dir": "sites/yi-ri-tan-footprint",
+      "tone": "sand",
+      "cover": "sites/yi-ri-tan-footprint/preview/cover.png",
+      "previewVideo": "sites/yi-ri-tan-footprint/preview/video.mp4"
+    },
+    {
+      "id": "sugar-crystal-city",
+      "scene": "creative",
+      "title": {
+        "zh": "糖晶都市",
+        "en": "Sugar Crystal City"
+      },
+      "description": {
+        "zh": "拖拽一颗果冻微缩城市，调节昼夜、天气与颜色，观察城市和球壳的实时变化。",
+        "en": "Drag a jelly-like miniature city and explore real-time changes in daylight, weather and color."
+      },
+      "dir": "sites/sugar-crystal-city",
+      "tone": "lilac",
+      "cover": "sites/sugar-crystal-city/preview/cover.png",
+      "previewVideo": "sites/sugar-crystal-city/preview/video.mp4"
+    },
+    {
+      "id": "style-fitting-room",
+      "scene": "tools",
+      "title": {
+        "zh": "风格试衣间",
+        "en": "Style Fitting Room"
+      },
+      "description": {
+        "zh": "上传照片或选用内置样例，对比十二种本地风格、调整效果并导出图片。",
+        "en": "Upload a photo or use a built-in sample to compare twelve local styles, adjust effects and export images."
+      },
+      "dir": "sites/style-fitting-room",
+      "tone": "sand",
+      "cover": "sites/style-fitting-room/preview/cover.png",
+      "previewVideo": "sites/style-fitting-room/preview/video.mp4"
+    },
+    {
+      "id": "always-blossom",
+      "scene": "creative",
+      "title": {
+        "zh": "Always Blossom",
+        "en": "Always Blossom"
+      },
+      "description": {
+        "zh": "挑选花材、调整配色与构图，创作并保存自己的三维花艺作品。",
+        "en": "Choose flowers, adjust colors and composition, and save your own three-dimensional floral arrangement."
+      },
+      "dir": "sites/always-blossom",
+      "tone": "sand",
+      "cover": "sites/always-blossom/preview/cover.png",
+      "previewVideo": "sites/always-blossom/preview/video.mp4"
+    },
+    {
+      "id": "air-rights",
+      "scene": "games",
+      "title": {
+        "zh": "航权：斑头雁 / Air Rights — Bar-headed Goose",
+        "en": "Air Rights — Bar-headed Goose"
+      },
+      "description": {
+        "zh": "引导斑头雁穿越雪山建筑、通道与升降台，完成共享空域的空间解谜。",
+        "en": "Guide a bar-headed goose through mountain architecture, passages and lifts in a spatial puzzle about shared airspace."
+      },
+      "dir": "sites/air-rights",
+      "tone": "sand",
+      "cover": "sites/air-rights/preview/cover.png",
+      "previewVideo": "sites/air-rights/preview/video.mp4"
+    },
+    {
+      "id": "prism-sanctuary",
+      "scene": "creative",
+      "title": {
+        "zh": "棱镜圣殿 / PRISM SANCTUARY",
+        "en": "Prism Sanctuary"
+      },
+      "description": {
+        "zh": "在光谱圣殿、镜面回廊与光的囚室中编辑光源、棱镜和镜面，探索二维光学与空间艺术。",
+        "en": "Arrange lights, prisms and mirrors across three architectural scenes to explore planar optics in a spatial art installation."
+      },
+      "dir": "sites/prism-sanctuary",
+      "tone": "night",
+      "cover": "sites/prism-sanctuary/preview/cover.png",
+      "previewVideo": "sites/prism-sanctuary/preview/video.mp4"
+    },
+    {
+      "id": "below-sea-level",
+      "scene": "games",
+      "title": {
+        "zh": "海平面以下 Below Sea Level",
+        "en": "Below Sea Level"
+      },
+      "description": {
+        "zh": "在纸艺低地村庄中操作风车、泵站与闸门，观察教学水位模拟中的防洪原理。",
+        "en": "Operate a windmill, pump and sluice in a papercraft village to explore flood protection through a simplified water-level simulation."
+      },
+      "dir": "sites/below-sea-level",
+      "tone": "sea",
+      "cover": "sites/below-sea-level/preview/cover.png",
+      "previewVideo": "sites/below-sea-level/preview/video.mp4"
+    },
+    {
+      "id": "coach-check",
+      "scene": "creative",
+      "title": {
+        "zh": "教练，你什么成分？ Coach Check",
+        "en": "Coach Check"
+      },
+      "description": {
+        "zh": "通过十二道趣味情境题探索执教偏好，查看教练风格档案并导出个人卡片。",
+        "en": "Explore coaching preferences through twelve playful scenarios, browse coach profiles and export a personalized card."
+      },
+      "dir": "sites/coach-check",
+      "tone": "ink",
+      "cover": "sites/coach-check/preview/cover.png",
+      "previewVideo": "sites/coach-check/preview/video.mp4"
+    },
+    {
+      "id": "starfall",
+      "scene": "creative",
+      "title": {
+        "zh": "STARFALL / 星落成曲",
+        "en": "Starfall"
+      },
+      "description": {
+        "zh": "在水面放置星光与音符，用六种合成声部、和弦与节奏创作循环乐曲。",
+        "en": "Compose on a rippling surface with falling stars, six synthesized voices, chords and adjustable tempo."
+      },
+      "dir": "sites/starfall",
+      "tone": "night",
+      "cover": "sites/starfall/preview/cover.png",
+      "previewVideo": "sites/starfall/preview/video.mp4"
+    },
+    {
+      "id": "intertidal",
+      "scene": "games",
+      "title": {
+        "zh": "潮间带",
+        "en": "Intertidal"
+      },
+      "description": {
+        "zh": "改变昼夜与潮汐，投喂鱼群、摇落果实并记录像素海岸的生态观察。",
+        "en": "Explore a pixel-art coast through changing tides and daylight, feeding fish, shaking trees and recording wildlife observations."
+      },
+      "dir": "sites/intertidal",
+      "tone": "sea",
+      "cover": "sites/intertidal/preview/cover.png",
+      "previewVideo": "sites/intertidal/preview/video.mp4"
+    },
+    {
       "id": "living-world",
       "scene": "creative",
       "title": {

@@ -1,0 +1,377 @@
+{
+  "checks": [
+    {
+      "name": "默认打开人像并渲染四宫格",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "默认已选 4/4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "四宫格结果互不相同",
+      "pass": true,
+      "detail": "unique=4"
+    },
+    {
+      "name": "大图标题正确",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "界面调参即时生效",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "对比滑杆改变裁切位置",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "人像 PNG 保持原图长宽比",
+      "pass": true,
+      "detail": "1024x1464, 1024 × 1464 · 原比例"
+    },
+    {
+      "name": "风景四宫格保持横版比例",
+      "pass": true,
+      "detail": "1536x944,1536x944,1536x944,1536x944"
+    },
+    {
+      "name": "动物四宫格保持竖版比例",
+      "pass": true,
+      "detail": "1024x1456,1024x1456,1024x1456,1024x1456"
+    },
+    {
+      "name": "清空后显示空状态",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "未配置时 AI 预设显示本地预览",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "本地预览模式不显示生成按钮",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "本地预览模式不显示待配置说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "新增预览引擎调参即时生效",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "打开预设不会自动请求",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "四款新增预设均可本地预览",
+      "pass": true,
+      "detail": "本地预览,本地预览,本地预览,本地预览"
+    },
+    {
+      "name": "未配置服务时本地效果照常可用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "portrait 十二款本地效果尺寸一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "portrait 十二款效果可一眼区分",
+      "pass": true,
+      "detail": "min=3.76"
+    },
+    {
+      "name": "portrait 每款参数均改变结果",
+      "pass": true,
+      "detail": "{\"warmFilm\":2.376302083333331,\"coldCinema\":1.0214843749999973,\"handheldPixel\":6.430338541666649,\"vhsTape\":1.7897135416666634,\"duotoneSilhouette\":46.742838541666664,\"lowPolygon\":14.134765625000005,\"monochromeManga\":5.62890625,\"metalRelief\":7.666992187500004,\"cel\":8.294596354166668,\"watercolor\":3.6526692708333357,\"papercut\":11.481119791666647,\"clay\":6.747395833333331}"
+    },
+    {
+      "name": "landscape 十二款本地效果尺寸一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "landscape 十二款效果可一眼区分",
+      "pass": true,
+      "detail": "min=5.31"
+    },
+    {
+      "name": "landscape 每款参数均改变结果",
+      "pass": true,
+      "detail": "{\"warmFilm\":2.5410156249999996,\"coldCinema\":1.6695963541666685,\"handheldPixel\":14.179361979166652,\"vhsTape\":1.556315104166664,\"duotoneSilhouette\":43.603515624999986,\"lowPolygon\":22.41569010416664,\"monochromeManga\":34.3642578125,\"metalRelief\":18.805664062499993,\"cel\":7.813151041666666,\"watercolor\":5.296874999999999,\"papercut\":10.826822916666655,\"clay\":8.800781250000009}"
+    },
+    {
+      "name": "animal 十二款本地效果尺寸一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "animal 十二款效果可一眼区分",
+      "pass": true,
+      "detail": "min=5.34"
+    },
+    {
+      "name": "animal 每款参数均改变结果",
+      "pass": true,
+      "detail": "{\"warmFilm\":2.4567057291666727,\"coldCinema\":1.8444010416666619,\"handheldPixel\":10.39225260416667,\"vhsTape\":0.9687500000000007,\"duotoneSilhouette\":16.519531250000004,\"lowPolygon\":23.315104166666657,\"monochromeManga\":36.6845703125,\"metalRelief\":20.358398437500018,\"cel\":6.090494791666656,\"watercolor\":5.50195312499999,\"papercut\":8.514973958333343,\"clay\":7.222656249999995}"
+    },
+    {
+      "name": "手机四宫格为两列",
+      "pass": true,
+      "detail": "columns=2"
+    },
+    {
+      "name": "手机页面无横向溢出",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "手机可点开大图",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无浏览器脚本错误",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "metrics": {
+    "portrait": {
+      "width": 1024,
+      "height": 1464,
+      "minPairDistance": 3.759114583333333,
+      "parameterDeltas": {
+        "warmFilm": 2.376302083333331,
+        "coldCinema": 1.0214843749999973,
+        "handheldPixel": 6.430338541666649,
+        "vhsTape": 1.7897135416666634,
+        "duotoneSilhouette": 46.742838541666664,
+        "lowPolygon": 14.134765625000005,
+        "monochromeManga": 5.62890625,
+        "metalRelief": 7.666992187500004,
+        "cel": 8.294596354166668,
+        "watercolor": 3.6526692708333357,
+        "papercut": 11.481119791666647,
+        "clay": 6.747395833333331
+      },
+      "dimensions": {
+        "warmFilm": {
+          "width": 1024,
+          "height": 1464
+        },
+        "coldCinema": {
+          "width": 1024,
+          "height": 1464
+        },
+        "handheldPixel": {
+          "width": 1024,
+          "height": 1464
+        },
+        "vhsTape": {
+          "width": 1024,
+          "height": 1464
+        },
+        "duotoneSilhouette": {
+          "width": 1024,
+          "height": 1464
+        },
+        "lowPolygon": {
+          "width": 1024,
+          "height": 1464
+        },
+        "monochromeManga": {
+          "width": 1024,
+          "height": 1464
+        },
+        "metalRelief": {
+          "width": 1024,
+          "height": 1464
+        },
+        "cel": {
+          "width": 1024,
+          "height": 1464
+        },
+        "watercolor": {
+          "width": 1024,
+          "height": 1464
+        },
+        "papercut": {
+          "width": 1024,
+          "height": 1464
+        },
+        "clay": {
+          "width": 1024,
+          "height": 1464
+        }
+      }
+    },
+    "landscape": {
+      "width": 1536,
+      "height": 944,
+      "minPairDistance": 5.312499999999995,
+      "parameterDeltas": {
+        "warmFilm": 2.5410156249999996,
+        "coldCinema": 1.6695963541666685,
+        "handheldPixel": 14.179361979166652,
+        "vhsTape": 1.556315104166664,
+        "duotoneSilhouette": 43.603515624999986,
+        "lowPolygon": 22.41569010416664,
+        "monochromeManga": 34.3642578125,
+        "metalRelief": 18.805664062499993,
+        "cel": 7.813151041666666,
+        "watercolor": 5.296874999999999,
+        "papercut": 10.826822916666655,
+        "clay": 8.800781250000009
+      },
+      "dimensions": {
+        "warmFilm": {
+          "width": 1536,
+          "height": 944
+        },
+        "coldCinema": {
+          "width": 1536,
+          "height": 944
+        },
+        "handheldPixel": {
+          "width": 1536,
+          "height": 944
+        },
+        "vhsTape": {
+          "width": 1536,
+          "height": 944
+        },
+        "duotoneSilhouette": {
+          "width": 1536,
+          "height": 944
+        },
+        "lowPolygon": {
+          "width": 1536,
+          "height": 944
+        },
+        "monochromeManga": {
+          "width": 1536,
+          "height": 944
+        },
+        "metalRelief": {
+          "width": 1536,
+          "height": 944
+        },
+        "cel": {
+          "width": 1536,
+          "height": 944
+        },
+        "watercolor": {
+          "width": 1536,
+          "height": 944
+        },
+        "papercut": {
+          "width": 1536,
+          "height": 944
+        },
+        "clay": {
+          "width": 1536,
+          "height": 944
+        }
+      }
+    },
+    "animal": {
+      "width": 1024,
+      "height": 1456,
+      "minPairDistance": 5.338867187500001,
+      "parameterDeltas": {
+        "warmFilm": 2.4567057291666727,
+        "coldCinema": 1.8444010416666619,
+        "handheldPixel": 10.39225260416667,
+        "vhsTape": 0.9687500000000007,
+        "duotoneSilhouette": 16.519531250000004,
+        "lowPolygon": 23.315104166666657,
+        "monochromeManga": 36.6845703125,
+        "metalRelief": 20.358398437500018,
+        "cel": 6.090494791666656,
+        "watercolor": 5.50195312499999,
+        "papercut": 8.514973958333343,
+        "clay": 7.222656249999995
+      },
+      "dimensions": {
+        "warmFilm": {
+          "width": 1024,
+          "height": 1456
+        },
+        "coldCinema": {
+          "width": 1024,
+          "height": 1456
+        },
+        "handheldPixel": {
+          "width": 1024,
+          "height": 1456
+        },
+        "vhsTape": {
+          "width": 1024,
+          "height": 1456
+        },
+        "duotoneSilhouette": {
+          "width": 1024,
+          "height": 1456
+        },
+        "lowPolygon": {
+          "width": 1024,
+          "height": 1456
+        },
+        "monochromeManga": {
+          "width": 1024,
+          "height": 1456
+        },
+        "metalRelief": {
+          "width": 1024,
+          "height": 1456
+        },
+        "cel": {
+          "width": 1024,
+          "height": 1456
+        },
+        "watercolor": {
+          "width": 1024,
+          "height": 1456
+        },
+        "papercut": {
+          "width": 1024,
+          "height": 1456
+        },
+        "clay": {
+          "width": 1024,
+          "height": 1456
+        }
+      }
+    }
+  },
+  "files": [
+    "tests/desktop-portrait.png",
+    "tests/desktop-lightbox.png",
+    "tests/downloads/portrait-warm-film.png",
+    "tests/desktop-landscape.png",
+    "tests/desktop-animal.png",
+    "tests/desktop-four-local.png",
+    "tests/portrait-contact.png",
+    "tests/landscape-contact.png",
+    "tests/animal-contact.png",
+    "tests/mobile-portrait.png",
+    "tests/mobile-lightbox.png"
+  ]
+}

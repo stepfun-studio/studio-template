@@ -1,0 +1,77 @@
+{
+  "base": "http://127.0.0.1:49246",
+  "devices": [
+    {
+      "name": "手机竖屏",
+      "viewport": "390x844",
+      "cpuThrottle": "4x",
+      "initialReadyMs": 2943,
+      "navigation": {
+        "domContentLoadedMs": 696,
+        "loadMs": 700
+      },
+      "demoSwitchMs": 2093,
+      "heavyStyleSwitchMs": 3342,
+      "modalOpenMs": 528,
+      "parameterMs": 630,
+      "fps": 60,
+      "p95FrameMs": 16.7,
+      "longTasks": {
+        "count": 23,
+        "maxMs": 481,
+        "over100Ms": 11
+      }
+    },
+    {
+      "name": "手机横屏",
+      "viewport": "844x390",
+      "cpuThrottle": "4x",
+      "initialReadyMs": 2665,
+      "navigation": {
+        "domContentLoadedMs": 635,
+        "loadMs": 637
+      },
+      "demoSwitchMs": 2833,
+      "heavyStyleSwitchMs": 4296,
+      "modalOpenMs": 381,
+      "parameterMs": 802,
+      "fps": 60,
+      "p95FrameMs": 16.8,
+      "longTasks": {
+        "count": 27,
+        "maxMs": 874,
+        "over100Ms": 13
+      }
+    },
+    {
+      "name": "电脑",
+      "viewport": "1366x768",
+      "cpuThrottle": "2x",
+      "initialReadyMs": 1638,
+      "navigation": {
+        "domContentLoadedMs": 267,
+        "loadMs": 268
+      },
+      "demoSwitchMs": 1573,
+      "heavyStyleSwitchMs": 1806,
+      "modalOpenMs": 273,
+      "parameterMs": 569,
+      "fps": 60,
+      "p95FrameMs": 16.8,
+      "longTasks": {
+        "count": 11,
+        "maxMs": 510,
+        "over100Ms": 9
+      }
+    }
+  ],
+  "errors": [],
+  "summary": {
+    "layoutPass": true,
+    "smoothPass": true,
+    "maxParameterMs": 802,
+    "maxModalMs": 528,
+    "maxHeavySwitchMs": 4296,
+    "minFps": 60
+  }
+}

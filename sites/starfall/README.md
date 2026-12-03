@@ -120,3 +120,15 @@ sites/starfall/
 - 授权：允许随作品交付包公开。
 - `preview/cover.png` 与 `preview/video.mp4` 均展示本目录中的真实作品。
 - 项目未使用第三方运行时库、外部音频、在线字体或 Skills。
+
+
+## 本次提交接入记录
+
+- 制作人：彭荃艺；审核记录：`reczz28gEnK0iYRr`。
+- 来源压缩包、SHA-256 与接入处理见 `submission-provenance.json`。
+- 仓库入口：`sites/starfall/index.html`；从仓库根目录运行 `python3 -m http.server 8080` 后访问 `/sites/starfall/`。
+- 接入已批准的手机安全区、短屏面板滚动与水面纹理异常降级修复；原始单文件留存为 `starfall.html`。本 MR 恢复原 ID `starfall` 的清单登记。
+- 画廊素材为 `preview/cover.png` 与 `preview/video.mp4`；视频来自交付包的真实录制，静音并启用 faststart。
+- 本次检查记录见 `SUBMISSION_VERIFICATION.md`。原交付文档中的既往测试结果属于作者记录；本次验证范围单独列明。
+- 原有作者声明与第三方许可保留；本次不另行授予整体源码许可证。
+- MR 合并后，由目标 Studio 环境负责人使用包含源码、清单与素材的同一已合并完整 SHA 配置 `STUDIO_TEMPLATE_REF`，再进行环境验收。

@@ -1,0 +1,26 @@
+{
+  "id": "below-sea-level",
+  "interaction": "Open the papercraft water-control help panel.",
+  "metrics": {
+    "bodyText": "Below Sea Level海平面以下\n\n让低处的村庄保持干燥。一个可以亲手操作的简化纸艺模型。\n\n帮助\n自由观察 · 点击模型互动，拖动空白处转动视角\n再次体验\n知识纸页\n×\n圩田\n风车提水\n蓄水与排水\n今天如何运作\n圩田\n\n圩田是被堤坝围护、水位受人工调节的低地。在 Kinderdijk，沟渠把多余的水送往蓄水区，而不是让水自行越过堤坝。\n\n查看 Kinderdijk 官方资料 ↗\n依据荷兰水管理原理构建的简化教学示意，非实测地图。场景中的尺寸、水量与时间为教学参数，不对应具体地点。",
+    "canvases": [
+      {
+        "height": 800,
+        "width": 1280
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "Below Sea Level / 海平面以下",
+    "url": "http://127.0.0.1:8769/sites/below-sea-level/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- heading \"Below Sea Level海平面以下\" [level=1, ref=e1663]\n- button \"复位视角\" [ref=e1664]\n- button \"切换声音\" [ref=e1665]\n- button \"帮助\" [ref=e1666]\n- button \"再次体验\" [ref=e1667]\n- heading \"知识纸页\" [level=2, ref=e1668]\n- button \"关闭知识纸页\" [ref=e1669]\n- navigation \"知识入口\" [ref=e1670]\n  - button \"圩田\" [ref=e1671]\n  - button \"风车提水\" [ref=e1672]\n  - button \"蓄水与排水\" [ref=e1673]\n  - button \"今天如何运作\" [disabled, ref=e1674]\n- heading \"圩田\" [level=3, ref=e1675]\n- link \"查看 Kinderdijk 官方资料 ↗\" [ref=e1676]",
+  "errors": [],
+  "passed": true
+}
