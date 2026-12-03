@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "yi-ri-tan-footprint",
+      "scene": "creative",
+      "title": {
+        "zh": "一日碳足迹",
+        "en": "A Day of Carbon Footprints"
+      },
+      "description": {
+        "zh": "通过交通、打字、手写、饮食与照明互动，观察日常行为的碳排放模拟反馈。",
+        "en": "Explore simulated carbon footprints through everyday transport, typing, handwriting, food and lighting interactions."
+      },
+      "dir": "sites/yi-ri-tan-footprint",
+      "tone": "sand",
+      "cover": "sites/yi-ri-tan-footprint/preview/cover.png",
+      "previewVideo": "sites/yi-ri-tan-footprint/preview/video.mp4"
+    },
+    {
       "id": "the-starry-night",
       "scene": "games",
       "title": {
