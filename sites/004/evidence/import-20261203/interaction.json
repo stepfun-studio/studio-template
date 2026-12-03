@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "themes": [
+    "wild",
+    "mushroom",
+    "petal"
+  ],
+  "collected": {
+    "wild": 15,
+    "mushroom": 4,
+    "petal": 27
+  },
+  "species_cards": true,
+  "milestone": true,
+  "sound_toggle": true,
+  "persisted_counts": true
+}
