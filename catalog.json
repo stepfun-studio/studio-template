@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "intertidal",
+      "scene": "games",
+      "title": {
+        "zh": "潮间带",
+        "en": "Intertidal"
+      },
+      "description": {
+        "zh": "改变昼夜与潮汐，投喂鱼群、摇落果实并记录像素海岸的生态观察。",
+        "en": "Explore a pixel-art coast through changing tides and daylight, feeding fish, shaking trees and recording wildlife observations."
+      },
+      "dir": "sites/intertidal",
+      "tone": "sea",
+      "cover": "sites/intertidal/preview/cover.png",
+      "previewVideo": "sites/intertidal/preview/video.mp4"
+    },
+    {
       "id": "living-world",
       "scene": "creative",
       "title": {
