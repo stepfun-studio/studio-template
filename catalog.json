@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "aqua-piano",
+      "scene": "games",
+      "title": {
+        "zh": "水面钢琴",
+        "en": "Aqua Piano"
+      },
+      "description": {
+        "zh": "在黄昏水面上演奏49键钢琴，以涟漪、流光和五线谱回应触键，支持曲谱导入、录制回放与MIDI输入。",
+        "en": "Play a 49-key piano floating over twilight water, with responsive ripples, flowing light, MIDI input, score import, recording and playback."
+      },
+      "dir": "sites/aqua-piano",
+      "tone": "sea",
+      "cover": "sites/aqua-piano/preview/cover.png",
+      "previewVideo": "sites/aqua-piano/preview/video.mp4"
+    },
+    {
       "id": "yi-ri-tan-footprint",
       "scene": "creative",
       "title": {
