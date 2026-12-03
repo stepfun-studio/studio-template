@@ -1,0 +1,13 @@
+{
+  "model_name": "N/A",
+  "model_version": "N/A",
+  "iteration_rounds": "N/A",
+  "generation_date": "N/A",
+  "parameters": {
+    "temperature": "N/A",
+    "seed": "N/A",
+    "top_p": "N/A",
+    "other": "N/A"
+  },
+  "notes": "未在源项目或 superdemo 资料中查到模型、版本、迭代轮次、生成日期及复现参数，按交付要求如实填写为 N/A，未编造数值。"
+}

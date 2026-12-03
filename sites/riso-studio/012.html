@@ -1,0 +1,3662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff3f98">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3eddf'/%3E%3Ccircle cx='12' cy='12' r='8' fill='%23ff3f98'/%3E%3Ccircle cx='20' cy='20' r='8' fill='%232454d8' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+  <title>RISO Studio — 孔版印刷机</title>
+  <style>
+:root {
+  color-scheme: light;
+
+  /* Color palette */
+  --paper: #f3eddf;
+  --panel: #fff8e8;
+  --stage: #2454d8;
+  --white: #fffdf5;
+  --ink: #171715;
+  --muted: #625d51;
+  --faint: #787164;
+  --line: #171715;
+  --line-dark: #171715;
+  --pink: #ff3f98;
+  --blue: #2454d8;
+  --orange: #ff5a24;
+  --green: #087a46;
+  --yellow: #f2ed38;
+  --purple: #7835e8;
+  --lilac: #ddcaff;
+  --cream: #fff1bd;
+  --range-track: #b7ad99;
+
+  /* Typography scale — three UI hierarchy levels */
+  --font-sans: "Helvetica Neue", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", "Courier New", monospace;
+  --text-primary: 18px;
+  --text-secondary: 14px;
+  --text-tertiary: 12px;
+  --text-xs: var(--text-tertiary);
+  --text-sm: var(--text-secondary);
+  --text-md: var(--text-secondary);
+  --text-base: var(--text-secondary);
+  --text-lg: var(--text-primary);
+  --text-xl: var(--text-primary);
+  --text-2xl: var(--text-primary);
+  --text-brand: 39px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+
+  /* Border system */
+  --border-thin: 1px;
+  --border: 2px;
+  --border-heavy: 3px;
+  --radius-none: 0;
+  --radius-pill: 999px;
+
+  /* Shadow system */
+  --shadow-xs: 2px 2px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow-md: 5px 5px 0 var(--ink);
+  --shadow-lg: 7px 7px 0 var(--ink);
+  --shadow-paper: 12px 12px 0 var(--pink), 21px 21px 0 rgba(23, 23, 21, .32);
+
+  /* Surface materials */
+  --surface-paper: var(--paper);
+  --surface-panel: var(--panel);
+  --surface-input: #fff4d6;
+  --surface-control: #eee3ff;
+  --surface-stage: var(--blue);
+  --surface-highlight: var(--white);
+  --paper-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");
+
+  /* Component states and control metrics */
+  --state-hover-bg: var(--white);
+  --state-active-bg: var(--ink);
+  --state-focus: var(--purple);
+  --state-disabled-opacity: .45;
+  --control-height: 40px;
+  --control-height-sm: 30px;
+  --control-height-icon: 28px;
+  --focus-ring: 3px solid var(--state-focus);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  background-color: var(--surface-paper);
+  background-image: var(--paper-texture);
+  background-blend-mode: multiply;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-secondary);
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+button, input, select { font: inherit; }
+button, select { color: inherit; }
+button, summary { touch-action: manipulation; }
+button { cursor: pointer; border-radius: var(--radius-none); }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+summary:focus-visible { outline-offset: -3px; }
+button:disabled { cursor: not-allowed; opacity: var(--state-disabled-opacity); }
+
+.btn:active,
+.small-btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.preview-tools button:active,
+.mask-thumb:active,
+.plate-select:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.swatch:active { transform: scale(.94); }
+.segmented button:active,
+.view-switch button:active { filter: brightness(.9); }
+.upload-zone:active { transform: translate(1px, 1px); box-shadow: var(--shadow-sm); }
+
+.app-shell {
+  height: 100dvh;
+  min-height: 640px;
+  display: grid;
+  grid-template-rows: 82px minmax(0, 1fr) 38px;
+}
+
+/* Brand / machine header */
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 20px;
+  border-bottom: var(--border-heavy) solid var(--ink);
+  background-color: var(--pink);
+  background-image: var(--paper-texture);
+  background-blend-mode: multiply;
+  z-index: 5;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; flex: none; }
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  display: block;
+  padding: 4px;
+  color: var(--white);
+  background: var(--ink);
+  border: var(--border) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--yellow);
+  transform: rotate(-2deg);
+}
+.brand-mark svg { width: 100%; height: 100%; display: block; }
+.brand-copy { display: flex; flex-direction: column; gap: 4px; }
+.brand-name {
+  font-size: var(--text-brand);
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: -2.2px;
+  white-space: nowrap;
+}
+.brand-name span {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 5px 2px;
+  background: var(--yellow);
+  border: var(--border) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-1deg);
+}
+.brand-sub { font-family: var(--font-mono); font-size: var(--text-tertiary); letter-spacing: .75px; color: var(--ink); font-weight: 700; }
+.brand-sub i { font-style: normal; margin: 0 4px; color: var(--white); }
+
+.machine-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 8px 10px;
+  border: var(--border) solid var(--ink);
+  background: var(--ink);
+  color: var(--yellow);
+  box-shadow: 4px 4px 0 var(--blue);
+  font-family: var(--font-mono);
+  font-size: var(--text-tertiary);
+  letter-spacing: .8px;
+  white-space: nowrap;
+}
+.led, .live-dot { width: 7px; height: 7px; background: var(--yellow); display: inline-block; box-shadow: 0 0 0 2px rgba(242,237,56,.22); }
+.status-divider { width: 1px; height: 12px; background: var(--yellow); margin: 0 4px; opacity: .55; }
+
+.header-actions { margin-left: auto; display: flex; gap: 9px; }
+.language-btn { width: 48px; padding: 0; background: var(--purple); color: var(--white); font-family: var(--font-mono); letter-spacing: .4px; }
+.language-btn:hover { background: var(--ink); color: var(--yellow); }
+.language-btn { width: 46px; flex: none; padding: 0; background: var(--white); font-family: var(--font-sans); font-size: 13px; font-weight: 900; letter-spacing: 0; }
+.mode-toggle { background: var(--white); color: var(--ink); }
+.mode-toggle[aria-pressed="true"] { background: var(--purple); color: var(--white); }
+.mode-toggle:hover { background: var(--yellow); color: var(--ink); }
+.btn {
+  height: 40px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--yellow);
+  border: var(--border) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-base);
+  font-weight: 800;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, color .12s ease;
+}
+.btn svg { width: 16px; height: 16px; }
+#languageToggle { font-size: 13px; }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-md); background: var(--white); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+#resetBtn { background: var(--blue); color: var(--white); }
+#resetBtn:hover { background: var(--purple); }
+.btn-primary { background: var(--orange); color: var(--ink); padding: 0 17px; }
+.btn-primary:hover { background: var(--yellow); color: var(--ink); }
+
+.ink-ribbon { position: absolute; left: 0; right: 0; bottom: -8px; height: 6px; display: flex; z-index: 2; }
+.ink-ribbon span { flex: 1; border-right: var(--border) solid var(--ink); }
+.ink-ribbon span:nth-child(1) { background: var(--yellow); }
+.ink-ribbon span:nth-child(2) { background: var(--orange); }
+.ink-ribbon span:nth-child(3) { background: var(--pink); }
+.ink-ribbon span:nth-child(4) { background: var(--purple); }
+.ink-ribbon span:nth-child(5) { background: var(--blue); }
+.ink-ribbon span:nth-child(6) { background: var(--green); border-right: 0; }
+
+/* Workspace */
+.workspace {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 260px minmax(380px, 1fr) 260px;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  background-color: var(--panel);
+  background-image: var(--paper-texture);
+  background-blend-mode: multiply;
+  border: var(--border) solid var(--ink);
+  box-shadow: var(--shadow-lg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+.panel::-webkit-scrollbar { width: 7px; }
+.panel::-webkit-scrollbar-thumb { background: var(--ink); }
+.input-panel { background-color: var(--surface-input); }
+.controls-panel { background-color: var(--surface-control); }
+
+.panel-heading {
+  position: relative;
+  height: 64px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: var(--border-heavy) solid var(--ink);
+  overflow: hidden;
+}
+.input-panel .panel-heading { background: var(--yellow); }
+.controls-panel .panel-heading { background: var(--orange); }
+.panel-heading::after {
+  content: "";
+  position: absolute;
+  right: 34px;
+  top: 0;
+  bottom: 0;
+  width: 74px;
+  background-image: radial-gradient(var(--ink) 1.2px, transparent 1.4px);
+  background-size: 7px 7px;
+  opacity: .2;
+  pointer-events: none;
+}
+.panel-heading > div { display: flex; align-items: center; gap: 9px; position: relative; z-index: 1; }
+.section-index {
+  min-width: 39px;
+  padding: 4px 5px;
+  background: var(--ink);
+  color: var(--white);
+  border: var(--border) solid var(--ink);
+  box-shadow: 3px 3px 0 var(--pink);
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+.controls-panel .section-index { box-shadow: 3px 3px 0 var(--blue); }
+.panel-heading h2 { margin: 0; font-size: var(--text-2xl); font-weight: 900; letter-spacing: .3px; }
+.panel-code {
+  position: relative;
+  z-index: 1;
+  padding: 4px 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: var(--text-tertiary);
+  letter-spacing: 1px;
+}
+
+/* Quick guide */
+.quick-guide { border-bottom: var(--border) solid var(--ink); background: var(--cream); }
+.quick-guide > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 10px 14px; background: var(--green); color: var(--white); font-size: var(--text-md); font-weight: 900; user-select: none; }
+.quick-guide > summary::-webkit-details-marker { display: none; }
+.quick-guide > summary::after { content: "−"; font-family: var(--font-mono); font-size: 16px; }
+.quick-guide:not([open]) > summary::after { content: "+"; }
+.quick-guide > summary > span:last-child { margin-left: auto; margin-right: 12px; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .6px; opacity: .8; }
+.guide-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 10px 10px 0; }
+.guide-step { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border: var(--border) solid var(--ink); background: var(--white); color: var(--muted); text-align: center; }
+.guide-step b { width: 22px; height: 22px; display: grid; place-items: center; border: var(--border) solid var(--ink); background: var(--white); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1; }
+.guide-step span { font-size: var(--text-xs); font-weight: 900; white-space: nowrap; }
+.guide-step.is-complete { background: #d9f2df; color: var(--ink); }
+.guide-step.is-complete b { background: var(--green); color: var(--white); }
+.guide-step.is-active { background: var(--pink); color: var(--ink); box-shadow: var(--shadow-xs); transform: translateY(-1px); }
+.guide-step.is-active b { background: var(--yellow); color: var(--ink); }
+#guideHint { margin: 8px 10px 10px; padding: 7px 8px; background: var(--white); border-left: 4px solid var(--orange); color: var(--ink); font-size: var(--text-xs); line-height: 1.55; font-weight: 700; }
+.preset-hint { margin: 0 0 10px; padding: 7px 8px; background: var(--yellow); border: var(--border) solid var(--ink); color: var(--ink); font-size: var(--text-xs); line-height: 1.5; font-weight: 800; text-align: center; }
+.print-start-btn.is-next { animation: print-next 1.7s ease-in-out infinite; }
+@keyframes print-next { 0%, 100% { box-shadow: var(--shadow-sm), 0 0 0 0 rgba(255,90,36,.42); } 50% { box-shadow: var(--shadow-md), 0 0 0 6px rgba(255,90,36,0); } }
+
+/* Plate introduction */
+.plate-intro { border-bottom: var(--border) solid var(--ink); background: var(--lilac); }
+.plate-intro > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 10px 14px; background: var(--purple); color: var(--white); font-size: var(--text-md); font-weight: 900; user-select: none; }
+.plate-intro > summary::-webkit-details-marker { display: none; }
+.plate-intro > summary::after { content: "−"; font-family: var(--font-mono); font-size: 16px; }
+.plate-intro:not([open]) > summary::after { content: "+"; }
+.plate-intro > summary > span:last-child { margin-left: auto; margin-right: 12px; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .6px; opacity: .8; }
+.plate-intro-body { padding: 10px 12px 12px; }
+.plate-intro-diagram { position: relative; height: 86px; margin-bottom: 8px; border: var(--border) solid var(--ink); background: var(--white); overflow: hidden; }
+.intro-layer { position: absolute; width: 92px; height: 52px; display: flex; align-items: center; justify-content: center; gap: 5px; border: var(--border) solid var(--ink); background: var(--intro-color); opacity: .72; mix-blend-mode: multiply; color: var(--ink); font-family: var(--font-mono); }
+.intro-layer b { font-size: var(--text-lg); }
+.intro-layer small { font-size: var(--text-xs); font-weight: 800; }
+.intro-layer-a { left: 18px; top: 8px; }
+.intro-layer-b { left: 92px; top: 25px; }
+.intro-mix { position: absolute; right: 7px; bottom: 6px; padding: 3px 5px; background: var(--ink); color: var(--yellow); font-size: var(--text-xs); font-weight: 800; }
+.plate-intro-body > p { margin: 0; font-size: var(--text-xs); line-height: 1.6; font-weight: 700; }
+.plate-intro-body .plate-intro-tip { margin-top: 6px; padding: 6px 7px; background: var(--yellow); border-left: 4px solid var(--orange); }
+.plate-intro-body > button { height: 28px; margin-top: 9px; padding: 0 9px; border: var(--border) solid var(--ink); background: var(--green); color: var(--white); box-shadow: var(--shadow-xs); font-size: var(--text-xs); font-weight: 900; }
+.plate-intro-body > button:hover { background: var(--ink); color: var(--yellow); }
+body.advanced-mode .plate-intro { display: none; }
+
+/* Simplified default mode */
+body:not(.advanced-mode) .separation-fold,
+body:not(.advanced-mode) .panel-note,
+body:not(.advanced-mode) .plate-fold,
+body:not(.advanced-mode) .controls-panel > .control-block:not(.preset-block),
+body:not(.advanced-mode) .controls-panel .print-info,
+body:not(.advanced-mode) .controls-panel .tip-card,
+body:not(.advanced-mode) .view-switch,
+body:not(.advanced-mode) .plate-view-select,
+body:not(.advanced-mode) #brushToggle { display: none !important; }
+.simple-summary { display: none; margin: 12px; padding: 12px; background: var(--yellow); border: var(--border) solid var(--ink); box-shadow: var(--shadow-sm); text-align: center; }
+body:not(.advanced-mode) .simple-summary { display: block; }
+.simple-summary-label { display: block; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 800; letter-spacing: .6px; }
+.simple-summary > strong { display: block; margin-top: 4px; font-size: var(--text-lg); font-weight: 900; }
+.simple-ink-dots { display: flex; justify-content: center; gap: 7px; margin-top: 9px; }
+.simple-ink-dots i { width: 22px; height: 22px; display: block; border: var(--border) solid var(--ink); border-radius: 50%; }
+.simple-summary p { margin: 9px 0 10px; font-size: var(--text-xs); line-height: 1.6; font-weight: 700; }
+.simple-summary button { display: block; height: 30px; margin: 0 auto; padding: 0 9px; border: var(--border) solid var(--ink); background: var(--purple); color: var(--white); box-shadow: var(--shadow-xs); font-size: var(--text-xs); font-weight: 900; }
+.simple-summary button:hover { background: var(--ink); color: var(--yellow); }
+.master-export-card { margin: 12px; padding: 12px; background: var(--blue); color: var(--white); border: var(--border) solid var(--ink); box-shadow: var(--shadow-sm); text-align: center; }
+.master-export-card .simple-summary-label { color: var(--white); }
+.master-export-card > strong { display: block; margin-top: 4px; font-size: var(--text-lg); font-weight: 900; }
+.master-export-card p { margin: 7px 0 10px; color: var(--white); font-size: var(--text-xs); line-height: 1.6; font-weight: 700; }
+.master-export-card button { height: 32px; width: 100%; border: var(--border) solid var(--ink); background: var(--yellow); color: var(--ink); box-shadow: var(--shadow-xs); font-size: var(--text-sm); font-weight: 900; }
+.master-export-card button:hover { background: var(--pink); }
+.master-export-card button:disabled { opacity: .55; cursor: wait; }
+
+/* Source */
+.source-section { padding: 14px 14px 16px; border-bottom: var(--border) solid var(--ink); background: rgba(255,253,245,.58); }
+.field-label, .color-label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; font-size: var(--text-md); font-weight: 800; }
+.field-label > span:last-child, .field-label code { font-family: var(--font-mono); font-size: var(--text-tertiary); font-weight: 700; color: var(--ink); }
+.source-frame {
+  position: relative;
+  height: 166px;
+  background: #fffefa;
+  border: var(--border) solid var(--ink);
+  box-shadow: 5px 5px 0 var(--pink);
+  overflow: hidden;
+}
+.source-frame.is-dragging { outline: 4px solid var(--blue); outline-offset: 3px; }
+.source-frame img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 8px; }
+.source-ready { position: absolute; top: 6px; right: 6px; padding: 3px 5px; background: var(--green); color: var(--white); border: var(--border) solid var(--ink); font-size: var(--text-xs); font-weight: 900; }
+.underlay-toggle { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; padding: 8px 9px; background: var(--white); border: var(--border) solid var(--ink); box-shadow: var(--shadow-xs); cursor: pointer; }
+.underlay-toggle > span { display: flex; flex-direction: column; gap: 2px; }
+.underlay-toggle strong { font-size: var(--text-sm); font-weight: 900; }
+.underlay-toggle small { font-size: var(--text-xs); color: var(--muted); font-weight: 700; }
+.underlay-toggle input { position: absolute; right: 8px; width: 40px; height: 24px; opacity: 0; cursor: pointer; }
+.underlay-toggle i { position: relative; width: 40px; height: 24px; flex: none; border: var(--border) solid var(--ink); background: var(--range-track); pointer-events: none; }
+.underlay-toggle i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; background: var(--white); border: var(--border) solid var(--ink); transition: transform .12s ease; }
+.underlay-toggle input:checked + i { background: var(--green); }
+.underlay-toggle input:checked + i::after { transform: translateX(16px); }
+.underlay-toggle input:focus-visible + i { outline: var(--focus-ring); outline-offset: 3px; }
+.source-tag { position: absolute; left: 0; bottom: 0; padding: 4px 7px; background: var(--orange); color: var(--ink); border-top: var(--border) solid var(--ink); border-right: var(--border) solid var(--ink); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700; letter-spacing: .6px; }
+.crop-mark { position: absolute; width: 12px; height: 12px; border-color: var(--ink); border-style: solid; opacity: .9; }
+.crop-mark.tl { top: 5px; left: 5px; border-width: 2px 0 0 2px; }
+.crop-mark.tr { top: 5px; right: 5px; border-width: 2px 2px 0 0; }
+.crop-mark.bl { bottom: 5px; left: 5px; border-width: 0 0 2px 2px; }
+.crop-mark.br { bottom: 5px; right: 5px; border-width: 0 2px 2px 0; }
+
+.upload-zone {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 11px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: var(--yellow);
+  border: 2px dashed var(--ink);
+  box-shadow: 3px 3px 0 var(--blue);
+  transition: background .12s ease, transform .12s ease, box-shadow .12s ease;
+}
+.upload-zone:hover, .upload-zone.is-dragging { background: var(--pink); transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--blue); }
+.upload-zone svg { width: 26px; height: 26px; flex: none; }
+.upload-zone span { display: flex; flex-direction: column; gap: 4px; }
+.upload-zone strong { font-size: var(--text-md); font-weight: 900; }
+.upload-zone small { font-size: var(--text-tertiary); color: var(--ink); font-weight: 600; }
+
+/* Separation */
+.fold-section { border-bottom: var(--border) solid var(--ink); }
+.fold-section > summary, .fold-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-md);
+  font-weight: 900;
+  user-select: none;
+}
+.fold-section > summary::-webkit-details-marker, .fold-summary::-webkit-details-marker { display: none; }
+.fold-section > summary::after { content: "+"; font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--ink); }
+.fold-section[open] > summary::after { content: "−"; }
+.fold-section > summary > span:last-child, .fold-summary > span:last-child { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 1px; color: inherit; font-weight: 700; margin-left: auto; margin-right: 12px; opacity: .72; }
+.separation-fold > summary { padding: 13px 14px 12px; background: var(--pink); border-bottom: var(--border) solid var(--ink); }
+.fold-body { padding: 12px 14px 14px; background: var(--cream); }
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); border: var(--border) solid var(--ink); box-shadow: var(--shadow-sm); }
+.segmented button { height: 34px; padding: 0 3px; border: 0; border-right: var(--border) solid var(--ink); font-size: var(--text-sm); font-weight: 800; }
+.segmented button:nth-child(1) { background: var(--blue); color: var(--white); }
+.segmented button:nth-child(2) { background: var(--orange); color: var(--ink); }
+.segmented button:nth-child(3) { background: var(--purple); color: var(--white); border-right: 0; }
+.segmented button:hover { filter: brightness(1.08); }
+.segmented button.is-active { background: var(--ink); color: var(--yellow); box-shadow: inset 0 -5px 0 var(--pink); }
+.mode-description { margin: 10px 0 0; padding: 8px; background: var(--white); border: var(--border) solid var(--ink); color: var(--ink); font-size: var(--text-sm); line-height: 1.65; }
+
+/* Plates */
+.ink-section { padding: 14px; }
+.subsection-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; font-size: var(--text-base); font-weight: 900; }
+.subsection-heading > span:last-child { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 1px; color: var(--ink); font-weight: 700; }
+.ink-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.ink-section-head .subsection-heading { margin: 0; flex: 1; }
+.small-btn { height: var(--control-height-sm); padding: 0 10px; border: var(--border) solid var(--ink); background: var(--green); color: var(--white); box-shadow: var(--shadow-sm); font-size: var(--text-md); font-weight: 800; }
+.small-btn:hover:not(:disabled) { background: var(--ink); color: var(--yellow); }
+.small-btn:disabled { cursor: not-allowed; opacity: .4; }
+.plate-list { display: flex; flex-direction: column; gap: 14px; }
+
+.ink-card {
+  --range-color: var(--blue);
+  --plate-color: var(--blue);
+  border: var(--border) solid var(--ink);
+  border-left: 8px solid var(--plate-color);
+  padding: 10px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--plate-color);
+  transition: opacity .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.ink-card.is-selected { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--plate-color); }
+.ink-card.is-hidden { opacity: .55; box-shadow: 4px 4px 0 var(--faint); }
+.ink-card-head { display: flex; align-items: center; gap: 4px; margin-bottom: 11px; }
+.plate-select { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: transparent; text-align: left; }
+.plate-select:hover .plate-title h3 { text-decoration: underline; text-underline-offset: 3px; }
+.plate-badge { width: 28px; height: 30px; display: grid; place-items: center; color: white; border: var(--border) solid var(--ink); box-shadow: var(--shadow-xs); font-family: var(--font-mono); font-size: var(--text-secondary); line-height: 1; font-weight: 900; flex: none; }
+.plate-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.plate-title h3 { font-size: var(--text-secondary); margin: 0; white-space: nowrap; font-weight: 900; }
+.plate-title span { font-family: var(--font-mono); font-size: var(--text-tertiary); color: var(--muted); letter-spacing: .6px; font-weight: 700; }
+.ink-state { display: flex; align-items: center; gap: 4px; padding: 2px 3px; background: var(--green); color: var(--white); font-family: var(--font-mono); font-size: var(--text-tertiary); letter-spacing: .2px; font-weight: 700; white-space: nowrap; }
+.ink-state i { width: 5px; height: 5px; background: var(--yellow); display: block; }
+.ink-card.is-hidden .ink-state { background: var(--faint); }
+.ink-card.is-hidden .ink-state i { background: var(--white); }
+.icon-btn { width: var(--control-height-icon); height: var(--control-height-icon); padding: 0; display: grid; place-items: center; border: var(--border) solid var(--ink); background: var(--yellow); color: var(--ink); flex: none; }
+.icon-btn[data-action="delete"] { background: var(--pink); }
+.icon-btn svg { width: 14px; height: 14px; }
+.icon-btn:hover:not(:disabled) { background: var(--ink); color: var(--yellow); }
+.icon-btn:disabled { cursor: not-allowed; opacity: .3; }
+.plate-preview-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: start; gap: 10px; margin-bottom: 11px; }
+.mask-thumb { width: 52px; flex: none; padding: 3px; border: var(--border) solid var(--ink); background: var(--white); box-shadow: var(--shadow-sm); position: relative; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.mask-thumb:hover { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--blue); }
+.mask-thumb canvas { width: 100%; height: 63px; display: block; background: #fff; }
+.mask-thumb span { position: absolute; left: 0; bottom: 0; padding: 2px 3px; background: var(--ink); color: var(--white); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .6px; }
+.plate-color-block { min-width: 0; }
+.plate-color-block .color-label-row { margin-bottom: 8px; font-size: var(--text-sm); }
+.plate-color-block .swatches { display: grid; grid-template-columns: repeat(4, 22px); align-items: center; justify-content: start; column-gap: 8px; row-gap: 7px; margin-bottom: 0; }
+.plate-color-block .swatches code { grid-column: 1 / -1; margin-left: 0; text-align: left; font-size: var(--text-xs); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.color-label-row { color: var(--muted); }
+.color-label-row > span:last-child { color: var(--ink); font-weight: 900; }
+.swatches { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.swatch { width: 24px; height: 24px; padding: 0; border: var(--border) solid var(--ink); border-radius: var(--radius-pill); background: var(--swatch); position: relative; flex: none; transition: transform .12s ease; }
+.swatch:hover { transform: scale(1.1) rotate(-4deg); }
+.swatch.is-selected::after { content: ""; position: absolute; inset: -5px; border: var(--border) solid var(--ink); border-radius: 50%; }
+.swatches code { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-tertiary); color: var(--muted); }
+
+.ink-slider-label, .control-label { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; font-size: var(--text-md); font-weight: 800; }
+.ink-slider-label output, .control-label output { font-family: var(--font-mono); font-size: var(--text-base); font-weight: 800; }
+.ink-slider-label output small, .control-label output small { font-size: var(--text-xs); color: var(--muted); margin-left: 3px; }
+.range { --range-color: var(--ink); --range-progress: 50%; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 24px; margin: 0; background: transparent; cursor: ew-resize; }
+.range::-webkit-slider-runnable-track { height: 4px; background: linear-gradient(to right, var(--range-color) 0 var(--range-progress), var(--range-track) var(--range-progress) 100%); border: var(--border-thin) solid var(--ink); }
+.range::-moz-range-track { height: 4px; background: var(--range-track); border: var(--border-thin) solid var(--ink); }
+.range::-moz-range-progress { height: 4px; background: var(--range-color); border: var(--border-thin) solid var(--ink); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 20px; margin-top: -9px; background: var(--range-color); border: var(--border) solid var(--ink); border-radius: 0; box-shadow: var(--shadow-xs); }
+.range::-moz-range-thumb { width: 12px; height: 18px; background: var(--range-color); border: var(--border) solid var(--ink); border-radius: 0; box-shadow: var(--shadow-xs); }
+.range-scale { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); font-weight: 700; }
+.plate-fold { border-top: var(--border) solid var(--ink); }
+.plate-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; min-height: 36px; margin: 0; padding: 9px 10px; background: var(--yellow); font-size: var(--text-md); font-weight: 900; user-select: none; }
+.plate-fold > summary::-webkit-details-marker { display: none; }
+.plate-fold > summary::after { content: "+"; font-family: var(--font-mono); font-size: 15px; color: var(--ink); font-weight: 800; }
+.plate-fold[open] > summary::after { content: "−"; }
+.plate-fold > summary span { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .6px; color: var(--ink); font-weight: 700; margin-left: auto; margin-right: 9px; opacity: .65; }
+.plate-fold-body { padding: 13px 0 2px; }
+.dual-control { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+.compact-control { display: flex; flex-direction: column; min-width: 0; padding: 8px; background: var(--cream); border: var(--border) solid var(--ink); }
+.compact-control .ink-slider-label { display: grid; grid-template-columns: 1fr; gap: 2px; min-height: 38px; align-items: start; font-size: var(--text-sm); margin-bottom: 5px; }
+.compact-control .ink-slider-label output { justify-self: end; font-size: var(--text-sm); white-space: nowrap; }
+.compact-control .range-scale { font-size: var(--text-xs); }
+.manual-control { margin-top: 12px; padding: 11px 8px 8px; background: var(--lilac); border: var(--border) solid var(--ink); }
+
+.panel-note { display: flex; gap: 8px; margin: 0 12px 16px; padding: 10px; background: var(--pink); border: var(--border) solid var(--ink); box-shadow: 3px 3px 0 var(--blue); }
+.note-mark { color: var(--ink); font-weight: 900; }
+.panel-note p { margin: 0; color: var(--ink); font-size: var(--text-sm); line-height: 1.7; font-weight: 600; }
+
+/* Central preview */
+.preview-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; border: var(--border-heavy) solid var(--ink); background: var(--surface-stage); box-shadow: var(--shadow-lg); }
+.preview-toolbar { min-height: 88px; flex: none; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 9px 12px; border-bottom: var(--border-heavy) solid var(--ink); background-color: var(--white); background-image: var(--paper-texture); background-blend-mode: multiply; }
+.preview-toolbar-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.preview-title { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--ink); color: var(--white); border: var(--border) solid var(--ink); box-shadow: 3px 3px 0 var(--pink); white-space: nowrap; }
+.preview-title strong { font-size: var(--text-base); font-weight: 900; }
+.preview-title > span:last-child { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 1px; color: var(--yellow); }
+.live-dot { width: 6px; height: 6px; background: var(--yellow); }
+.preview-tools { display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-size: var(--text-tertiary); }
+.preview-tools button { width: 30px; height: 30px; padding: 0; border: var(--border) solid var(--ink); background: var(--pink); color: var(--ink); box-shadow: var(--shadow-sm); font-family: var(--font-mono); font-size: 15px; line-height: 1; font-weight: 800; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+#zoomIn { background: var(--yellow); }
+.brush-toggle.is-active { background: var(--ink); color: var(--yellow); }
+.preview-tools .fit-btn { width: auto; padding: 0 8px; background: var(--green); color: var(--white); font-family: var(--font-sans); font-size: var(--text-sm); margin-left: 3px; }
+.preview-tools button:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-sm); }
+#zoomLabel { min-width: 40px; text-align: center; font-weight: 800; }
+.blend-badge { margin-right: 7px; padding: 5px 6px; border: var(--border) solid var(--ink); background: var(--blue); color: var(--white); box-shadow: var(--shadow-xs); font-size: var(--text-xs); letter-spacing: .8px; font-weight: 700; }
+.quality-badge { min-width: 29px; margin-right: 3px; padding: 5px; border: var(--border) solid var(--ink); background: var(--yellow); color: var(--ink); font-size: var(--text-xs); font-weight: 800; text-align: center; }
+.quality-badge.is-draft { background: var(--orange); }
+.view-row { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.view-switch { display: inline-flex; border: var(--border) solid var(--ink); box-shadow: var(--shadow-sm); }
+.view-switch button { height: 36px; padding: 0 15px; border: 0; border-right: var(--border) solid var(--ink); font-size: var(--text-base); font-weight: 900; transition: filter .12s ease, background .12s ease, color .12s ease; }
+.view-switch button:nth-child(1) { background: var(--orange); color: var(--ink); }
+.view-switch button:nth-child(2) { background: var(--purple); color: var(--white); }
+.view-switch button:nth-child(3) { background: var(--blue); color: var(--white); border-right: 0; }
+.view-switch button:hover { filter: brightness(1.08); }
+.view-switch button.is-active { background: var(--ink); color: var(--yellow); box-shadow: inset 0 -5px 0 var(--pink); }
+.plate-view-select { display: flex; align-items: center; gap: 7px; font-size: var(--text-sm); color: var(--ink); font-weight: 800; white-space: nowrap; }
+.plate-view-select[hidden] { display: none; }
+.plate-view-select select { height: 34px; padding: 0 20px 0 7px; border: var(--border) solid var(--ink); border-radius: var(--radius-none); background: var(--yellow); font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 700; }
+
+.print-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  padding: 32px 44px;
+  background-color: var(--blue);
+  background-image: radial-gradient(rgba(255,255,255,.2) 1px, transparent 1.25px), var(--paper-texture);
+  background-size: 8px 8px, 180px 180px;
+  background-blend-mode: normal, multiply;
+  scrollbar-width: thin;
+  scrollbar-color: var(--yellow) var(--blue);
+}
+.print-stage::-webkit-scrollbar { width: 8px; height: 8px; }
+.print-stage::-webkit-scrollbar-thumb { background: var(--yellow); border: var(--border-thin) solid var(--ink); }
+.stage-decor { position: absolute; inset: 48px 0 42px; overflow: hidden; pointer-events: none; z-index: 0; }
+.deco { position: absolute; display: block; }
+.deco-disc { width: 142px; height: 142px; left: -42px; top: 9%; background: var(--pink); border: var(--border-heavy) solid var(--ink); border-radius: 50%; box-shadow: 9px 9px 0 var(--orange); background-image: radial-gradient(rgba(23,23,21,.28) 1px, transparent 1.2px); background-size: 6px 6px; }
+.deco-disc::after { content: ""; position: absolute; width: 66px; height: 66px; right: -16px; bottom: -8px; background: var(--yellow); border: var(--border-heavy) solid var(--ink); border-radius: 50%; mix-blend-mode: multiply; }
+.deco-square { width: 116px; height: 116px; right: 3%; bottom: 8%; background: var(--yellow); border: var(--border-heavy) solid var(--ink); transform: rotate(12deg); box-shadow: -10px 10px 0 var(--green); }
+.deco-triangle { width: 0; height: 0; right: 7%; top: 5%; border-left: 52px solid transparent; border-right: 52px solid transparent; border-bottom: 90px solid var(--orange); filter: drop-shadow(6px 6px 0 var(--pink)); }
+.deco-ring { width: 88px; height: 88px; left: 4%; bottom: 6%; border: 15px solid var(--green); border-radius: 50%; box-shadow: 8px 8px 0 var(--purple); }
+.deco-code { left: 18px; bottom: 16px; padding: 5px 7px; background: var(--ink); color: var(--yellow); border: var(--border) solid var(--yellow); font-family: var(--font-mono); font-size: var(--text-tertiary); font-weight: 800; letter-spacing: 1px; transform: rotate(-90deg); transform-origin: left bottom; }
+.paper-wrap { position: relative; z-index: 1; flex: none; margin: auto; line-height: 0; border: var(--border-thin) solid #3b352a; box-shadow: 0 18px 30px rgba(23,23,21,.2), var(--shadow-paper); cursor: zoom-in; }
+.print-stage.brush-mode .paper-wrap { cursor: crosshair; }
+.paper-wrap::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,253,245,.38), inset 0 0 22px rgba(91,72,42,.05); }
+#printCanvas { width: 100%; height: auto; display: block; background: #f8f3e8; }
+#brushCanvas { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; display: block; pointer-events: none; touch-action: none; user-select: none; }
+.print-stage.brush-mode #brushCanvas { pointer-events: auto; cursor: crosshair; }
+.print-stage.brush-mode .stage-bottom { opacity: 0; }
+.print-stage.hand-mode { cursor: grab; touch-action: none; }
+.print-stage.hand-mode .paper-wrap { cursor: grab; }
+.print-stage.is-panning, .print-stage.is-panning .paper-wrap { cursor: grabbing; }
+.hand-toggle.is-active { background: var(--ink); color: var(--yellow); }
+.reg-mark { position: absolute; width: 20px; height: 20px; pointer-events: none; opacity: .95; }
+.reg-mark::before, .reg-mark::after { content: ""; position: absolute; background: var(--yellow); box-shadow: 0 0 0 1px rgba(23,23,21,.35); }
+.reg-mark::before { width: 20px; height: 2px; top: 9px; left: 0; }
+.reg-mark::after { width: 2px; height: 20px; top: 0; left: 9px; }
+.reg-tl { top: -30px; left: -30px; }
+.reg-tr { top: -30px; right: -30px; }
+.reg-bl { bottom: -30px; left: -30px; }
+.reg-br { bottom: -30px; right: -30px; }
+.stage-caption { position: absolute; left: 18px; right: 18px; z-index: 2; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 1px; color: var(--white); font-weight: 700; pointer-events: none; text-shadow: 1px 1px 0 var(--ink); }
+.newbie-guide { position: relative; margin: 9px 0 14px; padding: 11px; background: var(--yellow); border: var(--border) solid var(--ink); box-shadow: var(--shadow-sm); text-align: center; }
+.newbie-guide[hidden] { display: none; }
+.newbie-guide-label { display: block; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 900; letter-spacing: .6px; }
+.newbie-guide > strong { display: block; margin-top: 4px; font-size: var(--text-md); font-weight: 900; }
+.newbie-guide p { margin: 6px 0 9px; font-size: var(--text-xs); line-height: 1.6; font-weight: 700; }
+.newbie-guide button { display: block; height: 28px; margin: 0 auto; padding: 0 9px; background: var(--purple); color: var(--white); border: var(--border) solid var(--ink); box-shadow: var(--shadow-xs); font-size: var(--text-xs); font-weight: 900; }
+.newbie-guide button:hover { background: var(--ink); color: var(--yellow); }
+.newbie-guide-arrow { position: absolute; left: 50%; bottom: -12px; width: 18px; height: 18px; transform: translateX(-50%) rotate(45deg); background: var(--yellow); border-right: var(--border) solid var(--ink); border-bottom: var(--border) solid var(--ink); }
+body.advanced-mode .newbie-guide { display: none; }
+.stage-top { top: 14px; }
+.stage-bottom { bottom: 14px; }
+#proofNumber { padding: 3px 6px; background: var(--yellow); color: var(--ink); border: var(--border) solid var(--ink); text-shadow: none; }
+
+.brush-panel {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 6;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100% - 24px);
+  padding: 7px 9px;
+  background: var(--yellow);
+  border: var(--border) solid var(--ink);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap;
+}
+.brush-panel[hidden] { display: none; }
+.brush-panel-label { font-size: var(--text-tertiary); font-weight: 900; letter-spacing: .5px; }
+.brush-panel input[type="color"] { width: 30px; height: 28px; padding: 2px; border: var(--border) solid var(--ink); background: var(--white); cursor: pointer; }
+.brush-panel input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.brush-panel input[type="color"]::-webkit-color-swatch { border: 0; }
+.brush-range { width: 92px; --range-color: var(--ink); }
+.brush-panel output { min-width: 20px; font-family: var(--font-mono); font-size: var(--text-tertiary); font-weight: 800; text-align: center; }
+.brush-panel button { height: 28px; padding: 0 8px; border: var(--border) solid var(--ink); background: var(--pink); color: var(--ink); font-size: var(--text-tertiary); font-weight: 900; }
+.brush-panel button:hover { background: var(--white); }
+.brush-panel button.is-active { background: var(--ink); color: var(--yellow); }
+#brushClear { background: var(--orange); }
+
+.processing { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; background-color: rgba(242,237,56,.94); background-image: radial-gradient(rgba(23,23,21,.18) 1px, transparent 1.2px); background-size: 7px 7px; color: var(--ink); font-family: var(--font-mono); font-size: var(--text-md); font-weight: 800; letter-spacing: 1px; opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility .15s ease; z-index: 4; }
+.processing.is-visible { opacity: 1; visibility: visible; }
+.spinner { width: 17px; height: 17px; border: var(--border-heavy) solid var(--ink); border-top-color: var(--pink); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Right controls */
+.controls-panel .control-block { padding: 17px 12px 16px; border-bottom: var(--border) solid var(--ink); }
+.controls-panel > .control-block:nth-child(2) { background: var(--yellow); }
+.controls-panel > .control-block:nth-child(3) { background: #ffd0e4; }
+.controls-panel .control-label { margin-bottom: 11px; }
+.controls-panel .control-label label { font-size: var(--text-lg); font-weight: 900; }
+.controls-panel .control-label output { padding: 3px 5px; background: var(--ink); color: var(--yellow); border: var(--border) solid var(--ink); }
+.controls-panel .range-scale { margin-top: 6px; color: var(--ink); }
+.dot-sample { height: 40px; margin-top: 13px; display: flex; align-items: center; justify-content: space-around; border-top: var(--border) solid var(--ink); padding-top: 10px; }
+.dot-sample span { display: block; width: 5px; height: 5px; background: var(--blue); border-radius: 50%; }
+.dot-sample span:nth-child(3n+1) { width: 8px; height: 8px; background: var(--pink); }
+.dot-sample span:nth-child(3n) { width: 3px; height: 3px; opacity: .7; background: var(--ink); }
+
+.registration-block > .fold-summary { min-height: 36px; padding: 13px 12px; background: var(--purple); color: var(--white); border-bottom: var(--border) solid var(--ink); }
+.registration-block[open] > .fold-summary { border-bottom: 0; }
+.registration-body { margin-top: 0; padding: 12px; background: var(--lilac); }
+.registration-diagram { position: relative; height: 118px; border: var(--border) solid var(--ink); background-color: var(--white); background-image: radial-gradient(rgba(23,23,21,.18) 1px, transparent 1.2px); background-size: 7px 7px; overflow: hidden; box-shadow: 4px 4px 0 var(--purple); }
+.reg-plate { position: absolute; width: 50px; height: 62px; top: 20px; left: calc(50% - 25px); border: 2px solid; display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--text-md); font-weight: 800; mix-blend-mode: multiply; }
+.reg-plate-a { color: var(--blue); border-color: var(--blue); transform: translate(-4px, -2px); background: rgba(36,84,216,.08); }
+.reg-plate-b { color: #d82f79; border-color: #d82f79; transform: translate(var(--reg-x), var(--reg-y)); background: rgba(255,79,154,.08); }
+.reg-cross { position: absolute; background: var(--ink); opacity: .55; }
+.reg-cross.horizontal { height: 1px; left: 12px; right: 12px; top: 51px; }
+.reg-cross.vertical { width: 1px; top: 10px; bottom: 10px; left: 50%; }
+.reg-caption { position: absolute; bottom: 5px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .7px; color: var(--ink); font-weight: 700; }
+.registration-help { margin: 11px 0 0; color: var(--ink); font-size: var(--text-sm); line-height: 1.65; font-weight: 600; }
+
+.print-info { padding: 0; }
+.print-info.fold-section > summary { padding: 13px 14px; background: var(--green); color: var(--white); }
+.print-info.fold-section > summary::after { display: none; }
+.print-info.fold-section dl { margin: 0; padding: 10px 14px 12px; background: var(--cream); }
+.print-info dl > div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dotted var(--ink); font-size: var(--text-sm); }
+.print-info dt { color: var(--muted); font-weight: 700; }
+.print-info dd { margin: 0; font-family: var(--font-mono); font-size: var(--text-tertiary); font-weight: 700; }
+.tip-card { margin: 12px; padding: 12px; background: var(--yellow); border: var(--border) solid var(--ink); box-shadow: 4px 4px 0 var(--purple); text-align: center; }
+.tip-label { display: inline-block; padding: 3px 5px; background: var(--purple); color: var(--white); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: .7px; font-weight: 800; }
+.tip-card p { margin: 8px 0 0; font-size: var(--text-sm); line-height: 1.75; color: var(--ink); font-weight: 600; }
+
+/* Footer + feedback */
+.statusbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 18px; border-top: var(--border-heavy) solid var(--pink); background: var(--ink); color: var(--white); font-family: var(--font-mono); font-size: var(--text-tertiary); white-space: nowrap; }
+.status-left, .footer-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.status-square { width: 7px; height: 7px; background: var(--yellow); flex: none; box-shadow: 0 0 0 2px rgba(242,237,56,.2); }
+.status-sep { color: var(--pink); }
+#statusMessage { overflow: hidden; text-overflow: ellipsis; }
+.footer-center { color: var(--pink); font-size: var(--text-xs); letter-spacing: 1px; font-weight: 700; }
+.footer-right label { display: flex; align-items: center; gap: 7px; }
+.footer-right select { max-width: 170px; height: 30px; padding: 0 20px 0 6px; border: var(--border) solid var(--yellow); border-radius: var(--radius-none); background: var(--yellow); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-tertiary); font-weight: 700; }
+.footer-right strong { color: var(--yellow); font-weight: 800; }
+.toast { position: fixed; left: 50%; bottom: 58px; transform: translate(-50%, 12px); padding: 12px 17px; background: var(--pink); color: var(--ink); border: var(--border) solid var(--ink); border-left: 7px solid var(--yellow); box-shadow: 5px 5px 0 var(--blue); font-size: var(--text-md); font-weight: 800; letter-spacing: .2px; opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; z-index: 20; max-width: calc(100vw - 32px); }
+.toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* Print presets */
+.print-start-btn {
+  margin-left: auto;
+  height: 36px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--orange);
+  color: var(--ink);
+  border: var(--border) solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-base);
+  font-weight: 900;
+  white-space: nowrap;
+}
+.print-start-btn svg { width: 17px; height: 17px; }
+.print-start-btn:hover { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: var(--shadow-md); }
+.print-start-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+.print-start-btn:disabled { cursor: wait; }
+.preset-block > .fold-summary { min-height: 36px; padding: 13px 12px; background: var(--blue); color: var(--white); border-bottom: var(--border) solid var(--ink); }
+.preset-block[open] > .fold-summary { border-bottom: 0; }
+.preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; background: var(--lilac); }
+.preset-card { min-width: 0; padding: 4px; border: var(--border) solid var(--ink); background: var(--white); box-shadow: var(--shadow-xs); text-align: center; }
+.preset-card canvas { width: 100%; height: auto; display: block; background: #f8f3e8; border: 1px solid var(--ink); }
+.preset-card > span { display: block; padding: 5px 2px 2px; font-size: var(--text-tertiary); font-weight: 900; white-space: nowrap; }
+.preset-card:hover { transform: translate(-1px, -1px); box-shadow: var(--shadow-sm); }
+.preset-card.is-active { background: var(--yellow); box-shadow: 3px 3px 0 var(--pink); outline: 2px solid var(--ink); outline-offset: -5px; }
+
+/* Print animation */
+.preview-panel.is-printing .paper-wrap,
+.preview-panel.is-printing .stage-caption,
+.preview-panel.is-printing .stage-decor { opacity: .12; }
+.preview-panel.is-complete .paper-wrap { box-shadow: 14px 14px 0 var(--pink), 24px 24px 0 rgba(23,23,21,.34); }
+.print-machine {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background-color: var(--blue);
+  background-image: radial-gradient(rgba(255,255,255,.2) 1px, transparent 1.25px), var(--paper-texture);
+  background-size: 8px 8px, 180px 180px;
+  color: var(--white);
+}
+.print-machine[hidden] { display: none; }
+.print-machine-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.print-machine-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 8px; background: var(--ink); color: var(--yellow); border: var(--border) solid var(--ink); font-family: var(--font-mono); font-size: var(--text-tertiary); font-weight: 800; }
+.print-machine-status i { width: 7px; height: 7px; background: var(--pink); animation: blink .7s steps(2, start) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+#printSkipBtn, .print-machine-head button { height: 30px; padding: 0 9px; border: var(--border) solid var(--ink); background: var(--yellow); color: var(--ink); box-shadow: var(--shadow-xs); font-size: var(--text-tertiary); font-weight: 900; }
+.print-window { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+#printAnimationCanvas { display: block; width: auto; height: 100%; max-width: 100%; object-fit: contain; background: transparent; filter: drop-shadow(10px 12px 0 rgba(23,23,21,.28)); }
+.print-slot { position: absolute; top: 0; left: 50%; z-index: 2; width: min(76%, 520px); height: 13px; transform: translateX(-50%); background: var(--ink); border: var(--border) solid var(--yellow); box-shadow: 0 5px 0 rgba(23,23,21,.28); }
+.print-roller { position: absolute; left: 50%; top: 0; z-index: 3; width: min(72%, 500px); height: 12px; transform: translate(-50%, -50%); background: var(--yellow); border: var(--border) solid var(--ink); box-shadow: 0 4px 0 var(--pink); opacity: 0; pointer-events: none; }
+.print-roller::after { content: ""; position: absolute; left: 50%; top: -4px; width: 34px; height: 16px; transform: translateX(-50%); background: var(--pink); border: var(--border) solid var(--ink); }
+.print-progress { height: 8px; border: var(--border) solid var(--ink); background: rgba(255,255,255,.22); overflow: hidden; }
+.print-progress span { display: block; width: 0; height: 100%; background: var(--yellow); transition: width .08s linear; }
+.print-complete { position: absolute; left: 50%; bottom: 16px; z-index: 9; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); padding: 8px; background: var(--yellow); border: var(--border) solid var(--ink); box-shadow: var(--shadow-md); white-space: nowrap; }
+.print-complete[hidden] { display: none; }
+.print-complete-badge { padding: 5px 7px; background: var(--green); color: var(--white); font-size: var(--text-tertiary); font-weight: 900; }
+.print-complete .btn { height: 32px; padding: 0 10px; font-size: var(--text-tertiary); box-shadow: var(--shadow-xs); }
+#saveWorkBtn { background: var(--orange); }
+#reprintBtn { background: var(--pink); }
+
+@media (max-width: 1180px) {
+  .workspace { grid-template-columns: 244px minmax(320px, 1fr) 244px; gap: 11px; padding: 11px; }
+  .machine-status { display: none; }
+  .topbar { gap: 16px; }
+  .brand-name { font-size: 35px; }
+  .source-frame { height: 146px; }
+  .panel-heading, .source-section, .ink-section { padding-left: 12px; padding-right: 12px; }
+  .panel-heading { height: 60px; }
+  .section-index { font-size: 21px; min-width: 36px; }
+  .ink-card { padding: 9px; }
+  .plate-fold > summary { margin: 0; padding-left: 9px; padding-right: 9px; }
+  .swatches { gap: 7px; }
+  .swatch { width: 22px; height: 22px; }
+  .footer-center { display: none; }
+  .deco-disc { width: 118px; height: 118px; }
+  .deco-square { width: 96px; height: 96px; }
+}
+
+@media (max-width: 940px) {
+  body { overflow: auto; }
+  .app-shell { height: auto; min-height: 100dvh; grid-template-rows: auto auto auto; }
+  .topbar { min-height: 82px; flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .brand-name { font-size: 36px; }
+  .header-actions { margin-left: auto; }
+  .workspace { grid-template-columns: 1fr 1fr; }
+  .preview-panel { grid-column: 1 / -1; order: -1; height: 74dvh; min-height: 540px; }
+  .panel { overflow: visible; }
+  .source-frame { height: 220px; }
+  .statusbar { min-height: 44px; flex-wrap: wrap; padding: 9px 14px; gap: 8px 16px; }
+  .footer-right { margin-left: auto; }
+  .deco-disc { width: 150px; height: 150px; }
+  .deco-square { width: 120px; height: 120px; }
+}
+
+@media (max-width: 620px) {
+  .topbar { align-items: flex-start; padding: 12px; }
+  .brand { gap: 9px; }
+  .brand-name { font-size: 30px; letter-spacing: -1.6px; }
+  .brand-name span { margin-left: 2px; padding: 0 3px 1px; box-shadow: var(--shadow-xs); }
+  .brand-sub { font-size: var(--text-xs); letter-spacing: .2px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .header-actions { width: 100%; margin-left: 0; gap: 7px; }
+  .btn { flex: 1; height: 44px; padding: 0 4px; gap: 4px; font-size: 12px; }
+  .btn svg { width: 14px; height: 14px; }
+  .language-btn { width: 46px; flex: none; font-size: 13px; }
+  .mode-toggle { flex: 0 0 58px; padding: 0 5px; }
+  .small-btn { height: 34px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .swatch { width: 26px; height: 26px; }
+  .preview-tools button { width: 34px; height: 34px; }
+  .view-switch button { height: 40px; }
+  .plate-view-select select { height: 38px; }
+  .footer-right select { height: 34px; }
+  .workspace { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+  .preview-panel { height: 76dvh; min-height: 500px; }
+  .print-stage { padding: 42px 36px; }
+  .preview-title > span:last-child, .blend-badge, .quality-badge { display: none; }
+  .preview-toolbar { gap: 7px; padding: 9px; }
+  .brush-panel { gap: 5px; padding: 6px 7px; }
+  .brush-range { width: 68px; }
+  .brush-panel button { padding: 0 6px; }
+  .view-row { flex-wrap: wrap; gap: 7px; }
+  .view-switch { width: 100%; }
+  .view-switch button { flex: 1; padding: 0 5px; font-size: var(--text-md); }
+  .plate-view-select { width: 100%; justify-content: space-between; }
+  .source-frame { height: 250px; }
+  .deco-disc { width: 96px; height: 96px; left: -34px; }
+  .deco-square { width: 78px; height: 78px; right: -12px; }
+  .deco-triangle { border-left-width: 38px; border-right-width: 38px; border-bottom-width: 66px; right: 2%; }
+  .deco-ring { width: 62px; height: 62px; border-width: 11px; left: -10px; }
+  .deco-code { display: none; }
+  .stage-caption { font-size: var(--text-xs); left: 10px; right: 10px; letter-spacing: .5px; }
+  .status-left { width: 100%; }
+  .footer-right { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .footer-right select { max-width: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="RISO Studio 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <rect x="5" y="5" width="34" height="34" stroke="currentColor" stroke-width="2"/>
+            <circle cx="18" cy="18" r="8" fill="#ff4f9a"/>
+            <circle cx="26" cy="26" r="8" fill="#2454d8" style="mix-blend-mode:multiply"/>
+            <path d="M5 39h34" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">RISO <span>STUDIO</span></span>
+          <span class="brand-sub" data-i18n="brandSub">孔版印刷机 / 实验机型 02</span>
+        </span>
+      </a>
+
+      <div class="machine-status" aria-label="设备状态" data-i18n-aria="deviceStatus">
+        <span class="led"></span>
+        <span data-i18n="ready">就绪</span>
+        <span class="status-divider"></span>
+        <span id="headerInk">2 色已装载</span>
+      </div>
+
+      <div class="header-actions">
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="btn language-btn" id="languageToggle" type="button" title="切换为英文" aria-label="切换为英文">EN</button>
+        <button class="btn mode-toggle" id="modeToggle" type="button" title="切换到专业模式" aria-label="切换到专业模式" aria-pressed="false">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M4 14h12M8 3v6M12 11v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+          <span id="modeToggleText">简洁</span>
+        </button>
+        <button class="btn" id="importBtn" type="button">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4 12v4h12v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          <span data-i18n="importImage">导入图像</span>
+        </button>
+        <button class="btn" id="resetBtn" type="button">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.2 7.2A6.2 6.2 0 1 1 4 12M4.2 7.2V3.5m0 3.7h3.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          <span data-i18n="reset">重置</span>
+        </button>
+        <button class="btn btn-primary" id="exportBtn" type="button">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 13v4h12v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          <span data-i18n="exportPng">导出 PNG</span>
+        </button>
+      </div>
+      <div class="ink-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel input-panel" aria-label="原稿与油墨色版" data-i18n-aria="inputPanelAria">
+        <div class="panel-heading">
+          <div><span class="section-index">01</span><h2 data-i18n="sourceTitle">原稿与色版</h2></div>
+          <span class="panel-code" data-i18n="inputCode">输入</span>
+        </div>
+
+        <details class="quick-guide" id="quickGuide" open>
+          <summary><span data-i18n="quickStart">快速开始</span><span data-i18n="threeSteps">3 步完成</span></summary>
+          <div class="guide-steps">
+            <div class="guide-step is-complete" data-guide-step="1"><b>1</b><span data-i18n="guideSource">选原稿</span></div>
+            <div class="guide-step is-active" data-guide-step="2"><b>2</b><span data-i18n="guideStyle">选风格</span></div>
+            <div class="guide-step" data-guide-step="3"><b>3</b><span data-i18n="guidePrint">开始印刷</span></div>
+          </div>
+          <p id="guideHint" aria-live="polite">先用默认插画或上传图片，再在右侧选择一种印刷风格。</p>
+        </details>
+
+        <section class="source-section">
+          <div class="field-label"><span data-i18n="sourceImage">原始图像</span><span id="sourceMeta">1000 × 1400</span></div>
+          <div class="source-frame" id="sourceFrame">
+            <img id="sourceThumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="默认植物插画原稿" data-i18n-alt="defaultArtAlt">
+            <span class="crop-mark tl"></span><span class="crop-mark tr"></span>
+            <span class="crop-mark bl"></span><span class="crop-mark br"></span>
+            <span class="source-tag" data-i18n="sourceTag">原稿</span>
+            <span class="source-ready" data-i18n="sourceReady">已在画布中</span>
+          </div>
+          <label class="underlay-toggle" for="sourceUnderlay">
+            <span><strong data-i18n="sourceUnderlay">原稿底图</strong><small data-i18n="sourceUnderlayHint">保留原图细节，直接参与印刷</small></span>
+            <input id="sourceUnderlay" type="checkbox" checked>
+            <i aria-hidden="true"></i>
+          </label>
+          <button class="upload-zone" id="uploadZone" type="button">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 19V6m0 0L9.5 10.5M14 6l4.5 4.5M5 18v5h18v-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+            <span><strong data-i18n="changeImage">更换图像</strong><small data-i18n="uploadHint">点击上传或拖放 · PNG / JPG / WEBP</small></span>
+          </button>
+        </section>
+
+        <details class="fold-section separation-fold" open>
+          <summary>
+            <span data-i18n="separation">分色模式</span>
+            <span data-i18n="separationCode">分色</span>
+          </summary>
+          <div class="fold-body">
+            <div class="segmented" role="group" aria-label="分色模式" data-i18n-aria="separation">
+              <button type="button" data-mode="luminance" class="is-active" aria-pressed="true" data-i18n="modeLuminance">明暗分色</button>
+              <button type="button" data-mode="color" aria-pressed="false" data-i18n="modeColor">色彩分色</button>
+              <button type="button" data-mode="manual" aria-pressed="false" data-i18n="modeManual">手动分色</button>
+            </div>
+            <p class="mode-description" id="modeDescription">按图像亮度划分独立色带，暗部由前序色版承担，中间调自然叠印。</p>
+          </div>
+        </details>
+
+        <details class="plate-intro" id="plateIntro" open>
+          <summary><span data-i18n="plateIntroTitle">色版怎么用？</span><span data-i18n="plateIntroBadge">入门</span></summary>
+          <div class="plate-intro-body">
+            <div class="plate-intro-diagram" aria-hidden="true">
+              <span class="intro-layer intro-layer-a" id="introLayerA"><b>A</b><small id="introNameA">钴蓝</small></span>
+              <span class="intro-layer intro-layer-b" id="introLayerB"><b>B</b><small id="introNameB">荧光粉</small></span>
+              <span class="intro-mix" data-i18n="plateIntroMix">重叠处混色</span>
+            </div>
+            <p data-i18n="plateIntroText">A、B 是两张透明色版。A 先印深色，B 再叠一层，重叠处会出现第三种颜色。</p>
+            <p class="plate-intro-tip" data-i18n="plateIntroTip">平时只需点击颜色圆点换油墨；浓度和偏移保持默认即可。</p>
+            <button id="plateIntroClose" type="button" data-i18n="gotIt">知道了</button>
+          </div>
+        </details>
+
+        <section class="ink-section">
+          <div class="ink-section-head">
+            <div class="subsection-heading"><span data-i18n="inkPlates">油墨色版</span><span id="plateCountBadge">02 / 04</span></div>
+            <button class="small-btn" id="addPlateBtn" type="button" data-i18n="add">＋ 添加</button>
+          </div>
+          <div id="plateList" class="plate-list"></div>
+        </section>
+
+        <div class="panel-note">
+          <span class="note-mark">※</span>
+          <p data-i18n="panelNote">每个色版拥有独立灰度遮罩。隐藏色版不会参与叠印，但仍可单独检查与调整。</p>
+        </div>
+      </aside>
+
+      <section class="preview-panel" aria-label="印刷预览" data-i18n-aria="previewAria">
+        <div class="preview-toolbar">
+          <div class="preview-toolbar-top">
+            <div class="preview-title"><span class="live-dot"></span><strong data-i18n="preview">印刷预览</strong><span data-i18n="liveProof">实时预览</span></div>
+            <div class="preview-tools">
+              <span class="blend-badge" id="viewBadge">乘色</span>
+              <span class="quality-badge" id="renderQuality">高清</span>
+              <button id="handToggle" class="hand-toggle" type="button" aria-label="手型工具" data-i18n-aria="hand" aria-pressed="false" title="手型工具 · 拖拽平移" data-i18n-title="hand">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6.5 10V5.5a1.5 1.5 0 0 1 3 0V9m0-3.5a1.5 1.5 0 0 1 3 0V9m0-2.5a1.5 1.5 0 0 1 3 0V12c0 3-2 5-5 5H9c-1.6 0-2.7-.7-3.5-1.8L3.2 12a1.4 1.4 0 0 1 2.1-1.8L6.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button id="brushToggle" class="brush-toggle" type="button" aria-label="画笔" data-i18n-aria="brush" aria-pressed="false" title="画笔" data-i18n-title="brush">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12.8 3.4 3.8 3.8-7.9 7.9-4.4 1.1 1.1-4.4 7.4-8.4Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m10.8 5.4 3.8 3.8M5.4 11.8l2.8 2.8" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <button id="zoomOut" type="button" aria-label="缩小预览" data-i18n-aria="zoomOut">−</button>
+              <span id="zoomLabel">100%</span>
+              <button id="zoomIn" type="button" aria-label="放大预览" data-i18n-aria="zoomIn">+</button>
+              <button id="zoomFit" class="fit-btn" type="button" data-i18n="fit">适应</button>
+            </div>
+          </div>
+          <div class="view-row">
+            <div class="view-switch" role="group" aria-label="预览视图" data-i18n-aria="viewGroup">
+              <button type="button" data-view="original" aria-pressed="false" data-i18n="viewOriginal">原始图像</button>
+              <button type="button" data-view="plates" aria-pressed="false" data-i18n="viewPlates">独立色版</button>
+              <button type="button" data-view="composite" class="is-active" aria-pressed="true" data-i18n="viewComposite">叠印成品</button>
+            </div>
+            <label class="plate-view-select" id="plateViewSelectWrap" hidden>
+              <span data-i18n="currentPlate">当前色版</span>
+              <select id="plateViewSelect" aria-label="选择要检查的色版" data-i18n-aria="selectPlateAria"></select>
+            </label>
+            <button class="print-start-btn" id="printStartBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7V3h10v4M5 14H3V7h14v7h-2M5 11h10v6H5v-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13 9h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span data-i18n="startPrint">开始印刷</span>
+            </button>
+          </div>
+        </div>
+        <div class="print-stage" id="printStage">
+          <div class="stage-decor" aria-hidden="true">
+            <span class="deco deco-disc"></span>
+            <span class="deco deco-square"></span>
+            <span class="deco deco-triangle"></span>
+            <span class="deco deco-ring"></span>
+            <span class="deco deco-code">印 / 02</span>
+          </div>
+          <div class="stage-caption stage-top"><span id="proofModeLabel">叠印成品预览</span><span id="proofNumber">印张 001</span></div>
+          <div class="paper-wrap" id="paperWrap">
+            <span class="reg-mark reg-tl"></span><span class="reg-mark reg-tr"></span>
+            <span class="reg-mark reg-bl"></span><span class="reg-mark reg-br"></span>
+            <canvas id="printCanvas" width="1000" height="1414" aria-label="双色孔版印刷预览画布"></canvas>
+            <canvas id="brushCanvas" width="1000" height="1414" aria-label="画笔绘制层" data-i18n-aria="brushCanvasAria"></canvas>
+          </div>
+          <div class="stage-caption stage-bottom"><span id="stagePaperLabel">暖白纸张</span><span id="stageDims">A4 · 210 × 297 mm</span></div>
+          <div class="brush-panel" id="brushPanel" hidden>
+            <span class="brush-panel-label" data-i18n="brush">画笔</span>
+            <input id="brushColor" type="color" value="#ff4f9a" aria-label="画笔颜色" data-i18n-aria="brushColor">
+            <input id="brushSize" class="range brush-range" type="range" min="2" max="32" step="1" value="10" aria-label="画笔粗细" data-i18n-aria="brushSize">
+            <output id="brushSizeValue">10</output>
+            <button id="brushEraser" type="button" aria-pressed="false" data-i18n="eraser">橡皮</button>
+            <button id="brushClear" type="button" data-i18n="clearBrush">清除</button>
+          </div>
+          <div class="processing" id="processing"><span class="spinner"></span><span data-i18n="processing">正在制版…</span></div>
+          <div class="print-machine" id="printMachine" hidden>
+            <div class="print-machine-head">
+              <span class="print-machine-status"><i></i><span id="printStatus">准备印刷</span></span>
+              <button id="skipPrintBtn" type="button" data-i18n="skipPrint">跳过动画</button>
+            </div>
+            <div class="print-window">
+              <span class="print-slot"></span>
+              <canvas id="printAnimationCanvas" width="700" height="990"></canvas>
+              <span class="print-roller" id="printRoller"></span>
+            </div>
+            <div class="print-progress"><span id="printProgressBar"></span></div>
+          </div>
+          <div class="print-complete" id="printComplete" hidden>
+            <span class="print-complete-badge" data-i18n="printComplete">印刷完成</span>
+            <button class="btn" id="saveWorkBtn" type="button" data-i18n="saveWork">保存作品</button>
+            <button class="btn" id="reprintBtn" type="button" data-i18n="reprint">重新印刷</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel controls-panel" aria-label="印刷参数" data-i18n-aria="controlsAria">
+        <div class="panel-heading">
+          <div><span class="section-index">02</span><h2 data-i18n="controlsTitle">印刷参数</h2></div>
+          <span class="panel-code" data-i18n="controlCode">控制</span>
+        </div>
+
+        <section class="control-block">
+          <div class="control-label"><label for="dotSize" data-i18n="dotSize">网点大小</label><output id="dotSizeValue">5.5<small>PX</small></output></div>
+          <input id="dotSize" class="range" type="range" min="2" max="12" step="0.5" value="5.5">
+          <div class="range-scale"><span data-i18n="fine">细密</span><span data-i18n="coarse">粗颗粒</span></div>
+          <div class="dot-sample" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </section>
+
+        <section class="control-block">
+          <div class="control-label"><label for="printDensity" data-i18n="printDensity">印刷浓度</label><output id="printDensityValue">100<small>%</small></output></div>
+          <input id="printDensity" class="range" type="range" min="35" max="130" step="1" value="100">
+          <div class="range-scale"><span data-i18n="light">轻印</span><span data-i18n="heavy">实印</span></div>
+        </section>
+
+        <details class="control-block preset-block" open>
+          <summary class="fold-summary"><span data-i18n="printStyles">印刷风格</span><span data-i18n="presets">预设</span></summary>
+          <div class="newbie-guide" id="newbieGuide">
+            <span class="newbie-guide-label" data-i18n="newbieGuideLabel">新手指引 · 01</span>
+            <strong data-i18n="newbieGuideTitle">从右侧选择一种印刷风格</strong>
+            <p data-i18n="newbieGuideText">第一次使用建议先试「经典网点」，再点击开始印刷。</p>
+            <button id="newbieGuideClose" type="button" data-i18n="newbieGuideClose">知道了</button>
+            <span class="newbie-guide-arrow" aria-hidden="true"></span>
+          </div>
+          <div class="preset-grid">
+            <button class="preset-card is-active" type="button" data-preset="classic" aria-pressed="true">
+              <canvas width="180" height="150" data-preset-canvas="classic"></canvas>
+              <span data-i18n="presetClassic">经典网点</span>
+            </button>
+            <button class="preset-card" type="button" data-preset="coarse" aria-pressed="false">
+              <canvas width="180" height="150" data-preset-canvas="coarse"></canvas>
+              <span data-i18n="presetCoarse">粗颗粒</span>
+            </button>
+            <button class="preset-card" type="button" data-preset="contrast" aria-pressed="false">
+              <canvas width="180" height="150" data-preset-canvas="contrast"></canvas>
+              <span data-i18n="presetContrast">高反差</span>
+            </button>
+            <button class="preset-card" type="button" data-preset="misprint" aria-pressed="false">
+              <canvas width="180" height="150" data-preset-canvas="misprint"></canvas>
+              <span data-i18n="presetMisprint">错位印刷</span>
+            </button>
+          </div>
+          <p class="preset-hint" data-i18n="presetHint">第一次使用建议从「经典网点」开始。</p>
+        </details>
+
+        <div class="simple-summary">
+          <span class="simple-summary-label" data-i18n="currentSetup">当前配置</span>
+          <strong id="simplePresetName">经典网点</strong>
+          <div class="simple-ink-dots" id="simpleInkDots"></div>
+          <p data-i18n="simpleSummaryHint">点击「开始印刷」生成作品；需要微调时可进入专业模式。</p>
+          <button id="simpleAdvancedBtn" type="button" data-i18n="enterAdvanced">专业调整</button>
+        </div>
+
+        <div class="master-export-card">
+          <span class="simple-summary-label" data-i18n="realPrint">真实印刷</span>
+          <strong data-i18n="masterExportTitle">RISO 分色制版</strong>
+          <p data-i18n="masterExportHint">300 DPI 黑白制版、套准标记与参考图，可直接用于打样。</p>
+          <button id="exportMastersBtn" type="button" data-i18n="exportMasters">导出制版 ZIP</button>
+        </div>
+
+        <details class="control-block registration-block">
+          <summary class="fold-summary"><span data-i18n="registration">套印总览</span><span data-i18n="registrationCode">套准</span></summary>
+          <div class="registration-body">
+            <div class="registration-diagram" aria-hidden="true">
+              <span class="reg-plate reg-plate-a" id="regPlateA">A</span>
+              <span class="reg-plate reg-plate-b" id="regPlateB">B</span>
+              <span class="reg-cross horizontal"></span><span class="reg-cross vertical"></span>
+              <span class="reg-caption" id="regCaption">色版 A · X 0.0 / Y 0.0</span>
+            </div>
+            <p class="registration-help" data-i18n="registrationHelp">各色版的 X / Y 偏移可在左侧色版设置中独立调整。</p>
+          </div>
+        </details>
+
+        <details class="print-info fold-section">
+          <summary><span data-i18n="jobInfo">印刷信息</span><span data-i18n="jobInfoCode">信息</span></summary>
+          <dl>
+            <div><dt data-i18n="printMethod">印刷方式</dt><dd id="jobMode">孔版 / 双色</dd></div>
+            <div><dt data-i18n="blendMode">叠印模式</dt><dd data-i18n="blendValue">乘色混合</dd></div>
+            <div><dt data-i18n="paper">纸张</dt><dd data-i18n="paperValue">暖白纸</dd></div>
+            <div><dt data-i18n="outputResolution">输出分辨率</dt><dd>300 DPI 制版</dd></div>
+          </dl>
+        </details>
+
+        <div class="tip-card">
+          <span class="tip-label" data-i18n="tipLabel">印刷笔记 / 01</span>
+          <p data-i18n="tipText">轻微套印偏移会留下更明显的手工印刷痕迹。试试给不同色版设置 1–2 mm 的 X / Y 差值。</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left"><span class="status-square"></span><span data-i18n="systemReady">系统就绪</span><span class="status-sep">/</span><span id="statusMessage">已载入默认植物插画</span></div>
+      <div class="footer-center" data-i18n="footerCenter">实验性孔版印刷工作室</div>
+      <div class="footer-right">
+        <label for="printSize"><span data-i18n="printSize">印刷尺寸</span>
+          <select id="printSize">
+            <option value="a4">A4 · 210 × 297 mm</option>
+            <option value="a4-landscape">A4 横向 · 297 × 210 mm</option>
+            <option value="square">方形 · 200 × 200 mm</option>
+          </select>
+        </label>
+        <span class="status-sep">/</span>
+        <span><span data-i18n="ink">油墨</span> <strong id="inkCount">2</strong><span id="inkTotal">/2</span> <span data-i18n="colors">色</span></span>
+        <span class="status-sep">/</span>
+        <span><span data-i18n="zoom">缩放</span> <strong id="footerZoom">100%</strong></span>
+      </div>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  "use strict";
+
+  const INKS = [
+    { name: "荧光粉", nameEn: "Fluoro Pink", hex: "#ff4f9a" },
+    { name: "钴蓝", nameEn: "Cobalt Blue", hex: "#2454d8" },
+    { name: "橘红", nameEn: "Bright Orange", hex: "#f05a35" },
+    { name: "墨绿", nameEn: "Grass Green", hex: "#237a57" }
+  ];
+
+  const SIZES = {
+    a4: { width: 1000, height: 1414, mmWidth: 210, mmHeight: 297, label: "A4 · 210 × 297 mm", labelEn: "A4 · 210 × 297 mm", short: "A4" },
+    "a4-landscape": { width: 1414, height: 1000, mmWidth: 297, mmHeight: 210, label: "A4 横向 · 297 × 210 mm", labelEn: "A4 Landscape · 297 × 210 mm", short: "A4 横向" },
+    square: { width: 1200, height: 1200, mmWidth: 200, mmHeight: 200, label: "方形 · 200 × 200 mm", labelEn: "Square · 200 × 200 mm", short: "方形" }
+  };
+
+  const PRESETS = {
+    classic: {
+      dotSize: 5.5,
+      printDensity: 100,
+      style: { grain: 0.42, bleed: 0.32, contrast: 1, saturation: 1.08, jitter: 0.12 },
+      offsets: [[0, 0], [1.1, 0.7], [0.4, -0.3], [0.8, -0.6]]
+    },
+    coarse: {
+      dotSize: 9.5,
+      printDensity: 112,
+      style: { grain: 0.95, bleed: 0.58, contrast: 1.04, saturation: 1.12, jitter: 0.26 },
+      offsets: [[0, 0], [1.8, 1.2], [0.8, -0.6], [1.2, -0.9]]
+    },
+    contrast: {
+      dotSize: 4,
+      printDensity: 118,
+      style: { grain: 0.26, bleed: 0.2, contrast: 1.38, saturation: 1.24, jitter: 0.06 },
+      offsets: [[0, 0], [0.6, 0.4], [0.3, -0.2], [0.5, -0.4]]
+    },
+    misprint: {
+      dotSize: 6.5,
+      printDensity: 106,
+      style: { grain: 0.6, bleed: 0.44, contrast: 1.08, saturation: 1.16, jitter: 0.2 },
+      offsets: [[0.8, -0.5], [3.2, 2], [1.6, -1.2], [2.4, 1.4]]
+    }
+  };
+
+  const I18N = {
+    zh: {
+      documentTitle: "RISO Studio — 孔版印刷机",
+      brandSub: "孔版印刷机 / 实验机型 02",
+      deviceStatus: "设备状态",
+      ready: "就绪",
+      importImage: "导入图像",
+      reset: "重置",
+      exportPng: "导出 PNG",
+      realPrint: "真实印刷",
+      masterExportTitle: "RISO 分色制版",
+      masterExportHint: "300 DPI 黑白制版、套准标记与参考图，可直接用于打样。",
+      exportMasters: "导出制版 ZIP",
+      preparingMasters: "正在生成 300 DPI 分色制版…",
+      mastersExported: "制版包已导出，共 {count} 个黑白色版",
+      masterExportError: "制版导出失败，请稍后重试",
+      masterPlateRestored: "没有可见色版，已恢复第一色版用于制版",
+      switchLanguage: "切换为英文",
+      simpleModeShort: "简洁",
+      advancedModeShort: "专业",
+      switchToAdvanced: "切换到专业模式",
+      switchToSimple: "返回简洁模式",
+      stylesTitle: "印刷风格",
+      currentSetup: "当前配置",
+      customStyle: "自定义风格",
+      simpleSummaryHint: "点击「开始印刷」生成作品；需要微调时可进入专业模式。",
+      enterAdvanced: "专业调整",
+      simpleModeEnabled: "已进入简洁模式，仅显示常用操作",
+      advancedModeEnabled: "已进入专业模式，全部分色与印刷参数已展开",
+      inputPanelAria: "原稿与油墨色版",
+      sourceTitle: "原稿与色版",
+      quickStart: "快速开始",
+      threeSteps: "3 步完成",
+      guideSource: "选原稿",
+      guideStyle: "选风格",
+      guidePrint: "开始印刷",
+      plateIntroTitle: "色版怎么用？",
+      plateIntroBadge: "入门",
+      plateIntroMix: "重叠处混色",
+      plateIntroSingle: "单色印刷",
+      plateIntroText: "A、B 是两张透明色版。A 先印深色，B 再叠一层，重叠处会出现第三种颜色。",
+      plateIntroTip: "平时只需点击颜色圆点换油墨；浓度和偏移保持默认即可。",
+      gotIt: "知道了",
+      newbieGuideLabel: "新手指引 · 01",
+      newbieGuideTitle: "从右侧选择一种印刷风格",
+      newbieGuideText: "第一次使用建议先试「经典网点」，再点击开始印刷。",
+      newbieGuideClose: "知道了",
+      guideHintStyle: "从右侧选择一种印刷风格，建议先试「经典网点」。",
+      guideHintReady: "风格已就绪，点击中央「开始印刷」查看成品。",
+      guideHintDone: "印刷完成，可保存作品或重新印刷；需要调整可继续修改参数。",
+      presetHint: "导入图片后自动更新预览；第一次建议从「经典网点」开始。",
+      presetAppliedReady: "已应用{name}风格，点击开始印刷",
+      printFinishedHint: "印刷完成，可保存作品或重新印刷",
+      inputCode: "输入",
+      sourceImage: "原始图像",
+      defaultArtAlt: "默认植物插画原稿",
+      sourceTag: "原稿",
+      sourceReady: "已在画布中",
+      sourceUnderlay: "原稿底图",
+      sourceUnderlayHint: "保留原图细节，直接参与印刷",
+      underlayEnabled: "原稿底图已开启，原图细节会参与印刷",
+      underlayDisabled: "原稿底图已关闭，当前为纯孔版印刷",
+      underlayRequired: "至少保留一个色版或原稿底图，已为你恢复原稿底图",
+      changeImage: "更换图像",
+      uploadHint: "点击上传或拖放 · PNG / JPG / WEBP",
+      separation: "分色模式",
+      separationCode: "分色",
+      modeLuminance: "明暗分色",
+      modeColor: "色彩分色",
+      modeManual: "手动分色",
+      modeLuminanceDesc: "按图像亮度划分独立色带，暗部由前序色版承担，中间调自然叠印。",
+      modeColorDesc: "计算原图与各油墨色的 RGB 匹配度，按匹配程度分配独立覆盖范围。",
+      modeManualDesc: "每个色版使用独立阈值切割暗部，适合手动控制分色边界。",
+      inkPlates: "油墨色版",
+      add: "＋ 添加",
+      panelNote: "每个色版拥有独立灰度遮罩。隐藏色版不会参与叠印，但仍可单独检查与调整。",
+      previewAria: "印刷预览",
+      preview: "印刷预览",
+      liveProof: "实时预览",
+      hand: "手型工具 · 拖拽平移",
+      handEnabled: "手型工具已开启，拖拽画布移动画面",
+      handDisabled: "手型工具已关闭",
+      brush: "画笔",
+      brushColor: "画笔颜色",
+      brushSize: "画笔粗细",
+      brushCanvasAria: "画笔绘制层",
+      eraser: "橡皮",
+      clearBrush: "清除",
+      brushEnabled: "画笔已开启，可在预览上直接绘制",
+      brushDisabled: "画笔已关闭",
+      brushCleared: "画笔笔迹已清除",
+      zoomOut: "缩小预览",
+      zoomIn: "放大预览",
+      fit: "适应",
+      viewGroup: "预览视图",
+      viewOriginal: "原始图像",
+      viewPlates: "独立色版",
+      viewComposite: "叠印成品",
+      currentPlate: "当前色版",
+      selectPlateAria: "选择要检查的色版",
+      processing: "正在制版…",
+      controlsAria: "印刷参数",
+      controlsTitle: "印刷参数",
+      controlCode: "控制",
+      dotSize: "网点大小",
+      fine: "细密",
+      coarse: "粗颗粒",
+      printDensity: "印刷浓度",
+      light: "轻印",
+      heavy: "实印",
+      printStyles: "印刷风格",
+      presets: "预设",
+      presetClassic: "经典网点",
+      presetCoarse: "粗颗粒",
+      presetContrast: "高反差",
+      presetMisprint: "错位印刷",
+      startPrint: "开始印刷",
+      skipPrint: "跳过动画",
+      printComplete: "印刷完成",
+      saveWork: "保存作品",
+      reprint: "重新印刷",
+      printReady: "准备印刷",
+      printFeeding: "纸张进入印刷区域",
+      printUnderlay: "原稿底层显现",
+      printInking: "第 {n} 层油墨显现",
+      printDelivering: "作品缓慢送出",
+      printFinished: "印刷完成",
+      presetApplied: "已应用{name}风格",
+      registration: "套印总览",
+      registrationCode: "套准",
+      registrationHelp: "各色版的 X / Y 偏移可在左侧色版设置中独立调整。",
+      jobInfo: "印刷信息",
+      jobInfoCode: "信息",
+      printMethod: "印刷方式",
+      blendMode: "叠印模式",
+      blendValue: "乘色混合",
+      paper: "纸张",
+      paperValue: "暖白纸",
+      outputResolution: "输出分辨率",
+      tipLabel: "印刷笔记 / 01",
+      tipText: "轻微套印偏移会留下更明显的手工印刷痕迹。试试给不同色版设置 1–2 mm 的 X / Y 差值。",
+      systemReady: "系统就绪",
+      footerCenter: "实验性孔版印刷工作室",
+      printSize: "印刷尺寸",
+      ink: "油墨",
+      colors: "色",
+      zoom: "缩放",
+      zoomHint: "拖拽平移 · Ctrl + 滚轮缩放 · 双击适应",
+      headerInk: "{visible} / {total} 色可用",
+      plateName1: "第一色版",
+      plateName2: "第二色版",
+      plateName3: "第三色版",
+      plateName4: "第四色版",
+      plateCode: "色版 {n}",
+      visible: "显示",
+      hidden: "隐藏",
+      showPlate: "显示{name}",
+      hidePlate: "隐藏{name}",
+      deletePlate: "删除{name}",
+      mask: "遮罩",
+      plateSettings: "色版设置",
+      densityOffset: "浓度 / 偏移",
+      density: "色版浓度",
+      xOffset: "X 轴偏移",
+      yOffset: "Y 轴偏移",
+      threshold: "分色阈值",
+      dark: "暗部",
+      bright: "亮部",
+      inkColor: "油墨颜色",
+      qualityHd: "高清",
+      qualityDraft: "快速",
+      viewBadgeOriginal: "原图",
+      viewBadgePlates: "遮罩",
+      viewBadgeComposite: "乘色",
+      proofModeOriginal: "原始图像预览",
+      proofModePlates: "色版 {letter} 遮罩",
+      proofModeComposite: "叠印成品预览",
+      stagePaperOriginal: "原图 / 全彩",
+      stagePaperPlates: "色版 {letter} / 油墨覆盖",
+      stagePaperComposite: "暖白纸张",
+      proofNumber: "印张 {n}",
+      regCaption: "色版 {letter} · X {x} / Y {y}",
+      jobMode: "孔版 / {n}色",
+      defaultLoaded: "已载入默认植物插画",
+      languageChanged: "已切换为中文",
+      fileTypeError: "请选择 PNG、JPG 或 WEBP 图像",
+      fileSizeError: "图像不能超过 20 MB",
+      fileReadError: "图像读取失败，请尝试其他文件",
+      fileLoaded: "已导入 {name}",
+      fileLoadedToast: "原稿已载入，正在生成独立色版",
+      resetDone: "已恢复默认色版与印刷参数",
+      exporting: "正在输出高分辨率 PNG…",
+      exportDone: "已导出 {width} × {height} PNG",
+      exportToast: "PNG 已导出 · 240 DPI / {count} 色叠印",
+      exportError: "导出失败，请稍后重试",
+      maxPlates: "最多支持四个油墨色版",
+      minPlates: "至少需要保留一个油墨色版",
+      plateAdded: "已添加{name} · {ink}",
+      plateDeleted: "已删除{name}",
+      modeChanged: "分色模式：{mode}",
+      viewOriginalStatus: "正在查看原始图像",
+      viewPlatesStatus: "正在检查独立色版",
+      viewCompositeStatus: "正在查看叠印成品",
+      plateSelected: "已选择{name}",
+      plateShown: "{name}已显示",
+      plateHidden: "{name}已隐藏",
+      plateColorChanged: "{name}已更换为{ink}",
+      plateAdjusted: "{name}{label}已调整",
+      dotAdjusted: "网点直径 {value} px",
+      densityAdjusted: "整体印刷浓度 {value}%",
+      sizeChanged: "印刷尺寸已切换为 {size}"
+    },
+    en: {
+      documentTitle: "RISO Studio — Risograph Duplicator",
+      brandSub: "Risograph Duplicator / Experimental Model 02",
+      deviceStatus: "Machine status",
+      ready: "READY",
+      importImage: "Import Image",
+      reset: "Reset",
+      exportPng: "Export PNG",
+      realPrint: "Real Print",
+      masterExportTitle: "RISO Master Plates",
+      masterExportHint: "300 DPI black-and-white plates, registration marks and a reference proof, ready for test printing.",
+      exportMasters: "Export Master ZIP",
+      preparingMasters: "Generating 300 DPI master plates...",
+      mastersExported: "Master package exported with {count} black-and-white plates.",
+      masterExportError: "Could not export master plates. Please try again.",
+      masterPlateRestored: "No visible plates were found. The first plate was restored for master export.",
+      switchLanguage: "Switch to Chinese",
+      simpleModeShort: "Simple",
+      advancedModeShort: "Pro",
+      switchToAdvanced: "Switch to professional mode",
+      switchToSimple: "Return to simple mode",
+      stylesTitle: "Print Styles",
+      currentSetup: "Current Setup",
+      customStyle: "Custom Style",
+      simpleSummaryHint: "Click Start Print to make the artwork. Enter professional mode for fine adjustments.",
+      enterAdvanced: "Pro Controls",
+      simpleModeEnabled: "Simple mode enabled. Only common controls are shown.",
+      advancedModeEnabled: "Professional mode enabled. All separation and print controls are visible.",
+      inputPanelAria: "Source and ink plates",
+      sourceTitle: "Source & Plates",
+      quickStart: "Quick Start",
+      threeSteps: "3 steps",
+      guideSource: "Source",
+      guideStyle: "Style",
+      guidePrint: "Print",
+      plateIntroTitle: "How do plates work?",
+      plateIntroBadge: "Basics",
+      plateIntroMix: "Overprint",
+      plateIntroSingle: "Single ink",
+      plateIntroText: "A and B are two transparent plates. A prints the shadows first, then B overlaps them to create a third color.",
+      plateIntroTip: "Usually you only need to click a color dot to change ink. Leave density and offset at their defaults.",
+      gotIt: "Got it",
+      newbieGuideLabel: "Beginner Guide · 01",
+      newbieGuideTitle: "Choose a print style on the right",
+      newbieGuideText: "First time? Try Classic Halftone, then click Start Print.",
+      newbieGuideClose: "Got it",
+      guideHintStyle: "Choose a print style on the right. Classic Halftone is a good first try.",
+      guideHintReady: "Your style is ready. Click Start Print in the center to see the result.",
+      guideHintDone: "Print complete. Save the artwork or print again; you can keep adjusting the controls.",
+      presetHint: "Previews update after import. First time? Start with Classic Halftone.",
+      presetAppliedReady: "{name} applied. Click Start Print.",
+      printFinishedHint: "Print complete. Save the artwork or print again.",
+      inputCode: "Input",
+      sourceImage: "Source Image",
+      defaultArtAlt: "Default botanical illustration",
+      sourceTag: "Source",
+      sourceReady: "On canvas",
+      sourceUnderlay: "Source Underlay",
+      sourceUnderlayHint: "Keep original detail in the print",
+      underlayEnabled: "Source underlay enabled. Original detail is included in the print.",
+      underlayDisabled: "Source underlay disabled. Pure risograph plates are active.",
+      underlayRequired: "At least one plate or the source underlay must stay visible. The source underlay was restored.",
+      changeImage: "Replace Image",
+      uploadHint: "Click or drop · PNG / JPG / WEBP",
+      separation: "Separation Mode",
+      separationCode: "Separate",
+      modeLuminance: "Luminance",
+      modeColor: "Color",
+      modeManual: "Manual",
+      modeLuminanceDesc: "Independent tonal bands are assigned by brightness, with shadows on earlier plates and natural overprint in the midtones.",
+      modeColorDesc: "Coverage is generated from the RGB match between the source image and each selected ink color.",
+      modeManualDesc: "Each plate uses its own threshold to cut the shadows and control the separation boundary.",
+      inkPlates: "Ink Plates",
+      add: "+ Add",
+      panelNote: "Every plate owns an independent grayscale mask. Hidden plates stay editable but are excluded from overprint.",
+      previewAria: "Print preview",
+      preview: "Print Preview",
+      liveProof: "Live Proof",
+      hand: "Hand tool · Drag to pan",
+      handEnabled: "Hand tool enabled. Drag the canvas to move around.",
+      handDisabled: "Hand tool disabled",
+      brush: "Brush",
+      brushColor: "Brush color",
+      brushSize: "Brush size",
+      brushCanvasAria: "Brush drawing layer",
+      eraser: "Eraser",
+      clearBrush: "Clear",
+      brushEnabled: "Brush enabled. Draw directly on the proof.",
+      brushDisabled: "Brush disabled",
+      brushCleared: "Brush strokes cleared",
+      zoomOut: "Zoom out",
+      zoomIn: "Zoom in",
+      fit: "Fit",
+      viewGroup: "Preview view",
+      viewOriginal: "Source",
+      viewPlates: "Plates",
+      viewComposite: "Overprint",
+      currentPlate: "Current Plate",
+      selectPlateAria: "Select a plate to inspect",
+      processing: "Making plates…",
+      controlsAria: "Print controls",
+      controlsTitle: "Print Controls",
+      controlCode: "Control",
+      dotSize: "Halftone Size",
+      fine: "Fine",
+      coarse: "Coarse",
+      printDensity: "Print Density",
+      light: "Light",
+      heavy: "Heavy",
+      printStyles: "Print Styles",
+      presets: "Presets",
+      presetClassic: "Classic Halftone",
+      presetCoarse: "Coarse Grain",
+      presetContrast: "High Contrast",
+      presetMisprint: "Misregistration",
+      startPrint: "Start Print",
+      skipPrint: "Skip Animation",
+      printComplete: "Print Complete",
+      saveWork: "Save Artwork",
+      reprint: "Print Again",
+      printReady: "Preparing print",
+      printFeeding: "Feeding paper into the press",
+      printUnderlay: "Revealing source underlay",
+      printInking: "Revealing ink layer {n}",
+      printDelivering: "Delivering the finished print",
+      printFinished: "Print complete",
+      presetApplied: "{name} style applied",
+      registration: "Registration",
+      registrationCode: "Align",
+      registrationHelp: "Adjust each plate's X / Y offset independently in the plate settings on the left.",
+      jobInfo: "Job Info",
+      jobInfoCode: "Details",
+      printMethod: "Process",
+      blendMode: "Blend Mode",
+      blendValue: "Multiply",
+      paper: "Paper",
+      paperValue: "Warm White",
+      outputResolution: "Output Resolution",
+      tipLabel: "Print Note / 01",
+      tipText: "Small registration offsets leave a more handmade print trail. Try a 1–2 mm X / Y difference between plates.",
+      systemReady: "System Ready",
+      footerCenter: "Experimental Risograph Studio",
+      printSize: "Print Size",
+      ink: "Ink",
+      colors: "colors",
+      zoom: "Zoom",
+      zoomHint: "Drag to pan · Ctrl + scroll to zoom · Double-click to fit",
+      headerInk: "{visible} / {total} INKS ACTIVE",
+      plateName1: "Plate One",
+      plateName2: "Plate Two",
+      plateName3: "Plate Three",
+      plateName4: "Plate Four",
+      plateCode: "PLATE {n}",
+      visible: "VISIBLE",
+      hidden: "HIDDEN",
+      showPlate: "Show {name}",
+      hidePlate: "Hide {name}",
+      deletePlate: "Delete {name}",
+      mask: "MASK",
+      plateSettings: "Plate Settings",
+      densityOffset: "DENSITY / OFFSET",
+      density: "Plate Density",
+      xOffset: "X Offset",
+      yOffset: "Y Offset",
+      threshold: "Threshold",
+      dark: "Shadows",
+      bright: "Highlights",
+      inkColor: "Ink Color",
+      qualityHd: "HD",
+      qualityDraft: "DRAFT",
+      viewBadgeOriginal: "SOURCE",
+      viewBadgePlates: "MASK",
+      viewBadgeComposite: "MULTIPLY",
+      proofModeOriginal: "SOURCE IMAGE PREVIEW",
+      proofModePlates: "PLATE {letter} MASK",
+      proofModeComposite: "OVERPRINT PREVIEW",
+      stagePaperOriginal: "SOURCE / FULL COLOR",
+      stagePaperPlates: "PLATE {letter} / INK COVERAGE",
+      stagePaperComposite: "WARM WHITE PAPER",
+      proofNumber: "PROOF {n}",
+      regCaption: "PLATE {letter} · X {x} / Y {y}",
+      jobMode: "RISO / {n} INKS",
+      defaultLoaded: "Default botanical illustration loaded",
+      languageChanged: "Switched to English",
+      fileTypeError: "Please choose a PNG, JPG or WEBP image",
+      fileSizeError: "Image must be smaller than 20 MB",
+      fileReadError: "Could not read this image. Please try another file.",
+      fileLoaded: "Imported {name}",
+      fileLoadedToast: "Source loaded. Generating independent plates.",
+      resetDone: "Default plates and print settings restored",
+      exporting: "Rendering high-resolution PNG…",
+      exportDone: "Exported {width} × {height} PNG",
+      exportToast: "PNG exported · 240 DPI / {count} ink overprint",
+      exportError: "Export failed. Please try again.",
+      maxPlates: "A maximum of four ink plates is supported",
+      minPlates: "At least one ink plate must remain",
+      plateAdded: "{name} added · {ink}",
+      plateDeleted: "{name} deleted",
+      modeChanged: "Separation mode: {mode}",
+      viewOriginalStatus: "Viewing source image",
+      viewPlatesStatus: "Inspecting individual plate",
+      viewCompositeStatus: "Viewing overprinted proof",
+      plateSelected: "{name} selected",
+      plateShown: "{name} is now visible",
+      plateHidden: "{name} is now hidden",
+      plateColorChanged: "{name} changed to {ink}",
+      plateAdjusted: "{name} {label} updated",
+      dotAdjusted: "Halftone diameter {value} px",
+      densityAdjusted: "Overall print density {value}%",
+      sizeChanged: "Print size changed to {size}"
+    }
+  };
+
+  let language = "zh";
+  let uiMode = "simple";
+  const t = (key, vars = {}) => {
+    const text = I18N[language][key] ?? I18N.zh[key] ?? key;
+    return text.replace(/\{(\w+)\}/g, (_, name) => vars[name] ?? "");
+  };
+  const inkName = (index) => language === "en" ? INKS[index].nameEn : INKS[index].name;
+
+  const MODE_INFO = {
+    luminance: {
+      description: "按图像亮度划分独立色带，暗部由前序色版承担，中间调自然叠印。",
+      label: "明暗分色"
+    },
+    color: {
+      description: "计算原图与各油墨色的 RGB 匹配度，按匹配程度分配独立覆盖范围。",
+      label: "色彩分色"
+    },
+    manual: {
+      description: "每个色版使用独立阈值切割暗部，适合手动控制分色边界。",
+      label: "手动分色"
+    }
+  };
+
+  const DEFAULT_ART_SVG = String.raw`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400" fill="none">
+  <defs>
+    <g id="leaf"><path d="M0 0C-72-48-104-137-70-202C-42-254 30-264 67-214C107-160 77-65 0 0Z" fill="#767676" stroke="#242424" stroke-width="5"/><path d="M0-8C-4-76-10-151-5-231M-3-70L-48-111M-5-104L42-145M-5-143L-38-181M-4-177L25-207" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round"/><path d="M-54-121C-40-131-27-139-13-143M25-151C38-159 48-168 56-179M-31-184C-23-191-16-197-10-205" stroke="#b9b9b9" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g id="leaf-light"><path d="M0 0C-66-54-91-132-61-188C-36-236 31-242 61-193C94-141 67-61 0 0Z" fill="#b7b7b7" stroke="#242424" stroke-width="5"/><path d="M0-8C-3-73-8-145-4-218M-4-66L-40-103M-5-101L35-137M-5-139L-30-174M-4-169L21-198" stroke="#303030" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="leaf-mid"><path d="M0 0C-72-48-104-137-70-202C-42-254 30-264 67-214C107-160 77-65 0 0Z" fill="#5f5f5f" stroke="#1d1d1d" stroke-width="6"/><path d="M0-8C-4-76-10-151-5-231M-3-70L-48-111M-5-104L42-145M-5-143L-38-181M-4-177L25-207" stroke="#202020" stroke-width="4" stroke-linecap="round"/><path d="M-54-121C-40-131-27-139-13-143M25-151C38-159 48-168 56-179M-31-184C-23-191-16-197-10-205" stroke="#b9b9b9" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g id="leaf-dark"><path d="M0 0C-78-52-112-144-74-212C-43-270 34-278 74-224C116-167 82-66 0 0Z" fill="#464646" stroke="#171717" stroke-width="7"/><path d="M0-10C-5-82-12-160-7-244M-4-76L-54-121M-6-112L47-157M-6-154L-42-196M-5-190L29-224" stroke="#171717" stroke-width="4.5" stroke-linecap="round"/><path d="M-62-132C-46-146-30-155-14-160M29-163C44-174 56-186 64-199M-36-198C-27-207-19-215-12-224" stroke="#c2c2c2" stroke-width="3" stroke-linecap="round"/><path d="M-48-174L-22-188M-35-150L-12-162M22-142L48-158M34-118L59-132" stroke="#8f8f8f" stroke-width="2.5" stroke-linecap="round"/></g>
+    <g id="flower"><g fill="#c6c6c6" stroke="#2c2c2c" stroke-width="3.5"><ellipse cx="0" cy="-61" rx="22" ry="55"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(30)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(60)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(90)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(120)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(150)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(180)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(210)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(240)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(270)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(300)"/><ellipse cx="0" cy="-61" rx="22" ry="55" transform="rotate(330)"/></g><circle r="35" fill="#303030" stroke="#171717" stroke-width="4"/><g fill="#d7d7d7"><circle cx="-12" cy="-9" r="3.5"/><circle cx="7" cy="-13" r="3.5"/><circle cx="16" cy="5" r="3.5"/><circle cx="-4" cy="10" r="3.5"/><circle cx="-17" cy="8" r="3.5"/><circle cx="3" cy="-1" r="3.5"/></g></g>
+  </defs>
+  <rect width="1000" height="1400" fill="#ffffff"/>
+  <g stroke="#2b2b2b"><rect x="68" y="58" width="58" height="15" fill="#2b2b2b" stroke="none"/><rect x="134" y="58" width="24" height="15" fill="#8d8d8d" stroke="none"/><rect x="166" y="58" width="12" height="15" fill="#c6c6c6" stroke="none"/><path d="M68 94H268M68 106H196" stroke-width="3"/><circle cx="916" cy="70" r="22" stroke-width="2"/><path d="M916 40V100M886 70H946" stroke-width="2"/><path d="M68 124H932" stroke-width="2"/></g>
+  <circle cx="510" cy="378" r="211" fill="#e5e5e5"/><circle cx="510" cy="378" r="226" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="3 9"/><circle cx="792" cy="548" r="142" fill="#d4d4d4"/><path d="M170 930A96 96 0 0 1 362 930" stroke="#8d8d8d" stroke-width="18" stroke-linecap="round"/><path d="M792 406A142 142 0 0 1 934 548" stroke="#9a9a9a" stroke-width="2" stroke-dasharray="4 10"/>
+  <g stroke="#242424" stroke-linecap="round" stroke-linejoin="round"><path d="M505 1265C500 1107 527 966 501 829C478 706 489 573 511 443" stroke-width="12"/><path d="M505 1050C449 981 389 922 315 879" stroke-width="8"/><path d="M506 924C570 859 635 811 706 769" stroke-width="8"/><path d="M501 793C442 742 398 686 365 622" stroke-width="7"/><path d="M500 669C556 619 595 565 619 506" stroke-width="7"/><path d="M508 539C475 493 454 449 444 402" stroke-width="6"/><path d="M507 1123C565 1063 620 1018 684 981" stroke-width="8"/><path d="M490 1152C421 1134 355 1102 303 1058C270 1031 246 998 228 961" stroke-width="6"/><path d="M523 1048C593 1037 662 1011 719 972C756 946 785 913 806 876" stroke-width="6"/></g>
+  <g fill="#555555" stroke="#1d1d1d" stroke-width="4"><ellipse cx="218" cy="944" rx="18" ry="34" transform="rotate(-28 218 944)"/><ellipse cx="255" cy="1004" rx="16" ry="31" transform="rotate(22 255 1004)"/><ellipse cx="813" cy="858" rx="17" ry="33" transform="rotate(24 813 858)"/><ellipse cx="772" cy="919" rx="15" ry="29" transform="rotate(-18 772 919)"/></g>
+  <use href="#leaf-dark" transform="translate(494 1075) rotate(-43) scale(1.38)"/><use href="#leaf-light" transform="translate(527 1004) rotate(38) scale(1.14)"/><use href="#leaf-mid" transform="translate(326 875) rotate(-64) scale(1.06)"/><use href="#leaf-mid" transform="translate(704 771) rotate(54) scale(1.12)"/><use href="#leaf-mid" transform="translate(369 624) rotate(-69) scale(.92)"/><use href="#leaf-light" transform="translate(617 510) rotate(61) scale(.9)"/><use href="#leaf" transform="translate(448 406) rotate(-31) scale(.72)"/><use href="#leaf-mid" transform="translate(698 1080) rotate(52) scale(1.02)"/>
+  <use href="#flower" transform="translate(510 348) scale(1.25)"/><use href="#flower" transform="translate(221 632) rotate(-14) scale(.68)"/><use href="#flower" transform="translate(793 887) rotate(18) scale(.76)"/>
+  <g stroke="#242424" stroke-width="5" stroke-linecap="round"><path d="M318 879C297 845 287 812 290 778"/><path d="M706 769C730 735 742 700 739 665"/><path d="M684 981C711 954 732 924 744 891"/></g>
+  <g fill="#8d8d8d" stroke="#242424" stroke-width="4"><path d="M290 778C254 758 242 724 257 697C281 709 300 738 290 778Z"/><path d="M739 665C772 647 790 615 780 586C749 596 728 626 739 665Z"/><path d="M744 891C778 876 798 847 793 816C760 825 739 854 744 891Z"/></g>
+  <g transform="translate(510 1265)"><path d="M-42 16C-33-20-15-49 0-63C17-45 35-17 43 16" fill="#a8a8a8" stroke="#242424" stroke-width="5"/><path d="M0-55V14M0-20L-19-39M0-5L19-25" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/></g>
+  <g stroke="#3a3a3a" stroke-width="2" opacity=".8"><path d="M91 1168C157 1134 207 1111 257 1080"/><path d="M89 1181C151 1153 204 1134 252 1107"/><path d="M748 196C793 171 833 150 874 122"/><path d="M752 207C798 185 839 168 880 143"/></g>
+  <g stroke="#333"><path d="M68 1278H932" stroke-width="2"/><rect x="68" y="1298" width="118" height="12" fill="#2b2b2b" stroke="none"/><rect x="198" y="1298" width="118" height="12" fill="#767676" stroke="none"/><rect x="328" y="1298" width="118" height="12" fill="#b7b7b7" stroke="none"/><path d="M748 1292H932M748 1308H856" stroke-width="3"/><circle cx="916" cy="1300" r="17" fill="#2b2b2b" stroke-width="2"/><path d="M68 1334H932" stroke-width="1.5"/><path d="M68 1354H146M158 1354H196M208 1354H236" stroke-width="4"/><circle cx="916" cy="1354" r="8" fill="#8d8d8d" stroke="none"/></g>
+</svg>`;
+  const DEFAULT_ART_URL = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(DEFAULT_ART_SVG)}`;
+
+  const DEFAULTS = {
+    plates: [
+      { id: "plate-1", color: 1, density: 96, offsetX: 0, offsetY: 0, threshold: 42, visible: true },
+      { id: "plate-2", color: 0, density: 70, offsetX: 1.1, offsetY: 0.7, threshold: 58, visible: true }
+    ],
+    separationMode: "luminance",
+    viewMode: "original",
+    sourceUnderlay: true,
+    sourceOpacity: 0.32,
+    selectedPlateId: "plate-1",
+    dotSize: 5.5,
+    printDensity: 100,
+    activePreset: "classic",
+    renderStyle: { grain: 0.42, bleed: 0.32, contrast: 1, saturation: 1.08, jitter: 0.12 },
+    printSize: "a4",
+    zoom: 100,
+    panX: 0,
+    panY: 0,
+    hand: { active: false },
+    brush: { active: false, color: "#ff4f9a", size: 10, eraser: false, strokes: [] }
+  };
+
+  const EYE_OPEN = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 10s2.7-5 7.5-5 7.5 5 7.5 5-2.7 5-7.5 5-7.5-5-7.5-5Z" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="2.2" stroke="currentColor" stroke-width="1.4"/></svg>';
+  const EYE_CLOSED = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 3l14 14M7.4 5.3A8.7 8.7 0 0 1 10 5c4.8 0 7.5 5 7.5 5a13 13 0 0 1-2.2 2.8M12.5 14.7a8.7 8.7 0 0 1-2.5.3c-4.8 0-7.5-5-7.5-5a12.8 12.8 0 0 1 2.3-2.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+  const TRASH = '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 6h12M8 3h4l1 3H7l1-3ZM6 6l1 11h6l1-11M9 9v5m2-5v5" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>';
+
+  const $ = (selector) => document.querySelector(selector);
+  const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const pad = (value) => String(value).padStart(2, "0");
+  const plateLetter = (index) => String.fromCharCode(65 + index);
+  const plateName = (index) => t(`plateName${index + 1}`);
+
+  const canvas = $("#printCanvas");
+  const stage = $("#printStage");
+  const paperWrap = $("#paperWrap");
+  const sourceThumb = $("#sourceThumb");
+  const sourceUnderlay = $("#sourceUnderlay");
+  const fileInput = $("#fileInput");
+  const processing = $("#processing");
+  const toast = $("#toast");
+  const plateList = $("#plateList");
+  const plateViewSelect = $("#plateViewSelect");
+  const languageToggle = $("#languageToggle");
+  const modeToggle = $("#modeToggle");
+  const modeToggleText = $("#modeToggleText");
+  const quickGuide = $("#quickGuide");
+  const guideHint = $("#guideHint");
+  const plateIntro = $("#plateIntro");
+  const newbieGuide = $("#newbieGuide");
+  const brushCanvas = $("#brushCanvas");
+  const brushCtx = brushCanvas.getContext("2d");
+  const handToggle = $("#handToggle");
+  const brushToggle = $("#brushToggle");
+  const brushPanel = $("#brushPanel");
+  const brushColor = $("#brushColor");
+  const brushSize = $("#brushSize");
+  const brushEraser = $("#brushEraser");
+  const brushClear = $("#brushClear");
+  const printStartBtn = $("#printStartBtn");
+  const exportMastersBtn = $("#exportMastersBtn");
+  const printMachine = $("#printMachine");
+  const printAnimationCanvas = $("#printAnimationCanvas");
+  const printAnimationCtx = printAnimationCanvas.getContext("2d");
+  const printStatus = $("#printStatus");
+  const printProgressBar = $("#printProgressBar");
+  const printRoller = $("#printRoller");
+  const skipPrintBtn = $("#skipPrintBtn");
+  const printComplete = $("#printComplete");
+  const saveWorkBtn = $("#saveWorkBtn");
+  const reprintBtn = $("#reprintBtn");
+
+  let state = structuredClone(DEFAULTS);
+  let isDrawing = false;
+  let isPanning = false;
+  let isSpacePressed = false;
+  let panStart = null;
+  let activeStroke = null;
+  let sourceImage = null;
+  let defaultImage = null;
+  let sourceObjectUrl = null;
+  let renderQueued = false;
+  let isInteracting = false;
+  let interactionTimer = null;
+  let toastTimer = null;
+  let exporting = false;
+  let isPrinting = false;
+  let guideStage = 0;
+  let newbieDismissed = false;
+  let printRunId = 0;
+  let presetThumbnailTimer = null;
+  let proofNumber = 1;
+  let plateSequence = 3;
+  let openPlateIds = new Set(["plate-1"]);
+
+  const sourceCanvas = document.createElement("canvas");
+  const sourceCtx = sourceCanvas.getContext("2d", { willReadFrequently: true });
+  const paperCache = new Map();
+  const noiseCache = new Map();
+  const sqrtLut = new Float32Array(1024);
+
+  for (let i = 0; i < 1024; i++) {
+    sqrtLut[i] = Math.sqrt((i / 1023) / Math.PI);
+  }
+
+  function hexToRgb(hex) {
+    const value = hex.replace("#", "");
+    return {
+      r: parseInt(value.slice(0, 2), 16),
+      g: parseInt(value.slice(2, 4), 16),
+      b: parseInt(value.slice(4, 6), 16)
+    };
+  }
+
+  function isLight(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    return (r * 299 + g * 587 + b * 114) / 1000 > 160;
+  }
+
+  function makeNoise(width, height) {
+    const key = `${width}x${height}`;
+    if (noiseCache.has(key)) return noiseCache.get(key);
+    const data = new Uint8Array(width * height);
+    let seed = 0x6d2b79f5;
+    for (let i = 0; i < data.length; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      data[i] = seed >>> 24;
+    }
+    noiseCache.set(key, data);
+    return data;
+  }
+
+  function makeMacroNoise(width, height) {
+    const macroWidth = Math.max(1, Math.ceil(width / 9));
+    const macroHeight = Math.max(1, Math.ceil(height / 9));
+    const key = `macro-${macroWidth}x${macroHeight}`;
+    if (noiseCache.has(key)) return noiseCache.get(key);
+    const data = new Uint8Array(macroWidth * macroHeight);
+    let seed = 0x9e3779b9;
+    for (let i = 0; i < data.length; i++) {
+      seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+      data[i] = seed >>> 24;
+    }
+    noiseCache.set(key, data);
+    return data;
+  }
+
+  function boostSaturation(rgb, amount) {
+    if (amount <= 1) return rgb;
+    const luminance = rgb.r * 0.2126 + rgb.g * 0.7152 + rgb.b * 0.0722;
+    return {
+      r: clamp(Math.round(luminance + (rgb.r - luminance) * amount), 0, 255),
+      g: clamp(Math.round(luminance + (rgb.g - luminance) * amount), 0, 255),
+      b: clamp(Math.round(luminance + (rgb.b - luminance) * amount), 0, 255)
+    };
+  }
+
+  function makePaper(width, height) {
+    const key = `${width}x${height}`;
+    if (paperCache.has(key)) return paperCache.get(key);
+    const paper = document.createElement("canvas");
+    paper.width = width;
+    paper.height = height;
+    const paperCtx = paper.getContext("2d");
+    const imageData = paperCtx.createImageData(width, height);
+    const data = imageData.data;
+    let seed = 0x41c64ce6;
+    for (let i = 0; i < data.length; i += 4) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const grain = ((seed >>> 24) / 255 - 0.5) * 2.2;
+      const fiber = (seed & 0x00ffffff) > 0x00fffff8 ? -2.5 : 0;
+      data[i] = 248 + grain + fiber;
+      data[i + 1] = 243 + grain + fiber;
+      data[i + 2] = 232 + grain + fiber;
+      data[i + 3] = 255;
+    }
+    paperCtx.putImageData(imageData, 0, 0);
+    paperCache.set(key, paper);
+    return paper;
+  }
+
+  function drawSource(image, width, height) {
+    sourceCanvas.width = width;
+    sourceCanvas.height = height;
+    sourceCtx.fillStyle = "#ffffff";
+    sourceCtx.fillRect(0, 0, width, height);
+    sourceCtx.imageSmoothingEnabled = true;
+    sourceCtx.imageSmoothingQuality = "high";
+
+    const imageWidth = image.naturalWidth || image.width;
+    const imageHeight = image.naturalHeight || image.height;
+    const scale = Math.min(width / imageWidth, height / imageHeight);
+    const drawWidth = imageWidth * scale;
+    const drawHeight = imageHeight * scale;
+    sourceCtx.drawImage(
+      image,
+      (width - drawWidth) / 2,
+      (height - drawHeight) / 2,
+      drawWidth,
+      drawHeight
+    );
+    return sourceCtx.getImageData(0, 0, width, height);
+  }
+
+  function buildMasks(sourceData, width, height, renderState = state) {
+    const pixels = width * height;
+    const plates = renderState.plates;
+    const count = plates.length;
+    const masks = plates.map(() => new Uint8Array(pixels));
+    const rgba = sourceData.data;
+
+    if (renderState.separationMode === "color") {
+      const rawMasks = plates.map(() => new Uint8Array(pixels));
+      const inkColors = plates.map((plate) => hexToRgb(INKS[plate.color].hex));
+
+      for (let p = 0, i = 0; p < pixels; p++, i += 4) {
+        const r = rgba[i];
+        const g = rgba[i + 1];
+        const b = rgba[i + 2];
+        for (let plateIndex = 0; plateIndex < count; plateIndex++) {
+          const ink = inkColors[plateIndex];
+          const dr = r - ink.r;
+          const dg = g - ink.g;
+          const db = b - ink.b;
+          const distance = Math.sqrt(dr * dr + dg * dg + db * db);
+          const match = clamp(1 - distance / 441.673, 0, 1);
+          const squared = match * match;
+          rawMasks[plateIndex][p] = squared * squared * 255;
+        }
+      }
+
+      for (let p = 0, i = 0; p < pixels; p++, i += 4) {
+        const luminance = rgba[i] * 0.2126 + rgba[i + 1] * 0.7152 + rgba[i + 2] * 0.0722;
+        const gate = clamp((255 - luminance) / 180, 0, 1);
+        let total = 0;
+        for (let plateIndex = 0; plateIndex < count; plateIndex++) total += rawMasks[plateIndex][p];
+        if (total < 1) continue;
+        for (let plateIndex = 0; plateIndex < count; plateIndex++) {
+          const coverage = clamp((rawMasks[plateIndex][p] / total) * gate * 1.65, 0, 1);
+          masks[plateIndex][p] = coverage * 255;
+        }
+      }
+      return masks;
+    }
+
+    for (let p = 0, i = 0; p < pixels; p++, i += 4) {
+      const luminance = rgba[i] * 0.2126 + rgba[i + 1] * 0.7152 + rgba[i + 2] * 0.0722;
+      const tonal = 1 - luminance / 255;
+
+      for (let plateIndex = 0; plateIndex < count; plateIndex++) {
+        let coverage;
+        if (renderState.separationMode === "manual") {
+          coverage = clamp((plates[plateIndex].threshold - (luminance / 255) * 100) / 12 + 0.5, 0, 1);
+        } else if (count === 1) {
+          coverage = Math.pow(tonal, 1.18);
+        } else {
+          const target = 1 - plateIndex * (0.42 / Math.max(1, count - 1));
+          coverage = clamp(1 - Math.abs(tonal - target) / 0.58, 0, 1);
+          coverage = Math.pow(coverage, plateIndex === 0 ? 0.82 : 1.05);
+        }
+        masks[plateIndex][p] = coverage * 255;
+      }
+    }
+    return masks;
+  }
+
+  function makePlate(width, height, mask, ink, density, cellSize, plateIndex, renderState = state) {
+    const plateCanvas = document.createElement("canvas");
+    plateCanvas.width = width;
+    plateCanvas.height = height;
+    const plateCtx = plateCanvas.getContext("2d");
+    const imageData = plateCtx.createImageData(width, height);
+    const data = imageData.data;
+    const style = renderState.renderStyle;
+    const rgb = boostSaturation(hexToRgb(ink.hex), style.saturation);
+    const angle = ((plateIndex % 2 === 0 ? 15 : 75) + Math.floor(plateIndex / 2) * 7) * Math.PI / 180;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+    const inverseCell = 1 / cellSize;
+    const densityFactor = clamp((density / 100) * (renderState.printDensity / 100), 0, 1);
+    const noise = makeNoise(width, height);
+    const macroNoise = makeMacroNoise(width, height);
+    const macroWidth = Math.max(1, Math.ceil(width / 9));
+    const noiseShift = plateIndex * 97;
+
+    for (let y = 0; y < height; y++) {
+      const dy = y - height / 2;
+      const macroY = Math.floor(y / 9);
+      let pixelIndex = y * width;
+      let noiseIndex = (pixelIndex + noiseShift) % noise.length;
+      for (let x = 0; x < width; x++) {
+        const dx = x - width / 2;
+        const u = (dx * cos + dy * sin) * inverseCell;
+        const v = (-dx * sin + dy * cos) * inverseCell;
+        const cellU = Math.floor(u);
+        const cellV = Math.floor(v);
+        const hash = (Math.imul(cellU, 73856093) ^ Math.imul(cellV, 19349663) ^ Math.imul(plateIndex + 1, 83492791)) >>> 0;
+        const jitterX = ((hash & 255) / 255 - 0.5) * style.jitter;
+        const jitterY = (((hash >>> 8) & 255) / 255 - 0.5) * style.jitter;
+        const fx = u - cellU - 0.5 + jitterX;
+        const fy = v - cellV - 0.5 + jitterY;
+        const distanceSquared = fx * fx + fy * fy;
+        let coverage = (mask[pixelIndex] / 255) * densityFactor;
+        coverage = clamp((coverage - 0.5) * style.contrast + 0.5, 0, 1);
+        let alpha = 0;
+
+        if (coverage > 0.01 && distanceSquared < 0.62) {
+          const lutIndex = Math.min(1023, (coverage * 1023) | 0);
+          const radius = sqrtLut[lutIndex];
+          const distance = Math.sqrt(distanceSquared);
+          const edge = (radius - distance) * cellSize * (1.08 + style.bleed * 0.72);
+          if (edge > 0) {
+            alpha = Math.min(255, edge * 255);
+            const fine = noise[noiseIndex] / 255;
+            const macro = macroNoise[macroY * macroWidth + Math.floor(x / 9)] / 255;
+            let texture = 1 - style.grain * 0.14 + (fine - 0.5) * style.grain * 0.24 + (macro - 0.5) * style.grain * 0.18;
+            if (fine < style.grain * 0.045) texture *= 0.32;
+            alpha *= texture;
+          }
+        }
+
+        const dataIndex = pixelIndex * 4;
+        data[dataIndex] = rgb.r;
+        data[dataIndex + 1] = rgb.g;
+        data[dataIndex + 2] = rgb.b;
+        data[dataIndex + 3] = alpha;
+        pixelIndex++;
+        noiseIndex++;
+        if (noiseIndex >= noise.length) noiseIndex = 0;
+      }
+    }
+
+    plateCtx.putImageData(imageData, 0, 0);
+    return plateCanvas;
+  }
+
+  function renderToCanvas(target, image, scale = 1, viewMode = state.viewMode, renderState = state) {
+    const size = SIZES[renderState.printSize];
+    const width = Math.round(size.width * scale);
+    const height = Math.round(size.height * scale);
+    target.width = width;
+    target.height = height;
+
+    const targetCtx = target.getContext("2d");
+    const sourceData = drawSource(image, width, height);
+    targetCtx.globalCompositeOperation = "source-over";
+    targetCtx.drawImage(makePaper(width, height), 0, 0);
+    if (viewMode === "plates") {
+      targetCtx.fillStyle = "#f3f3f3";
+      targetCtx.fillRect(0, 0, width, height);
+    }
+
+    if (viewMode === "original") {
+      targetCtx.drawImage(sourceCanvas, 0, 0);
+      return null;
+    }
+
+    if (viewMode === "composite" && renderState.sourceUnderlay) {
+      targetCtx.save();
+      targetCtx.globalCompositeOperation = "multiply";
+      targetCtx.globalAlpha = renderState.sourceOpacity;
+      targetCtx.drawImage(sourceCanvas, 0, 0);
+      targetCtx.restore();
+    }
+
+    const masks = buildMasks(sourceData, width, height, renderState);
+    targetCtx.globalCompositeOperation = "multiply";
+    const cellSize = renderState.dotSize * scale;
+    const pixelsPerMm = width / size.mmWidth;
+
+    if (viewMode === "plates") {
+      const selectedIndex = Math.max(0, renderState.plates.findIndex((plate) => plate.id === renderState.selectedPlateId));
+      const plate = renderState.plates[selectedIndex];
+      const plateCanvas = makePlate(
+        width,
+        height,
+        masks[selectedIndex],
+        { hex: "#171717" },
+        plate.density,
+        cellSize,
+        selectedIndex,
+        renderState
+      );
+      targetCtx.drawImage(plateCanvas, plate.offsetX * pixelsPerMm, plate.offsetY * pixelsPerMm);
+    } else {
+      renderState.plates.forEach((plate, plateIndex) => {
+        if (!plate.visible) return;
+        const plateCanvas = makePlate(
+          width,
+          height,
+          masks[plateIndex],
+          INKS[plate.color],
+          plate.density,
+          cellSize,
+          plateIndex,
+          renderState
+        );
+        const x = plate.offsetX * pixelsPerMm;
+        const y = plate.offsetY * pixelsPerMm;
+        targetCtx.globalAlpha = 1;
+        targetCtx.drawImage(plateCanvas, x, y);
+        if (renderState.renderStyle.bleed > 0.35) {
+          targetCtx.globalAlpha = (renderState.renderStyle.bleed - 0.35) * 0.16;
+          targetCtx.drawImage(plateCanvas, x + 0.55, y + 0.35);
+        }
+        targetCtx.globalAlpha = 1;
+      });
+    }
+
+    targetCtx.globalCompositeOperation = "source-over";
+    return { masks, width, height };
+  }
+
+  function updateThumbnails(masks, width, height) {
+    if (!masks) return;
+    state.plates.forEach((plate, plateIndex) => {
+      const thumb = document.querySelector(`[data-mask-id="${plate.id}"]`);
+      if (!thumb) return;
+      const thumbCtx = thumb.getContext("2d");
+      const thumbWidth = thumb.width;
+      const thumbHeight = thumb.height;
+      const imageData = thumbCtx.createImageData(thumbWidth, thumbHeight);
+      const data = imageData.data;
+      const densityFactor = clamp((plate.density / 100) * (state.printDensity / 100), 0, 1);
+      const mask = masks[plateIndex];
+
+      for (let y = 0; y < thumbHeight; y++) {
+        const sourceY = Math.min(height - 1, Math.floor((y / thumbHeight) * height));
+        for (let x = 0; x < thumbWidth; x++) {
+          const sourceX = Math.min(width - 1, Math.floor((x / thumbWidth) * width));
+          const coverage = (mask[sourceY * width + sourceX] / 255) * densityFactor;
+          const gray = 255 - coverage * 255;
+          const index = (y * thumbWidth + x) * 4;
+          data[index] = gray;
+          data[index + 1] = gray;
+          data[index + 2] = gray;
+          data[index + 3] = 255;
+        }
+      }
+      thumbCtx.putImageData(imageData, 0, 0);
+    });
+  }
+
+  function updateThumbnailsAtLowResolution() {
+    if (!sourceImage) return;
+    const width = 96;
+    const height = 136;
+    const sourceData = drawSource(sourceImage, width, height);
+    updateThumbnails(buildMasks(sourceData, width, height), width, height);
+  }
+
+  function hasVisibleContent() {
+    return state.sourceUnderlay || state.plates.some((plate) => plate.visible);
+  }
+
+  function ensureVisibleContent(announce = false) {
+    if (hasVisibleContent()) return false;
+    state.sourceUnderlay = true;
+    sourceUnderlay.checked = true;
+    if (announce) showToast(t("underlayRequired"));
+    return true;
+  }
+
+  function renderPreview(draft = false) {
+    if (!sourceImage) return;
+    if (ensureVisibleContent(true)) syncUI();
+    const scale = draft ? 0.52 : 1;
+    const result = renderToCanvas(canvas, sourceImage, scale, state.viewMode);
+    if (state.viewMode === "original") updateThumbnailsAtLowResolution();
+    else updateThumbnails(result.masks, result.width, result.height);
+    $("#renderQuality").textContent = draft ? t("qualityDraft") : t("qualityHd");
+    $("#renderQuality").classList.toggle("is-draft", draft);
+    redrawBrush();
+    applyZoom();
+    if (!draft) schedulePresetThumbnails();
+  }
+
+  function makePresetState(key) {
+    const preset = PRESETS[key];
+    const presetState = structuredClone(state);
+    presetState.printSize = "square";
+    presetState.dotSize = preset.dotSize;
+    presetState.printDensity = preset.printDensity;
+    presetState.renderStyle = { ...preset.style };
+    presetState.activePreset = key;
+    presetState.plates.forEach((plate, index) => {
+      const offset = preset.offsets[index % preset.offsets.length];
+      plate.offsetX = offset[0];
+      plate.offsetY = offset[1];
+    });
+    return presetState;
+  }
+
+  function schedulePresetThumbnails() {
+    clearTimeout(presetThumbnailTimer);
+    presetThumbnailTimer = setTimeout(renderPresetThumbnails, 120);
+  }
+
+  function canvasHasDetail(canvas) {
+    const ctx = canvas.getContext("2d");
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let min = 255;
+    let max = 0;
+    for (let i = 0; i < data.length; i += 64) {
+      const value = (data[i] + data[i + 1] + data[i + 2]) / 3;
+      min = Math.min(min, value);
+      max = Math.max(max, value);
+    }
+    return max - min > 10;
+  }
+
+  function drawPresetFallback(thumb, key) {
+    const ctx = thumb.getContext("2d");
+    const preset = PRESETS[key];
+    const inkA = INKS[state.plates[0]?.color ?? 1].hex;
+    const inkB = INKS[state.plates[1]?.color ?? 0].hex;
+    ctx.clearRect(0, 0, thumb.width, thumb.height);
+    ctx.fillStyle = "#f8f3e8";
+    ctx.fillRect(0, 0, thumb.width, thumb.height);
+    const scale = Math.max(thumb.width / sourceImage.naturalWidth, thumb.height / sourceImage.naturalHeight);
+    const drawWidth = sourceImage.naturalWidth * scale;
+    const drawHeight = sourceImage.naturalHeight * scale;
+    ctx.save();
+    ctx.filter = "grayscale(1) contrast(2)";
+    ctx.globalAlpha = 0.38;
+    ctx.drawImage(sourceImage, (thumb.width - drawWidth) / 2, (thumb.height - drawHeight) / 2, drawWidth, drawHeight);
+    ctx.restore();
+    ctx.save();
+    ctx.globalCompositeOperation = "multiply";
+    ctx.globalAlpha = 0.24;
+    ctx.fillStyle = inkA;
+    ctx.fillRect(0, 0, thumb.width, thumb.height);
+    ctx.restore();
+    ctx.save();
+    ctx.fillStyle = inkB;
+    ctx.globalAlpha = 0.52;
+    const step = Math.max(3, preset.dotSize * 1.15);
+    for (let y = step / 2; y < thumb.height; y += step) {
+      for (let x = step / 2; x < thumb.width; x += step) {
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(1, preset.dotSize * 0.18), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function renderPresetThumbnails() {
+    if (!sourceImage) return;
+    Object.keys(PRESETS).forEach((key) => {
+      const thumb = document.querySelector(`[data-preset-canvas="${key}"]`);
+      if (!thumb) return;
+      const temp = document.createElement("canvas");
+      renderToCanvas(temp, sourceImage, 0.15, "composite", makePresetState(key));
+      const thumbCtx = thumb.getContext("2d");
+      thumbCtx.clearRect(0, 0, thumb.width, thumb.height);
+      const cropHeight = thumb.height;
+      const cropY = (temp.height - cropHeight) / 2;
+      thumbCtx.drawImage(temp, 0, cropY, temp.width, cropHeight, 0, 0, thumb.width, thumb.height);
+      if (!canvasHasDetail(thumb)) drawPresetFallback(thumb, key);
+      thumb.dataset.ready = "true";
+    });
+  }
+
+  function applyPreset(key) {
+    const preset = PRESETS[key];
+    if (!preset) return;
+    state.dotSize = preset.dotSize;
+    state.printDensity = preset.printDensity;
+    state.renderStyle = { ...preset.style };
+    state.activePreset = key;
+    state.plates.forEach((plate, index) => {
+      const offset = preset.offsets[index % preset.offsets.length];
+      plate.offsetX = offset[0];
+      plate.offsetY = offset[1];
+    });
+    syncUI();
+    markGuideReady();
+    setStatus(t("presetAppliedReady", { name: t(`preset${key.charAt(0).toUpperCase()}${key.slice(1)}`) }));
+    requestRender();
+  }
+
+  function renderPrintLayers(scale = 0.62) {
+    const size = SIZES[state.printSize];
+    const width = Math.round(size.width * scale);
+    const height = Math.round(size.height * scale);
+    const sourceData = drawSource(sourceImage, width, height);
+    const masks = buildMasks(sourceData, width, height, state);
+    const pixelsPerMm = width / size.mmWidth;
+    const layers = [];
+
+    if (state.sourceUnderlay) {
+      layers.push({ canvas: sourceCanvas, x: 0, y: 0, opacity: state.sourceOpacity, isUnderlay: true });
+    }
+
+    state.plates.forEach((plate, plateIndex) => {
+      if (!plate.visible) return;
+      layers.push({
+        canvas: makePlate(width, height, masks[plateIndex], INKS[plate.color], plate.density, state.dotSize * scale, plateIndex, state),
+        x: plate.offsetX * pixelsPerMm,
+        y: plate.offsetY * pixelsPerMm
+      });
+    });
+
+    if (state.brush.strokes.length) {
+      const brushLayer = document.createElement("canvas");
+      brushLayer.width = width;
+      brushLayer.height = height;
+      const brushLayerCtx = brushLayer.getContext("2d");
+      state.brush.strokes.forEach((stroke) => drawStroke(brushLayerCtx, stroke, width, height));
+      layers.push({ canvas: brushLayer, x: 0, y: 0 });
+    }
+
+    return { width, height, paper: makePaper(width, height), layers };
+  }
+
+  function showPrintComplete(skipped = false) {
+    isPrinting = false;
+    printMachine.hidden = true;
+    printRoller.style.opacity = "0";
+    printComplete.hidden = false;
+    $(".preview-panel").classList.remove("is-printing");
+    $(".preview-panel").classList.add("is-complete");
+    printStartBtn.disabled = false;
+    state.viewMode = "composite";
+    guideStage = 2;
+    quickGuide.open = false;
+    plateIntro.open = false;
+    updateGuide();
+    syncUI();
+    requestRender();
+    setStatus(t("printFinishedHint"));
+    if (!skipped) showToast(t("printFinished"));
+  }
+
+  async function startPrint() {
+    if (!sourceImage || isPrinting) return;
+    if (ensureVisibleContent(true)) syncUI();
+    isPrinting = true;
+    markGuideReady();
+    updateGuide();
+    const runId = ++printRunId;
+    setBrushActive(false);
+    state.viewMode = "composite";
+    syncUI();
+    printComplete.hidden = true;
+    $(".preview-panel").classList.remove("is-complete");
+    $(".preview-panel").classList.add("is-printing");
+    printMachine.hidden = false;
+    printStartBtn.disabled = true;
+    printStatus.textContent = t("printReady");
+    printProgressBar.style.width = "0%";
+    printRoller.style.opacity = "0";
+
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 20)));
+    if (runId !== printRunId) return;
+
+    const layers = renderPrintLayers(0.62);
+    printAnimationCanvas.width = layers.width;
+    printAnimationCanvas.height = layers.height;
+    const ctx = printAnimationCtx;
+    const feedDuration = 420;
+    const inkDuration = Math.min(520, 1100 / Math.max(1, layers.layers.length));
+    const inkStart = feedDuration;
+    const inkEnd = inkStart + inkDuration * layers.layers.length;
+    const deliverDuration = layers.layers.length > 2 ? 620 : 760;
+    const totalDuration = inkEnd + deliverDuration;
+    const startedAt = performance.now();
+    const easeOut = (value) => 1 - Math.pow(1 - value, 3);
+    const easeInOut = (value) => value < 0.5 ? 2 * value * value : 1 - Math.pow(-2 * value + 2, 2) / 2;
+
+    function frame(now) {
+      if (runId !== printRunId) return;
+      const elapsed = now - startedAt;
+      let paperY;
+      if (elapsed < feedDuration) {
+        const progress = easeOut(clamp(elapsed / feedDuration, 0, 1));
+        paperY = -layers.height * 0.34 * (1 - progress) - layers.height * 0.04 * progress;
+        printStatus.textContent = t("printFeeding");
+      } else if (elapsed < inkEnd) {
+        paperY = -layers.height * 0.04;
+        const activeIndex = Math.min(layers.layers.length - 1, Math.floor((elapsed - inkStart) / inkDuration));
+        const activeLayer = layers.layers[activeIndex];
+        const inkNumber = layers.layers.slice(0, activeIndex + 1).filter((layer) => !layer.isUnderlay).length;
+        printStatus.textContent = activeLayer?.isUnderlay ? t("printUnderlay") : t("printInking", { n: inkNumber });
+      } else {
+        const progress = easeInOut(clamp((elapsed - inkEnd) / deliverDuration, 0, 1));
+        paperY = -layers.height * 0.04 * (1 - progress);
+        printStatus.textContent = t("printDelivering");
+      }
+
+      if (elapsed >= inkStart && elapsed < inkEnd) {
+        const rollerProgress = clamp((elapsed - inkStart) / (inkEnd - inkStart), 0, 1);
+        printRoller.style.top = `${8 + rollerProgress * 82}%`;
+        printRoller.style.opacity = "1";
+      } else {
+        printRoller.style.opacity = "0";
+      }
+
+      ctx.clearRect(0, 0, layers.width, layers.height);
+      ctx.save();
+      ctx.translate(0, paperY);
+      ctx.drawImage(layers.paper, 0, 0);
+      layers.layers.forEach((layer, index) => {
+        const progress = clamp((elapsed - inkStart - index * inkDuration) / inkDuration, 0, 1);
+        if (progress <= 0) return;
+        ctx.save();
+        ctx.globalCompositeOperation = "multiply";
+        ctx.globalAlpha = easeInOut(progress) * (layer.opacity ?? 1);
+        ctx.beginPath();
+        ctx.rect(0, 0, layers.width, layers.height * easeOut(progress));
+        ctx.clip();
+        ctx.drawImage(layer.canvas, layer.x, layer.y);
+        ctx.restore();
+      });
+      ctx.restore();
+      printProgressBar.style.width = `${clamp(elapsed / totalDuration, 0, 1) * 100}%`;
+
+      if (elapsed < totalDuration) requestAnimationFrame(frame);
+      else showPrintComplete(false);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  function skipPrint() {
+    if (!isPrinting) return;
+    printRunId++;
+    showPrintComplete(true);
+  }
+
+  function requestRender(draft = false) {
+    if (draft) isInteracting = true;
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      renderPreview(isInteracting);
+    });
+  }
+
+  function markInteraction() {
+    isInteracting = true;
+    clearTimeout(interactionTimer);
+    interactionTimer = setTimeout(endInteraction, 280);
+    requestRender(true);
+  }
+
+  function endInteraction() {
+    clearTimeout(interactionTimer);
+    if (!isInteracting) return;
+    isInteracting = false;
+    requestRender(false);
+  }
+
+  function applyZoom() {
+    const size = SIZES[state.printSize];
+    const isNarrow = window.innerWidth < 620;
+    const horizontalPadding = isNarrow ? 76 : 90;
+    const verticalPadding = isNarrow ? 84 : 64;
+    const availableWidth = Math.max(120, stage.clientWidth - horizontalPadding);
+    const availableHeight = Math.max(120, stage.clientHeight - verticalPadding);
+    const fitScale = Math.min(availableWidth / size.width, availableHeight / size.height, 1);
+    const displayWidth = size.width * fitScale * (state.zoom / 100);
+    state.panX = clamp(state.panX, -stage.clientWidth, stage.clientWidth);
+    state.panY = clamp(state.panY, -stage.clientHeight, stage.clientHeight);
+    paperWrap.style.width = `${displayWidth}px`;
+    paperWrap.style.transform = `translate(${state.panX}px, ${state.panY}px)`;
+    $("#zoomLabel").textContent = `${state.zoom}%`;
+    $("#footerZoom").textContent = `${state.zoom}%`;
+    $("#zoomOut").disabled = state.zoom <= 50;
+    $("#zoomIn").disabled = state.zoom >= 200;
+  }
+
+  function setOutput(target, value, unit) {
+    const element = typeof target === "string" ? $(target) : target;
+    if (element) element.innerHTML = `${value}<small>${unit}</small>`;
+  }
+
+  function updateRangeVisual(input) {
+    if (!input) return;
+    const min = Number(input.min || 0);
+    const max = Number(input.max || 100);
+    const value = Number(input.value);
+    const progress = max === min ? 0 : ((value - min) / (max - min)) * 100;
+    input.style.setProperty("--range-progress", `${Math.max(0, Math.min(100, progress))}%`);
+  }
+
+  function syncBrushCanvasSize() {
+    const size = SIZES[state.printSize];
+    if (brushCanvas.width !== size.width || brushCanvas.height !== size.height) {
+      brushCanvas.width = size.width;
+      brushCanvas.height = size.height;
+    }
+  }
+
+  function drawStroke(context, stroke, width, height) {
+    if (!stroke.points.length) return;
+    const points = stroke.points;
+    const scale = width / 1000;
+    context.save();
+    context.globalCompositeOperation = stroke.eraser ? "destination-out" : "source-over";
+    context.strokeStyle = stroke.color;
+    context.fillStyle = stroke.color;
+    context.lineWidth = Math.max(1, stroke.size * scale);
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.beginPath();
+    if (points.length === 1) {
+      context.arc(points[0].x * width, points[0].y * height, context.lineWidth / 2, 0, Math.PI * 2);
+      context.fill();
+    } else {
+      context.moveTo(points[0].x * width, points[0].y * height);
+      for (let i = 1; i < points.length - 1; i++) {
+        const current = points[i];
+        const next = points[i + 1];
+        context.quadraticCurveTo(current.x * width, current.y * height, ((current.x + next.x) / 2) * width, ((current.y + next.y) / 2) * height);
+      }
+      const last = points[points.length - 1];
+      context.lineTo(last.x * width, last.y * height);
+      context.stroke();
+    }
+    context.restore();
+  }
+
+  function redrawBrush() {
+    syncBrushCanvasSize();
+    brushCtx.clearRect(0, 0, brushCanvas.width, brushCanvas.height);
+    state.brush.strokes.forEach((stroke) => drawStroke(brushCtx, stroke, brushCanvas.width, brushCanvas.height));
+  }
+
+  function syncBrushUI() {
+    brushToggle.classList.toggle("is-active", state.brush.active);
+    brushToggle.setAttribute("aria-pressed", String(state.brush.active));
+    handToggle.classList.toggle("is-active", state.hand.active);
+    handToggle.setAttribute("aria-pressed", String(state.hand.active));
+    brushPanel.hidden = !state.brush.active;
+    stage.classList.toggle("brush-mode", state.brush.active);
+    stage.classList.toggle("hand-mode", state.hand.active || isSpacePressed);
+    brushColor.value = state.brush.color;
+    brushSize.value = state.brush.size;
+    $("#brushSizeValue").textContent = state.brush.size;
+    brushEraser.classList.toggle("is-active", state.brush.eraser);
+    brushEraser.setAttribute("aria-pressed", String(state.brush.eraser));
+    updateRangeVisual(brushSize);
+  }
+
+  function setBrushActive(active) {
+    state.brush.active = active;
+    if (active) state.hand.active = false;
+    syncBrushUI();
+    setStatus(t(active ? "brushEnabled" : "brushDisabled"));
+  }
+
+  function setHandActive(active) {
+    state.hand.active = active;
+    if (active) state.brush.active = false;
+    syncBrushUI();
+    setStatus(t(active ? "handEnabled" : "handDisabled"));
+  }
+
+  function brushPoint(event) {
+    const rect = brushCanvas.getBoundingClientRect();
+    return {
+      x: clamp((event.clientX - rect.left) / rect.width, 0, 1),
+      y: clamp((event.clientY - rect.top) / rect.height, 0, 1)
+    };
+  }
+
+  function beginBrushStroke(event) {
+    if (!state.brush.active || state.hand.active || isSpacePressed || isPanning || (event.pointerType === "mouse" && event.button !== 0)) return;
+    event.preventDefault();
+    isDrawing = true;
+    activeStroke = {
+      color: state.brush.color,
+      size: state.brush.size,
+      eraser: state.brush.eraser,
+      points: [brushPoint(event)]
+    };
+    state.brush.strokes.push(activeStroke);
+    brushCanvas.setPointerCapture(event.pointerId);
+    redrawBrush();
+  }
+
+  function continueBrushStroke(event) {
+    if (!isDrawing || !activeStroke) return;
+    event.preventDefault();
+    const samples = event.getCoalescedEvents ? event.getCoalescedEvents() : [event];
+    (samples.length ? samples : [event]).forEach((sample) => activeStroke.points.push(brushPoint(sample)));
+    redrawBrush();
+  }
+
+  function endBrushStroke(event) {
+    if (!isDrawing) return;
+    isDrawing = false;
+    activeStroke = null;
+    if (brushCanvas.hasPointerCapture(event.pointerId)) brushCanvas.releasePointerCapture(event.pointerId);
+  }
+
+  function clearBrushStrokes() {
+    state.brush.strokes = [];
+    redrawBrush();
+    setStatus(t("brushCleared"));
+  }
+
+  function signed(value) {
+    return `${value > 0 ? "+" : ""}${value.toFixed(1)}`;
+  }
+
+  function ensurePlateOptions() {
+    plateViewSelect.innerHTML = state.plates.map((plate, index) => (
+      `<option value="${plate.id}">${plateLetter(index)} · ${plateName(index)} · ${inkName(plate.color)}</option>`
+    )).join("");
+    plateViewSelect.value = state.selectedPlateId;
+  }
+
+  function syncUI() {
+    $("#dotSize").value = state.dotSize;
+    $("#printDensity").value = state.printDensity;
+    $("#printSize").value = state.printSize;
+    sourceUnderlay.checked = state.sourceUnderlay;
+    setOutput("#dotSizeValue", state.dotSize.toFixed(1), "PX");
+    setOutput("#printDensityValue", state.printDensity, "%");
+    updateRangeVisual($("#dotSize"));
+    updateRangeVisual($("#printDensity"));
+
+    $$("[data-mode]").forEach((button) => {
+      const active = button.dataset.mode === state.separationMode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("#modeDescription").textContent = t(`mode${state.separationMode.charAt(0).toUpperCase()}${state.separationMode.slice(1)}Desc`);
+
+    $$("[data-view]").forEach((button) => {
+      const active = button.dataset.view === state.viewMode;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("#plateViewSelectWrap").hidden = state.viewMode !== "plates";
+    ensurePlateOptions();
+
+    const visibleCount = state.plates.filter((plate) => plate.visible).length;
+    $("#plateCountBadge").textContent = `${pad(state.plates.length)} / 04`;
+    $("#inkCount").textContent = visibleCount;
+    $("#inkTotal").textContent = `/${state.plates.length}`;
+    $("#headerInk").textContent = t("headerInk", { visible: visibleCount, total: state.plates.length });
+    $("#jobMode").textContent = t("jobMode", { n: state.plates.length });
+    $("#addPlateBtn").disabled = state.plates.length >= 4;
+    $$("[data-preset]").forEach((button) => {
+      const active = button.dataset.preset === state.activePreset;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    $("#simplePresetName").textContent = state.activePreset
+      ? t(`preset${state.activePreset.charAt(0).toUpperCase()}${state.activePreset.slice(1)}`)
+      : t("customStyle");
+    $("#simpleInkDots").innerHTML = state.plates.filter((plate) => plate.visible).map((plate) => `<i style="background:${INKS[plate.color].hex}"></i>`).join("");
+    const introA = state.plates[0];
+    const introB = state.plates[1];
+    const introLayerA = $("#introLayerA");
+    const introLayerB = $("#introLayerB");
+    if (introA) {
+      introLayerA.style.setProperty("--intro-color", INKS[introA.color].hex);
+      $("#introNameA").textContent = inkName(introA.color);
+    }
+    if (introB) {
+      introLayerB.style.display = "flex";
+      introLayerB.style.setProperty("--intro-color", INKS[introB.color].hex);
+      $("#introNameB").textContent = inkName(introB.color);
+    } else {
+      introLayerB.style.display = "none";
+    }
+    $(".intro-mix").textContent = introB ? t("plateIntroMix") : t("plateIntroSingle");
+
+    state.plates.forEach((plate, index) => {
+      const card = document.querySelector(`[data-plate-id="${plate.id}"]`);
+      if (!card) return;
+      const ink = INKS[plate.color];
+      card.style.setProperty("--plate-color", ink.hex);
+      card.style.setProperty("--range-color", ink.hex);
+      card.classList.toggle("is-selected", plate.id === state.selectedPlateId);
+      card.classList.toggle("is-hidden", !plate.visible);
+      card.querySelector(".plate-badge").style.background = ink.hex;
+      card.querySelector(".plate-badge").style.color = isLight(ink.hex) ? "#252620" : "#ffffff";
+      card.querySelector(".plate-color-name").textContent = inkName(plate.color);
+      card.querySelector(".plate-hex").textContent = ink.hex.toUpperCase();
+      card.querySelector(".plate-select").setAttribute("aria-pressed", String(plate.id === state.selectedPlateId));
+      card.querySelector(".ink-state").innerHTML = `<i></i>${plate.visible ? t("visible") : t("hidden")}`;
+      const toggleButton = card.querySelector('[data-action="toggle"]');
+      toggleButton.innerHTML = plate.visible ? EYE_OPEN : EYE_CLOSED;
+      toggleButton.setAttribute("aria-label", plate.visible ? t("hidePlate", { name: plateName(index) }) : t("showPlate", { name: plateName(index) }));
+      toggleButton.title = toggleButton.getAttribute("aria-label");
+      const deleteButton = card.querySelector('[data-action="delete"]');
+      deleteButton.disabled = state.plates.length <= 1;
+      deleteButton.setAttribute("aria-label", t("deletePlate", { name: plateName(index) }));
+      deleteButton.title = deleteButton.getAttribute("aria-label");
+
+      card.querySelectorAll(".swatch").forEach((swatch) => {
+        const selected = Number(swatch.dataset.color) === plate.color;
+        swatch.classList.toggle("is-selected", selected);
+        swatch.setAttribute("aria-pressed", String(selected));
+      });
+
+      const densityInput = card.querySelector('[data-control="density"]');
+      densityInput.value = plate.density;
+      densityInput.style.setProperty("--range-color", ink.hex);
+      setOutput(card.querySelector("[data-density-output]"), plate.density, "%");
+
+      ["X", "Y"].forEach((axis) => {
+        const key = `offset${axis}`;
+        const input = card.querySelector(`[data-control="${key}"]`);
+        if (!input) return;
+        input.value = plate[key];
+        setOutput(card.querySelector(`[data-${key}-output]`), signed(plate[key]), "MM");
+      });
+
+      const thresholdInput = card.querySelector('[data-control="threshold"]');
+      if (thresholdInput) {
+        thresholdInput.value = plate.threshold;
+        setOutput(card.querySelector("[data-threshold-output]"), plate.threshold, "%");
+      }
+      card.querySelectorAll('input[data-control]').forEach(updateRangeVisual);
+    });
+
+    $$(".dot-sample span").forEach((dot, index) => {
+      const diameter = Math.max(2, state.dotSize * (0.52 + (index % 3) * 0.17));
+      dot.style.width = `${diameter}px`;
+      dot.style.height = `${diameter}px`;
+    });
+
+    const selectedIndex = Math.max(0, state.plates.findIndex((plate) => plate.id === state.selectedPlateId));
+    const selectedPlate = state.plates[selectedIndex];
+    const nextPlate = state.plates[(selectedIndex + 1) % state.plates.length];
+    const regA = $("#regPlateA");
+    const regB = $("#regPlateB");
+    regA.textContent = plateLetter(selectedIndex);
+    regA.style.color = INKS[selectedPlate.color].hex;
+    regA.style.borderColor = INKS[selectedPlate.color].hex;
+    regA.style.transform = `translate(${selectedPlate.offsetX * 2.2}px, ${selectedPlate.offsetY * 2.2}px)`;
+    if (nextPlate && state.plates.length > 1) {
+      regB.textContent = plateLetter((selectedIndex + 1) % state.plates.length);
+      regB.style.color = INKS[nextPlate.color].hex;
+      regB.style.borderColor = INKS[nextPlate.color].hex;
+      regB.style.transform = `translate(${nextPlate.offsetX * 2.2}px, ${nextPlate.offsetY * 2.2}px)`;
+    } else {
+      regB.textContent = "—";
+      regB.style.color = "#a6a397";
+      regB.style.borderColor = "#a6a397";
+      regB.style.transform = "translate(0, 0)";
+    }
+    $("#regCaption").textContent = t("regCaption", { letter: plateLetter(selectedIndex), x: signed(selectedPlate.offsetX), y: signed(selectedPlate.offsetY) });
+
+    const size = SIZES[state.printSize];
+    $("#stageDims").textContent = language === "en" ? size.labelEn : size.label;
+    $("#viewBadge").textContent = state.viewMode === "original" ? t("viewBadgeOriginal") : state.viewMode === "plates" ? t("viewBadgePlates") : t("viewBadgeComposite");
+    $("#proofModeLabel").textContent = state.viewMode === "original"
+      ? t("proofModeOriginal")
+      : state.viewMode === "plates"
+        ? t("proofModePlates", { letter: plateLetter(selectedIndex) })
+        : t("proofModeComposite");
+    $("#stagePaperLabel").textContent = state.viewMode === "original"
+      ? t("stagePaperOriginal")
+      : state.viewMode === "plates"
+        ? t("stagePaperPlates", { letter: plateLetter(selectedIndex) })
+        : t("stagePaperComposite");
+    canvas.setAttribute("aria-label", state.viewMode === "original" ? t("viewOriginal") : state.viewMode === "plates" ? `${plateName(selectedIndex)} · ${t("viewBadgePlates")}` : t("viewComposite"));
+    syncBrushUI();
+    applyZoom();
+  }
+
+  function renderPlateList() {
+    plateList.innerHTML = state.plates.map((plate, index) => {
+      const ink = INKS[plate.color];
+      const swatches = INKS.map((color, colorIndex) => (
+        `<button class="swatch${colorIndex === plate.color ? " is-selected" : ""}" type="button" data-action="color" data-color="${colorIndex}" style="--swatch:${color.hex}" title="${language === "en" ? color.nameEn : color.name}" aria-label="${language === "en" ? color.nameEn : color.name}" aria-pressed="${colorIndex === plate.color}"></button>`
+      )).join("");
+      return `
+        <article class="ink-card" data-plate-id="${plate.id}" style="--plate-color:${ink.hex};--range-color:${ink.hex}">
+          <div class="ink-card-head">
+            <button class="plate-select" type="button" data-action="select" aria-pressed="false">
+              <span class="plate-badge">${plateLetter(index)}</span>
+              <span class="plate-title"><h3>${plateName(index)}</h3><span>${t("plateCode", { n: pad(index + 1) })}</span></span>
+            </button>
+            <span class="ink-state"><i></i>${plate.visible ? t("visible") : t("hidden")}</span>
+            <button class="icon-btn" type="button" data-action="toggle" title="${plate.visible ? t("hidePlate", { name: plateName(index) }) : t("showPlate", { name: plateName(index) })}" aria-label="${plate.visible ? t("hidePlate", { name: plateName(index) }) : t("showPlate", { name: plateName(index) })}">${plate.visible ? EYE_OPEN : EYE_CLOSED}</button>
+            <button class="icon-btn" type="button" data-action="delete" title="${t("deletePlate", { name: plateName(index) })}" aria-label="${t("deletePlate", { name: plateName(index) })}">${TRASH}</button>
+          </div>
+          <div class="plate-preview-row">
+            <button class="mask-thumb" type="button" data-action="select" title="${plateName(index)}">
+              <canvas width="96" height="136" data-mask-id="${plate.id}"></canvas>
+              <span>${t("mask")}</span>
+            </button>
+            <div class="plate-color-block">
+              <div class="color-label-row"><span>${t("inkColor")}</span><span class="plate-color-name">${inkName(plate.color)}</span></div>
+              <div class="swatches" role="group" aria-label="${plateName(index)} ${t("inkColor")}">${swatches}<code class="plate-hex">${ink.hex.toUpperCase()}</code></div>
+            </div>
+          </div>
+          <details class="plate-fold"${openPlateIds.has(plate.id) ? " open" : ""}>
+            <summary>${t("plateSettings")}<span>${t("densityOffset")}</span></summary>
+            <div class="plate-fold-body">
+              <label class="ink-slider-label" for="density-${plate.id}"><span>${t("density")}</span><output data-density-output>${plate.density}<small>%</small></output></label>
+              <input id="density-${plate.id}" class="range ink-range" data-control="density" type="range" min="0" max="100" step="1" value="${plate.density}">
+              <div class="range-scale"><span>${t("light")}</span><span>${t("heavy")}</span></div>
+              <div class="dual-control">
+                <div class="compact-control">
+                  <label class="ink-slider-label" for="offset-x-${plate.id}"><span>${t("xOffset")}</span><output data-offsetX-output>${signed(plate.offsetX)}<small>MM</small></output></label>
+                  <input id="offset-x-${plate.id}" class="range ink-range" data-control="offsetX" type="range" min="-8" max="8" step="0.1" value="${plate.offsetX}">
+                  <div class="range-scale"><span>−8</span><span>+8</span></div>
+                </div>
+                <div class="compact-control">
+                  <label class="ink-slider-label" for="offset-y-${plate.id}"><span>${t("yOffset")}</span><output data-offsetY-output>${signed(plate.offsetY)}<small>MM</small></output></label>
+                  <input id="offset-y-${plate.id}" class="range ink-range" data-control="offsetY" type="range" min="-8" max="8" step="0.1" value="${plate.offsetY}">
+                  <div class="range-scale"><span>−8</span><span>+8</span></div>
+                </div>
+              </div>
+              ${state.separationMode === "manual" ? `
+                <div class="manual-control">
+                  <label class="ink-slider-label" for="threshold-${plate.id}"><span>${t("threshold")}</span><output data-threshold-output>${plate.threshold}<small>%</small></output></label>
+                  <input id="threshold-${plate.id}" class="range ink-range" data-control="threshold" type="range" min="5" max="95" step="1" value="${plate.threshold}">
+                  <div class="range-scale"><span>${t("dark")}</span><span>${t("bright")}</span></div>
+                </div>` : ""}
+            </div>
+          </details>
+        </article>`;
+    }).join("");
+    syncUI();
+  }
+
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
+  }
+
+  function setStatus(message) {
+    $("#statusMessage").textContent = message;
+  }
+
+  function updateProofNumber() {
+    $("#proofNumber").textContent = t("proofNumber", { n: String(proofNumber).padStart(3, "0") });
+  }
+
+  function updateGuide() {
+    $$("[data-guide-step]").forEach((step) => {
+      const index = Number(step.dataset.guideStep);
+      step.classList.toggle("is-complete", guideStage === 2 || index <= guideStage + 1);
+      step.classList.toggle("is-active", index === guideStage + 2 && guideStage < 2);
+    });
+    guideHint.textContent = guideStage === 0 ? t("guideHintStyle") : guideStage === 1 ? t("guideHintReady") : t("guideHintDone");
+    printStartBtn.classList.toggle("is-next", guideStage === 1 && !isPrinting);
+    newbieGuide.hidden = newbieDismissed || guideStage > 0 || uiMode === "advanced";
+  }
+
+  function markGuideReady() {
+    if (guideStage === 0) {
+      guideStage = 1;
+      updateGuide();
+    }
+    if (state.viewMode === "original") {
+      state.viewMode = "composite";
+      syncUI();
+    }
+  }
+
+  function syncModeUI() {
+    const advanced = uiMode === "advanced";
+    document.body.classList.toggle("advanced-mode", advanced);
+    modeToggleText.textContent = advanced ? t("advancedModeShort") : t("simpleModeShort");
+    modeToggle.title = advanced ? t("switchToSimple") : t("switchToAdvanced");
+    modeToggle.setAttribute("aria-label", modeToggle.title);
+    modeToggle.setAttribute("aria-pressed", String(advanced));
+    $(".controls-panel .panel-heading h2").textContent = advanced ? t("controlsTitle") : t("stylesTitle");
+  }
+
+  function setUIMode(mode, announce = true) {
+    uiMode = mode === "advanced" ? "advanced" : "simple";
+    if (uiMode === "simple") {
+      state.brush.active = false;
+      if (state.viewMode === "plates") state.viewMode = "composite";
+      syncBrushUI();
+      syncUI();
+      requestRender();
+    }
+    syncModeUI();
+    updateGuide();
+    if (announce) setStatus(t(uiMode === "advanced" ? "advancedModeEnabled" : "simpleModeEnabled"));
+  }
+
+  function applyLanguage(announce = true) {
+    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+    document.title = t("documentTitle");
+    languageToggle.textContent = language === "zh" ? "EN" : "中文";
+    languageToggle.title = t("switchLanguage");
+    languageToggle.setAttribute("aria-label", t("switchLanguage"));
+    $$("[data-i18n]").forEach((element) => {
+      element.textContent = t(element.dataset.i18n);
+    });
+    $$("[data-i18n-aria]").forEach((element) => {
+      element.setAttribute("aria-label", t(element.dataset.i18nAria));
+    });
+    $$("[data-i18n-title]").forEach((element) => {
+      element.title = t(element.dataset.i18nTitle);
+    });
+    if (!sourceObjectUrl) sourceThumb.alt = t("defaultArtAlt");
+    paperWrap.title = t("zoomHint");
+    canvas.title = t("zoomHint");
+    const printSizeSelect = $("#printSize");
+    printSizeSelect.options[0].textContent = SIZES.a4.labelEn;
+    printSizeSelect.options[1].textContent = SIZES["a4-landscape"].labelEn;
+    printSizeSelect.options[2].textContent = SIZES.square.labelEn;
+    if (language === "zh") {
+      printSizeSelect.options[0].textContent = SIZES.a4.label;
+      printSizeSelect.options[1].textContent = SIZES["a4-landscape"].label;
+      printSizeSelect.options[2].textContent = SIZES.square.label;
+    }
+    renderPlateList();
+    $("#renderQuality").textContent = isInteracting ? t("qualityDraft") : t("qualityHd");
+    updateProofNumber();
+    syncModeUI();
+    updateGuide();
+    if (announce) setStatus(t("languageChanged"));
+    requestRender();
+  }
+
+  function loadDefaultImage() {
+    const image = new Image();
+    image.onload = () => {
+      defaultImage = image;
+      if (!sourceImage) {
+        sourceImage = image;
+        sourceThumb.src = DEFAULT_ART_URL;
+        $("#sourceMeta").textContent = `${image.naturalWidth} × ${image.naturalHeight}`;
+        syncUI();
+        requestRender();
+        schedulePresetThumbnails();
+      }
+    };
+    image.onerror = () => showToast(language === "zh" ? "默认插画载入失败，请检查资源文件" : "Could not load the default illustration.");
+    image.src = DEFAULT_ART_URL;
+  }
+
+  function loadFile(file) {
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      showToast(t("fileTypeError"));
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      showToast(t("fileSizeError"));
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      if (sourceObjectUrl) URL.revokeObjectURL(sourceObjectUrl);
+      sourceObjectUrl = objectUrl;
+      sourceImage = image;
+      sourceThumb.src = objectUrl;
+      sourceThumb.alt = file.name;
+      $("#sourceMeta").textContent = `${image.naturalWidth} × ${image.naturalHeight}`;
+      guideStage = 0;
+      newbieDismissed = false;
+      state.viewMode = "original";
+      quickGuide.open = true;
+      updateGuide();
+      syncUI();
+      setStatus(t("fileLoaded", { name: file.name }));
+      requestRender();
+      schedulePresetThumbnails();
+      showToast(t("fileLoadedToast"));
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      showToast(t("fileReadError"));
+    };
+    image.src = objectUrl;
+  }
+
+  function resetAll() {
+    printRunId++;
+    isPrinting = false;
+    isPanning = false;
+    isSpacePressed = false;
+    panStart = null;
+    stage.classList.remove("is-panning");
+    printMachine.hidden = true;
+    printComplete.hidden = true;
+    printStartBtn.disabled = false;
+    $(".preview-panel").classList.remove("is-printing", "is-complete");
+    state = structuredClone(DEFAULTS);
+    guideStage = 0;
+    newbieDismissed = false;
+    quickGuide.open = true;
+    plateIntro.open = true;
+    updateGuide();
+    isDrawing = false;
+    activeStroke = null;
+    plateSequence = 3;
+    openPlateIds = new Set(["plate-1"]);
+    if (sourceObjectUrl) {
+      URL.revokeObjectURL(sourceObjectUrl);
+      sourceObjectUrl = null;
+    }
+    if (defaultImage) {
+      sourceImage = defaultImage;
+      sourceThumb.src = DEFAULT_ART_URL;
+      sourceThumb.alt = t("defaultArtAlt");
+      $("#sourceMeta").textContent = `${defaultImage.naturalWidth} × ${defaultImage.naturalHeight}`;
+    }
+    proofNumber = 1;
+    updateProofNumber();
+    setStatus(t("defaultLoaded"));
+    renderPlateList();
+    requestRender();
+    schedulePresetThumbnails();
+    showToast(t("resetDone"));
+  }
+
+  async function exportPNG() {
+    if (!sourceImage || exporting) return;
+    if (ensureVisibleContent(true)) syncUI();
+    exporting = true;
+    const exportButton = $("#exportBtn");
+    exportButton.disabled = true;
+    exportMastersBtn.disabled = true;
+    processing.classList.add("is-visible");
+    setStatus(t("exporting"));
+
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 30)));
+
+    try {
+      const exportCanvas = document.createElement("canvas");
+      renderToCanvas(exportCanvas, sourceImage, 2, "composite");
+      const brushExportCanvas = document.createElement("canvas");
+      brushExportCanvas.width = exportCanvas.width;
+      brushExportCanvas.height = exportCanvas.height;
+      const brushExportCtx = brushExportCanvas.getContext("2d");
+      state.brush.strokes.forEach((stroke) => drawStroke(brushExportCtx, stroke, brushExportCanvas.width, brushExportCanvas.height));
+      exportCanvas.getContext("2d").drawImage(brushExportCanvas, 0, 0);
+      const blob = await new Promise((resolve) => exportCanvas.toBlob(resolve, "image/png"));
+      if (!blob) throw new Error("PNG encoding failed");
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `riso-studio-${SIZES[state.printSize].short.replace(/\s/g, "-")}-${String(proofNumber).padStart(3, "0")}.png`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      proofNumber++;
+      updateProofNumber();
+      const visibleCount = state.plates.filter((plate) => plate.visible).length;
+      setStatus(t("exportDone", { width: exportCanvas.width, height: exportCanvas.height }));
+      showToast(t("exportToast", { count: visibleCount }));
+    } catch (error) {
+      console.error(error);
+      setStatus(t("exportError"));
+      showToast(t("exportError"));
+    } finally {
+      exporting = false;
+      exportButton.disabled = false;
+      exportMastersBtn.disabled = false;
+      processing.classList.remove("is-visible");
+    }
+  }
+
+  function canvasToBlob(canvas) {
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  const crcTable = (() => {
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      table[n] = c >>> 0;
+    }
+    return table;
+  })();
+
+  function crc32(data) {
+    let crc = 0xffffffff;
+    for (let i = 0; i < data.length; i++) crc = crcTable[(crc ^ data[i]) & 0xff] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function createZip(files) {
+    const encoder = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    let centralSize = 0;
+
+    files.forEach((file) => {
+      const nameBytes = encoder.encode(file.name);
+      const crc = crc32(file.data);
+      const local = new Uint8Array(30 + nameBytes.length + file.data.length);
+      const localView = new DataView(local.buffer);
+      localView.setUint32(0, 0x04034b50, true);
+      localView.setUint16(4, 20, true);
+      localView.setUint16(6, 0, true);
+      localView.setUint16(8, 0, true);
+      localView.setUint32(14, crc, true);
+      localView.setUint32(18, file.data.length, true);
+      localView.setUint32(22, file.data.length, true);
+      localView.setUint16(26, nameBytes.length, true);
+      localView.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+      local.set(file.data, 30 + nameBytes.length);
+      localParts.push(local);
+
+      const central = new Uint8Array(46 + nameBytes.length);
+      const centralView = new DataView(central.buffer);
+      centralView.setUint32(0, 0x02014b50, true);
+      centralView.setUint16(4, 20, true);
+      centralView.setUint16(6, 20, true);
+      centralView.setUint16(8, 0, true);
+      centralView.setUint16(10, 0, true);
+      centralView.setUint32(16, crc, true);
+      centralView.setUint32(20, file.data.length, true);
+      centralView.setUint32(24, file.data.length, true);
+      centralView.setUint16(28, nameBytes.length, true);
+      centralView.setUint32(42, offset, true);
+      central.set(nameBytes, 46);
+      centralParts.push(central);
+      centralSize += central.length;
+      offset += local.length;
+    });
+
+    const end = new Uint8Array(22);
+    const endView = new DataView(end.buffer);
+    endView.setUint32(0, 0x06054b50, true);
+    endView.setUint16(8, files.length, true);
+    endView.setUint16(10, files.length, true);
+    endView.setUint32(12, centralSize, true);
+    endView.setUint32(16, offset, true);
+    return new Blob([...localParts, ...centralParts, end], { type: "application/zip" });
+  }
+
+  function drawRegistrationMarks(ctx, width, height, mmWidth, mmHeight) {
+    const mm = width / mmWidth;
+    const margin = 8 * mm;
+    const arm = 2.5 * mm;
+    const radius = 1.4 * mm;
+    const points = [
+      [margin, margin],
+      [width - margin, margin],
+      [margin, height - margin],
+      [width - margin, height - margin],
+      [width / 2, margin],
+      [width / 2, height - margin]
+    ];
+    ctx.save();
+    ctx.strokeStyle = "#000000";
+    ctx.fillStyle = "#ffffff";
+    ctx.lineWidth = Math.max(1, Math.round(mm * 0.22));
+    points.forEach(([x, y]) => {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x - arm, y);
+      ctx.lineTo(x + arm, y);
+      ctx.moveTo(x, y - arm);
+      ctx.lineTo(x, y + arm);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function makeMasterPlate(width, height, mask, plate, plateIndex, cellSize, pixelsPerMm, size) {
+    const plateCanvas = makePlate(width, height, mask, { hex: "#000000" }, plate.density, cellSize, plateIndex, state);
+    const master = document.createElement("canvas");
+    master.width = width;
+    master.height = height;
+    const ctx = master.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(plateCanvas, plate.offsetX * pixelsPerMm, plate.offsetY * pixelsPerMm);
+    drawRegistrationMarks(ctx, width, height, size.mmWidth, size.mmHeight);
+    const imageData = ctx.getImageData(0, 0, width, height);
+    const data = imageData.data;
+    for (let i = 0; i < data.length; i += 4) {
+      const value = data[i] < 128 ? 0 : 255;
+      data[i] = value;
+      data[i + 1] = value;
+      data[i + 2] = value;
+      data[i + 3] = 255;
+    }
+    ctx.putImageData(imageData, 0, 0);
+    return master;
+  }
+
+  function makeRegistrationSvg(size) {
+    const marks = [[8, 8], [size.mmWidth - 8, 8], [8, size.mmHeight - 8], [size.mmWidth - 8, size.mmHeight - 8], [size.mmWidth / 2, 8], [size.mmWidth / 2, size.mmHeight - 8]];
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size.mmWidth}mm" height="${size.mmHeight}mm" viewBox="0 0 ${size.mmWidth} ${size.mmHeight}">
+  <rect width="100%" height="100%" fill="white"/>
+  <g fill="none" stroke="black" stroke-width="0.22">
+    ${marks.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="white"/><path d="M${x - 2.5} ${y}H${x + 2.5}M${x} ${y - 2.5}V${y + 2.5}"/>`).join("")}
+  </g>
+</svg>`;
+  }
+
+  function makePrintGuide(size, plateEntries) {
+    if (language === "en") {
+      return `RISO Studio Master Package\n\nTrim size: ${size.labelEn} (${size.mmWidth} x ${size.mmHeight} mm)\nResolution: 300 DPI\nPlates:\n${plateEntries.map((entry) => `- ${entry.file}: ${entry.ink}`).join("\n")}\n\nHow to use:\n1. Open each plate PNG in your RISO software or printer driver.\n2. Print at 100% / Actual Size. Turn off Fit to Page.\n3. Black areas receive ink; white areas stay unprinted.\n4. Keep every plate at the same size and orientation, then align the registration marks.\n5. Make a test print before adjusting density, paper or ink.\n\nproof.png is a color reference only. Master PNGs are 1-bit black-and-white and do not include the digital source underlay or paper texture.\n`;
+    }
+    return `RISO Studio 制版包\n\n成品尺寸：${size.label}（${size.mmWidth} × ${size.mmHeight} mm）\n输出分辨率：300 DPI\n色版：\n${plateEntries.map((entry) => `- ${entry.file}：${entry.ink}`).join("\n")}\n\n使用方法：\n1. 在 RISO 软件或打印机驱动中打开对应 plate PNG。\n2. 按 100% / 实际大小打印，关闭“适应页面”。\n3. 黑色区域上墨，白色区域留白。\n4. 所有色版保持相同尺寸和方向，按套准标记对齐。\n5. 先打样，再调整浓度、纸张和油墨。\n\nproof.png 仅为色彩参考。制版 PNG 为 1-bit 黑白文件，不包含数字原稿底层和纸张纹理。\n`;
+  }
+
+  async function exportMasters() {
+    if (!sourceImage || exporting) return;
+    if (!state.plates.some((plate) => plate.visible)) {
+      state.plates[0].visible = true;
+      syncUI();
+      showToast(t("masterPlateRestored"));
+    }
+    if (ensureVisibleContent(true)) syncUI();
+    exporting = true;
+    exportMastersBtn.disabled = true;
+    $("#exportBtn").disabled = true;
+    processing.classList.add("is-visible");
+    setStatus(t("preparingMasters"));
+
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 40)));
+
+    try {
+      const size = SIZES[state.printSize];
+      const width = Math.round(size.mmWidth / 25.4 * 300);
+      const height = Math.round(size.mmHeight / 25.4 * 300);
+      const sourceData = drawSource(sourceImage, width, height);
+      const masks = buildMasks(sourceData, width, height, state);
+      const cellSize = state.dotSize * (width / size.width);
+      const pixelsPerMm = width / size.mmWidth;
+      const files = [];
+      const plateEntries = [];
+      let masterIndex = 0;
+
+      for (let plateIndex = 0; plateIndex < state.plates.length; plateIndex++) {
+        const plate = state.plates[plateIndex];
+        if (!plate.visible) continue;
+        const master = makeMasterPlate(width, height, masks[plateIndex], plate, plateIndex, cellSize, pixelsPerMm, size);
+        const blob = await canvasToBlob(master);
+        if (!blob) throw new Error("Master PNG encoding failed");
+        const filename = `plate-${String(masterIndex + 1).padStart(2, "0")}-${plateLetter(plateIndex)}.png`;
+        files.push({ name: filename, data: new Uint8Array(await blob.arrayBuffer()) });
+        plateEntries.push({ file: filename, ink: inkName(plate.color) });
+        masterIndex++;
+      }
+
+      const proofCanvas = document.createElement("canvas");
+      renderToCanvas(proofCanvas, sourceImage, 1, "composite");
+      const proofBrush = document.createElement("canvas");
+      proofBrush.width = proofCanvas.width;
+      proofBrush.height = proofCanvas.height;
+      const proofBrushCtx = proofBrush.getContext("2d");
+      state.brush.strokes.forEach((stroke) => drawStroke(proofBrushCtx, stroke, proofBrush.width, proofBrush.height));
+      proofCanvas.getContext("2d").drawImage(proofBrush, 0, 0);
+      const proofBlob = await canvasToBlob(proofCanvas);
+      if (!proofBlob) throw new Error("Proof PNG encoding failed");
+      files.push({ name: "proof.png", data: new Uint8Array(await proofBlob.arrayBuffer()) });
+
+      const encoder = new TextEncoder();
+      files.push({ name: "registration-marks.svg", data: encoder.encode(makeRegistrationSvg(size)) });
+      files.push({ name: "print-guide.txt", data: encoder.encode(makePrintGuide(size, plateEntries)) });
+
+      const zip = createZip(files);
+      downloadBlob(zip, `riso-masters-${size.short.replace(/\s/g, "-")}-${String(proofNumber).padStart(3, "0")}.zip`);
+      proofNumber++;
+      updateProofNumber();
+      setStatus(t("mastersExported", { count: masterIndex }));
+      showToast(t("mastersExported", { count: masterIndex }));
+    } catch (error) {
+      console.error(error);
+      setStatus(t("masterExportError"));
+      showToast(t("masterExportError"));
+    } finally {
+      exporting = false;
+      exportMastersBtn.disabled = false;
+      $("#exportBtn").disabled = false;
+      processing.classList.remove("is-visible");
+    }
+  }
+
+  function addPlate() {
+    if (state.plates.length >= 4) {
+      showToast(t("maxPlates"));
+      return;
+    }
+    const index = state.plates.length;
+    const usedColors = new Set(state.plates.map((item) => item.color));
+    let nextColor = INKS.findIndex((_, colorIndex) => !usedColors.has(colorIndex));
+    if (nextColor < 0) nextColor = index % INKS.length;
+    const plate = {
+      id: `plate-${plateSequence++}`,
+      color: nextColor,
+      density: 62,
+      offsetX: Number((index * 0.4).toFixed(1)),
+      offsetY: Number((-index * 0.3).toFixed(1)),
+      threshold: Math.min(90, 42 + index * 16),
+      visible: true
+    };
+    state.plates.push(plate);
+    state.selectedPlateId = plate.id;
+    openPlateIds.add(plate.id);
+    renderPlateList();
+    setStatus(t("plateAdded", { name: plateName(index), ink: inkName(plate.color) }));
+    requestRender();
+    showToast(t("plateAdded", { name: plateName(index), ink: inkName(plate.color) }));
+  }
+
+  function deletePlate(id) {
+    if (state.plates.length <= 1) {
+      showToast(t("minPlates"));
+      return;
+    }
+    const index = state.plates.findIndex((plate) => plate.id === id);
+    if (index < 0) return;
+    const removedName = plateName(index);
+    state.plates.splice(index, 1);
+    openPlateIds.delete(id);
+    if (state.selectedPlateId === id) {
+      state.selectedPlateId = state.plates[Math.min(index, state.plates.length - 1)].id;
+    }
+    renderPlateList();
+    setStatus(t("plateDeleted", { name: removedName }));
+    requestRender();
+    showToast(t("plateDeleted", { name: removedName }));
+  }
+
+  $("#importBtn").addEventListener("click", () => fileInput.click());
+  $("#uploadZone").addEventListener("click", () => fileInput.click());
+  sourceUnderlay.addEventListener("change", () => {
+    if (!sourceUnderlay.checked && !state.plates.some((plate) => plate.visible)) {
+      sourceUnderlay.checked = true;
+      setStatus(t("underlayRequired"));
+      showToast(t("underlayRequired"));
+      return;
+    }
+    state.sourceUnderlay = sourceUnderlay.checked;
+    markGuideReady();
+    setStatus(t(state.sourceUnderlay ? "underlayEnabled" : "underlayDisabled"));
+    requestRender();
+  });
+  fileInput.addEventListener("change", () => {
+    loadFile(fileInput.files[0]);
+    fileInput.value = "";
+  });
+
+  ["#uploadZone", "#sourceFrame"].forEach((selector) => {
+    const zone = $(selector);
+    ["dragenter", "dragover"].forEach((eventName) => {
+      zone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        zone.classList.add("is-dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach((eventName) => {
+      zone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        zone.classList.remove("is-dragging");
+      });
+    });
+    zone.addEventListener("drop", (event) => loadFile(event.dataTransfer.files[0]));
+  });
+
+  $$("[data-mode]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (state.separationMode === button.dataset.mode) return;
+      state.separationMode = button.dataset.mode;
+      renderPlateList();
+      setStatus(t("modeChanged", { mode: t(`mode${state.separationMode.charAt(0).toUpperCase()}${state.separationMode.slice(1)}`) }));
+      requestRender();
+    });
+  });
+
+  $$("[data-view]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.viewMode = button.dataset.view;
+      syncUI();
+      setStatus(state.viewMode === "original" ? t("viewOriginalStatus") : state.viewMode === "plates" ? t("viewPlatesStatus") : t("viewCompositeStatus"));
+      requestRender();
+    });
+  });
+
+  plateViewSelect.addEventListener("change", () => {
+    state.selectedPlateId = plateViewSelect.value;
+    syncUI();
+    if (state.viewMode === "plates") requestRender();
+  });
+
+  plateList.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+    const card = button.closest("[data-plate-id]");
+    if (!card) return;
+    const plate = state.plates.find((item) => item.id === card.dataset.plateId);
+    if (!plate) return;
+    const index = state.plates.indexOf(plate);
+    const action = button.dataset.action;
+
+    if (action === "select") {
+      state.selectedPlateId = plate.id;
+      syncUI();
+      setStatus(t("plateSelected", { name: plateName(index) }));
+      if (state.viewMode === "plates") requestRender();
+    } else if (action === "toggle") {
+      plate.visible = !plate.visible;
+      const restored = ensureVisibleContent(true);
+      syncUI();
+      setStatus(restored ? t("underlayRequired") : plate.visible ? t("plateShown", { name: plateName(index) }) : t("plateHidden", { name: plateName(index) }));
+      requestRender();
+    } else if (action === "delete") {
+      deletePlate(plate.id);
+    } else if (action === "color") {
+      plate.color = Number(button.dataset.color);
+      markGuideReady();
+      syncUI();
+      setStatus(t("plateColorChanged", { name: plateName(index), ink: inkName(plate.color) }));
+      requestRender();
+    }
+  });
+
+  plateList.addEventListener("input", (event) => {
+    const input = event.target.closest('input[data-control]');
+    if (!input) return;
+    const card = input.closest("[data-plate-id]");
+    const plate = state.plates.find((item) => item.id === card.dataset.plateId);
+    if (!plate) return;
+    plate[input.dataset.control] = Number(input.value);
+    state.activePreset = null;
+    markGuideReady();
+    syncUI();
+    const labels = { density: t("density"), offsetX: t("xOffset"), offsetY: t("yOffset"), threshold: t("threshold") };
+    setStatus(t("plateAdjusted", { name: plateName(state.plates.indexOf(plate)), label: labels[input.dataset.control] }));
+    markInteraction();
+  });
+
+  plateList.addEventListener("change", (event) => {
+    if (event.target.matches('input[data-control]')) endInteraction();
+  });
+
+  plateList.addEventListener("toggle", (event) => {
+    if (!event.target.matches(".plate-fold")) return;
+    const card = event.target.closest("[data-plate-id]");
+    if (event.target.open) openPlateIds.add(card.dataset.plateId);
+    else openPlateIds.delete(card.dataset.plateId);
+  }, true);
+
+  $("#addPlateBtn").addEventListener("click", addPlate);
+  $$("[data-preset]").forEach((button) => {
+    button.addEventListener("click", () => applyPreset(button.dataset.preset));
+  });
+  printStartBtn.addEventListener("click", startPrint);
+  skipPrintBtn.addEventListener("click", skipPrint);
+  saveWorkBtn.addEventListener("click", exportPNG);
+  reprintBtn.addEventListener("click", startPrint);
+
+  $("#dotSize").addEventListener("input", (event) => {
+    state.dotSize = Number(event.target.value);
+    state.activePreset = null;
+    markGuideReady();
+    syncUI();
+    setStatus(t("dotAdjusted", { value: state.dotSize.toFixed(1) }));
+    markInteraction();
+  });
+  $("#printDensity").addEventListener("input", (event) => {
+    state.printDensity = Number(event.target.value);
+    state.activePreset = null;
+    markGuideReady();
+    syncUI();
+    setStatus(t("densityAdjusted", { value: state.printDensity }));
+    markInteraction();
+  });
+  ["#dotSize", "#printDensity"].forEach((selector) => {
+    $(selector).addEventListener("change", endInteraction);
+  });
+
+  $("#printSize").addEventListener("change", (event) => {
+    state.printSize = event.target.value;
+    state.zoom = 100;
+    state.panX = 0;
+    state.panY = 0;
+    syncUI();
+    const size = SIZES[state.printSize];
+    setStatus(t("sizeChanged", { size: language === "en" ? size.labelEn : size.label }));
+    requestRender();
+  });
+
+  function changeZoom(amount) {
+    state.zoom = clamp(state.zoom + amount, 50, 200);
+    applyZoom();
+  }
+  $("#zoomIn").addEventListener("click", () => changeZoom(25));
+  $("#zoomOut").addEventListener("click", () => changeZoom(-25));
+  $("#zoomFit").addEventListener("click", () => {
+    state.zoom = 100;
+    state.panX = 0;
+    state.panY = 0;
+    applyZoom();
+  });
+  stage.addEventListener("wheel", (event) => {
+    if (event.target.closest("button, input, select, .brush-panel, .print-machine, .print-complete")) return;
+    event.preventDefault();
+    if (event.ctrlKey || event.metaKey) {
+      changeZoom(event.deltaY < 0 ? 25 : -25);
+    } else {
+      state.panX -= event.deltaX;
+      state.panY -= event.deltaY;
+      applyZoom();
+    }
+  }, { passive: false });
+  paperWrap.addEventListener("dblclick", () => {
+    state.zoom = 100;
+    state.panX = 0;
+    state.panY = 0;
+    applyZoom();
+  });
+  window.addEventListener("keydown", (event) => {
+    if (event.target.closest("input, select, textarea, [contenteditable='true']")) return;
+    if (event.code === "Space") {
+      event.preventDefault();
+      isSpacePressed = true;
+      syncBrushUI();
+      return;
+    }
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      changeZoom(25);
+    } else if (event.key === "-" || event.key === "_") {
+      event.preventDefault();
+      changeZoom(-25);
+    } else if (event.key === "0") {
+      state.zoom = 100;
+      state.panX = 0;
+      state.panY = 0;
+      applyZoom();
+    }
+  });
+  window.addEventListener("keyup", (event) => {
+    if (event.code !== "Space") return;
+    isSpacePressed = false;
+    syncBrushUI();
+  });
+  window.addEventListener("blur", () => {
+    isSpacePressed = false;
+    isPanning = false;
+    panStart = null;
+    stage.classList.remove("is-panning");
+    syncBrushUI();
+  });
+
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || (!state.hand.active && !isSpacePressed)) return;
+    if (event.target.closest("button, input, select, .brush-panel, .print-machine, .print-complete")) return;
+    event.preventDefault();
+    isPanning = true;
+    panStart = { x: event.clientX, y: event.clientY, panX: state.panX, panY: state.panY };
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add("is-panning");
+  });
+  stage.addEventListener("pointermove", (event) => {
+    if (!isPanning || !panStart) return;
+    event.preventDefault();
+    state.panX = panStart.panX + event.clientX - panStart.x;
+    state.panY = panStart.panY + event.clientY - panStart.y;
+    applyZoom();
+  });
+  function endPan(event) {
+    if (!isPanning) return;
+    isPanning = false;
+    panStart = null;
+    stage.classList.remove("is-panning");
+    if (event?.pointerId != null && stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+  }
+  stage.addEventListener("pointerup", endPan);
+  stage.addEventListener("pointercancel", endPan);
+  stage.addEventListener("lostpointercapture", () => {
+    isPanning = false;
+    panStart = null;
+    stage.classList.remove("is-panning");
+  });
+  stage.addEventListener("dragstart", (event) => event.preventDefault());
+
+  handToggle.addEventListener("click", () => setHandActive(!state.hand.active));
+  brushToggle.addEventListener("click", () => setBrushActive(!state.brush.active));
+  brushColor.addEventListener("input", () => { state.brush.color = brushColor.value; });
+  brushSize.addEventListener("input", () => {
+    state.brush.size = Number(brushSize.value);
+    $("#brushSizeValue").textContent = state.brush.size;
+    updateRangeVisual(brushSize);
+  });
+  brushEraser.addEventListener("click", () => {
+    state.brush.eraser = !state.brush.eraser;
+    syncBrushUI();
+  });
+  brushClear.addEventListener("click", clearBrushStrokes);
+  brushCanvas.addEventListener("pointerdown", beginBrushStroke);
+  brushCanvas.addEventListener("pointermove", continueBrushStroke);
+  brushCanvas.addEventListener("pointerup", endBrushStroke);
+  brushCanvas.addEventListener("pointercancel", endBrushStroke);
+  brushCanvas.addEventListener("lostpointercapture", () => { isDrawing = false; activeStroke = null; });
+
+  $("#resetBtn").addEventListener("click", resetAll);
+  $("#exportBtn").addEventListener("click", exportPNG);
+  exportMastersBtn.addEventListener("click", exportMasters);
+  languageToggle.addEventListener("click", () => {
+    language = language === "zh" ? "en" : "zh";
+    applyLanguage();
+  });
+  modeToggle.addEventListener("click", () => setUIMode(uiMode === "simple" ? "advanced" : "simple"));
+  $("#simpleAdvancedBtn").addEventListener("click", () => setUIMode("advanced"));
+  $("#plateIntroClose").addEventListener("click", () => { plateIntro.open = false; });
+  $("#newbieGuideClose").addEventListener("click", () => { newbieDismissed = true; newbieGuide.hidden = true; });
+
+  window.addEventListener("paste", (event) => {
+    const item = Array.from(event.clipboardData?.items || []).find((entry) => entry.type.startsWith("image/"));
+    if (item) loadFile(item.getAsFile());
+  });
+  window.addEventListener("pointerup", endInteraction);
+  window.addEventListener("pointercancel", endInteraction);
+  window.addEventListener("blur", endInteraction);
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(applyZoom).observe(stage);
+  } else {
+    window.addEventListener("resize", applyZoom);
+  }
+
+  applyLanguage(false);
+  loadDefaultImage();
+})();
+
+</script>
+</body>
+</html>

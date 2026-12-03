@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "riso-studio",
+      "scene": "creative",
+      "title": {
+        "zh": "RISO STUDIO",
+        "en": "RISO STUDIO"
+      },
+      "description": {
+        "zh": "选择专色油墨、网点风格与套印偏移，在数字印刷工作室中模拟分色印刷并导出作品。",
+        "en": "Create risograph-inspired prints using spot colors, halftone styles, ink density and plate offsets, then export the finished artwork."
+      },
+      "dir": "sites/riso-studio",
+      "tone": "lilac",
+      "cover": "sites/riso-studio/preview/cover.png",
+      "previewVideo": "sites/riso-studio/preview/video.mp4"
+    },
+    {
       "id": "aqua-piano",
       "scene": "games",
       "title": {
