@@ -46,6 +46,22 @@
   ],
   "templates": [
     {
+      "id": "coach-check",
+      "scene": "creative",
+      "title": {
+        "zh": "教练，你什么成分？ Coach Check",
+        "en": "Coach Check"
+      },
+      "description": {
+        "zh": "通过十二道趣味情境题探索执教偏好，查看教练风格档案并导出个人卡片。",
+        "en": "Explore coaching preferences through twelve playful scenarios, browse coach profiles and export a personalized card."
+      },
+      "dir": "sites/coach-check",
+      "tone": "ink",
+      "cover": "sites/coach-check/preview/cover.png",
+      "previewVideo": "sites/coach-check/preview/video.mp4"
+    },
+    {
       "id": "starfall",
       "scene": "creative",
       "title": {

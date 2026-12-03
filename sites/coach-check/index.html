@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1EBDD">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23284C3D'/%3E%3Cpath d='M14 18h36v6H14zm0 12h36v6H14zm0 12h24v6H14z' fill='%23F1EBDD'/%3E%3Ccircle cx='47' cy='48' r='5' fill='%23D86B38'/%3E%3C/svg%3E">
+  <meta name="description" content="12 个更衣室、比赛边线与新闻发布会的小状况，看看你最像哪个名教头。">
+  <title>Coach Check / 教练，你什么成分？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#intro" id="brandLink" aria-label="Coach Check 教练，你什么成分？首页">
+        <strong>Coach Check</strong><span>/ 教练，你什么成分？</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#archive" id="archiveNavLink" aria-controls="archive">教练档案</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell intro" id="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">COACH CHECK / 教练，你什么成分？</p>
+        <h1 id="intro-title"><span>战术板谁都会画。</span><span class="accent">人，可真不好带。</span></h1>
+        <p class="intro-lead">你的球星迟到了，队长想改计划，记者等着看你笑话。<br>12 个小状况，看看你最像哪个名教头？</p>
+        <div class="intro-actions">
+          <button class="primary-btn" id="startBtn" type="button">进更衣室 <span class="arrow" aria-hidden="true">→</span></button>
+          <span class="intro-meta">12 道情境题 · 约 3 分钟</span>
+        </div>
+      </div>
+      <div class="cover-wrap" aria-label="一张尚未解锁的匿名教练档案卡">
+        <div class="cover-index" aria-hidden="true">??</div>
+        <article class="unknown-card">
+          <div class="unknown-card-head"><span>COACH CHECK / DOSSIER</span><span>NO. 00</span></div>
+          <div class="unknown-art">
+            <svg viewBox="0 0 360 360" role="img" aria-label="六种教练卡背景色组成的放射色块与中央问号">
+              <g stroke="#20231E" stroke-width="6" stroke-linejoin="round">
+                <path d="M180 180 0 0 360 0Z" fill="#FDCB01"/>
+                <path d="M180 180 360 0 360 180Z" fill="#3A7CFB"/>
+                <path d="M180 180 360 180 360 360Z" fill="#F83433"/>
+                <path d="M180 180 360 360 0 360Z" fill="#FEC003"/>
+                <path d="M180 180 0 360 0 180Z" fill="#FC5CB8"/>
+                <path d="M180 180 0 180 0 0Z" fill="#01A44C"/>
+              </g>
+              <g fill="none" stroke="#20231E" stroke-width="5" stroke-linecap="round">
+                <path d="M58 58v22M47 69h22M302 58v22M291 69h22M58 302v22M47 313h22M302 302v22M291 313h22"/>
+              </g>
+              <circle cx="188" cy="188" r="76" fill="#20231E" opacity=".28"/>
+              <circle cx="180" cy="180" r="76" fill="#F1EBDD" stroke="#20231E" stroke-width="8"/>
+              <text x="180" y="224" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="132" font-weight="900" fill="#20231E" stroke="#F1EBDD" stroke-width="5" paint-order="stroke fill">?</text>
+            </svg>
+            <div class="unknown-stamp">身份<br>未识别</div>
+          </div>
+          <div class="unknown-card-foot"><span>SUBJECT / UNKNOWN</span><span>等待解锁</span></div>
+        </article>
+        <p class="cover-caption">六种执教性格，藏在十二次选择里。没有标准答案，只有你的第一反应。</p>
+      </div>
+    </section>
+
+    <section class="shell quiz-section" id="quiz" hidden aria-labelledby="quiz-title">
+      <div class="quiz-topline">
+        <div><p class="eyebrow">THE DRESSING ROOM</p><h2 id="quiz-title">更衣室来电</h2></div>
+        <div class="progress-readout" aria-live="polite"><strong id="progressCurrent">01</strong> / 12</div>
+      </div>
+      <div class="progress-track" id="progressTrack" role="progressbar" aria-label="答题进度" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1">
+        <span class="progress-ball" aria-hidden="true"></span>
+      </div>
+      <div class="quiz-grid">
+        <aside class="scene-panel" aria-label="当前情境插画">
+          <div class="scene-frame" id="sceneFrame"></div>
+          <div class="scene-meta">
+            <span class="scene-no" id="sceneNo">SCENE 01</span>
+            <h3 id="sceneTitle"></h3>
+            <p id="sceneNote"></p>
+          </div>
+        </aside>
+        <div class="question-panel" id="questionPanel">
+          <div class="question-kicker" id="questionKicker">Q01 / 决策方式</div>
+          <h3 class="question-title" id="questionTitle"></h3>
+          <p class="question-prompt" id="questionPrompt"></p>
+          <div class="options" id="options" role="radiogroup" aria-labelledby="questionTitle"></div>
+          <div class="quiz-controls">
+            <button class="secondary-btn" id="prevBtn" type="button">← 上一题</button>
+            <span class="quiz-hint" id="quizHint">选一个最像你的反应</span>
+            <button class="primary-btn" id="nextBtn" type="button">下一题 <span class="arrow" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell result-section" id="result" hidden aria-labelledby="resultHeading">
+      <div class="result-heading">
+        <p class="eyebrow">YOUR COACH CHECK / 结果档案</p>
+        <h2 id="resultHeading">你的教练席上，坐着……</h2>
+      </div>
+      <div class="result-grid" id="resultGrid"></div>
+    </section>
+
+    <section class="shell archive-section" id="archive" aria-labelledby="archive-title" hidden>
+      <div class="archive-toolbar">
+        <button class="secondary-btn" id="archiveBackBtn" type="button">← 返回首页</button>
+        <span class="mono">COACH ARCHIVE / 06 PROFILES</span>
+      </div>
+      <div class="archive-head">
+        <div>
+          <span class="archive-tag">COACH ARCHIVE / 非测试结果</span>
+          <p class="eyebrow">SIX WAYS TO STAND</p>
+          <h2 id="archive-title">六种教练叙事</h2>
+        </div>
+        <p>这里收藏的是本作品使用的六种风格原型。点开人物，可以看代表事件、设计解读与原始报道。浏览档案不会改动你的答案，也不代表真实人物只有这一面。</p>
+      </div>
+      <div class="archive-grid" id="archiveGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <p>娱乐性质的风格匹配。人物原型参考公开报道，情境与评分由本作品设计。原型坐标是叙事设计参数，不是对真人的心理测量；真实教练在不同阶段与球队可能展现不同风格。</p>
+      <div class="footer-mark">COACH CHECK / 001</div>
+    </div>
+  </footer>
+
+  <div class="reveal-overlay" id="revealOverlay" hidden aria-live="polite" aria-label="正在揭晓教练卡">
+    <button class="text-btn skip-reveal" id="skipRevealBtn" type="button">跳过动画</button>
+    <div class="touchline-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="reveal-stage" id="revealStage"></div>
+  </div>
+
+  <div class="modal" id="resumeModal" hidden role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal-panel">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2 id="resumeTitle">更衣室还给你留着位置。</h2>
+      <p id="resumeSummary">上次的回答已经保存。</p>
+      <div class="modal-actions">
+        <button class="primary-btn" id="continueBtn" type="button">继续上次</button>
+        <button class="secondary-btn" id="restartBtn" type="button">重新开始</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-panel share-panel">
+      <button class="modal-close" id="closeShareBtn" type="button" aria-label="关闭">×</button>
+      <p class="eyebrow">YOUR COACH CARD</p>
+      <h2 id="shareTitle">教练卡已生成</h2>
+      <div class="share-preview"><img id="shareImage" alt="你的教练结果卡 PNG 预览"></div>
+      <p class="share-note" id="shareNote">可以直接下载；手机端也可以长按图片保存。</p>
+      <div class="share-actions">
+        <a class="primary-btn" id="downloadLink" download="coach-check-card.png">下载 PNG</a>
+        <button class="secondary-btn" id="shareBtn" type="button" hidden>分享图片</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
