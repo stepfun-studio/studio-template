@@ -1,0 +1,1145 @@
+{
+  "viewports": [
+    {
+      "name": "mobile-320x568",
+      "width": 320,
+      "height": 568,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 320,
+        "innerWidth": 320,
+        "columns": 2,
+        "cardWidths": [
+          140,
+          140,
+          140,
+          140
+        ],
+        "cardTops": [
+          1186,
+          1186,
+          1442,
+          1442
+        ],
+        "headerHeight": 69,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":320,\"innerWidth\":320,\"columns\":2,\"cardWidths\":[140,140,140,140],\"cardTops\":[1186,1186,1442,1442],\"headerHeight\":69,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "140,140,140,140"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":283.99407958984375,\"dialogHeight\":567.9881591796875,\"viewportWidth\":320,\"viewportHeight\":568,\"closeVisible\":true,\"stageWidth\":259.99456787109375,\"stageHeight\":272.61932373046875,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":283.99407958984375,\"dialogHeight\":567.9881591796875,\"viewportWidth\":320,\"viewportHeight\":568,\"closeVisible\":true,\"stageWidth\":259.99456787109375,\"stageHeight\":272.61932373046875,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-360x640",
+      "width": 360,
+      "height": 640,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "columns": 2,
+        "cardWidths": [
+          160,
+          160,
+          160,
+          160
+        ],
+        "cardTops": [
+          1192,
+          1192,
+          1475,
+          1475
+        ],
+        "headerHeight": 69,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":360,\"innerWidth\":360,\"columns\":2,\"cardWidths\":[160,160,160,160],\"cardTops\":[1192,1192,1475,1475],\"headerHeight\":69,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "160,160,160,160"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":323.9932861328125,\"dialogHeight\":639.9866333007812,\"viewportWidth\":360,\"viewportHeight\":640,\"closeVisible\":true,\"stageWidth\":299.9937744140625,\"stageHeight\":307.18109130859375,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":323.9932861328125,\"dialogHeight\":639.9866333007812,\"viewportWidth\":360,\"viewportHeight\":640,\"closeVisible\":true,\"stageWidth\":299.9937744140625,\"stageHeight\":307.18109130859375,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-375x667",
+      "width": 375,
+      "height": 667,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "columns": 2,
+        "cardWidths": [
+          168,
+          168,
+          168,
+          168
+        ],
+        "cardTops": [
+          1196,
+          1196,
+          1489,
+          1489
+        ],
+        "headerHeight": 69,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":375,\"innerWidth\":375,\"columns\":2,\"cardWidths\":[168,168,168,168],\"cardTops\":[1196,1196,1489,1489],\"headerHeight\":69,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "168,168,168,168"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":338.9849853515625,\"dialogHeight\":666.9703979492188,\"viewportWidth\":375,\"viewportHeight\":667,\"closeVisible\":true,\"stageWidth\":314.9860534667969,\"stageHeight\":320.1420593261719,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":338.9849853515625,\"dialogHeight\":666.9703979492188,\"viewportWidth\":375,\"viewportHeight\":667,\"closeVisible\":true,\"stageWidth\":314.9860534667969,\"stageHeight\":320.1420593261719,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-390x844",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "columns": 2,
+        "cardWidths": [
+          175,
+          175,
+          175,
+          175
+        ],
+        "cardTops": [
+          1200,
+          1200,
+          1503,
+          1503
+        ],
+        "headerHeight": 69,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":390,\"innerWidth\":390,\"columns\":2,\"cardWidths\":[175,175,175,175],\"cardTops\":[1200,1200,1503,1503],\"headerHeight\":69,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "175,175,175,175"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":353.99261474609375,\"dialogHeight\":843.982421875,\"viewportWidth\":390,\"viewportHeight\":844,\"closeVisible\":true,\"stageWidth\":329.99310302734375,\"stageHeight\":405.10089111328125,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":353.99261474609375,\"dialogHeight\":843.982421875,\"viewportWidth\":390,\"viewportHeight\":844,\"closeVisible\":true,\"stageWidth\":329.99310302734375,\"stageHeight\":405.10089111328125,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-430x932",
+      "width": 430,
+      "height": 932,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 430,
+        "innerWidth": 430,
+        "columns": 2,
+        "cardWidths": [
+          195,
+          195,
+          195,
+          195
+        ],
+        "cardTops": [
+          1211,
+          1211,
+          1541,
+          1541
+        ],
+        "headerHeight": 69,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":430,\"innerWidth\":430,\"columns\":2,\"cardWidths\":[195,195,195,195],\"cardTops\":[1211,1211,1541,1541],\"headerHeight\":69,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "195,195,195,195"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":394,\"dialogHeight\":932,\"viewportWidth\":430,\"viewportHeight\":932,\"closeVisible\":true,\"stageWidth\":370,\"stageHeight\":447.359375,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":394,\"dialogHeight\":932,\"viewportWidth\":430,\"viewportHeight\":932,\"closeVisible\":true,\"stageWidth\":370,\"stageHeight\":447.359375,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-landscape-568x320",
+      "width": 568,
+      "height": 320,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 568,
+        "innerWidth": 568,
+        "columns": 2,
+        "cardWidths": [
+          262,
+          262,
+          262,
+          262
+        ],
+        "cardTops": [
+          602,
+          602,
+          903,
+          903
+        ],
+        "headerHeight": 59,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":568,\"innerWidth\":568,\"columns\":2,\"cardWidths\":[262,262,262,262],\"cardTops\":[602,602,903,903],\"headerHeight\":59,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "262,262,262,262"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":531.976318359375,\"dialogHeight\":307.9862976074219,\"viewportWidth\":568,\"viewportHeight\":320,\"closeVisible\":true,\"stageWidth\":312.986083984375,\"stageHeight\":199.99110412597656,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":531.976318359375,\"dialogHeight\":307.9862976074219,\"viewportWidth\":568,\"viewportHeight\":320,\"closeVisible\":true,\"stageWidth\":312.986083984375,\"stageHeight\":199.99110412597656,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-landscape-667x375",
+      "width": 667,
+      "height": 375,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "columns": 2,
+        "cardWidths": [
+          306,
+          306,
+          306,
+          306
+        ],
+        "cardTops": [
+          815,
+          815,
+          1159,
+          1159
+        ],
+        "headerHeight": 63,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":667,\"innerWidth\":667,\"columns\":2,\"cardWidths\":[306,306,306,306],\"cardTops\":[815,815,1159,1159],\"headerHeight\":63,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "306,306,306,306"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":630.98681640625,\"dialogHeight\":354.99261474609375,\"viewportWidth\":667,\"viewportHeight\":375,\"closeVisible\":true,\"stageWidth\":371.99224853515625,\"stageHeight\":232.9951171875,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":630.98681640625,\"dialogHeight\":354.99261474609375,\"viewportWidth\":667,\"viewportHeight\":375,\"closeVisible\":true,\"stageWidth\":371.99224853515625,\"stageHeight\":232.9951171875,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-landscape-740x360",
+      "width": 740,
+      "height": 360,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 740,
+        "innerWidth": 740,
+        "columns": 2,
+        "cardWidths": [
+          341,
+          341,
+          341,
+          341
+        ],
+        "cardTops": [
+          815,
+          815,
+          1161,
+          1161
+        ],
+        "headerHeight": 63,
+        "uploadVisible": true,
+        "categoryScrollable": true
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":740,\"innerWidth\":740,\"columns\":2,\"cardWidths\":[341,341,341,341],\"cardTops\":[815,815,1161,1161],\"headerHeight\":63,\"uploadVisible\":true,\"categoryScrollable\":true}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "341,341,341,341"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":703.96875,\"dialogHeight\":339.9848937988281,\"viewportWidth\":740,\"viewportHeight\":360,\"closeVisible\":true,\"stageWidth\":444.980224609375,\"stageHeight\":217.99032592773438,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":703.96875,\"dialogHeight\":339.9848937988281,\"viewportWidth\":740,\"viewportHeight\":360,\"closeVisible\":true,\"stageWidth\":444.980224609375,\"stageHeight\":217.99032592773438,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "mobile-landscape-844x390",
+      "width": 844,
+      "height": 390,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 844,
+        "innerWidth": 844,
+        "columns": 2,
+        "cardWidths": [
+          392,
+          392,
+          392,
+          392
+        ],
+        "cardTops": [
+          815,
+          815,
+          1163,
+          1163
+        ],
+        "headerHeight": 63,
+        "uploadVisible": true,
+        "categoryScrollable": false
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":844,\"innerWidth\":844,\"columns\":2,\"cardWidths\":[392,392,392,392],\"cardTops\":[815,815,1163,1163],\"headerHeight\":63,\"uploadVisible\":true,\"categoryScrollable\":false}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "392,392,392,392"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":807.983154296875,\"dialogHeight\":369.9922790527344,\"viewportWidth\":844,\"viewportHeight\":390,\"closeVisible\":true,\"stageWidth\":548.9885864257812,\"stageHeight\":247.99484252929688,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":807.983154296875,\"dialogHeight\":369.9922790527344,\"viewportWidth\":844,\"viewportHeight\":390,\"closeVisible\":true,\"stageWidth\":548.9885864257812,\"stageHeight\":247.99484252929688,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tablet-820x1180",
+      "width": 820,
+      "height": 1180,
+      "mobile": true,
+      "layout": {
+        "scrollWidth": 820,
+        "innerWidth": 820,
+        "columns": 2,
+        "cardWidths": [
+          380,
+          380,
+          380,
+          380
+        ],
+        "cardTops": [
+          1632,
+          1632,
+          2108,
+          2108
+        ],
+        "headerHeight": 75,
+        "uploadVisible": true,
+        "categoryScrollable": false
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":820,\"innerWidth\":820,\"columns\":2,\"cardWidths\":[380,380,380,380],\"cardTops\":[1632,1632,2108,2108],\"headerHeight\":75,\"uploadVisible\":true,\"categoryScrollable\":false}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "380,380,380,380"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":783.93408203125,\"dialogHeight\":1155.90283203125,\"viewportWidth\":820,\"viewportHeight\":1180,\"closeVisible\":true,\"stageWidth\":745.9373168945312,\"stageHeight\":637.1339721679688,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":783.93408203125,\"dialogHeight\":1155.90283203125,\"viewportWidth\":820,\"viewportHeight\":1180,\"closeVisible\":true,\"stageWidth\":745.9373168945312,\"stageHeight\":637.1339721679688,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "laptop-1366x768",
+      "width": 1366,
+      "height": 768,
+      "mobile": false,
+      "layout": {
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "columns": 2,
+        "cardWidths": [
+          626,
+          626,
+          626,
+          626
+        ],
+        "cardTops": [
+          1161,
+          1161,
+          1807,
+          1807
+        ],
+        "headerHeight": 87,
+        "uploadVisible": true,
+        "categoryScrollable": false
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":1366,\"innerWidth\":1366,\"columns\":2,\"cardWidths\":[626,626,626,626],\"cardTops\":[1161,1161,1807,1807],\"headerHeight\":87,\"uploadVisible\":true,\"categoryScrollable\":false}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "626,626,626,626"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":1239.895751953125,\"dialogHeight\":692.5198974609375,\"viewportWidth\":1366,\"viewportHeight\":768,\"closeVisible\":true,\"stageWidth\":878.926025390625,\"stageHeight\":499.14556884765625,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":1239.895751953125,\"dialogHeight\":692.5198974609375,\"viewportWidth\":1366,\"viewportHeight\":768,\"closeVisible\":true,\"stageWidth\":878.926025390625,\"stageHeight\":499.14556884765625,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "desktop-1920x1080",
+      "width": 1920,
+      "height": 1080,
+      "mobile": false,
+      "layout": {
+        "scrollWidth": 1920,
+        "innerWidth": 1920,
+        "columns": 2,
+        "cardWidths": [
+          683,
+          683,
+          683,
+          683
+        ],
+        "cardTops": [
+          1180,
+          1180,
+          1868,
+          1868
+        ],
+        "headerHeight": 87,
+        "uploadVisible": true,
+        "categoryScrollable": false
+      },
+      "checks": [
+        {
+          "name": "页面无横向溢出",
+          "pass": true,
+          "detail": "{\"scrollWidth\":1920,\"innerWidth\":1920,\"columns\":2,\"cardWidths\":[683,683,683,683],\"cardTops\":[1180,1180,1868,1868],\"headerHeight\":87,\"uploadVisible\":true,\"categoryScrollable\":false}"
+        },
+        {
+          "name": "四宫格保持两列",
+          "pass": true,
+          "detail": "columns=2"
+        },
+        {
+          "name": "四张卡片等宽",
+          "pass": true,
+          "detail": "683,683,683,683"
+        },
+        {
+          "name": "上传入口可见",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "大图弹窗可打开",
+          "pass": true,
+          "detail": "{\"dialogWidth\":1239.94482421875,\"dialogHeight\":833.3536376953125,\"viewportWidth\":1920,\"viewportHeight\":1080,\"closeVisible\":true,\"stageWidth\":878.9608764648438,\"stageHeight\":639.9715576171875,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "弹窗不超出视口宽度",
+          "pass": true,
+          "detail": "{\"dialogWidth\":1239.94482421875,\"dialogHeight\":833.3536376953125,\"viewportWidth\":1920,\"viewportHeight\":1080,\"closeVisible\":true,\"stageWidth\":878.9608764648438,\"stageHeight\":639.9715576171875,\"bodyOverflow\":\"hidden\"}"
+        },
+        {
+          "name": "打开弹窗锁定背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "对比滑杆可操作",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "下载按钮可触达",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "当前视口可导出 PNG",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "关闭弹窗恢复背景滚动",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "最多选择四款",
+          "pass": true,
+          "detail": ""
+        },
+        {
+          "name": "第五款给出提示",
+          "pass": true,
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "rotation": [
+    {
+      "name": "动态旋转后无横向溢出",
+      "pass": true,
+      "detail": "{\"scrollWidth\":844,\"innerWidth\":844,\"columns\":2}"
+    },
+    {
+      "name": "动态旋转后仍为两列",
+      "pass": true,
+      "detail": "columns=2"
+    },
+    {
+      "name": "动态旋转后大图可操作",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "summary": [
+    {
+      "name": "无浏览器脚本错误",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

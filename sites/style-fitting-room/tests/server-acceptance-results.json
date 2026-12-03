@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "name": "服务端配置状态被识别",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "已配置时不再显示待配置",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "打开弹窗不自动生成",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "点击生成后恰好请求一次",
+      "pass": true,
+      "detail": "{\"count\":1}"
+    },
+    {
+      "name": "独立重绘指令包含构图约束",
+      "pass": true,
+      "detail": "Redraw the input image as a polished cel-shaded anime illustration. Use clean confident linework, flat controlled shadow shapes, a limited saturated palette, and crisp readable features. Preserve the exact number of subjects, recognizable facial features, hairstyle, clothing, pose, hand structure, object placement, camera framing, and composition. Do not crop, do not add subjects, do not add text or watermark. Style strength 91%; preserve source detail 88%."
+    },
+    {
+      "name": "参数被发送到服务端",
+      "pass": true,
+      "detail": "{\"strength\":\"91\",\"detail\":\"88\",\"imageSize\":1968260}"
+    },
+    {
+      "name": "服务端结果归一化为原图比例",
+      "pass": true,
+      "detail": "{\"width\":869,\"height\":583}"
+    },
+    {
+      "name": "服务端结果可导出 PNG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无脚本错误",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "last": {
+    "prompt": "Redraw the input image as a polished cel-shaded anime illustration. Use clean confident linework, flat controlled shadow shapes, a limited saturated palette, and crisp readable features. Preserve the exact number of subjects, recognizable facial features, hairstyle, clothing, pose, hand structure, object placement, camera framing, and composition. Do not crop, do not add subjects, do not add text or watermark. Style strength 91%; preserve source detail 88%.",
+    "strength": "91",
+    "detail": "88",
+    "imageSize": 1968260
+  }
+}
