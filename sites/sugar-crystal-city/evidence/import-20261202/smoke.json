@@ -1,0 +1,61 @@
+{
+  "id": "sugar-crystal-city",
+  "checks": {
+    "desktop": {
+      "bodyText": "拖动球体 · 空白处旋转 · 滚轮 / 双指缩放\n黄昏 · 18:42\n车流运行中\n\n正在点亮糖晶都市…\n\nSUGAR CRYSTAL CITY\n\n糖晶都市\n\n把一座城市，装进一颗会呼吸的果冻。\n\n巡游\n昼夜\n让城市慢慢亮起来\n白天\n黄昏\n深夜\n天气\n晴朗\n晴朗\n多云\n雨\n雪\n果冻色\n#9FE3C8\n暖色\n冷色\n软硬度\n柔软 Q 弹\n紧实\n柔软\n摇一摇\n再弹一次\n前灯\n尾灯\n夜间看得更清楚",
+      "canvases": [
+        {
+          "height": 770,
+          "width": 1250
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "糖晶都市 · 实时 3D 果冻城市",
+      "url": "http://127.0.0.1:8772/sites/sugar-crystal-city/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 13.466667,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "SUGAR CRYSTAL CITY\n\n糖晶都市\n巡游\n微缩城市 · 实时 3D\n黄昏 · 18:42\n车流运行中\n昼夜\n让城市慢慢亮起来\n白天\n黄昏\n深夜\n天气\n晴朗\n晴朗\n多云\n雨\n雪\n果冻色\n#9FE3C8\n暖色\n冷色\n软硬度\n柔软 Q 弹\n紧实\n柔软\n摇一摇\n再弹一次\n前灯\n尾灯\n夜间看得更清楚",
+      "canvases": [
+        {
+          "height": 471,
+          "width": 364
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "糖晶都市 · 实时 3D 果冻城市",
+      "url": "http://127.0.0.1:8772/sites/sugar-crystal-city/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "passed": true
+}
