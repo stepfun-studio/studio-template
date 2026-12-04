@@ -125,8 +125,6 @@ error 为同一参数下重建点与输入样本的二维距离 RMS ÷ 输入轮
 
 目录登记位于根 [catalog.json](../../catalog.json)：`fourier-pelican` / `creative` / `ink`。已有条目及顺序保持不变。`python3 scripts/validate-catalog.py` 通过，唯一 WARN 是仓库原有 `step-studio` 封面超过建议 1 MiB，本模板没有媒体警告。
 
-**PR 不等于已上架。** 合并后，由目标 Studio 环境负责人选择包含模板、目录和媒体的同一个已合并完整 SHA，更新服务端 `STUDIO_TEMPLATE_REF`，再验收空闲封面、hover/键盘聚焦播放、选中预览、详情预览与视频失败回退。本提交未修改 Studio 配置、未部署生产环境，也不将未合并分支作为正式清单。详见[上架流程](../../docs/template-publishing.md)。
-
 ## 许可与署名
 
 本实现未指定独立开源代码许可证，不额外宣称 MIT 或无限制商用。鹈鹕路径按提交者提供的角色参考图重新描绘；原始位图未包含在仓库中。角色、品牌标识及其相关权利仍归相应权利方，提交本模板不构成额外商标/角色授权；对外再分发前请确认相应权利。

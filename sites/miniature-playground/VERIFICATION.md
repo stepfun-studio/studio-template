@@ -21,7 +21,7 @@ Node 26.12.0 / npm 11.20.0 环境中，`npm ci` 提示 esbuild postinstall 未�
 
 Chrome 158.0.8127.37，通过 `agent-browser` 连接本地 CDP；HTTP 地址 `/sites/miniature-playground/`。
 
-33 项程序化浏览器断言通过，原始结果：[browser-results.json](../../design-kb/shipped/miniature-playground/browser-results.json)。
+33 项程序化浏览器断言通过。
 
 - 加载完成、787 网格、运行资源同源，正常运行无页面异常。
 - 全景、大象滑梯、秋千、俯视四个按钮逐一点击，镜头位置实际改变。
@@ -40,8 +40,6 @@ Chrome 158.0.8127.37，通过 `agent-browser` 连接本地 CDP；HTTP 地址 `/s
 - **WebGL 失败**：初始化前让 WebGL context 返回 null，页面显示「乐园加载失败…Error creating WebGL context」，不会永久停在正常加载文字；此用例产生预期错误，不计入正常运行零异常。
 - **图像审查**：默认场景、正/右/背/左四方位、俯视、灰模、设施近景、黄昏及手机图逐张打开检查；未见背面剔除造成的缺失面。保留原有艺术化比例，未作实际设备尺寸或安全认证。
 
-截图与证据：[归档目录](../../design-kb/shipped/miniature-playground/)。例：[默认](../../design-kb/shipped/miniature-playground/desktop.png)、[背面](../../design-kb/shipped/miniature-playground/orbit-back.png)、[秋千细节](../../design-kb/shipped/miniature-playground/swing.png)、[手机](../../design-kb/shipped/miniature-playground/mobile-390.png)、[失败提示](../../design-kb/shipped/miniature-playground/webgl-fallback.png)。
-
 ## 预览素材
 
 | 文件 | 规格 |
@@ -51,7 +49,7 @@ Chrome 158.0.8127.37，通过 `agent-browser` 连接本地 CDP；HTTP 地址 `/s
 
 视频由 `agent-browser record start … --fps 15` 录制实际页面，展示全景 → 大象滑梯 → 全景，设施动画始终运行。随后仅通过 ffmpeg 编码/压缩、去音轨、faststart；没有拼截图或生成假交互。
 
-PNG 在 Pillow 与 Chrome 中实际解码。Chrome 视频验证 seek 至 **4.000 秒**，播放至 **4.7032 秒**，帧内容变化、末尾循环通过，`video.error=null`。本地 Python HTTP 服务的 Range 行为受限，因此浏览器校验采用同源完整 fetch → Blob URL；这验证媒体本身，不代替部署环境的 HTTP/画廊集成验收。见 [browser-media.json](../../design-kb/shipped/miniature-playground/browser-media.json)、[录屏缩览](../../design-kb/shipped/miniature-playground/video-contact.png)。缩览最后空格是排版留空，不是视频黑帧。
+PNG 在 Pillow 与 Chrome 中实际解码。Chrome 视频验证 seek 至 **4.000 秒**，播放至 **4.7032 秒**，帧内容变化、末尾循环通过，`video.error=null`。本地 Python HTTP 服务的 Range 行为受限，因此浏览器校验采用同源完整 fetch → Blob URL；这验证媒体本身，不代替部署环境的 HTTP/画廊集成验收。
 
 SHA-256：
 
@@ -60,8 +58,6 @@ dist/playground.js  c856c04402f6efeba1d0b6b075ba612cb27861768c00aee4399124e4da19
 preview/cover.png   9b305394de3cc82f34c1537a76c8b90856b73771c8ff9437c71124e1c92a0448
 preview/video.mp4   47362186d7c9ea67e227dd64ac5f20cae77ebd4af0c7c16f810be75b63a2a669
 ```
-
-原文件/官方 vendor hash 与构建检查见 [static-results.json](../../design-kb/shipped/miniature-playground/static-results.json)。
 
 ## 发布边界
 

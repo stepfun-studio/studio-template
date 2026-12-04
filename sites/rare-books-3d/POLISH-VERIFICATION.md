@@ -35,10 +35,7 @@ was checked with a cache-busting query to avoid the previously cached HTML.
 | Runtime | No browser error records; production debug bridge is absent |
 | Catalog | 6 scenes / 23 templates pass; only existing `step-studio` cover-size warning |
 
-Durable screenshots:
-- [Final cover](preview/cover.png)
-- [Production overview](../../design-kb/shipped/rare-books-3d-polish/overview.png)
-- [Production mobile](../../design-kb/shipped/rare-books-3d-polish/mobile.png)
+[Final cover](preview/cover.png).
 
 The other working-angle screenshots were inspected from the dedicated temporary
 capture directory. Book dimensions are inferred exhibition proportions, not

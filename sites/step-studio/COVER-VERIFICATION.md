@@ -46,8 +46,7 @@ reliable seeking path, so decoded-video seeking was verified from a fetched Blob
 - Export strips inherited screenshot color-profile metadata so the published
   browser-decoded RGB values match the captured RGB values exactly.
 
-Evidence: [cover](preview/cover.png) and
-[400px thumbnail](../../design-kb/shipped/step-studio-cover/thumbnail.png).
+Evidence: [cover](preview/cover.png).
 
 ## Delivery gate
 
