@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蓝晒实验室 · Cyanotype Lab</title>
+  <meta name="description" content="一间俯视视角的植物蓝晒工作台：水彩纸、植物标本、毛刷、感光药剂、玻璃压板与水洗托盘。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Caveat:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=20261128-1055">
+</head>
+<body>
+  <main class="stage">
+
+    <!-- ========== 顶部：标题 + 工艺流程 ========== -->
+    <header class="masthead">
+      <h1 class="masthead__title">Cyanotype <em>Lab</em></h1>
+
+      <ol class="process" aria-label="工艺流程">
+        <li class="process__step process__step--active">
+          <span class="process__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M8 29c5-1 9-4 13-9l7-7-5-5-7 7c-5 4-8 8-8 14Z" fill="currentColor" opacity=".16"/>
+              <path d="m8 29 5-2 4 4-5 2c-2 1-5-1-4-4Z" fill="currentColor"/>
+              <path d="m18 16 6 6M23 11l6 6M27 7l6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M5 36c7 0 13-2 18-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="process__label">涂布</span>
+        </li>
+        <li class="process__step">
+          <span class="process__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <rect x="7" y="5" width="26" height="30" rx="1.5" fill="currentColor" opacity=".1"/>
+              <path d="M11 9h18M11 31h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M27 13c-7 0-12 4-12 11 7 0 12-4 12-11Z" fill="currentColor" opacity=".28"/>
+              <path d="M27 13c-7 0-12 4-12 11 7 0 12-4 12-11Zm0 0-8 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 16v5M31 20v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="process__label">构图</span>
+        </li>
+        <li class="process__step">
+          <span class="process__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="7" fill="currentColor" opacity=".28"/>
+              <circle cx="20" cy="20" r="7" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="m17 20 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="process__label">曝光</span>
+        </li>
+        <li class="process__step">
+          <span class="process__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M5 20h30l-4 12H9L5 20Z" fill="currentColor" opacity=".12"/>
+              <path d="M5 20h30l-4 12H9L5 20ZM9 32v3M31 32v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 7c0 0-5 5-5 9a5 5 0 0 0 10 0c0-4-5-9-5-9Z" fill="currentColor" opacity=".3"/>
+              <path d="M20 7c0 0-5 5-5 9a5 5 0 0 0 10 0c0-4-5-9-5-9Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 24c3-2 5 2 8 0s5 2 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="process__label">显影</span>
+        </li>
+        <li class="process__step">
+          <span class="process__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <path d="M11 32c7-4 12-11 15-23" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M18 23c-5 0-8-3-8-8 5 0 8 3 8 8Z" fill="currentColor" opacity=".12"/>
+              <path d="M18 23c-5 0-8-3-8-8 5 0 8 3 8 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M23 16c0-5 3-8 8-8 0 5-3 8-8 8Z" fill="currentColor" opacity=".12"/>
+              <path d="M23 16c0-5 3-8 8-8 0 5-3 8-8 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="m16 30 4 4 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="process__label">完成</span>
+        </li>
+      </ol>
+
+      <div class="coating-progress coating-progress--inline" data-role="coating-progress">
+        <div class="coating-progress__row">
+          <span data-role="coating-label">涂布进度 0%</span>
+          <span class="coating-progress__done" data-role="coating-done" hidden>涂布完成</span>
+        </div>
+        <div class="coating-progress__track" role="progressbar" aria-label="感光液覆盖率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-role="coating-track">
+          <span class="coating-progress__fill" data-role="coating-fill"></span>
+        </div>
+      </div>
+
+      <div class="masthead__rule" role="presentation"></div>
+    </header>
+
+    <div class="instruction-bar">
+      <span class="sheet__hint">第一步 · 点击毛刷，将感光液涂满画纸至 100%</span>
+      <div class="stage-actions paper-actions">
+        <button type="button" data-role="finish-coating" disabled>完成涂布</button>
+        <button type="button" data-role="finish-composition" hidden disabled>完成构图</button>
+        <button type="button" data-role="finish-develop" hidden disabled>完成显影</button>
+        <button type="button" data-role="restart" hidden>再创作一幅</button>
+      </div>
+    </div>
+
+    <!-- ========== 工作台 ========== -->
+    <div class="bench">
+
+      <!-- 中央：工具与画纸同一工作台 -->
+      <div class="creation-zone">
+        <section class="tools tools--left" aria-label="涂布工具">
+          <figure class="tool tool--brush" data-role="brush" role="button" tabindex="0" aria-pressed="false" aria-label="切换感光液涂布模式" title="点击毛刷进入涂布模式">
+            <span data-art="brush"></span>
+          </figure>
+          <div class="brush-sizes" role="group" aria-label="笔刷大小">
+            <button type="button" class="brush-size" data-brush-size="0" aria-label="小号笔刷" aria-pressed="false" title="小号笔刷"><span></span></button>
+            <button type="button" class="brush-size is-selected" data-brush-size="1" aria-label="中号笔刷" aria-pressed="true" title="中号笔刷"><span></span></button>
+            <button type="button" class="brush-size" data-brush-size="2" aria-label="大号笔刷" aria-pressed="false" title="大号笔刷"><span></span></button>
+          </div>
+          <figure class="tool tool--bottle" data-role="ink" role="button" tabindex="0" aria-label="感光药剂" title="点击感光药剂为毛刷蘸墨">
+            <span data-art="bottle"></span>
+          </figure>
+        </section>
+
+        <div class="paper-column">
+        <div class="sheet-wrap">
+          <article class="sheet" aria-label="水彩纸">
+            <div class="sheet__inner">
+              <div class="plate-head">
+                <p class="plate-head__kicker">PLATE No. 07</p>
+                <div class="plate-head__line" role="presentation"></div>
+                <p class="plate-head__title">Botanical Sun Prints</p>
+              </div>
+
+              <div class="sheet__canvas" data-role="canvas">
+                <div class="plant-layer" data-role="plant-layer" aria-label="植物构图区"></div>
+                <div class="selection" data-role="selection" hidden>
+                  <button type="button" class="selection__handle selection__handle--rotate" data-role="rotate" aria-label="旋转植物" title="旋转"></button>
+                  <button type="button" class="selection__handle selection__handle--scale" data-role="scale" aria-label="缩放植物" title="缩放"></button>
+                  <button type="button" class="selection__handle selection__handle--delete" data-role="delete" aria-label="删除植物" title="删除">×</button>
+                </div>
+                <canvas class="coating-layer" data-role="coating-layer" aria-label="感光液涂抹层"></canvas>
+                <canvas class="develop-layer" data-role="develop-layer" aria-label="喷水显影层"></canvas>
+              </div>
+
+              <footer class="plate-foot">
+                <span>Cold-pressed · 300 gsm</span>
+                <span class="plate-foot__no">MMXXVI</span>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <section class="specimens" aria-label="植物标本">
+          <div class="specimens-lock" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <defs>
+                <linearGradient id="lockBodyFront" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop offset="0" stop-color="#f7e8b8"/>
+                  <stop offset="0.48" stop-color="#d9b85f"/>
+                  <stop offset="1" stop-color="#9a6f24"/>
+                </linearGradient>
+                <linearGradient id="lockBodySide" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#b88432"/>
+                  <stop offset="1" stop-color="#5f3d12"/>
+                </linearGradient>
+                <linearGradient id="lockMetal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff4cf"/>
+                  <stop offset="0.35" stop-color="#d8bc78"/>
+                  <stop offset="0.7" stop-color="#8b692e"/>
+                  <stop offset="1" stop-color="#e4cb8d"/>
+                </linearGradient>
+                <clipPath id="lockBodyClip">
+                  <path d="M18 28h28a5 5 0 0 1 5 5v20a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V33a5 5 0 0 1 5-5Z"/>
+                </clipPath>
+              </defs>
+              <ellipse cx="33" cy="57" rx="19" ry="4.5" fill="#020c18" opacity=".42"/>
+              <g class="lock-shackle">
+                <path d="M21 29V19a11 11 0 0 1 22 0v10" fill="none" stroke="#5f3d12" stroke-width="8" stroke-linecap="round" opacity=".5" transform="translate(2 2)"/>
+                <path d="M21 29V19a11 11 0 0 1 22 0v10" fill="none" stroke="url(#lockMetal)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M22 18a10 10 0 0 1 17-3" fill="none" stroke="#fff4cf" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <path d="M18 28h28a5 5 0 0 1 5 5v20a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V33a5 5 0 0 1 5-5Z" fill="url(#lockBodySide)" transform="translate(3 2)"/>
+              <path d="M18 28h28a5 5 0 0 1 5 5v20a6 6 0 0 1-6 6H19a6 6 0 0 1-6-6V33a5 5 0 0 1 5-5Z" fill="url(#lockBodyFront)" stroke="#f7e8b8" stroke-opacity=".55" stroke-width="1.2"/>
+              <path d="M20 32.5c8 2.8 18 2.8 26 0" fill="none" stroke="#fff4cf" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+              <path d="M17 36v16c0 4 3 6 6 6" fill="none" stroke="#fff4cf" stroke-width="1.1" stroke-linecap="round" opacity=".45"/>
+              <g clip-path="url(#lockBodyClip)">
+                <circle cx="32" cy="43" r="4.6" fill="#6f4b16" opacity=".35"/>
+                <circle cx="32" cy="42" r="4.1" fill="#fff1bd" stroke="#9a6f24" stroke-width="1"/>
+                <path d="M32 45v6" stroke="#6f4b16" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M31 45v5" stroke="#fff1bd" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
+              </g>
+            </svg>
+          </div>
+          <div class="specimens__items">
+            <figure class="item item--fern" tabindex="0" role="button" aria-label="添加蕨类标本" data-plant-source="fern">
+              <span class="item__art" data-art="fern"></span>
+              <figcaption class="item__tag"><b>蕨</b>Polypodiopsida</figcaption>
+            </figure>
+            <figure class="item item--ginkgo" tabindex="0" role="button" aria-label="添加银杏叶标本" data-plant-source="ginkgo">
+              <span class="item__art" data-art="ginkgo"></span>
+              <figcaption class="item__tag"><b>银杏</b>Ginkgo biloba</figcaption>
+            </figure>
+            <figure class="item item--clover" tabindex="0" role="button" aria-label="添加三叶草标本" data-plant-source="clover">
+              <span class="item__art" data-art="clover"></span>
+              <figcaption class="item__tag"><b>三叶草</b>Trifolium</figcaption>
+            </figure>
+            <figure class="item item--daisy" tabindex="0" role="button" aria-label="添加雏菊标本" data-plant-source="daisy">
+              <span class="item__art" data-art="daisy"></span>
+              <figcaption class="item__tag"><b>雏菊</b>Bellis perennis</figcaption>
+            </figure>
+            <figure class="item item--dandelion" tabindex="0" role="button" aria-label="添加蒲公英标本" data-plant-source="dandelion">
+              <span class="item__art" data-art="dandelion"></span>
+              <figcaption class="item__tag"><b>蒲公英</b>Taraxacum</figcaption>
+            </figure>
+            <figure class="item item--twig" tabindex="0" role="button" aria-label="添加细枝标本" data-plant-source="twig">
+              <span class="item__art" data-art="twig"></span>
+              <figcaption class="item__tag"><b>细枝</b>Twig &amp; leaves</figcaption>
+            </figure>
+          </div>
+        </section>
+        </div>
+
+        <section class="tools tools--right" aria-label="曝光与显影工具">
+          <figure class="tool tool--glass" aria-label="玻璃压板" title="玻璃压板">
+            <span data-art="glass"></span>
+          </figure>
+          <figure class="tool tool--timer" data-role="timer" role="button" tabindex="0" aria-label="开始曝光计时" title="曝光计时器">
+            <span data-art="timer"></span>
+          </figure>
+          <figure class="tool tool--tray" data-role="develop" role="button" tabindex="0" aria-label="水洗显影" title="水洗托盘">
+            <span class="develop-tray" data-art="tray"></span>
+            <span class="develop-can" data-art="wateringCan"></span>
+          </figure>
+        </section>
+      </div>
+
+    </div>
+
+    <section class="work-gallery" data-role="gallery" aria-label="作品记录" hidden>
+      <span class="work-gallery__label">Works · 作品记录</span>
+      <div class="work-gallery__items" data-role="gallery-items"></div>
+    </section>
+
+    <footer class="workbench-footer">
+      <div class="footer-status">
+        <div class="composition-bar">
+          <span data-role="plant-count">纸上植物 · 0</span>
+          <button type="button" data-role="clear" disabled>清空纸张</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="result-modal" data-role="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+    <div class="result-modal__sheet">
+      <p class="result-modal__kicker">CYANOTYPE · PLATE <span data-role="result-number">01</span></p>
+      <h2 id="result-title">你的植物蓝晒</h2>
+      <img data-role="result-image" alt="完成的植物蓝晒作品">
+      <p class="result-modal__note">光与植物，留在纸上。</p>
+      <button type="button" data-role="result-restart">再做一张</button>
+    </div>
+  </div>
+
+  <script src="js/art.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/composition-state.js"></script>
+  <script src="js/composition.js"></script>
+  <script src="js/coating.js"></script>
+  <script src="js/develop.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

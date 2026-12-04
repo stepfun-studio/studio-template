@@ -6,25 +6,50 @@
   <meta name="theme-color" content="#0d1a21">
   <meta name="description" content="跟着一只紫色小鹈鹕，沿着水的线索，横向走过上海的历史。">
   <title>沿水而生 · 小鹈走过上海</title>
-  <link rel="stylesheet" href="styles.css?v=20261111-crossing">
+  <link rel="stylesheet" href="styles.css?v=20261119-nine-cover">
+  <link rel="stylesheet" href="cover.css?v=20261119-nine-cover">
   <script src="icons.js?v=20261109" defer></script>
-  <script src="app.js?v=20261110a" defer></script>
+  <script src="app.js?v=20261119-nine-cover" defer></script>
 </head>
-<body data-theme="dark" data-chapter="prologue">
+<body data-theme="dark" data-chapter="cover">
   <a class="skip-link" href="#story">跳到上海长卷</a>
   <header class="topbar">
-    <a class="brand" href="#prologue" aria-label="回到上海长卷开篇"><img class="brand-mark" src="assets/brand-peli-shanghai.svg" width="32" height="32" alt=""><span>ALONG THE WATER <em>／ 上海</em></span></a>
-    <div class="topbar-right"><span class="topbar-edition">一只小鹈的城市漫游记</span><button class="text-button js-only" id="open-sources" type="button" aria-haspopup="dialog" aria-controls="sources-dialog"><span class="icon" data-icon="bookOpen"></span><span>史料</span></button><span class="topbar-count" id="chapter-count">00 / 09</span></div>
+    <a class="brand" href="#cover" aria-label="回到九图封面"><img class="brand-mark" src="assets/brand-peli-shanghai.svg" width="32" height="32" alt=""><span>ALONG THE WATER <em>／ 上海</em></span></a>
+    <div class="topbar-right"><span class="topbar-edition">一只小鹈的城市漫游记</span><button class="text-button js-only" id="open-sources" type="button" aria-haspopup="dialog" aria-controls="sources-dialog"><span class="icon" data-icon="bookOpen"></span><span>史料</span></button><span class="topbar-count" id="chapter-count">00 / 10</span></div>
   </header>
 
   <main class="story" id="story" tabindex="0" aria-label="上海历史横向长卷，滚轮、左右方向键或触摸滑动浏览">
+    <section class="panel cover-panel" id="cover" data-short="总览" data-year="封面" aria-labelledby="cover-title">
+      <div class="cover-layout">
+        <div class="cover-copy">
+          <p class="cover-kicker">一座城市的水岸记忆</p>
+          <h1 id="cover-title">沿水而生</h1>
+          <p class="cover-subtitle">小鹈走过上海</p>
+          <p class="cover-description">跟着一只小鹈，从崧泽聚落到跨江都市，沿着水的线索，走过上海。</p>
+          <button class="cover-start js-only" id="start-cue" type="button" aria-label="开始漫游，前往一笔水"><span>开始漫游</span><span class="icon" data-icon="arrowRight"></span></button>
+          <noscript><a class="cover-start" href="#prologue">开始漫游 →</a></noscript>
+          <p class="cover-hint js-only" aria-hidden="true">滚动 / → 展开长卷</p>
+        </div>
+        <figure class="cover-mosaic" aria-label="从崧泽到世界，九幅上海时代图景">
+          <div class="cover-tile" style="--by:83%"><img src="assets/plates/02-songze.png" width="1200" height="750" alt="崧泽：湿地、聚落与陶猪" decoding="async" fetchpriority="high" draggable="false"><img class="cover-tile-bird" src="assets/birds/02-songze-clay-pig.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:70%"><img src="assets/plates/03-river-port-and-county.png" width="1200" height="750" alt="从河港到上海县：帆船靠岸，屋舍沿河生长" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/03-river-ferryman.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:83%"><img src="assets/plates/04-waterworks-and-weaving.png" width="1200" height="750" alt="治水与江南市镇：水闸和织机" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/04-loom-shuttle.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:83%"><img src="assets/plates/05-treaty-port.png" width="1200" height="750" alt="1843开埠：旧城与租界的边界、驶入黄浦江的蒸汽船" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/05-port-chart.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:82%"><img src="assets/plates/06-modern-metropolis.png" width="1200" height="750" alt="近代大都市：电车、报童与街道霓虹" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/06-neon-newsbird.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:79%"><img src="assets/plates/07-interruption-and-recovery.png" width="1200" height="750" alt="断裂与重建：战争中的离散与生活的接续" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/07-bindle-and-mending.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:72%"><img src="assets/plates/08-municipal-boundary.png" width="1200" height="750" alt="城市边界展开：1958年十县分两批划入上海的示意地图" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/08-boundary-mapper.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:78%"><img src="assets/plates/09-across-the-river.png" width="1200" height="750" alt="跨江生长：桥梁、轨道与陆家嘴天际线" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/09-bridge-and-metro.svg" width="512" height="512" alt="" draggable="false"></div>
+          <div class="cover-tile" style="--by:80%"><img src="assets/plates/10-from-water-to-the-world.png" width="1200" height="750" alt="从水到世界：从上海伸向长江口与世界的航线" decoding="async" draggable="false"><img class="cover-tile-bird" src="assets/birds/10-worldward-flight.svg" width="512" height="512" alt="" draggable="false"></div>
+        </figure>
+      </div>
+    </section>
     <section class="panel" id="prologue" data-short="起点" data-year="序" style="--glow:#7fa6a4" aria-labelledby="cap-prologue">
       <figure class="plate">
         <div class="scene">
           <img src="assets/plates/01-one-stroke-of-water.png" width="1200" height="750" alt="一笔水：墨色水线在纸面上分流，淡青色等线示意不断变化的潮岸。" fetchpriority="high">
           <div class="scene-bird" aria-hidden="true" style="--bx:89%;--by:79%"><span class="bird-walk"><span class="bird-rig"><img src="assets/birds/01-water-brush.svg" width="512" height="512" alt=""></span></span></div>
         </div>
-        <figcaption class="caption" id="cap-prologue"><h1>一笔水</h1><p>水网与潮岸，从一条水线开始。画面是叙事示意。</p></figcaption>
+        <figcaption class="caption" id="cap-prologue"><h2>一笔水</h2><p>水网与潮岸，从一条水线开始。画面是叙事示意。</p></figcaption>
         <aside class="plate-note" aria-label="小鹈注"><span class="note-label">小鹈注</span><p>这里的线是水的线索，不是六千年来位置不变的同一条河。</p></aside>
       </figure>
     </section>
@@ -128,9 +153,6 @@
       </figure>
     </section>
   </main>
-
-  <button class="start-cue js-only" id="start-cue" type="button" aria-label="开始，前往崧泽"><span>开始</span><span class="icon" data-icon="arrowRight"></span></button>
-  <p class="browse-hint js-only" aria-hidden="true">滚动 / → 翻页</p>
 
   <footer class="story-nav js-only" aria-label="章节导航">
     <button class="nav-arrow" id="prev" type="button" aria-label="上一章节" disabled><span class="icon" data-icon="arrowLeft"></span></button>

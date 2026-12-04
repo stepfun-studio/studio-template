@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=1920, height=1080" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>StepCode · iPhone Duo</title>
 <script src="vendor/gsap.min.js"></script>
 <style>
@@ -30,7 +30,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--
   -webkit-mask-image: radial-gradient(1000px 620px at 50% 50%, black, transparent 78%); mask-image: radial-gradient(1000px 620px at 50% 50%, black, transparent 78%); opacity: 0; }
 #bloom { left: 460px; top: 140px; width: 1000px; height: 800px; background: radial-gradient(closest-side, rgba(255,255,255,0.11), transparent); }
 
-/* ═══ iPhone Duo — real proportions: each panel 84.1×117.8mm, unfolded 164.6×117.8mm ═══ */
+/* ═══ iPhone Duo — original scene geometry: two 500×700 panels ═══ */
 #scene { perspective: 2600px; }
 #dev { left: 460px; top: 190px; width: 1000px; height: 700px; transform-style: preserve-3d; }
 .panel { position: absolute; top: 0; width: 500px; height: 700px; transform-style: preserve-3d; }
@@ -163,9 +163,152 @@ html, body { background: #1A1A1A; }
 }
 #eyebrow div::after { content:''; position:absolute; inset:0; border-radius:inherit; padding:1.5px; pointer-events:none;
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; background: linear-gradient(140deg, rgba(255,255,255,0.55), rgba(255,255,255,0.08) 38%, rgba(255,255,255,0.02) 62%, rgba(255,255,255,0.28)); }
+/* Interactive shell: source colors/type, responsive viewport and stable device poses. */
+:root {
+  --ui-gap: 16px; --ui-space: 28px; --ui-small: 12px; --ui-text: 14px;
+  --ui-control: 44px; --ui-radius: 8px; --ui-motion: 180ms;
+  --screen-text: 22px; --screen-small: 16px; --screen-control: 54px;
+  --screen-space: 20px; --screen-line: 1.6; --stage-scale: 1;
+}
+html, body { width:100%; height:auto; min-height:100%; overflow-x:clip; }
+body { color:var(--ink); font-family:var(--font),var(--font-cn); }
+button,input { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:default; opacity:.4; }
+button:focus-visible,input:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible { outline:2px solid var(--blue-3); outline-offset:4px; }
+[hidden] { display:none!important; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.site-rail { max-width:1600px; min-height:86px; margin:auto; padding:var(--ui-gap) var(--ui-space); display:flex; align-items:center; justify-content:space-between; gap:var(--ui-gap); }
+.identity { display:flex; align-items:baseline; gap:var(--ui-gap); }
+.identity strong { font-size:20px; font-weight:500; letter-spacing:-.04em; }
+.identity span { font:var(--ui-small) var(--font-mono); color:var(--muted); }
+.mode-nav { display:flex; align-items:center; gap:4px; }
+.ui-button { min-height:var(--ui-control); padding:0 var(--ui-gap); border:1px solid var(--hair); border-radius:var(--ui-radius); background:transparent; font-size:var(--ui-text); transition:background var(--ui-motion),color var(--ui-motion); }
+.ui-button:hover:not(:disabled) { background:var(--raised); }
+.mode-nav .ui-button { border-color:transparent; color:var(--muted); }
+.mode-nav .ui-button[aria-pressed="true"] { color:var(--ink); background:var(--raised); }
+.ui-button.accent { background:var(--blue); color:var(--bg); border-color:var(--blue); font-weight:600; }
+.ui-button.accent:hover { background:var(--blue-3); }
+#stage { position:relative; height:calc(100svh - 178px); min-height:360px; overflow:hidden; }
+#main { position:absolute; left:50%; top:50%; transform-origin:center; transform:translate(-50%,-50%) scale(var(--stage-scale)); }
+body[data-view="demo"] #main { overflow:visible; }
+#stage-caption { font-size:var(--ui-small); color:var(--muted); line-height:1.6; }
+.stage-tools { min-height:92px; max-width:1500px; margin:auto; padding:var(--ui-gap) var(--ui-space); border-top:1px solid var(--hair); display:flex; align-items:center; justify-content:space-between; gap:var(--ui-gap); }
+.tool-group { display:flex; align-items:center; gap:var(--ui-gap); }
+#demo-tools { margin-left:auto; }
+#mobile-screens { display:none; gap:4px; }
+#mobile-screens button[aria-pressed="true"] { color:var(--blue-3); border-color:var(--blue-3); }
+#film-tools { width:min(620px,100%); }
+#film-progress { flex:1; min-width:60px; accent-color:var(--blue); cursor:pointer; }
+#film-time { font:var(--ui-small) var(--font-mono); white-space:nowrap; color:var(--muted); }
+#try-demo { left:1060px; top:824px; min-height:66px; padding:0 28px; font-size:23px; display:flex; align-items:center; gap:42px; }
+#try-demo span { font-size:28px; font-weight:400; }
+body[data-view="demo"] #eyebrow,body[data-view="demo"] #head,body[data-view="demo"] .feat,body[data-view="demo"] #meta,
+body:not([data-view="overview"]) #try-demo { visibility:hidden; }
+body:not([data-view="film"]) .acursor,body:not([data-view="film"]) .cvcur { display:none; }
+#scene { pointer-events:none; }
+body[data-view="demo"] .disp[data-interactive="true"] { pointer-events:auto; }
+.screen-content { position:absolute; inset:0; border-radius:inherit; overflow:hidden; }
+#rglow,#grid,#bloom,#lm-amb { pointer-events:none; }
+#l-new { border:0; text-align:left; }
+#l-search { border:0; outline-offset:-3px; }
+#l-search::placeholder { color:var(--muted); }
+#l-tabs button { border:0; background:none; font-size:inherit; padding-bottom:4px; }
+#l-list { bottom:40px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--ti-2) transparent; }
+#l-list .row { width:100%; border:0; background:transparent; text-align:left; }
+#l-list .row.on { background:var(--raised); }
+#l-list .row:hover { background:var(--raised); }
+#l-list .rt { text-overflow:ellipsis; }
+#l-list .rm { flex-shrink:0; }
+#l-list .empty-list { font-family:var(--font-cn); font-size:var(--screen-text); color:var(--muted); padding:var(--screen-space); line-height:var(--screen-line); }
+#l-list .row:focus-visible { outline-offset:-3px; }
+#r-chat { bottom:130px; overflow-y:auto; padding-bottom:var(--screen-space); scrollbar-width:thin; scrollbar-color:var(--ti-2) transparent; }
+#r-chat .bub + .bub { margin-top:var(--screen-space); }
+.bub,.atext { white-space:pre-wrap; overflow-wrap:anywhere; }
+.acard .atext { margin-top:8px; }
+.reply-label { color:var(--blue-3); font-family:var(--font-mono); font-size:var(--screen-small); }
+.empty-chat { font-family:var(--font-cn); font-size:var(--screen-text); color:var(--muted); line-height:1.9; padding:var(--screen-space) 0; }
+.composer { display:flex; align-items:center; gap:8px; }
+.composer input { min-width:0; flex:1; width:100%; border:0; background:transparent; font-family:var(--font-cn); }
+.composer input::placeholder { color:var(--muted); }
+.composer .send { flex-shrink:0; border:0; color:var(--bg); font-weight:600; }
+#cv-input { padding-right:8px; }
+#cv-input .send { width:38px; height:38px; line-height:1; border-radius:50%; background:var(--blue); }
+#cv-chat { display:none; }
+body[data-view="demo"] #cv-user,body[data-view="demo"] #cv-reply,body[data-view="demo"] #cv-prev { display:none; }
+body[data-view="demo"] #cv-chat { display:block; position:absolute; inset:100px 28px 172px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--ti-2) transparent; }
+body[data-view="demo"] #l-title { font-size:26px; top:24px; }
+body[data-view="demo"] #l-count { font-size:var(--screen-small); top:30px; }
+body[data-view="demo"] #l-new,body[data-view="demo"] #l-search { font-size:var(--screen-text); }
+body[data-view="demo"] #l-tabs { font-size:var(--screen-text); top:214px; }
+body[data-view="demo"] #l-list { top:264px; }
+body[data-view="demo"] #l-list .row { min-height:72px; gap:12px; }
+body[data-view="demo"] #l-list .rt { font-size:var(--screen-text); }
+body[data-view="demo"] #l-list .rm { font-size:14px; }
+body[data-view="demo"] #l-foot { font-size:14px; }
+body[data-view="demo"] #r-title { font-size:24px; max-width:410px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; top:16px; }
+body[data-view="demo"] #r-meta { left:22px; right:auto; top:50px; font-size:14px; }
+body[data-view="demo"] .bub,body[data-view="demo"] .acard .atext { font-size:var(--screen-text); line-height:var(--screen-line); }
+body[data-view="demo"] .acard { margin-top:var(--screen-space); }
+body[data-view="demo"] #r-input input,body[data-view="demo"] #cv-input input { font-size:var(--screen-text); color:var(--ink); }
+body[data-view="demo"] #r-input,body[data-view="demo"] #cv-input { height:var(--screen-control); border-radius:calc(var(--screen-control) / 2); }
+body[data-view="demo"] #r-input .send,body[data-view="demo"] #cv-input .send { width:44px; height:44px; font-size:24px; }
+body[data-view="demo"] #r-model,body[data-view="demo"] #cv-model { font-size:var(--screen-small); }
+body[data-view="demo"] #cv-status { font-size:var(--screen-small); }
+body[data-view="demo"] .dcard .dhead { font-size:var(--screen-small); }
+body[data-view="demo"] .dcard .dline { font-size:18px; white-space:pre-wrap; }
+body[data-view="demo"] #r-files { flex-wrap:wrap; }
+body[data-view="demo"] #r-files .fchip { font-size:14px; }
+body[data-view="demo"] #cv-cap { font-size:14px; }
+body[data-view="film"] #main { user-select:none; }
+body[data-render="film"] .site-rail,body[data-render="film"] .stage-tools { display:none; }
+body[data-render="film"] #stage { height:100svh; min-height:0; }
+@media(max-width:700px) {
+  :root { --ui-space:16px; --ui-gap:10px; --ui-text:13px; }
+  .site-rail { min-height:116px; flex-wrap:wrap; align-content:center; }
+  .identity { width:100%; justify-content:space-between; }
+  .mode-nav { width:100%; }
+  .mode-nav .ui-button { flex:1; padding:0 10px; }
+  #stage { height:calc(100svh - 250px); min-height:440px; }
+  .stage-tools { min-height:134px; flex-direction:column; align-items:stretch; justify-content:center; }
+  #stage-caption { font-size:11px; }
+  #demo-tools { margin:0; justify-content:space-between; }
+  #mobile-screens { display:flex; }
+  #film-tools { gap:8px; }
+  #film-tools .ui-button { padding:0 10px; }
+  #film-time { font-size:10px; }
+  body[data-view="demo"][data-screen="chat"] #panelL,body[data-view="demo"][data-screen="sessions"] #panelR { visibility:hidden; }
+  body[data-view="demo"] #crease { visibility:hidden; }
+  body[data-view="demo"] { --screen-control:84px; }
+  body[data-view="demo"] #r-input,body[data-view="demo"] #cv-input { padding-right:0; }
+  body[data-view="demo"] #r-input .send,body[data-view="demo"] #cv-input .send { width:84px; height:84px; }
+  body[data-view="demo"] #r-chat { bottom:166px; }
+  body[data-view="demo"] #cv-chat { bottom:208px; }
+  body[data-view="overview"] #stage { min-height:480px; }
+  body[data-view="overview"] #main { width:100%; height:100%; transform:translate(-50%,-50%); }
+  body[data-view="overview"] #scene,body[data-view="overview"] #grid { width:100%; height:100%; }
+  body[data-view="overview"] #dev { left:50%; top:72%; }
+  body[data-view="overview"] #head { left:24px; top:24px; width:calc(100% - 48px); font-size:clamp(32px,10.3vw,44px); line-height:1.18; display:grid; grid-template-columns:max-content max-content; column-gap:.25em; }
+  body[data-view="overview"] #eyebrow,body[data-view="overview"] .feat,body[data-view="overview"] #meta,body[data-view="overview"] #bloom { display:none; }
+  body[data-view="overview"] #try-demo { left:24px; top:160px; min-height:48px; padding:0 20px; font-size:15px; gap:32px; }
+  body[data-view="overview"] #try-demo span { font-size:22px; }
+}
+@media(max-width:380px) { body[data-view="demo"] { --screen-text:26px; } }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
 </style>
 </head>
-<body>
+<body data-view="overview">
+<header class="site-rail">
+  <div class="identity"><strong>StepCode</strong><span>IPHONE DUO / PLAYGROUND</span></div>
+  <nav class="mode-nav" aria-label="体验模式">
+    <button class="ui-button" type="button" data-mode="overview" aria-pressed="true">产品概览</button>
+    <button class="ui-button" type="button" data-mode="demo" aria-pressed="false">上手体验</button>
+    <button class="ui-button" type="button" data-mode="film" aria-pressed="false">观看短片</button>
+  </nav>
+</header>
+<main id="stage" aria-label="StepCode 折叠设备演示">
 <div id="main" data-composition-id="main" data-start="0" data-duration="6.8" data-width="1920" data-height="1080">
   <div id="lm-amb" class="layer"><i></i><i></i><i></i></div>
   <div id="grid" class="layer"></div>
@@ -182,15 +325,15 @@ html, body { background: #1A1A1A; }
         <div class="edge" style="transform:translateZ(16px)"></div>
         <div id="backL" class="slab"></div>
         <div id="frontL" class="slab"></div>
-        <div id="screenL" class="disp">
+        <div id="screenL" class="disp"><div class="screen-content" inert aria-hidden="true">
           <div id="l-head" class="abs">
             <div id="l-logo" class="abs"><svg width="18" height="16" viewBox="0 0 18 16" fill="none"><rect x="0" y="9" width="4.6" height="7" rx="1.4" fill="rgba(255,255,255,0.35)"/><rect x="6.7" y="5.5" width="4.6" height="10.5" rx="1.4" fill="rgba(255,255,255,0.6)"/><rect x="13.4" y="1" width="4.6" height="15" rx="1.4" fill="#00A9FF"/></svg></div>
             <div id="l-title" class="abs">StepCode</div>
             <div id="l-count" class="abs">06 ACTIVE</div>
           </div>
-          <div id="l-new" class="abs"><b>+</b>新建会话</div>
-          <div id="l-search" class="abs">搜索会话</div>
-          <div id="l-tabs" class="abs"><span class="on">项目</span><span class="off">分组</span></div>
+          <button id="l-new" class="abs" type="button"><b aria-hidden="true">+</b>新建会话</button>
+          <input id="l-search" class="abs" type="search" placeholder="搜索会话" aria-label="搜索会话" autocomplete="off" maxlength="100">
+          <div id="l-tabs" class="abs" role="group" aria-label="会话筛选"><button class="on" type="button" data-filter="all" aria-pressed="true">全部</button><button class="off" type="button" data-filter="done" aria-pressed="false">已完成</button></div>
           <div id="l-list" class="abs">
             <div class="row on"><i class="dot run"></i><span class="rt">iPhone Duo 双屏适配</span><span class="rm">RUN · 2 MIN</span></div>
             <div class="row"><i class="dot run"></i><span class="rt">Connect Skilly…</span><span class="rm">RUN · NOW</span></div>
@@ -200,6 +343,7 @@ html, body { background: #1A1A1A; }
             <div class="row"><i class="dot"></i><span class="rt">九款产品 demo 配色</span><span class="rm">ARCHIVED</span></div>
           </div>
           <div id="l-foot" class="abs">STEPCODE MOBILE · V0.9</div>
+          </div>
         </div>
       </div>
       <div id="panelR" class="panel">
@@ -209,24 +353,26 @@ html, body { background: #1A1A1A; }
         <div class="edge" style="transform:translateZ(8px)"></div>
         <div class="edge" style="transform:translateZ(16px)"></div>
         <div id="backR" class="slab"></div>
-        <div id="cover" class="disp">
+        <div id="cover" class="disp"><div class="screen-content" inert aria-hidden="true">
           <div id="cv-status" class="abs"><i></i>AGENT · LIVE</div>
           <div id="cv-user" class="abs">把 StepCode 装进 iPhone Duo…</div>
           <div id="cv-reply" class="abs">外屏接着聊。折起来也不打断——<span class="cvcur"></span></div>
           <div id="cv-prev" class="abs">更早 · 把 StepCode 装进 iPhone Duo，双屏怎么分工？</div>
-          <div id="cv-input" class="abs">描述一个任务…</div>
+          <div id="cv-chat" role="log" aria-label="外屏对话"></div>
+          <form id="cv-input" class="abs composer"><input aria-label="外屏消息" placeholder="描述一个任务…" maxlength="600" autocomplete="off"><button class="send" type="submit" aria-label="发送外屏消息" disabled>↑</button></form>
           <div id="cv-model" class="abs">step-5-preview</div>
           <div id="cv-brand" class="abs">STEPCODE</div>
           <div id="cv-cap" class="abs">COVER · COMPACT</div>
+          </div>
         </div>
         <div id="frontR" class="slab"></div>
-        <div id="screenR" class="disp">
+        <div id="screenR" class="disp"><div class="screen-content" inert aria-hidden="true">
           <div id="rglow" class="abs"></div>
           <div id="r-head" class="abs">
-            <div id="r-title" class="abs">iPhone Duo 双屏适配</div>
+            <h2 id="r-title" class="abs" tabindex="-1">iPhone Duo 双屏适配</h2>
             <div id="r-meta" class="abs">3 TOOLS · 12.4K TOK</div>
           </div>
-          <div id="r-chat" class="abs">
+          <div id="r-chat" class="abs" role="log" aria-label="当前会话">
             <div class="bub">把 StepCode 装进 iPhone Duo，双屏怎么分工？</div>
             <div class="acard">
               <div class="toolrow"><span class="tick">✓</span>已完成 · 工具调用 3 项<span class="tmono">READ 2 · EDIT 1</span></div>
@@ -239,8 +385,9 @@ html, body { background: #1A1A1A; }
             </div>
             <div id="r-files"><span class="fchip">session.ts</span><span class="fchip">layout.ts</span><span class="fchip sum">+48 −12</span></div>
           </div>
-          <div id="r-input" class="abs"><span class="field">描述一个任务…</span><span class="send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <form id="r-input" class="abs composer"><input class="field" aria-label="任务消息" placeholder="描述一个任务…" maxlength="600" autocomplete="off"><button class="send" type="submit" aria-label="发送消息" disabled>↑</button></form>
           <div id="r-model" class="abs">step-5-preview</div>
+          </div>
         </div>
       </div>
     </div>
@@ -248,10 +395,27 @@ html, body { background: #1A1A1A; }
 
   <div id="meta" class="abs">STEPCODE · IPHONE DUO · 6.8S · 1920×1080 · 30FPS</div>
   <div id="eyebrow" class="abs"><div><i class="dot"></i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A2D8FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="16" rx="2.2"/><rect x="13.5" y="4" width="8" height="16" rx="2.2"/></svg><span data-slot="product">StepCode</span></div></div>
-  <div id="head" class="abs" data-slot="headline">Two screens. <span class="grad">One agent.</span></div>
+  <h1 id="head" class="abs" data-slot="headline">Two screens. <span class="grad">One agent.</span></h1>
   <div class="feat abs" style="top:640px"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A2D8FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8" height="16" rx="2.2"/><rect x="13.5" y="4" width="8" height="16" rx="2.2"/></svg></div><span data-slot="feature-1">Sessions left, work right</span></div>
   <div class="feat abs" style="top:718px"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A2D8FF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M12 3v18"/></svg></div><span data-slot="feature-2">Folds to keep chatting</span></div>
+  <button class="abs ui-button accent" id="try-demo" type="button">上手体验<span aria-hidden="true">↗</span></button>
 </div>
+</main>
+<footer class="stage-tools">
+  <p id="stage-caption">从观看到上手。打开会话，试着折叠，让对话接着走。</p>
+  <div id="demo-tools" class="tool-group" hidden>
+    <div id="mobile-screens" role="group" aria-label="当前内屏"><button class="ui-button" type="button" data-screen="sessions" aria-pressed="false">会话</button><button class="ui-button" type="button" data-screen="chat" aria-pressed="true">任务</button></div>
+    <button id="fold-toggle" class="ui-button" type="button" aria-pressed="false">折叠设备 ↔</button>
+  </div>
+  <div id="film-tools" class="tool-group" hidden>
+    <button id="film-play" class="ui-button" type="button">暂停</button>
+    <button id="film-restart" class="ui-button" type="button">重播</button>
+    <input id="film-progress" type="range" min="0" max="6.8" step="0.01" value="0" aria-label="短片进度">
+    <output id="film-time" for="film-progress">0.0 / 6.8s</output>
+  </div>
+</footer>
+<p id="app-status" class="sr-only" role="status" aria-live="polite"></p>
+<noscript><p style="padding:28px">请启用 JavaScript 以操作折叠设备和播放短片。</p></noscript>
 
 <script>(function(){var v={"product":"StepCode","headline":"Two screens. [[One agent.]]","feature-1":"Sessions left, work right","feature-2":"Folds to keep chatting"};
 Object.keys(v).forEach(function(k){document.querySelectorAll('[data-slot="'+k+'"]').forEach(function(el){var val=v[k];
@@ -311,17 +475,217 @@ document.querySelectorAll('#main *').forEach(function(el){var cs=getComputedStyl
 document.querySelectorAll('#main [stroke="#fff"],#main [stroke="#FFF"],#main [stroke="#FFFFFF"],#main [fill="#fff"],#main [fill="#FFFFFF"]').forEach(function(s){var b=bgOf(s.parentElement);if(b!==null&&b>0.6){if(s.getAttribute('stroke'))s.setAttribute('stroke','#111111');if(/^#f/i.test(s.getAttribute('fill')||''))s.setAttribute('fill','#111111');}});
 });</script>
 <script>
-// Standalone playback: when opened directly (no HyperFrames runtime injected), loop the film.
-(function () {
-  setTimeout(function () {
-    if (document.querySelector('script[src*="hyperframe"]')) return;
-    var tl = (window.__timelines || {}).main;
-    if (!tl || typeof tl.play !== 'function') return;
-    if (!tl.paused() || tl.time() > 0) return;
-    tl.repeat(-1);
-    tl.play();
-  }, 600);
-})();
+// One source of truth for both device screens; no remote service or persistence.
+Promise.resolve().then(function () {
+  const $ = selector => document.querySelector(selector);
+  const $$ = selector => [...document.querySelectorAll(selector)];
+  const tl = window.__timelines.main;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const compact = matchMedia('(max-width: 700px)');
+  const filmOnly = new URLSearchParams(location.search).get('render') === 'film';
+  const hosted = !!document.querySelector('script[src*="hyperframe"]');
+  let mode = 'overview', folded = false, screen = 'chat', filter = 'all', moving = false;
+  let poseTween = null, selected = 'duo', nextId = 1, resumeOnVisible = false;
+  const sessions = [
+    { id:'duo', title:'iPhone Duo 双屏适配', done:false, question:'把 StepCode 装进 iPhone Duo，双屏怎么分工？', answer:'左屏放会话列表，右屏跟当前任务；折起来，外屏接着聊。', file:'src/duo/layout.ts', before:"split: 'single'", after:"split: 'list | chat'" },
+    { id:'skilly', title:'Connect Skilly 工具接入', done:false, question:'工具接入应该先准备什么？', answer:'先定义工具名称、输入参数和返回结构，再为失败与重试设计清晰的提示。这里展示一份本地接入建议。', file:'tools/config.ts', before:'tools: []', after:"tools: ['skilly']" },
+    { id:'dye', title:'夹染扎染网页小样', done:false, question:'怎样让扎染网页更有手作感？', answer:'保留布纹与留白，用靛蓝作为主色。作品图完整展示，让工艺步骤成为阅读节奏。', file:'theme.css', before:'--surface: white', after:'--surface: linen' },
+    { id:'brand', title:'sf brand 色板抽取', done:true, question:'整理这套界面的主要配色。', answer:'背景 Ink Black #1A1A1A，强调色 Signal Blue #00A9FF。用发丝线和表面色阶建立层级，少量蓝色标记主要操作。', file:'tokens.ts', before:'accent: default', after:"accent: '#00A9FF'" },
+    { id:'motion', title:'复刻 launchmotion 场景', done:true, question:'这段发布短片如何分镜？', answer:'先从铰链特写拉远，再折叠到外屏，最后展开双屏并落版。6.8 秒共用一条时间线，可在「观看短片」中逐段检查。', file:'motion.ts', before:'duration: 10', after:'duration: 6.8' },
+    { id:'palette', title:'九款产品 demo 配色', done:true, question:'不同产品如何保持视觉一致？', answer:'沿用同一套字号、间距与表面层级，再为每款产品选择一个主强调色。这是界面示例，未修改任何项目文件。', file:'palette.ts', before:'themes: 1', after:'themes: 9' }
+  ].map(item => ({ ...item, draft:'', messages:[{ role:'user', text:item.question },{ role:'assistant', text:item.answer }] }));
+  const current = () => sessions.find(item => item.id === selected);
+  const announce = text => { $('#app-status').textContent = text; };
+  const node = (tag, className, text) => { const element = document.createElement(tag); element.className = className; if (text !== undefined) element.textContent = text; return element; };
+
+  function renderList() {
+    const query = $('#l-search').value.trim().toLocaleLowerCase();
+    const matches = sessions.filter(item => (filter === 'all' || item.done) && item.title.toLocaleLowerCase().includes(query));
+    $('#l-list').replaceChildren();
+    matches.forEach(item => {
+      const row = node('button', 'row' + (item.id === selected ? ' on' : ''));
+      row.type = 'button'; row.dataset.session = item.id; row.setAttribute('aria-pressed', String(item.id === selected));
+      const dot = node('i','dot ' + (item.done ? 'done' : 'run')); dot.setAttribute('aria-hidden','true');
+      row.append(dot,node('span','rt',item.title),node('span','rm',item.done ? 'DONE' : 'DEMO'));
+      row.addEventListener('click', () => {
+        selected = item.id; screen = 'chat'; renderList(); renderChat();
+        if (compact.matches) positionDevice(false);
+        else $('#l-list [aria-pressed="true"]').focus({ preventScroll:true });
+        announce('已打开：' + item.title);
+      });
+      $('#l-list').append(row);
+    });
+    if (!matches.length) $('#l-list').append(node('p','empty-list',query ? '没有匹配的会话，试试其他关键词。' : '还没有已完成的会话。'));
+    $('#l-count').textContent = String(sessions.length).padStart(2,'0') + ' LOCAL';
+    $('#l-new').disabled = sessions.length >= 20;
+    $('#l-new').title = sessions.length >= 20 ? '本次演示最多创建 20 个会话' : '';
+  }
+
+  function appendMessages(container) {
+    container.replaceChildren();
+    if (!current().messages.length) container.append(node('p','empty-chat','从一个想法开始。输入任务，体验内外屏接续对话。'));
+    current().messages.forEach(message => {
+      if (message.role === 'user') container.append(node('div','bub',message.text));
+      else {
+        const card = node('div','acard');
+        card.append(node('p','reply-label','LOCAL DEMO · 演示回复'),node('p','atext',message.text));
+        container.append(card);
+      }
+    });
+    container.scrollTop = container.scrollHeight;
+  }
+
+  function syncDraft() {
+    $$('.composer input').forEach(input => { if (input.value !== current().draft) input.value = current().draft; });
+    $$('.composer .send').forEach(button => { button.disabled = !current().draft.trim(); });
+  }
+
+  function renderChat() {
+    $('#r-title').textContent = current().title;
+    $('#r-meta').textContent = 'LOCAL DEMO · ' + current().messages.length + ' MESSAGES';
+    appendMessages($('#r-chat')); appendMessages($('#cv-chat'));
+    if (current().file && current().messages.length === 2) {
+      const card = node('div','dcard');
+      card.append(node('div','dhead','示例 · ' + current().file),node('div','dline del','- ' + current().before),node('div','dline add','+ ' + current().after));
+      $('#r-chat').append(card);
+    }
+    $('#cv-user').textContent = current().title;
+    $('#cv-reply').textContent = [...current().messages].reverse().find(message => message.role === 'assistant')?.text || '描述一个任务，让对话从这里开始。';
+    $('#cv-prev').textContent = current().messages.find(message => message.role === 'user')?.text || '新会话';
+    $('#r-model').textContent = $('#cv-model').textContent = '本地演示 · 无模型连接';
+    $('#cv-status').textContent = 'STEPCODE · LOCAL';
+    $('#l-foot').textContent = 'LOCAL SESSION · RESETS ON RELOAD';
+    syncDraft();
+  }
+
+  function localReply(text) {
+    if (/折|双屏|外屏|fold/i.test(text)) return '试着点「折叠设备」：当前会话和输入草稿会同步到外屏。再展开，两块内屏接着使用。你刚发送的消息也会保留。';
+    if (/颜色|配色|色板|color/i.test(text)) return '这套演示使用墨黑背景与 Signal Blue 强调色。你可以打开「sf brand 色板抽取」查看配色示例；会话切换不会清空当前草稿。';
+    if (/测试|test/i.test(text)) return '可以依次测试：切换会话、输入草稿、折叠续聊，再回到双屏。以上状态都保存在当前页面内；本演示不会运行代码或测试命令。';
+    return '已把这条消息加入当前演示会话。你可以折叠到外屏继续输入，或切换其他会话后再回来。这里的回复由本地预设规则生成，不会调用模型或修改文件。';
+  }
+
+  $$('.composer').forEach(form => {
+    const input = form.querySelector('input');
+    input.addEventListener('input', () => { current().draft = input.value; syncDraft(); });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const text = current().draft.trim();
+      if (!text || mode !== 'demo' || moving) return;
+      if (!current().messages.length) current().title = text.slice(0,18);
+      current().messages.push({ role:'user',text },{ role:'assistant',text:localReply(text) });
+      current().draft = ''; renderList(); renderChat(); input.focus({ preventScroll:true });
+      announce('消息已发送，已添加本地演示回复。');
+    });
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && event.isComposing) event.preventDefault(); });
+  });
+  $('#l-search').addEventListener('input', renderList);
+  $$('[data-filter]').forEach(button => button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    $$('[data-filter]').forEach(item => { const on = item === button; item.className = on ? 'on' : 'off'; item.setAttribute('aria-pressed',String(on)); });
+    renderList();
+  }));
+  $('#l-new').addEventListener('click', () => {
+    if (sessions.length >= 20) return;
+    const id = 'new-' + nextId++;
+    sessions.unshift({ id, title:'新会话 ' + (nextId - 1), done:false, draft:'', messages:[] });
+    selected = id; filter = 'all'; screen = 'chat'; $('#l-search').value = '';
+    $$('[data-filter]').forEach(item => { const on = item.dataset.filter === 'all'; item.className = on ? 'on' : 'off'; item.setAttribute('aria-pressed',String(on)); });
+    renderList(); renderChat(); positionDevice(false);
+    $('#r-input input').focus({ preventScroll:true }); announce('新会话已创建。');
+  });
+
+  function syncScreens() {
+    document.body.dataset.screen = folded ? 'cover' : compact.matches ? screen : 'dual';
+    const active = document.activeElement;
+    const visible = { screenL: mode === 'demo' && !folded && (!compact.matches || screen === 'sessions'), screenR: mode === 'demo' && !folded && (!compact.matches || screen === 'chat'), cover: mode === 'demo' && folded };
+    let hidingFocus = false;
+    Object.entries(visible).forEach(([id, shown]) => {
+      const el = $('#' + id); const enabled = shown && !moving;
+      if (!enabled && el.contains(active)) hidingFocus = true;
+      // Keep accessibility state inside the flat content layer, away from 3D depth sorting.
+      const content = el.querySelector('.screen-content');
+      content.inert = !enabled; content.setAttribute('aria-hidden',String(!enabled));
+      el.dataset.interactive = String(enabled);
+    });
+    if (hidingFocus) $('#fold-toggle').focus({ preventScroll:true });
+    $('#fold-toggle').textContent = folded ? '展开双屏 ↔' : '折叠设备 ↔';
+    $('#fold-toggle').setAttribute('aria-pressed',String(folded));
+    $('#mobile-screens').hidden = folded;
+    $$('[data-screen]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.screen === screen)));
+  }
+
+  function positionDevice(animate) {
+    if (mode !== 'demo') return;
+    if (poseTween) poseTween.kill();
+    const bounds = $('#stage').getBoundingClientRect();
+    const stageScale = Math.min(bounds.width / 1920, bounds.height / 1080);
+    const single = compact.matches || folded;
+    const actualScale = Math.min((bounds.width - (compact.matches ? 24 : 80)) / (single ? 540 : 1040), (bounds.height - 30) / 740);
+    const scale = actualScale / stageScale;
+    const offset = folded || (compact.matches && screen === 'sessions') ? 250 : compact.matches ? -250 : 0;
+    const duration = animate && !reduced.matches ? .65 : 0;
+    moving = duration > 0; syncScreens();
+    poseTween = gsap.timeline({ onComplete: () => { moving = false; syncScreens(); } });
+    poseTween.to('#dev',{ scale, x:offset * scale, y:0, rotationX:0, rotationY:folded ? -16 : 0, rotationZ:0, duration, ease:'power2.inOut' },0);
+    poseTween.to('#panelR',{ rotationY:folded ? 196 : 0, z:folded ? 64 : 0, duration, ease:'power2.inOut' },0);
+    if (!duration) { moving = false; syncScreens(); }
+  }
+
+  function resize() {
+    const rect = $('#stage').getBoundingClientRect();
+    document.documentElement.style.setProperty('--stage-scale', Math.min(rect.width / 1920, rect.height / 1080));
+    if (mode === 'demo') positionDevice(false);
+    else if (mode === 'overview') {
+      if (compact.matches) gsap.set('#dev',{ x:-500,y:-350,scale:(rect.width - 32) / 1000,rotationX:6,rotationY:0,rotationZ:0 });
+      else gsap.set('#dev',{ x:-460,y:10,scale:.95,rotationX:6,rotationY:-6,rotationZ:0 });
+    }
+  }
+  function updatePlayback() {
+    $('#film-progress').value = tl.time();
+    $('#film-progress').setAttribute('aria-valuetext',tl.time().toFixed(1) + ' 秒，共 6.8 秒');
+    $('#film-time').textContent = tl.time().toFixed(1) + ' / 6.8s';
+    $('#film-play').textContent = tl.paused() ? '播放' : '暂停';
+  }
+  function setMode(next) {
+    if (poseTween) { poseTween.kill(); poseTween = null; }
+    moving = false; resumeOnVisible = false; mode = next; document.body.dataset.view = mode;
+    tl.pause(6.8); tl.repeat(0);
+    $$('[data-mode]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.mode === mode)));
+    $('#demo-tools').hidden = mode !== 'demo'; $('#film-tools').hidden = mode !== 'film';
+    $('#try-demo').disabled = mode !== 'overview';
+    $('#stage-caption').textContent = mode === 'demo' ? '本地交互演示 · 可输入、切换会话与折叠续聊 · 刷新后重置' : mode === 'film' ? '6.8 秒发布短片 · 拖动进度，查看折叠的每一刻' : '从观看到上手。打开会话，试着折叠，让对话接着走。';
+    // Restore authored end pose after interactive GSAP transforms before film seeks.
+    gsap.set('#dev',{ x:-460, y:10, scale:.95, rotationX:6, rotationY:-6, rotationZ:0 });
+    gsap.set('#panelR',{ rotationY:0,z:0 });
+    resize();
+    if (mode === 'film') { tl.pause(0); if (!reduced.matches) tl.repeat(-1).play(); }
+    syncScreens(); updatePlayback();
+  }
+  $$('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
+  $('#try-demo').addEventListener('click', () => { setMode('demo'); $('[data-mode="demo"]').focus({ preventScroll:true }); announce('已进入交互体验。可切换会话、发送消息或折叠设备。'); });
+  $('#fold-toggle').addEventListener('click', () => { folded = !folded; positionDevice(true); announce(folded ? '外屏接续当前对话。' : '已展开双屏。'); });
+  $$('[data-screen]').forEach(button => button.addEventListener('click', () => { screen = button.dataset.screen; positionDevice(false); }));
+  $('#film-play').addEventListener('click', () => { if (tl.paused()) tl.repeat(-1).play(); else tl.pause(); updatePlayback(); });
+  $('#film-restart').addEventListener('click', () => { tl.pause(0); if (!reduced.matches) tl.repeat(-1).play(); updatePlayback(); });
+  $('#film-progress').addEventListener('input', event => { tl.pause(+event.target.value); updatePlayback(); });
+  tl.eventCallback('onUpdate',updatePlayback);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { resumeOnVisible = mode === 'film' && !tl.paused(); tl.pause(); }
+    else if (resumeOnVisible && mode === 'film' && !reduced.matches) { tl.play(); resumeOnVisible = false; }
+    updatePlayback();
+  });
+  reduced.addEventListener('change', () => { if (reduced.matches) { tl.pause(); resumeOnVisible = false; if (mode === 'demo') positionDevice(false); updatePlayback(); } });
+  window.addEventListener('resize',resize);
+  renderList(); renderChat();
+  $('#meta').textContent = 'STEPCODE · IPHONE DUO · INTERACTIVE DEMO';
+  if (filmOnly || hosted) {
+    document.body.dataset.render = 'film'; document.body.dataset.view = 'film'; mode = 'film';
+    $('#try-demo').disabled = true; resize();
+    if (!hosted) { tl.pause(reduced.matches ? 6.8 : 0); if (!reduced.matches) tl.repeat(-1).play(); }
+    syncScreens();
+  } else { setMode('overview'); }
+});
 </script>
 </body>
 </html>

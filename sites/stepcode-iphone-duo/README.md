@@ -1,14 +1,10 @@
-# StepCode · iPhone Duo — 发布短片
+# StepCode · iPhone Duo — 发布短片与交互体验
 
-用 LaunchMotion skill `bs-launchmotion-data-copper-device-orbits`（复刻自
-[skillry.dev](https://skillry.dev/skills/bs-launchmotion-data-copper-device-orbits)）生成的 6.8 秒
-发布短片：**StepCode 移动版 App 跑在真机形态的 Apple iPhone Duo 上**，视觉风格由 StepFun 品牌
-UIUX 设计系统（new_brandskills）定义。单文件场景、零构建、零运行时依赖（仅 GSAP 与三个自托管字体）。
+同一台折叠设备，既能看短片，也能上手操作。默认进入产品概览，点击「上手体验」后，原来的三块静态屏幕变成共享状态的本地应用演示。
 
-短片结构（沿用原 skill 的 6.8s 时间线）：S1 铰链处微拍拉远露出整机 → S2 标志性折叠、封面屏
-（外屏）接力 → S3 展开归位，双屏分屏视图 + 标题 "Two screens. One agent."。
+沿用原模板的墨黑画布、Signal Blue、Lora 标题、Inter 界面字体和 PT Mono 元数据；保留原有 6.8 秒 GSAP 时间线与 CSS 3D 设备。没有构建步骤，GSAP 和字体均随目录提供。
 
-## 本地预览
+## 本地运行
 
 在仓库根目录运行：
 
@@ -16,79 +12,62 @@ UIUX 设计系统（new_brandskills）定义。单文件场景、零构建、零
 python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-打开 <http://127.0.0.1:8080/sites/stepcode-iphone-duo/>。场景内置了「无 HyperFrames 运行时则
-自动循环播放」的回退，`file://` 直接双击打开也会自动循环播放；通过 HyperFrames 工具链
-（`npx hyperframes preview/render`）打开则由其运行时驱动，可逐帧检查与重新渲染。
+打开 <http://127.0.0.1:8080/sites/stepcode-iphone-duo/>，也可直接双击 `index.html` 离线体验。请保留同目录的 `vendor/` 和 `assets/`。
+
+## 三种模式
+
+| 模式 | 实际行为 |
+| --- | --- |
+| 产品概览 | 稳定展示设备、原版标题和「上手体验」入口；手机端重排标题与设备。 |
+| 上手体验 | 设备正面放大。左屏切换、搜索、新建会话，右屏输入消息；手动折叠到外屏继续当前对话。 |
+| 观看短片 | 播放原有铰链特写 → 折叠 → 展开 → 标题落版。支持暂停、重播和进度拖动。 |
+
+## 交互清单
+
+- **搜索与筛选**：按会话标题即时搜索；「全部 / 已完成」筛选示例任务，无结果时给出恢复提示。
+- **切换会话**：更新标题、对话与外屏摘要。每个会话有独立的消息和输入草稿。
+- **新建会话**：创建空对话并聚焦输入框；首条消息成为会话标题。本次页面最多保留 20 个会话，达到上限后新建按钮禁用。
+- **输入与发送**：最多 600 个字符；空白消息不能发送。点击发送键或 Enter 提交，中文输入法组词期间不误提交。
+- **演示回复**：对折叠、配色和测试关键词给出预设说明；其他消息给出本地体验提示。界面明确标注 `LOCAL DEMO · 演示回复`。不连接模型，不执行工具、代码或文件修改。
+- **折叠续聊**：内屏和外屏来自同一份状态。折叠时草稿保留，外屏可继续发送，再展开后消息仍在。
+- **手机单屏**：用底部「会话 / 任务」选择内屏；选中会话会切到任务页。窄屏可纵向滚动页面，列表和长对话也可独立滚动。
+- **短片控制**：进度条可拖动，也支持原生键盘操作；手动定位即暂停。切回体验保留当前会话与草稿。
+- **后台与减少动态效果**：隐藏标签页暂停短片，原本正在播放时才在返回后续播。减少动态效果模式下不自动播放，手动折叠立即到位。
+- **键盘与焦点**：按钮、搜索、消息输入和进度条使用原生元素。只有当前可见屏幕的内容能接收焦点；折叠过程中暂时隔离屏幕焦点。
+
+状态只在当前页面内存中保存，刷新后恢复六个示例会话。用户输入通过 `textContent` 写入，不作为 HTML 执行。
+
+## 设备与时间线
+
+既有场景参数保持：左右面板各 500×700，中央折痕 1.5px，前后机身面与五层侧壁，屏幕距面板中心 ±22px。短片中右屏绕左侧铰链折至约 194–196° 并抬升 64px。参数用于复现原模板的风格化设备，不作为硬件规格校验。
+
+三块屏幕仍是面板的直接 3D 子元素。可访问性状态放在内部平面内容层上，避免折叠背面的深度排序受到影响。新交互姿态与原短片时间线分别管理，切换时取消未完成的交互过渡。
+
+`?render=film` 提供隐藏外部导航/控制栏的短片视图。`window.__timelines.main` 与 `data-composition-*` 元数据继续保留；外部 HyperFrames 运行时注入时，不主动启动时间线。外部工具链集成未在本次本地浏览器验收中运行。
 
 ## 文件结构
 
 ```text
 stepcode-iphone-duo/
-├── index.html            # 场景：GSAP 时间线 + 双面板 3D Duo + 三屏 UI（单文件，约 28KB）
-├── vendor/
-│   └── gsap.min.js       # GSAP 3.14.2（标准许可，见下）
-├── assets/
-│   ├── inter.woff2       # Inter（SIL OFL 1.1）——界面文案
-│   ├── lora.woff2        # Lora（SIL OFL 1.1）——大标题（StepFun 品牌英文衬线）
-│   └── pt-mono.woff2     # PT Mono（SIL OFL 1.1）——全部结构化数据/元数据
-├── preview/              # Studio 上架素材，不是网站运行依赖
-│   ├── cover.png         # 默认封面与视频加载失败回退（终帧独立 PNG）
-│   └── video.mp4         # hover、选中后输入框和详情预览的录制视频（H.264 无音轨 faststart）
-└── README.md
+├── index.html             # 原场景、三种模式、共享会话状态与交互样式
+├── vendor/gsap.min.js     # 原有本地 GSAP 3.14.2
+├── assets/               # 原有 Inter / Lora / PT Mono 字体
+├── preview/
+│   ├── cover.png         # 1280×720 产品概览截图
+│   ├── video.mp4         # 同画幅真实操作录屏
+│   ├── interactive.png   # 双屏交互截图
+│   ├── folded.png        # 外屏续聊截图
+│   └── mobile.png        # 手机交互截图
+├── README.md
+└── VERIFICATION.md
 ```
 
-## 真机尺寸依据（apple.com.cn/iphone-duo 技术规格）
+`preview/` 不是运行依赖。封面与录屏需和入口使用同一个版本；媒体参数、浏览器检查和验收边界见 [VERIFICATION.md](./VERIFICATION.md)。
 
-| 状态 | 官方尺寸 | 场景比例 |
-| --- | --- | --- |
-| 展开 | 164.6 × 117.8 × 5.2 mm | 1000 × 700 px（1.40 : 1 横向近正方） |
-| 闭合 | 84.1 × 117.8 × 11.3 mm | 500 × 700 px（单面板 1.40 : 1） |
-| 内屏 | 7.6"（1878×2670） | 双面板并排 + 中央 1.5px 折痕 |
-| 外屏 | 5.4"（1398×2034） | 折叠后朝外的封面屏 |
+## 来源与许可
 
-机身厚度按 5.2mm/84.1mm ≈ 6.2% 折算为 32px 侧壁；双屏内缘 2px 细边框几乎贴到折痕，
-显示带 ≈4px，两半在中间是连着的。
-
-## StepCode 移动端 UI（按桌面版重新设计，双屏分工）
-
-- **左屏 · 会话列表**：StepCode 标 + `06 ACTIVE`、Signal Blue 主 CTA「新建会话」、搜索框、
-  项目/分组 tab、6 条会话（蓝点=运行中 / 绿点=已完成，时间戳 PT Mono）、发丝线分隔。
-- **右屏 · 当前对话**：标题 + `3 TOOLS · 12.4K TOK`、用户气泡、「✓ 已完成 · 工具调用 3 项」
-  工具卡（流式光标）、`src/duo/layout.ts` diff 卡（−红/+绿品牌墨色）、files chips 行、
-  输入框 + `step-5-preview` chip。
-- **封面屏 · 紧凑续聊**：`AGENT · LIVE`、对话摘要、「外屏接着聊。折起来也不打断——」+ 光标、
-  「更早」上下文行、输入框、`STEPCODE` 字标、`COVER · COMPACT` mono 角标。
-
-## StepFun 品牌风格落地
-
-Signal Blue `#00A9FF` 唯一强调色（≤3%，主 CTA / 运行中点 / 光标 / 发送键）；Marker Yellow
-只做标题徽章一个圆点（≤1%）；Ink Black `#1A1A1A` 页面 + 48px 网格；PT Mono 排全部结构化数据；
-中文界面用 PingFang SC（系统字体）、英文标题 Lora、界面文案 Inter；无投影，层级靠发丝线与表面
-色阶；终帧右下角 `STEPCODE · IPHONE DUO · 6.8S · 1920×1080 · 30FPS` mono 角标让结构可见。
-
-## 功能与使用边界
-
-- **折叠/展开**：右屏以铰链为轴 194° 翻到左屏背后并抬升 64px 避让共面（z-fighting）；
-  封面屏朝向按 φ+θ=180 调校，折叠停顿帧封面正对可读。屏幕为 panel 的直接 3D 子元素
-  （自带 translateZ + backface-visibility），避免 Chrome preserve-3d 扁平化子元素的深度排序毛刺。
-- **三块屏幕**均为静态 UI 快照（无真实交互、无数据请求）；`file://` 下字体与 GSAP 均为
-  本地相对路径，可离线播放。
-- **演示边界**：这是品牌发布短片，不是可操作的 App；会话列表、对话内容、diff 与 token 数均为
-  演示数据，不代表 StepCode 真实产品能力；iPhone Duo 为 Apple 商标，本项目仅为设计学习用途的
-  风格化演绎，与 Apple 官方无关。
-- **已知限制**： PingFang SC 依赖系统字体（非 Apple 平台回落 Noto Sans SC / 系统无级黑）；
-  视频为 6.8s 循环播放，无播放控件；4K 需自行以 `--resolution 4k` 重渲（时序不变）。
-
-## 许可与署名
-
-- 场景代码：StepFun Studio — 可自由用于 StepFun 产品内演示。
-- GSAP 3.14.2：© GreenSock，标准许可（<https://gsap.com/standard-license>）。
-- Inter / Lora / PT Mono：SIL Open Font License 1.1（Google Fonts）。
-- 原始场景语言来自 LaunchMotion skill `bs-launchmotion-data-copper-device-orbits`；
-  品牌规范来自 StepFun UIUX 设计系统 v2.0。iPhone Duo 外形数据来自 Apple 官方页面
-  （apple.com.cn/iphone-duo），仅作比例参考。
-
-## 预览素材
-
-`preview/cover.png` 与 `preview/video.mp4` 为同一渲染的终帧与全片（1920×1080 / 30fps /
-6.8s / H.264 无音轨 / faststart），随模板版本同步刷新；素材不是运行依赖。
+- 原始场景来自 LaunchMotion `bs-launchmotion-data-copper-device-orbits`（[skillry.dev](https://skillry.dev/skills/bs-launchmotion-data-copper-device-orbits)），原模板署名 StepFun Studio，注明可用于 StepFun 产品内演示。
+- 既有品牌语言来自 StepFun UIUX 设计系统 v2.0；本次延续字体、色彩与设备视觉。
+- GSAP 3.14.2：© GreenSock，[标准许可](https://gsap.com/standard-license)。
+- Inter、Lora、PT Mono：SIL Open Font License 1.1。中文优先使用系统 PingFang SC，其他平台按原字体栈回退。
+- 产品、会话、对话与示例 diff 均用于设计演示，不代表真实产品服务或实际执行结果。

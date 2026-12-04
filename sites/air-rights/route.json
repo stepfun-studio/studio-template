@@ -1,0 +1,515 @@
+{
+  "points": {
+    "start": [
+      -12,
+      4,
+      5
+    ],
+    "entry": [
+      -12,
+      4,
+      2
+    ],
+    "step": [
+      -9,
+      6,
+      2
+    ],
+    "turn": [
+      -9,
+      6,
+      5
+    ],
+    "end": [
+      -5,
+      6,
+      5
+    ],
+    "drive": [
+      -2,
+      6,
+      5
+    ],
+    "lift": [
+      1,
+      6,
+      5
+    ],
+    "upper": [
+      1,
+      12,
+      5
+    ],
+    "bridgeEnd": [
+      7,
+      12,
+      5
+    ],
+    "corner": [
+      11,
+      12,
+      5
+    ],
+    "up": [
+      11,
+      14,
+      1
+    ],
+    "wait": [
+      11,
+      14,
+      -1.7
+    ],
+    "across": [
+      11,
+      14,
+      -8.5
+    ],
+    "back": [
+      6,
+      11,
+      -8.5
+    ],
+    "back2": [
+      6,
+      11,
+      -5
+    ],
+    "down": [
+      10,
+      8,
+      -5
+    ],
+    "side": [
+      10,
+      8,
+      2
+    ],
+    "low": [
+      10,
+      5,
+      5
+    ],
+    "brake": [
+      10,
+      5,
+      6.7
+    ],
+    "bell": [
+      16,
+      5,
+      7.2
+    ],
+    "detour": [
+      -2,
+      6,
+      9
+    ],
+    "detour2": [
+      5,
+      6,
+      9
+    ],
+    "detour3": [
+      8,
+      7,
+      9
+    ],
+    "observe": [
+      10,
+      7,
+      9
+    ]
+  },
+  "edges": {
+    "start": [
+      {
+        "to": "entry",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "entry": [
+      {
+        "to": "start",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "step",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "step": [
+      {
+        "to": "entry",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "turn",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "turn": [
+      {
+        "to": "step",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "end",
+        "via": [],
+        "gate": "()=>state.passage"
+      }
+    ],
+    "end": [
+      {
+        "to": "turn",
+        "via": [],
+        "gate": "()=>state.passage"
+      },
+      {
+        "to": "drive",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "drive": [
+      {
+        "to": "end",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "lift",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "detour",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "lift": [
+      {
+        "to": "drive",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "detour2",
+        "via": [
+          [
+            3,
+            6,
+            5
+          ],
+          [
+            3,
+            6,
+            9
+          ]
+        ],
+        "gate": "()=>state.shortcut"
+      }
+    ],
+    "upper": [
+      {
+        "to": "bridgeEnd",
+        "via": [],
+        "gate": "()=>state.bridge===1&&!mechanism"
+      }
+    ],
+    "bridgeEnd": [
+      {
+        "to": "upper",
+        "via": [],
+        "gate": "()=>state.bridge===1&&!mechanism"
+      },
+      {
+        "to": "corner",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "corner": [
+      {
+        "to": "bridgeEnd",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "up",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "up": [
+      {
+        "to": "corner",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "wait",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "wait": [
+      {
+        "to": "up",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "across",
+        "via": [],
+        "gate": "()=>flightPhase()==='Parked'&&remainingWindow()>7"
+      }
+    ],
+    "across": [
+      {
+        "to": "wait",
+        "via": [],
+        "gate": "()=>flightPhase()==='Parked'&&remainingWindow()>7"
+      },
+      {
+        "to": "back",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "back": [
+      {
+        "to": "across",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "back2",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "back2": [
+      {
+        "to": "back",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "down",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "down": [
+      {
+        "to": "back2",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "side",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "side": [
+      {
+        "to": "down",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "low",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "low": [
+      {
+        "to": "side",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "brake",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "brake": [
+      {
+        "to": "low",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "bell",
+        "via": [
+          [
+            13.9,
+            5,
+            6.7
+          ],
+          [
+            14.7,
+            5,
+            7.7
+          ],
+          [
+            16,
+            5,
+            7.7
+          ]
+        ],
+        "gate": "()=>state.locked"
+      }
+    ],
+    "bell": [
+      {
+        "to": "brake",
+        "via": [
+          [
+            16,
+            5,
+            7.7
+          ],
+          [
+            14.7,
+            5,
+            7.7
+          ],
+          [
+            13.9,
+            5,
+            6.7
+          ]
+        ],
+        "gate": "()=>state.locked"
+      }
+    ],
+    "detour": [
+      {
+        "to": "drive",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "detour2",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "detour2": [
+      {
+        "to": "detour",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "detour3",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "lift",
+        "via": [
+          [
+            3,
+            6,
+            9
+          ],
+          [
+            3,
+            6,
+            5
+          ]
+        ],
+        "gate": "()=>state.shortcut"
+      }
+    ],
+    "detour3": [
+      {
+        "to": "detour2",
+        "via": [],
+        "gate": "()=>true"
+      },
+      {
+        "to": "observe",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ],
+    "observe": [
+      {
+        "to": "detour3",
+        "via": [],
+        "gate": "()=>true"
+      }
+    ]
+  },
+  "spots": {
+    "passage": {
+      "label": "The folded passage",
+      "explanation": "The stair ends before the road begins. A quarter turn may change what connects.",
+      "hint": "Reach the ring at the stair landing. The narrow corridor can turn through 90 degrees."
+    },
+    "drive": {
+      "label": "One source, two paths",
+      "explanation": "The wind can raise a platform or turn a bridge. It cannot do both at once.",
+      "hint": "Leave the transmission connected to the lift. Its upper landing gives access to the bridge clutch."
+    },
+    "lift": {
+      "label": "The wind-powered lift",
+      "explanation": "The exposed belts connect this platform to the large windmill. Stand on the platform to rise.",
+      "hint": "This lift is the only way to reach the upper passage. Its latch holds when the drive is switched."
+    },
+    "bridge": {
+      "label": "Three directions",
+      "explanation": "The upper bridge has three stops. Find the landing that leads to the aircraft crossing.",
+      "hint": "The correct stop points toward the right-hand stair tower. The apparent route toward the bell is lower down."
+    },
+    "lookout": {
+      "label": "A shared crossing",
+      "explanation": "The flight path is not empty space. Watch its rhythm from this sheltered landing.",
+      "hint": "Turn the upper bridge toward the stair tower, then follow the steps up to the runway."
+    },
+    "crossing": {
+      "label": "A window in time",
+      "explanation": "The aircraft must clear the runway before this crossing opens. The lower line shows the time you have.",
+      "hint": "Wait until the plane is parked. At least 7 seconds must remain. A missed cycle never resets your progress."
+    },
+    "descend": {
+      "label": "The other side",
+      "explanation": "A stair wraps around the tower. The bell is below, behind the large rotor.",
+      "hint": "Follow the outer stair. The last crossing is controlled from the windmill platform."
+    },
+    "decoy": {
+      "label": "A shorter way?",
+      "explanation": "The narrow gallery seems to reach the bell house. Its far end disappears behind the tower.",
+      "hint": "Try another angle. A road that looks connected may belong to a different level."
+    },
+    "observation": {
+      "label": "Almost there",
+      "explanation": "The bell is close, but the two landings are at different heights. From here, the rotor markings are visible.",
+      "hint": "One blade must point straight up. The other two then clear the narrow bridge. Return to the lift to reach it."
+    },
+    "brake": {
+      "label": "The final clearance",
+      "explanation": "The blades sweep across the last bridge. Disconnect the drive, then catch the alignment mark.",
+      "hint": "After disconnecting, the rotor coasts slowly. Click Lock rotor when the small dial glows and a blade points up."
+    },
+    "bell": {
+      "label": "The bell house",
+      "explanation": "A small room at the edge of the machinery. Pull the rope to mark a safe return.",
+      "hint": "Lock the large rotor first. The crow must stand inside the bell house to reach the rope."
+    }
+  }
+}

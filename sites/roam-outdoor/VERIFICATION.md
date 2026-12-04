@@ -1,48 +1,56 @@
-# ROAM submission verification
+# ROAM asset revision verification
 
-Date: 2026-11-16. Prepared from the user-approved storefront and its completed motion/logic/UI walkthrough. The packaged React application source is unchanged from that verified revision; only publishing structure, credits and the build/export command were added.
+> Latest revision: [palette review and verification](./verification/PALETTE_REVIEW.md).
+> The records below describe the earlier pastel/debranding revision. Current
+> runtime images, cover and video are the glacier/teal palette described in the
+> linked report; the earlier media sizes and colour names are historical.
 
-## Build and catalog
+Date: 2026-11-17. Baseline: [PR #26](https://github.com/stepfun-studio/studio-template/pull/26), commit `c685cb97d72fb1c792e7933313a5afc4c4a8d408`. The PR was already merged when inspected. This report covers the local asset revision; it does not assert that the remote merged template has been updated.
 
-- In `source/`: `npm ci` completed; npm reported zero vulnerabilities. The local npm install-script policy printed notices for esbuild/fsevents; Vite built successfully without changing that policy.
-- `npm test`: **5/5 passed** (legacy-cart migration, merge/invalid entries, totals, shipping validation and supported demo methods).
-- `npm run build`: **passed**. Vite output was exported into the template root, preserving preview files, licenses and source.
-- At repository root: `test -f scripts/validate-catalog.py` and `python3 scripts/validate-catalog.py`: **exit 0**, 6 scenes, 23 templates.
-- The one validator warning is pre-existing: `step-studio` cover is 1,134,675 bytes, above the recommended 1 MiB. This submission does not modify that template. ROAM media meets both recommended size limits; ffprobe was available and no media checks were skipped.
-- Additional static checks passed: runtime entry/CSS/font paths resolve, editable source and lockfile exist, existing catalog entries and relative ordering are unchanged, exactly one ROAM entry exists, fixed media paths/localized fields are correct, and complete notices are present.
-- Submission files exclude `node_modules`, build caches, source-photo downloads, local review artifacts, machine paths and credentials.
+## Merchandise audit and edits
 
-## Static deployment and interactions
+- The original manifest explicitly identified Montane, Cotopaxi and Lems product photography without established commercial-use or open redistribution permission. Original chest/hat/backpack/footwear branding was visible.
+- All **12 unique merchandise bitmaps** were recolored and their visible brand marks removed in the bitmap. This includes collar text, hat patches, backpack symbols/wordmarks/model lettering and shoe side/tongue marks. New colors are mint, lilac, peach, sage, olive, plum and moss.
+- Reviewed original and revised full-resolution assets and the complete contact sheet. Material texture and transparency remain; connected neutral studio-background remnants were additionally cleaned from the puffer and boots.
+- **28 product records / 12 unique image URLs / 36 copies** across `source/public/assets/`, `source/dist/assets/` and runtime `assets/` passed existence and SHA-256 agreement checks. All revised hashes differ from the baseline hashes; all 12 old branded filenames are absent from those directories.
+- The 12 recipes and image/hash measurements are in `source/scripts/recolor-assets.py` and `assets/REVISION.json`. Source attribution and licensing limitations remain in `assets/SOURCES.md` and its source copy.
+- This implements the requested **recolor-and-remove-marks** option. It does not establish ownership or a commercial/open license for the underlying photographs.
 
-Served the repository with Python's static HTTP server and opened `/sites/roam-outdoor/` through Chrome 157 and `agent-browser`.
+## Build and regression checks
 
-- 1280×900 desktop: scene, local images, all three webfonts, category switching, product focus, color/size selection, add-to-bag and checkout work under the nested path.
-- 390×844 phone: no document-width overflow; images and fonts loaded. Blank checkout shows four required errors; entering test-only shipping data completes the WeChat demo at **¥1,680** and clears the bag.
-- No external runtime resource requests and no JavaScript runtime errors in the packaged-page check.
-- The preceding full UI walkthrough also covered 1440×900, 1366×768, 768×900, 320px phones and short landscape windows, keyboard/Escape, quantity limits, removal, persisted-data recovery, both demo-payment methods, horizontal/cancelled/vertical gestures, reduced motion, native-transition fallback and rapid interruption. Identical application source is included here.
-- This is Chrome/viewport emulation, not physical-device, Safari/Firefox or low-end FPS certification. Automated accessibility scans of the reviewed showroom/product/checkout reported no violations after fixes, but gradient/overlap contrast checks remain incomplete; no full WCAG certification is claimed.
+- `source/`: `npm ci` passed; npm reported zero vulnerabilities.
+- `npm test`: **6/6 passed**. Existing checkout validation/totals tests pass. Migration coverage verifies earlier color names, current colors, merged bag lines, retained quantities/sizes, and replacement of persisted old image URLs with current catalog images.
+- `npm run build`: **passed**. Exported the current static entry, CSS, JavaScript, imagery and source notice; old runtime bundles/images were removed by the export script.
+- Root catalog validation was not rerun for this local standalone folder: no catalog registration was changed, and the surrounding workspace is not the PR checkout. PR #26 contains the historical publishing checks.
+
+## Browser checks
+
+Tool: `agent-browser` attached to Chrome CDP. Target: `http://127.0.0.1:8462/`, title **ROAM 山行 — 去山里，找到自己。**
+
+- Desktop **1280×900**: apparel, caps, backpacks and footwear render the revised assets. Inspected the complete merchandise displays and confirmed image decode success.
+- Opened the signature shell; its initial selection is **雾紫**. Clicked **薄荷绿 → 杏砂 → 雾紫** and checked the image source, visible label and matching swatch colors. Selected M, added the item and opened the shopping bag. The bag shows the revised lilac thumbnail, correct color/size and ¥1,680 total. Removal returns the bag to its empty state.
+- The recording also opens the blank demo checkout and shows the revised item in its order summary. No personal shipping details or real payment were entered.
+- Mobile **390×844**: rack and product detail checked. Document width equals viewport width (**390px**), with decoded product imagery and the existing scrollable detail layout.
+- The isolated revision browser session reports **zero page errors** and **zero external runtime resource requests**.
+- This is Chrome viewport emulation, not a physical-device or cross-browser certification. Full historical payment/gesture/accessibility walkthroughs from PR #26 were not repeated for this image-only revision.
+
+### Screenshot evidence
+
+- [`preview/cover.png`](./preview/cover.png): revised apparel rack.
+- [`verification/assets.png`](./verification/assets.png): all 12 revised bitmaps.
+- [`verification/caps.png`](./verification/caps.png), [`packs.png`](./verification/packs.png), [`shoes.png`](./verification/shoes.png): category displays.
+- [`verification/detail-lilac.png`](./verification/detail-lilac.png), [`bag.png`](./verification/bag.png), [`checkout.png`](./verification/checkout.png): detail and purchase-demo states.
+- [`verification/mobile-rack.png`](./verification/mobile-rack.png), [`mobile-detail.png`](./verification/mobile-detail.png): phone viewport.
 
 ## Gallery media
 
-| Asset | Verified properties |
+| File | Verified properties |
 | --- | --- |
-| `preview/cover.png` | Independently decoded PNG, 1280×900, 592,937 bytes (about 579 KiB) |
-| `preview/video.mp4` | H.264, yuv420p, 1280×900, 30fps, 19.566667 seconds, 1,506,965 bytes (about 1.44 MiB), no audio stream, faststart |
+| `preview/cover.png` | PNG, 1280×900, 550,633 bytes, independently decoded |
+| `preview/video.mp4` | H.264 / yuv420p, 1280×900, 30fps, 20.10 seconds, 760,330 bytes, no audio, faststart |
 
-Recorded the actual packaged template at its submitted appearance. The sequence shows clothing, caps, packs, footwear, shell color/size selection, shopping bag, blank checkout and return to the showroom. It includes no personal shipping information. The separate cover matches the opening scene and aspect ratio.
+The old branded gallery media has been replaced. The new recording shows the actual revised runtime: apparel → caps → packs → footwear → apparel → shell color/size selection → bag → blank checkout.
 
-Media commands (from repository root):
-
-```sh
-ffprobe -v error -show_streams -show_format -of json sites/roam-outdoor/preview/video.mp4
-python3 scripts/validate-catalog.py
-```
-
-The finalized MP4 played in Chrome and sought to 15 seconds, with dimensions 1280×900 and no media error. A temporary, explicitly labeled fixture read the pending root catalog entry and exercised idle PNG, muted inline hover/focus playback, selected composer/detail playback, pausing on close and cover fallback after a deliberately failed video request. The fixture was removed before submission. These are controlled pre-merge browser checks, not proof of rollout in a real Studio environment.
-
-## Review and rollout boundary
-
-- Review the root catalog registration together with the template README, photo-source limitations and complete dependency/font notices.
-- New code and media are confined to `sites/roam-outdoor/`; shared changes are registration/notice additions in `catalog.json`, `README.md` and `THIRD_PARTY_NOTICES.md`.
-- The PR is based on upstream `main`; final branch synchronization and GitHub mergeability are recorded in the PR, where the latest remote state is visible.
-- After merge/publication, the target Studio environment owner must choose the full merged commit SHA, update server-side `STUDIO_TEMPLATE_REF` and verify the real gallery. No target environment or deployment owner has been supplied, so this submission does not change environment configuration or claim the template is already live.
+- `ffprobe` confirmed the properties above; `ffmpeg` decoded the video to [`verification/video-contact.png`](./verification/video-contact.png).
+- Chrome decoded and played the final MP4, then paused at **15.0 seconds**, with no media error. The simple Python HTTP server does not advertise byte-range seeking, so seek verification used a fully fetched Blob containing the same **760,330-byte** file. Evidence: [`verification/video-playback.png`](./verification/video-playback.png).
+- A real Studio gallery integration/rollout was not performed as part of this local asset revision.

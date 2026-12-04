@@ -1,0 +1,65 @@
+{
+  "id": "the-starry-night",
+  "checks": {
+    "desktop": {
+      "bodyText": "The Starry Night\n\nAfter Vincent van Gogh 1889\n\n1 / 9\nLeave route\nGuide\nRelease the moonlight\nClick where the light lifts from the paint.\nRelease the moonlight. Click where the light lifts from the paint.",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "The Starry Night",
+      "url": "http://127.0.0.1:8769/sites/the-starry-night/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 12,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "The Starry Night\n\nAfter Vincent van Gogh 1889\n\n1 / 9\nLeave route\nRelease the moonlight\nClick where the light lifts from the paint.\nRelease the moonlight. Click where the light lifts from the paint.",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "The Starry Night",
+      "url": "http://127.0.0.1:8769/sites/the-starry-night/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

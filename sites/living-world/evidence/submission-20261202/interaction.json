@@ -1,0 +1,26 @@
+{
+  "id": "living-world",
+  "interaction": "Toggle the ecosystem from daylight to night.",
+  "metrics": {
+    "bodyText": "A LIVING COLLECTION · NO. 001\n\n微境\nLIVING WORLD\n环境适宜 · 生命正在舒展\n07:23\n重置生态\nTROPICAL MICRO-ECOSYSTEM\n热带微生态舱\n\nCLOUD FOREST TERRARIUM · OBS 01\n\n晴朗 · 暖光清晰 · 云层缓行\n天明\n声音关\nSPECIMEN 01 / REAL-TIME ECOLOGY\nLIVE · 实时演算\n点击 云朵 改变天气 · 点击 植物 观察 · 点击 水面 泛起涟漪\n入夜 · 萤火虫即将点亮\n\nENVIRONMENT\n\n环境控制\n\n调节变量，观察生态系统的实时响应。\n\n温度\n22°C\n寒冷\n温和\n炎热\n阳光强度\n64%\n柔和\n适宜\n强烈\n土壤湿度\n58%\n干燥\n湿润\n积水\n太阳数量\n1颗\n0\n1\n3\n龙卷风\n0%\n无\n强风\n风暴\nTEMP\n22°C\nHUM\n58%\nLUX\n64%\nWIND\n0.2\n植物生长指数\n41%\n68\n生态平衡\n稳定\n时间流逝\n1×\n随机天气\n晴朗 · 暖光\n暖光清晰 · 云层缓行 · 实际日照 64%\n切换 ↗\n晴朗\n阴天\n雨天\n雪天\n雾天\n沙暴\n酸雨\n陨石雨\n暴风雪\n台风\n地震\nA QUIET EXPERIMENT IN LIVING SYSTEMS\nCANVAS 2D · 本地实时演算 · 无外部资源",
+    "canvases": [
+      {
+        "height": 650,
+        "width": 861
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": true,
+    "overflow": false,
+    "resources": [],
+    "title": "微境 · Living World",
+    "url": "http://127.0.0.1:8769/sites/living-world/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- heading \"微境 LIVING WORLD\" [level=1, ref=e1184]\n- button \"重置生态\" [ref=e1186]\n- region \"可交互的微型生态玻璃箱\" [ref=e1185]\n  - Canvas \"生态场景。点击云朵切换天气，点击植物查看状态，点击水面产生涟漪。\" [ref=e1187] focusable [tabindex]\n  - heading \"热带微生态舱\" [level=2, ref=e1197]\n  - button \"切换至白天\" [ref=e1198]\n  - button \"开启自然环境音\" [ref=e1199]\n- heading \"环境控制\" [level=2, ref=e1188]\n- slider \"温度，摄氏度\" [ref=e1189]: 22\n- slider \"阳光强度，百分比\" [ref=e1190]: 64\n- slider \"土壤湿度，百分比\" [ref=e1191]: 58\n- slider \"太阳数量，零到三颗\" [ref=e1192]: 1\n- slider \"龙卷风强度，百分比\" [ref=e1193]: 0\n- button \"时间流逝，当前 1 倍速，点击切换\" [ref=e1194]\n- button \"随机天气\" [ref=e1195]\n- button \"当前晴朗 · 暖光，点击切换天气\" [ref=e1196]\n- button \"切换至晴朗 · 暖光\" [ref=e1200]\n- button \"切换至阴天 · 柔光\" [ref=e1201]\n- button \"切换至雨天 · 润泽\" [ref=e1202]\n- button \"切换至雪天 · 静谧\" [ref=e1203]\n- button \"切换至雾天 · 朦胧\" [ref=e1204]\n- button \"切换至沙暴 · 尘世\" [ref=e1205]\n- button \"切换至酸雨 · 腐蚀\" [ref=e1206]\n- button \"切换至陨石雨 · 天火\" [ref=e1207]\n- button \"切换至暴风雪 · 白夜\" [ref=e1208]\n- button \"切换至台风 · 风眼\" [ref=e1209]\n- button \"切换至地震 · 裂谷\" [ref=e1210]",
+  "errors": [],
+  "passed": true
+}

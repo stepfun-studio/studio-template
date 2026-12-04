@@ -29,12 +29,11 @@ VIDEO_MIN_SECONDS = 5
 VIDEO_MAX_SECONDS = 30
 
 # Templates grandfathered by the README before the PNG/MP4 pair rule:
-# pocket-planet keeps preview/cover.svg; space-dash / plane-war / stepfun-3d
-# keep preview/hover.gif via coverHover; aurora-launch / prism-studio / atelier
+# pocket-planet keeps preview/cover.svg; plane-war keeps preview/hover.gif
+# via coverHover; aurora-launch / prism-studio / atelier
 # keep PNG covers without a video. New entries are NOT grandfathered.
 LEGACY_WITHOUT_VIDEO = {
-    "space-dash", "plane-war", "stepfun-3d", "aurora-launch",
-    "prism-studio", "atelier", "pocket-planet",
+    "plane-war", "aurora-launch", "prism-studio", "atelier", "pocket-planet",
 }
 
 errors: list[str] = []

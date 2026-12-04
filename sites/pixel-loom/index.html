@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>像素织布机 · Pixel Loom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 顶部：品牌与说明 -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo-mark" aria-hidden="true">
+      <span class="lm-row r1"></span>
+      <span class="lm-row r2"></span>
+      <span class="lm-row r3"></span>
+    </div>
+    <div class="brand-text">
+      <h1>pixel loom</h1>
+    </div>
+  </div>
+
+  <div class="meta">
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="关闭音效">
+      <span class="sound-icon" aria-hidden="true">
+        <svg class="sound-on-icon" viewBox="0 0 16 14" fill="currentColor" shape-rendering="crispEdges">
+          <path d="M1 5h3l4-3v10l-4-3H1z"/>
+          <path d="M10 5h2v4h-2zM12 3h2v8h-2z"/>
+        </svg>
+        <svg class="sound-off-icon" viewBox="0 0 16 14" fill="currentColor" shape-rendering="crispEdges">
+          <path d="M1 5h3l4-3v10l-4-3H1z"/>
+          <path d="M10 4h2v2h2V4h2v2h-2v2h2v2h-2V8h-2v2h-2V8h2V6h-2z"/>
+        </svg>
+      </span><span id="soundLabel">音效 开</span>
+    </button>
+    <span class="meta-line">GRID <b>32 × 32</b></span>
+    <span class="meta-line">WEAVE <b>TABBY</b></span>
+  </div>
+</header>
+
+<!-- 主工作台 -->
+<main class="workbench">
+
+  <!-- 左：线轴 -->
+  <aside class="panel spools-panel">
+    <div class="panel-head">
+      <h2>线轴</h2>
+      <span class="panel-sub">8 色</span>
+    </div>
+
+    <div class="edit-modes" role="group" aria-label="编辑模式">
+      <button class="edit-mode is-active" id="warpMode" type="button" data-mode="warp" aria-pressed="true">经线</button>
+      <button class="edit-mode" id="weftMode" type="button" data-mode="weft" aria-pressed="false" disabled title="已穿好 4/16 根，还差 12 根">纬线</button>
+    </div>
+    <p class="mode-hint" id="modeHint">已经穿好 4 根，还剩 12 根，继续努力试着穿完吧！</p>
+
+    <ul class="spool-list" id="spoolList">
+      <li><button class="spool is-active" data-color="#b5563f" data-name="砖红 BRICK" aria-label="砖红">
+        <span class="spool-wrap" style="--yarn:#b5563f"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#b5563f"></span>砖红<b>BRICK</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#8a5a34" data-name="原木 WOOD" aria-label="原木棕">
+        <span class="spool-wrap" style="--yarn:#8a5a34"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#8a5a34"></span>原木<b>WOOD</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#6f7549" data-name="橄榄 OLIVE" aria-label="橄榄绿">
+        <span class="spool-wrap" style="--yarn:#6f7549"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#6f7549"></span>橄榄<b>OLIVE</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#3f6373" data-name="海蓝 OCEAN" aria-label="海蓝">
+        <span class="spool-wrap" style="--yarn:#3f6373"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#3f6373"></span>海蓝<b>OCEAN</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#d9a441" data-name="姜黄 OCHRE" aria-label="姜黄">
+        <span class="spool-wrap" style="--yarn:#d9a441"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#d9a441"></span>姜黄<b>OCHRE</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#8c5b52" data-name="藕褐 ROSE" aria-label="藕褐">
+        <span class="spool-wrap" style="--yarn:#8c5b52"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#8c5b52"></span>藕褐<b>ROSE</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#c9b89a" data-name="麻白 FLAX" aria-label="麻白">
+        <span class="spool-wrap" style="--yarn:#c9b89a"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#c9b89a"></span>麻白<b>FLAX</b></span>
+      </button></li>
+      <li><button class="spool" data-color="#2f2a26" data-name="炭黑 SOOT" aria-label="炭黑">
+        <span class="spool-wrap" style="--yarn:#2f2a26"><span class="spool-empty"></span><span class="spool-thread"></span></span>
+        <span class="spool-info"><span class="sw" style="background:#2f2a26"></span>炭黑<b>SOOT</b></span>
+      </button></li>
+    </ul>
+
+    <div class="panel-foot">
+      <span class="key-cap" aria-hidden="true">◀</span>
+      <span class="key-cap" aria-hidden="true">▶</span>
+      <span class="foot-hint">切换线轴</span>
+    </div>
+  </aside>
+
+  <!-- 中：织布机 -->
+  <section class="panel loom-panel">
+    <div class="panel-head">
+      <h2>织机</h2>
+      <span class="panel-sub">32 × 32</span>
+    </div>
+
+    <div class="loom-stage">
+      <div class="loom" id="loom">
+
+        <!-- 上横梁 -->
+        <div class="beam beam-top">
+          <div class="beam-plate">
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+            <span class="beam-rivet"></span>
+          </div>
+        </div>
+
+        <!-- 主体：左立柱 -> 织造区 -> 右立柱 -->
+        <div class="loom-body">
+
+          <div class="post post-left"><span class="post-cap"></span><span class="post-cap"></span><span class="post-cap"></span></div>
+
+          <div class="warp-zone">
+            <!-- 布面 / 经纬编织区 -->
+            <div class="cloth" id="cloth" role="grid" aria-label="32×32 编织区">
+              <div class="warp-lines" id="warpLines" aria-hidden="true"></div>
+              <canvas id="weaveCanvas" width="256" height="256"></canvas>
+              <div class="warp-string-hint" id="warpStringHint" aria-hidden="true">
+                <span class="warp-hint-plus">+</span>
+                <span><b>点击串经</b><small>可拖动，跟着浅绿虚线继续</small></span>
+              </div>
+              <div class="weft-thread" id="weftThread" aria-hidden="true"></div>
+              <div class="shuttle" id="shuttle" aria-hidden="true">
+                <svg class="shuttle-svg" viewBox="0 0 132 28" fill="none" shape-rendering="crispEdges">
+                  <path class="shuttle-shell" d="M2 14L12 5H120L130 14L120 23H12L2 14Z"/>
+                  <path class="shuttle-rim" d="M14 9H118L124 14L118 19H14L8 14L14 9Z"/>
+                  <path class="shuttle-groove" d="M24 10H108L113 14L108 18H24L19 14L24 10Z"/>
+                  <rect class="shuttle-cores" x="27" y="11" width="78" height="6"/>
+                  <path class="shuttle-yarn-shine" d="M30 12H74V14H30V12Z"/>
+                  <path class="shuttle-highlight" d="M18 7H114L118 9H18V7Z"/>
+                  <path class="shuttle-tip" d="M2 14L8 10V18L2 14Z"/>
+                  <path class="shuttle-tip" d="M130 14L124 10V18L130 14Z"/>
+                </svg>
+              </div>
+              <span class="weave-clip tl" aria-hidden="true"></span>
+              <span class="weave-clip tr" aria-hidden="true"></span>
+              <span class="weave-clip bl" aria-hidden="true"></span>
+              <span class="weave-clip br" aria-hidden="true"></span>
+            </div>
+
+            <!-- 经线过带面(下) -->
+            <div class="heddle-bar">
+              <span class="heddle"></span><span class="heddle"></span><span class="heddle"></span><span class="heddle"></span>
+              <span class="heddle"></span><span class="heddle"></span><span class="heddle"></span><span class="heddle"></span>
+            </div>
+          </div>
+
+          <div class="post post-right"><span class="post-cap"></span><span class="post-cap"></span><span class="post-cap"></span></div>
+
+        </div>
+
+        <!-- 下横梁 + 卷布辊 -->
+        <div class="beam beam-bottom">
+          <div class="beam-plate">
+            <span class="crank"></span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="weave-status">
+      <span class="status-led" aria-hidden="true"></span>
+      <span id="modeStatus">串经线</span>
+      <span class="status-sep">·</span>
+      <span id="weftDirection">纬线 →</span>
+      <span class="status-sep">·</span>
+      <span id="statusPos">第 00 / 32 行</span>
+    </div>
+  </section>
+
+  <!-- 右：预览 -->
+  <aside class="panel preview-panel">
+    <div class="panel-head">
+      <h2>织物</h2>
+      <span class="panel-sub">实时预览</span>
+    </div>
+
+    <div class="preview-frame">
+      <div class="preview-inner">
+        <canvas id="previewCanvas" width="256" height="256"></canvas>
+        <div class="preview-empty" id="previewEmpty">
+          <span>经线待续</span>
+          <span>还剩 12 根经线</span>
+        </div>
+      </div>
+      <span class="pv-corner tl" aria-hidden="true"></span>
+      <span class="pv-corner tr" aria-hidden="true"></span>
+      <span class="pv-corner bl" aria-hidden="true"></span>
+      <span class="pv-corner br" aria-hidden="true"></span>
+    </div>
+
+    <dl class="specs">
+      <div class="spec"><dt>尺寸</dt><dd>32 × 32</dd></div>
+      <div class="spec"><dt>组织</dt><dd>平纹</dd></div>
+      <div class="spec"><dt>纬数</dt><dd id="specRows">00</dd></div>
+      <div class="spec"><dt>用色</dt><dd id="specColors">—</dd></div>
+    </dl>
+
+    <div class="palette-used" id="paletteUsed" aria-label="当前用色">
+      <span class="chip" style="background:#b5563f"></span>
+      <span class="chip is-empty"></span>
+      <span class="chip is-empty"></span>
+      <span class="chip is-empty"></span>
+    </div>
+
+    <button class="finish-button" id="btnFinish" type="button" disabled>
+      <span>完成作品</span>
+    </button>
+  </aside>
+
+</main>
+
+<!-- 底部操作条 -->
+<footer class="toolbar">
+  <div class="tool-group">
+    <button class="tool tool-primary" id="btnShuttle">
+      <span class="tool-ico ico-shuttle" aria-hidden="true"></span>
+      <span class="tool-txt">梭子</span>
+    </button>
+    <button class="tool" id="btnNextRow" type="button" disabled title="手动结束当前行，从另一侧开始下一行（N）">
+      <span class="tool-ico ico-next" aria-hidden="true"></span>
+      <span class="tool-txt">下一行</span>
+    </button>
+    <button class="tool" id="btnUndo">
+      <span class="tool-ico ico-undo" aria-hidden="true"></span>
+      <span class="tool-txt">撤销</span>
+    </button>
+    <button class="tool" id="btnClear">
+      <span class="tool-ico ico-clear" aria-hidden="true"></span>
+      <span class="tool-txt">清空</span>
+    </button>
+  </div>
+
+  <div class="tool-hint">
+    <span class="hint-line dim">当前线轴：<b id="hintColor">砖红</b></span>
+  </div>
+</footer>
+
+<div class="tutorial-cue" id="tutorialCue" aria-live="polite" aria-atomic="true" hidden>
+  <span class="tutorial-cue-step" id="contextGuideStep">1</span>
+  <span class="tutorial-cue-copy">
+    <strong id="contextGuideTitle">接着串经</strong>
+    <small id="contextGuideText">已经穿好 4 根，还剩 12 根，继续努力试着穿完吧！</small>
+  </span>
+</div>
+
+<div class="finish-overlay" id="finishOverlay" hidden>
+  <section class="finish-dialog" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="finish-gallery">
+      <div class="finish-stage">
+        <div class="rack-post rack-post-left" aria-hidden="true"></div>
+        <div class="rack-post rack-post-right" aria-hidden="true"></div>
+        <div class="fabric-rod" aria-hidden="true"><span></span></div>
+        <div class="fabric-wrap">
+          <span class="fabric-clip clip-left" aria-hidden="true"></span>
+          <span class="fabric-clip clip-right" aria-hidden="true"></span>
+          <div class="finish-preview" id="finishPreview">
+            <canvas id="finishCanvas" width="256" height="256"></canvas>
+          </div>
+          <div class="fabric-shadow" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="finish-details">
+      <div class="finish-head">
+        <h2 id="finishTitle">织物已完成</h2>
+      </div>
+      <div class="finish-actions">
+        <button class="finish-continue" id="finishContinue" type="button">继续编织</button>
+        <button class="finish-save" id="finishSave" type="button">保存作品</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "copy": [
+    "interior-print:zh-CN:mart",
+    "interior-print:zh-CN:community",
+    "interior-print:zh-CN:coffee",
+    "interior-print:zh-CN:roast",
+    "interior-print:zh-CN:diner-0",
+    "interior-print:zh-CN:diner-1",
+    "interior-print:zh-CN:diner-2",
+    "interior-print:zh-CN:diner-3",
+    "interior-print:zh-CN:bar",
+    "interior-print:zh-CN:studio"
+  ],
+  "exitRestored": true,
+  "externalRequests": [],
+  "language": "zh-CN",
+  "missing": [],
+  "results": [
+    {
+      "colliders": 5,
+      "door": 1.0,
+      "shop": "mart",
+      "walked_m": 0.33371999995708473,
+      "weather": [
+        "sun",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "colliders": 7,
+      "door": 1.0,
+      "shop": "coffee",
+      "walked_m": 0.3405599999785425,
+      "weather": [
+        "sun",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "colliders": 9,
+      "door": 1.0,
+      "shop": "diner",
+      "walked_m": 0.38682000006437306,
+      "weather": [
+        "sun",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "colliders": 9,
+      "door": 1.0,
+      "shop": "bar",
+      "walked_m": 0.316259999978544,
+      "weather": [
+        "sun",
+        "rain",
+        "snow"
+      ]
+    },
+    {
+      "colliders": 7,
+      "door": 1.0,
+      "shop": "room",
+      "walked_m": 0.36864000002145786,
+      "weather": [
+        "sun",
+        "rain",
+        "snow"
+      ]
+    }
+  ],
+  "stats": {
+    "meshes": 516,
+    "triangles": 919282,
+    "vertices": 1237230
+  },
+  "status": "passed"
+}

@@ -1,82 +1,29 @@
-# 听雨便利店 · Rainy Corner
+# 主理人小屋 / Curator’s House
 
-一个可以旋转、缩放和切换天气的上海街角三维微缩景观。中文虚构店铺「听雨便利店」与柔焦陆家嘴天际线形成统一的地域语境，包含店内货架、鲜食、自动门、自行车、街巷道具和雨水反射。
+直接打开唯一入口 **index.html**，或将本目录部署到HTTP子目录。右上角 **EN / 中文** 按钮即时切换界面、提示、门头与菜单，不刷新页面，保留当前店铺、视角、天气、录像和下载结果。语言保存在本地；URL参数 `?lang=en` / `?lang=zh-CN` 可指定初始语言。门面照片里的原始招牌属于照片内容。
 
-## 创作 Prompt
+## 操作
+- 街区拖动旋转、滚轮缩放、右键平移，点击建筑、编号或底部店名进入首层；WASD、方向键或屏幕按钮行走。Esc / 返回按钮恢复原街区视角。
+- 晴、雨、雪切换保持镜头；默认雨天。环绕按钮浏览街区。减少动态效果时雨雪静止、进出即时切换。
+- 第五间标注“待装修 / To Renovate”，保留旧工作室陈设；上层仅作外观。
 
-[把一场雨，装进一间便利店 · 完整创作提示词](./PROMPT.md)包含可独立复制的制作 brief、视觉与交互要求、阶段验收，以及可替换的城市、业态、天气和品牌参数，适合分享与二次创作。
-
-## 本地运行
-
-直接用支持 WebGL 2 的现代浏览器打开 `index.html`。也可以从仓库根目录运行：
-
-```sh
-python3 -m http.server 8080 --bind 127.0.0.1
-```
-
-访问 <http://127.0.0.1:8080/sites/rainy-corner/>。运行入口是独立 HTML，内嵌 Three.js、图标、样式、代码和程序化贴图，无需安装依赖、联网、后端或 API key。
-
-## 交互
-
-- 左键拖动旋转，滚轮缩放，右键拖动平移；缩放距离限制为 8–48 个场景单位。
-- 右下角「雨天／晴天」按钮切换天气，支持鼠标点击、键盘 Enter 和空格；相机视角保持不变。
-- 默认雨夜：雨滴、屋檐滴水、窗面滑水、地面波纹、积水和风格化实时倒影；自动门循环开合。
-- 晴天：停止雨水并淡去湿地效果，切换为柔和日光和浅色远景。
-- 系统启用“减少动态效果”时停止自动场景动画，天气直接切换，仍可手动查看。
-- 触摸旋转与双指缩放由 OrbitControls 提供；本次移动端检查采用浏览器尺寸模拟，不宣称真实手机性能或多指手势已认证。
+## 拍照录像
+拍摄面板只有拍照/录像。照片和视频固定960×1280（3:4），自动把完整版白色StepFun标识写入左下角；独立竖幅相机，不拉伸、不黑边、不改变网页镜头。下载PNG或最长约60秒的无声视频，MP4优先、WebM回退。可播放、seek和下载；录像期间可换语言、天气、店铺和窗口尺寸。切后台结束并保留录像；重拍或离页释放临时资源。没有摄像头/麦克风权限请求。
 
 ## 编辑与构建
+运行 `npm ci`、`npm run build` 重建唯一入口。`corner-i18n.js` 管理实时语言与词典，`assets/interiors/copy.json` 管理店内菜单；既有Canvas纹理原位重绘，不重建场景。`corner-data.js` 管理五店布局，`nanshan-*.js` 管理外观/街景/天气，`interior-runtime.js` 加载内嵌GLB并装配窗光和碰撞，`corner-navigation.js` 管理漫游，`corner-capture*.js` 管理竖幅拍摄。
 
-可选构建环境为 Node.js 18+ 和 npm。在模板目录运行：
+## Blender与材质
+`Blender工程/` 包含灰模、细节、材质、最终灯光四个工程；最终为 `04-final.blend`，43张贴图已打包。模型1单位=1米，咖啡/酒吧/工作室相框使用各店自己的门面截图。`blender/interior-layout.json` 共用家具和碰撞数据。
 
-```sh
-npm ci
-npm run build
-```
+Blender5.2.1：`--background --python blender/make-interiors.py -- --stage final` 重建最终工程与GLB；`--background Blender工程/04-final.blend --python blender/render-final.py` 渲染五店；`--background --python blender/verify-interiors.py` 回读验收。macOS使用应用内部可执行文件。已附优化贴图，无需下载即可建模；重做贴图使用 `python3 blender/prepare-textures.py`（Pillow、NumPy、curl）。Cycles与网页实时光照有所区别。
 
-`npm run build` 通过 esbuild 将 `scene.js` 及其模块重新打包为 `index.html`。依赖由 `package-lock.json` 锁定；初次安装构建依赖需要网络，运行已构建入口不需要网络。修改源文件后应重新构建，不要只修改生成的 HTML。
+沙发毯子按实际坐垫表面与前沿轮廓垂落，待装修、咖啡店和酒吧三处共用修正后的几何。`--background Blender工程/04-final.blend --python-exit-code 1 --python blender/verify-sofa-throws.py` 检查加厚后的毯子与沙发各部件是否相交；检查导出GLB使用 `--background --python-exit-code 1 --python blender/verify-sofa-throws.py -- --glb`，结果写入 `验收/室内精修/`。
 
-| 文件 | 内容 |
-| --- | --- |
-| `PROMPT.md` | 完整创作提示词、可复用场景参数与分享说明 |
-| `scene.js` / `kit.js` / `batch.js` | 场景、相机、交互、几何和文字贴图工具、静态批处理 |
-| `shop.js` / `interior.js` / `props.js` / `street.js` | 店面、内景、道具与街道 |
-| `ground.js` / `weather.js` | 地面、雨水、波纹、反射和自动门动画 |
-| `weather-control.js` / `weather-ui.css` / `icons.js` | 天气状态、按钮样式与 Lucide 图标 |
-| `skyline.js` / `backdrop.js` | 独立三维天际线渲染及柔焦背景 |
-| `build.mjs` | 离线单文件打包并内嵌依赖许可 |
-| `licenses/` | 完整依赖许可文本 |
-| `preview/` | Studio 画廊封面与实录视频；不是运行依赖 |
+## 许可与边界
+Three.js0.170.0 MIT；Lucide0.468.0 ISC / inherited Feather MIT，完整许可在 `licenses/` 并内嵌HTML。Poly Haven扫描PBR为CC0，URL与校验值见 `assets/interiors/texture-sources.json`。本项目自产门面截图，系统字体不分发。StepFun标识保留用户提供的SVG，品牌权利归原所有者；应用整体代码许可未另行指定。
 
-## 许可与署名
+需支持WebGL2与DecompressionStream的现代浏览器，GLB gzip内嵌，离线可用。室内按既有门窗与用途推定，非实测复原。手机视口已验证，真实手机性能及其他浏览器尚未实机验收。上架封面/视频若存在仅为画廊素材，不是运行依赖。
 
-- 应用代码未指定独立开源许可证，不将所有代码一概声明为 MIT。
-- Three.js 0.170.0（含 OrbitControls、后处理及 Reflector）：MIT，完整文本见 `licenses/three-LICENSE.txt`。
-- Lucide 0.468.0 图标：ISC，部分继承 Feather MIT，完整声明见 `licenses/lucide-LICENSE.txt`。
-- 依赖声明也内嵌于 `index.html`。字体使用系统回退，没有分发字体文件。
-- 景物由代码构建，贴图由 Canvas 生成；天际线为程序化模型渲染，不含外部照片、下载模型或商业店铺标识。
-
-## 演示边界
-
-这是艺术化微缩景观，不是地图、真实商店或气象服务。店名、滨江路标识和食品价格均为虚构演示内容；陆家嘴建筑是可辨识的风格化剪影，不是精确测绘模型。雨水与反射不是流体模拟。
-
-需要 WebGL 2，没有等价的非 WebGL 场景回退。性能受 GPU、浏览器和屏幕尺寸影响；小文字适合放大查看。页面不提供账号、支付、定位、实时天气、分析服务或数据持久化。
-
-## Studio 画廊素材
-
-- `preview/cover.png`：1280×900、506,038 bytes，从同一段实录的 0.8 秒处提取并单独保存。
-- `preview/video.mp4`：1280×900、30 fps、16.17 秒、2,876,377 bytes，H.264/yuv420p，无音轨，启用 faststart。
-- 视频录制的是本次提交的实际 `index.html`，展示雨夜→晴天→雨夜、雨水和自动门动画。通过页面已有天气按钮触发切换，没有拼接静态截图或伪造场景状态。
-- 两个文件固定路径登记在根 `catalog.json`，保持原画幅比例；更新外观或演示行为时应同时刷新。页面源码不依赖这些素材。
-
-## 本次提交验证
-
-- `npm ci --no-audit --no-fund` 与 `npm run build` 成功；全部根目录 JS/MJS 通过 `node --check`。当前 npm 提示 esbuild 的 postinstall 尚未显式批准，但平台二进制依赖已安装且实际构建成功；没有绕过安装策略。
-- `python3 scripts/validate-catalog.py` 退出码 0：6 个分类、22 个模板；唯一 WARN 为既有 `step-studio` 封面 1,134,675 bytes 超出建议 1 MiB，本模板无新增告警。
-- 检查中文登记、既有条目顺序、入口和媒体路径、依赖许可，以及源文件中的本机路径和常见密钥标记；未发现问题。
-- 在模板目录的实际独立 HTML 上测试鼠标旋转/缩放/平移、8–48 缩放边界、天气按钮、Enter/空格、天气变化保留视角、晴天隐藏雨水和湿地效果、雨夜恢复、自动门循环与 reduced-motion。
-- 亲自查看默认、正面近景、右侧、后侧、左侧截图；390×844 浏览器尺寸模拟下检查布局和天气切换。独立浏览器验收会话未记录页面异常，运行没有远程资源请求。
-- PNG 完整解码并审图；MP4 通过 FFmpeg 全量解码，ffprobe 验证编码、无音轨、时长与画幅，仓库脚本验证 faststart。浏览器成功播放、跳转至 8 秒并从末尾循环。
-- 媒体播放检查使用本地文件，不代表实际 Studio/CDN 接入验收。合并冲突检查与目标主分支 SHA 应记录在 PR 中；上游继续变化时需要重新检查。
-
-合并 PR 不自动完成上架。由目标 Studio 环境负责人选择同时包含清单、源码和素材的已合并完整 SHA，更新 `STUDIO_TEMPLATE_REF`，再检查画廊封面、hover/focus 播放、详情和选中预览、视频失败回退。参见[模板上架流程](../../docs/template-publishing.md)。
+## English quick start
+Open **index.html**, then use the **EN / 中文** button to change language in place. It updates the interface and scene signs while preserving the active shop, camera, weather, recording and existing download. The preference is stored locally; `?lang=en` sets the initial language. Walk with WASD/arrows, use Esc to return, and export portrait PNG or silent MP4/WebM with the full white StepFun logo. Run `npm ci` and `npm run build` to rebuild this single bilingual template. Four editable Blender checkpoints, a meter-scale GLB and texture credits are included.

@@ -1,0 +1,16 @@
+{
+  "name": "developer-apartment",
+  "version": "0.2.0",
+  "private": true,
+  "description": "开发者公寓 · 可交互的三维微缩模型",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch",
+    "test": "node tools/capture-tour.test.mjs && node tools/apartment-regressions.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  }
+}

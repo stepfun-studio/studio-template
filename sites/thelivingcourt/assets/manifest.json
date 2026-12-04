@@ -1,0 +1,81 @@
+{
+  "name": "The Living Court / Material & Tool Kit",
+  "version": "1.0",
+  "textureSize": [
+    1024,
+    1024
+  ],
+  "textureNotes": "One AI generated short-grass substrate. Uncut uses the same substrate plus deterministic vector blades. Same crop and same lighting; do not cover-fit them independently. Non-seamless images; stretch over one shared world rectangle, do not repeat as tiles.",
+  "forward": [
+    0,
+    -1
+  ],
+  "tools": {
+    "mower": {
+      "svg": "tools/reel-mower-top.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        320
+      ],
+      "actionPoint": [
+        128,
+        62
+      ],
+      "cutWidth": 164,
+      "rotationPivot": [
+        128,
+        128
+      ],
+      "parts": [
+        "ground-shadow",
+        "left-wheel",
+        "right-wheel",
+        "handle",
+        "chassis",
+        "cutting-reel",
+        "grass-box",
+        "rear-roller"
+      ]
+    },
+    "lineMarker": {
+      "svg": "tools/line-marker-top.svg",
+      "viewBox": [
+        0,
+        0,
+        256,
+        320
+      ],
+      "actionPoint": [
+        128,
+        45
+      ],
+      "paintWidth": 24,
+      "rotationPivot": [
+        128,
+        128
+      ],
+      "parts": [
+        "ground-shadow",
+        "left-wheel",
+        "right-wheel",
+        "handle",
+        "paint-reservoir",
+        "feed-hose",
+        "paint-wheel",
+        "rear-foot",
+        "frame"
+      ]
+    }
+  },
+  "court": "geometry/court-layout.json",
+  "palette": {
+    "paper": "#F5F1E5",
+    "ink": "#173B2C",
+    "purple": "#5B4969",
+    "cream": "#E9E5D2",
+    "brass": "#C8B571",
+    "whiteLine": "#FAF8E9"
+  }
+}

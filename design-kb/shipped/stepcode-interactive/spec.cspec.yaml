@@ -1,0 +1,62 @@
+name: stepcode-interactive
+date: 2026-11-19
+status: archived
+source: sites/stepcode-iphone-duo/index.html
+output: sites/stepcode-iphone-duo/index.html
+brief: Make the existing StepCode foldable-device launch film genuinely interactive.
+thesis: Keep the original ink-black, blue-accented device film and Lora headline; an explicit hands-on mode brings the same screens into a readable, stable working view.
+design_dna:
+  palette: Existing bg, surface, raised, hair, ink, muted, blue and blue-3 tokens.
+  type: Existing local Inter LM, Lora, PT Mono and Chinese system stack.
+  geometry: Reuse the existing CSS 3D panels, materials, screen layers and hinge. No new model or dimensional claims.
+sections:
+  - Minimal top rail with product identity and overview/demo/film mode controls.
+  - Responsive original stage; centered working device in demo mode.
+  - Contextual folding/mobile-screen controls or film playback controls below the stage.
+components:
+  reuse: [device panels, screen list, conversation bubbles, diff card, cover screen, original GSAP timeline]
+  add: [semantic session buttons, search input, conversation form, shared conversation renderer, mode controller]
+tokens:
+  reuse: [bg, surface, raised, hair, ink, muted, blue, blue-3, font, font-cn, font-mono]
+  add: [control dimensions, page spacing, interaction font sizes, motion duration]
+in_scope:
+  - Overview entry with a real hands-on CTA; original film available with pause/replay/seeking.
+  - Search, select, completed-session filter and new sessions in the device screen.
+  - Send bounded text messages with explicit deterministic local demo replies; per-session messages and drafts survive view/fold changes.
+  - Inner and cover screens share one conversation state; fold and unfold retain it.
+  - Readable mobile session/task view rather than shrinking a 1920px application.
+  - Keyboard/focus, empty search, blank-message disabled state, safe user-text rendering and reduced motion.
+  - Updated gallery PNG/MP4 and documentation/catalog description reflecting the new behavior.
+out_of_scope:
+  - Real AI services, repository edits, authentication, server storage or API credentials.
+  - New device geometry, free-orbit gestures, new brand or unrelated template changes.
+  - Automatic commit, MR submission or deployment before user approval.
+states:
+  modes: [overview, demo-open, demo-folding, demo-closed, film-playing, film-paused]
+  data: [selected-session, filtered-list, no-results, new-session, draft, local-reply]
+  environment: [desktop, compact-mobile, reduced-motion, hidden-tab, file-protocol]
+interactions:
+  - Overview CTA enters a stable front-facing working device.
+  - Session selection updates both chat surfaces; filters only change the visible list.
+  - New session selects an empty conversation and focuses its composer.
+  - Sending trims and safely renders text, appends a labeled local reply and synchronizes both screens.
+  - Fold transition temporarily makes screens inert; only the visible screen becomes interactive afterward.
+  - Mobile controls select the visible inner screen; choosing a session opens its conversation.
+  - Film playback has an independent pause/replay/seek controller and preserves demo state.
+acceptance:
+  - Desktop and 390/320px layouts have reachable controls and no document horizontal overflow.
+  - All advertised controls work using actual browser clicks, typing and keyboard navigation.
+  - Drafts and sent messages survive folding, session switching and film/demo switching.
+  - Hidden screens cannot receive focus; reduced motion removes ambient blinking and folding travel.
+  - Original timeline remains 6.8 seconds and renders complete open/intermediate/closed device poses.
+  - Local fonts/vendor files work under file protocol without external requests.
+  - Final 16:9 PNG/MP4 are browser-captured and verified for decode/play/seek/loop.
+results:
+  static_gate: passed; four inline scripts parse, unique IDs, catalog and diff checks pass
+  browser_checks: 49 passed
+  rendering: Desktop, mobile, open/closed device and four film poses reviewed
+  media: 1280x720 PNG and 20.033333-second H.264 MP4; playback, seek and loop passed
+  evidence: sites/stepcode-iphone-duo/VERIFICATION.md
+  assets_and_vendor: Unchanged
+  user_approval: explicit
+  confirmation: 可以 提pr吧

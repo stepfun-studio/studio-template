@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "interaction": "Started journey, current objective appeared, enabled Auto walk full route and verified Stop auto walk state.",
+  "errors": [],
+  "snapshot": "- application \"Air Rights, interactive winter migration puzzle\" [ref=e128] focusable [tabindex]\n- region \"Current objective\" [ref=e135]\n  - button \"View rules\" [ref=e136]\n  - heading \"Rotate the passage\" [level=2, ref=e137]\n  - button \"Show me where\" [ref=e138]\n  - button \"Stop auto walk\" [ref=e139]\n- button \"Open controls\" [expanded=false, ref=e130]"
+}

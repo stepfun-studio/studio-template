@@ -1,0 +1,21 @@
+{
+  "id": "coach-check",
+  "interaction": "Enter the locker-room quiz and show the first question.",
+  "metrics": {
+    "bodyText": "跳到主要内容\nCoach Check\n/ 教练，你什么成分？\n教练档案\n\nTHE DRESSING ROOM\n\n更衣室来电\n01 / 12\nSCENE 01 / COACH CHECK\nSCENE 01\n更衣室突然安静了\n\n计划刚讲完，一颗人头突然转向你。会议室里的空气比战术板还安静。\n\nQ01 / DRESSING ROOM\n更衣室突然安静了\n\n你刚讲完计划，队员当着所有人说：“教练，这个方案我觉得不太行。”你会？\n\nA\n“先说最关键的一点，我听完，现在做决定。”\n✓\nB\n“今天先按这个执行，赛后我们专门讨论。”\n✓\nC\n“那大家一起比较两个方案，定了就共同负责。”\n✓\nD\n“给你两分钟。真有更好的，我愿意改。”\n✓\n← 上一题\n已记录，确认后继续\n下一题\n→\n\n娱乐性质的风格匹配。人物原型参考公开报道，情境与评分由本作品设计。原型坐标是叙事设计参数，不是对真人的心理测量；真实教练在不同阶段与球队可能展现不同风格。\n\nCOACH CHECK / 001",
+    "canvases": [],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "Coach Check / 教练，你什么成分？",
+    "url": "http://127.0.0.1:8769/sites/coach-check/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- link \"跳到主要内容\" [ref=e1260]\n- link \"Coach Check 教练，你什么成分？首页\" [ref=e1261]\n- navigation \"主导航\" [ref=e1262]\n  - link \"教练档案\" [ref=e1264]\n- region \"更衣室来电\" [ref=e1267]\n  - heading \"更衣室来电\" [level=2, ref=e1268]\n  - heading \"更衣室突然安静了\" [level=3, ref=e1269]\n  - heading \"更衣室突然安静了\" [level=3, ref=e1270]\n  - radio \"A “先说最关键的一点，我听完，现在做决定。”\" [checked=true, ref=e1273]\n  - radio \"B “今天先按这个执行，赛后我们专门讨论。”\" [checked=false, ref=e1274]\n  - radio \"C “那大家一起比较两个方案，定了就共同负责。”\" [checked=false, ref=e1275]\n  - radio \"D “给你两分钟。真有更好的，我愿意改。”\" [checked=false, ref=e1276]\n  - button \"← 上一题\" [disabled, ref=e1271]\n  - button \"下一题\" [ref=e1272]",
+  "errors": [],
+  "passed": true
+}

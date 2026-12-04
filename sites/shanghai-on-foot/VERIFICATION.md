@@ -1,5 +1,7 @@
 # Publishing verification
 
+> The overview title and preview media were refreshed on 2026-11-18. See [verification/TITLE-EMPHASIS.md](./verification/TITLE-EMPHASIS.md) for the current checks; the figures below describe the original publishing pass.
+
 Date: 2026-11-13. Template ID: `shanghai-on-foot`; scene: `creative`; tone: `sand`.
 
 ## Build and data

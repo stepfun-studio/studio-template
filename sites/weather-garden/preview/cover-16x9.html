@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Sunlit Isle · 晴屿 — 把天气拿在手里</title>
+  <link rel="preload" href="fraunces-sunlit-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: 'Sunlit Fraunces';
+      src: url('fraunces-sunlit-italic.woff2') format('woff2');
+      font-style: italic;
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root {
+      /* Campaign accents amplify the existing sky/sun pairing; the captured App keeps its own palette. */
+      --sky: #1557ed;
+      --sky-deep: #164cdb;
+      --sky-light: #1b60df;
+      --sun: #ffde39;
+      --sun-hot: #ffb52b;
+      --paper: #fffce9;
+      --body-ink: #e6f0ff;
+      --device: #f8f8ed;
+      --rim: #a8bacc;
+      --rim-light: #ecf1e8;
+      --screen-fallback: #e4eff6;
+      --screen-ink: #29434e;
+      --font: 'Avenir Next', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --display: 'Sunlit Fraunces', Georgia, serif;
+      --canvas-width: 1920px;
+      --canvas-height: 1080px;
+      --cover-scale: 1;
+      --edge: 80px;
+      --brand-size: 28px;
+      --small-size: 21px;
+      --title-size: 264px;
+      --title-leading: .82;
+      --title-tilt: -8deg;
+      --title-indent: 188px;
+      --tagline-size: 36px;
+      --descriptor-size: 23px;
+      --provenance-size: 17px;
+      --phone-width: 420px;
+      --phone-height: 876.3125px;
+      --phone-radius: 48px;
+      --phone-inset: 12px;
+      --phone-border: 2px;
+      --screen-radius: 34px;
+      --device-scale: .94;
+      --device-perspective: 1800px;
+      --device-shadow: 36px 48px 54px rgb(11 38 119 / 25%);
+      --control-size: 48px;
+      --control-gap: 8px;
+      --control-radius: 50%;
+      --duration: 220ms;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--sky-deep);
+      color: var(--paper);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--sun); color: var(--sky-deep); }
+    .viewport { width: calc(var(--canvas-width) * var(--cover-scale)); height: calc(var(--canvas-height) * var(--cover-scale)); }
+    .cover {
+      position: relative;
+      width: var(--canvas-width);
+      height: var(--canvas-height);
+      overflow: hidden;
+      isolation: isolate;
+      transform: scale(var(--cover-scale));
+      transform-origin: top left;
+      background: linear-gradient(115deg, var(--sky-deep), var(--sky) 58%, var(--sky-light));
+    }
+    .sun-disc {
+      position: absolute;
+      width: 810px;
+      height: 810px;
+      top: 108px;
+      left: 1142px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, var(--sun) 30%, var(--sun-hot));
+      pointer-events: none;
+    }
+    .masthead {
+      position: absolute;
+      top: 65px;
+      left: var(--edge);
+      right: var(--edge);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { margin: 0; font-size: var(--brand-size); font-weight: 600; letter-spacing: .12em; }
+    .edition { margin: 0; font-size: var(--small-size); letter-spacing: .14em; }
+    .heading { position: absolute; top: 250px; left: 138px; width: 860px; }
+    h1 {
+      margin: 0;
+      font: italic 700 var(--title-size)/var(--title-leading) var(--display);
+      letter-spacing: -.04em;
+      transform: rotate(var(--title-tilt));
+      transform-origin: 45% 50%;
+    }
+    h1 span { display: block; width: max-content; }
+    h1 .isle { margin-left: var(--title-indent); color: var(--sun); }
+    .intro { position: absolute; top: 788px; left: 178px; }
+    .tagline { margin: 0; font-size: var(--tagline-size); font-weight: 500; letter-spacing: .08em; }
+    .descriptor { margin: 17px 0 0; color: var(--body-ink); font-size: var(--descriptor-size); letter-spacing: .09em; }
+    .phone-zone {
+      position: absolute;
+      top: 0;
+      left: 1040px;
+      width: 770px;
+      height: 980px;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      outline: none;
+    }
+    .phone-zone.is-dragging { cursor: grabbing; }
+    .phone-stage {
+      position: absolute;
+      left: 160px;
+      top: 85px;
+      width: var(--phone-width);
+      height: var(--phone-height);
+      perspective: var(--device-perspective);
+      transform: scale(var(--device-scale));
+      transform-origin: center top;
+    }
+    .phone {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(9deg) rotateY(-18deg) rotateZ(-14deg);
+    }
+    .phone.is-easing { transition: transform var(--duration) var(--ease); }
+    .phone.is-moving { will-change: transform; }
+    .rim-slice, .phone-back, .phone-front {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--phone-radius);
+    }
+    .phone-back {
+      background: var(--rim);
+      transform: translateZ(-36px);
+      box-shadow: var(--device-shadow);
+    }
+    .rim-slice {
+      background: linear-gradient(120deg, var(--rim-light), var(--rim) 48%, var(--device) 78%);
+      transform: translateZ(calc(var(--depth) * -2px));
+    }
+    .phone-front {
+      padding: var(--phone-inset);
+      border: var(--phone-border) solid var(--paper);
+      background: var(--device);
+      transform: translateZ(1px);
+    }
+    .phone-zone:focus-visible .phone-front { outline: 4px solid var(--paper); outline-offset: 8px; }
+    .screen {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: var(--screen-radius);
+      background: var(--screen-fallback);
+      color: var(--screen-ink);
+    }
+    .screen img { display: block; width: 100%; height: auto; pointer-events: none; }
+    .screen-error { display: none; margin: 0; padding: 40px; font-size: 24px; line-height: 1.7; }
+    .screen.failed img { display: none; }
+    .screen.failed .screen-error { display: block; }
+    .phone-tools {
+      position: relative;
+      width: 100%;
+      min-height: 88px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .drag-hint { margin: 0; color: var(--paper); font-size: 15px; white-space: nowrap; }
+    .controls { display: flex; gap: var(--control-gap); }
+    button {
+      display: grid;
+      place-items: center;
+      width: var(--control-size);
+      height: var(--control-size);
+      padding: 0;
+      border: 1px solid rgb(255 252 233 / 60%);
+      border-radius: var(--control-radius);
+      background: var(--sky-deep);
+      color: var(--paper);
+      cursor: pointer;
+      transition: background-color 120ms, color 120ms, transform 120ms;
+    }
+    button svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    button:hover { background: var(--paper); color: var(--sky-deep); }
+    button:active { transform: scale(.92); }
+    button:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; }
+    .footer {
+      position: absolute;
+      bottom: 44px;
+      left: var(--edge);
+      color: var(--body-ink);
+      font-size: var(--provenance-size);
+      line-height: 1.7;
+    }
+    .footer p { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    [data-export] .phone-tools { display: none; }
+    [data-export] .phone-zone { cursor: default; }
+    @media (prefers-reduced-motion: reduce) {
+      :root { --duration: 0ms; }
+      button { transition: none; }
+    }
+    /* The PNG stays landscape. The live showcase reflows on portrait phones so controls stay tappable. */
+    @media (max-width: 900px) and (orientation: portrait) {
+      :root:not([data-export]) { --edge: 24px; --title-size: clamp(112px, 33vw, 180px); --title-indent: clamp(72px, 23vw, 140px); --brand-size: 22px; }
+      :root:not([data-export]) body { display: block; }
+      :root:not([data-export]) .viewport { width: 100%; height: auto; }
+      :root:not([data-export]) .cover { width: 100%; height: auto; transform: none; padding-bottom: 28px; }
+      :root:not([data-export]) .masthead { position: relative; top: auto; left: auto; right: auto; margin: 28px var(--edge) 0; }
+      :root:not([data-export]) .edition { font-size: 11px; letter-spacing: .08em; }
+      :root:not([data-export]) .heading { position: relative; top: auto; left: auto; width: calc(100% - 64px); margin: 66px 32px 0; }
+      :root:not([data-export]) .intro { position: relative; top: auto; left: auto; margin: 42px 32px 0; }
+      :root:not([data-export]) .tagline { font-size: 23px; }
+      :root:not([data-export]) .descriptor { font-size: 12px; margin-top: 10px; }
+      :root:not([data-export]) .sun-disc { width: 540px; height: 540px; top: 490px; left: 28%; }
+      :root:not([data-export]) .phone-zone { position: relative; top: auto; left: auto; width: 100%; height: calc(var(--phone-height) * var(--device-scale) + 100px); margin-top: 24px; }
+      :root:not([data-export]) .phone-stage { left: calc(50% - 210px); top: 16px; }
+      :root:not([data-export]) .phone-tools { min-height: 112px; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+      :root:not([data-export]) .drag-hint { font-size: 14px; }
+      :root:not([data-export]) .footer { position: relative; left: auto; bottom: auto; margin: 12px var(--edge) 0; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <main class="cover" aria-label="Sunlit Isle 晴屿天气 App 展示">
+      <div class="sun-disc" aria-hidden="true"></div>
+      <header class="masthead">
+        <p class="brand">晴屿</p>
+        <p class="edition">WEATHER, IN PLAY</p>
+      </header>
+      <div class="heading">
+        <h1 aria-label="Sunlit Isle"><span>Sunlit</span><span class="isle">Isle</span></h1>
+      </div>
+      <div class="intro">
+        <p class="tagline">把天气拿在手里</p>
+        <p class="descriptor">3D WEATHER VISUALIZATION</p>
+      </div>
+      <div class="phone-zone" id="phoneZone" tabindex="0" role="group" aria-label="旋转手机展示" aria-describedby="keyboardHint">
+        <div class="phone-stage" id="phoneStage">
+          <div class="phone" id="phone">
+            <div class="phone-back" aria-hidden="true"></div>
+            <div class="phone-front">
+              <div class="screen" id="screen">
+                <img id="screenImage" src="mobile-screen.png" width="780" height="1688" draggable="false" fetchpriority="high"
+                  alt="晴屿手机界面：上海11°、晴朗，3D太阳、天气读数和24小时气温曲线。">
+                <p class="screen-error" role="status">天气界面暂时未能加载。请刷新页面重试。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="keyboardHint" class="sr-only">拖拽或使用方向键旋转手机，松手保留角度。按 Home 或 Escape 重置，也可使用下方视角按钮。</p>
+      <p id="viewStatus" class="sr-only" role="status" aria-live="polite"></p>
+      <footer class="footer">
+        <p>上海 · 2026/11/19 14:30 预报 · Asia/Shanghai</p>
+        <p>天气数据：Open-Meteo · CC BY 4.0</p>
+      </footer>
+    </main>
+  </div>
+  <div class="phone-tools">
+    <p class="drag-hint">拖拽手机，换个角度</p>
+    <div class="controls" role="group" aria-label="手机视角控制">
+      <button type="button" data-turn="left" aria-label="向左旋转" title="向左旋转"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+      <button type="button" data-turn="up" aria-label="向上旋转" title="向上旋转"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button>
+      <button type="button" id="resetView" aria-label="重置视角" title="重置视角"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2.6 8.3M3 4v6h6"/></svg></button>
+      <button type="button" data-turn="down" aria-label="向下旋转" title="向下旋转"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg></button>
+      <button type="button" data-turn="right" aria-label="向右旋转" title="向右旋转"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const zone = document.getElementById('phoneZone');
+      const phone = document.getElementById('phone');
+      const stage = document.getElementById('phoneStage');
+      const image = document.getElementById('screenImage');
+      const status = document.getElementById('viewStatus');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const exportMode = new URLSearchParams(location.search).has('export');
+      const home = { pitch: 9, yaw: -18 };
+      const view = { ...home };
+      let drag = null;
+      let frame = 0;
+      let settleTimer = 0;
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const paint = () => {
+        frame = 0;
+        phone.style.transform = `rotateX(${view.pitch}deg) rotateY(${view.yaw}deg) rotateZ(-14deg)`;
+        phone.dataset.pitch = String(view.pitch);
+        phone.dataset.yaw = String(view.yaw);
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+      const announce = () => { status.textContent = `手机视角：水平 ${Math.round(view.yaw)} 度，垂直 ${Math.round(view.pitch)} 度。`; };
+      const stopEase = () => {
+        clearTimeout(settleTimer);
+        phone.classList.remove('is-easing', 'is-moving');
+      };
+      const finishDrag = () => {
+        if (!drag) return;
+        const id = drag.id;
+        drag = null;
+        zone.classList.remove('is-dragging');
+        phone.classList.remove('is-moving');
+        if (zone.hasPointerCapture(id)) zone.releasePointerCapture(id);
+        if (frame) cancelAnimationFrame(frame);
+        paint();
+        announce();
+      };
+      const fit = () => {
+        finishDrag();
+        const portrait = !exportMode && matchMedia('(max-width: 900px) and (orientation: portrait)').matches;
+        const availableHeight = Math.max(1, innerHeight - (exportMode || portrait ? 0 : 88));
+        root.style.setProperty('--cover-scale', String(Math.min(innerWidth / 1920, availableHeight / 1080)));
+        root.style.setProperty('--device-scale', String(portrait ? Math.min(.82, (document.documentElement.clientWidth - 40) / 660) : .94));
+      };
+      const setView = (pitch, yaw, animate = true) => {
+        finishDrag();
+        stopEase();
+        view.pitch = clamp(pitch, -24, 28);
+        view.yaw = clamp(yaw, -38, 38);
+        if (animate && !reduced.matches) {
+          phone.classList.add('is-easing', 'is-moving');
+          settleTimer = setTimeout(stopEase, 240);
+        }
+        paint();
+        announce();
+      };
+      const reset = () => setView(home.pitch, home.yaw);
+      const turns = { left: [0, -7], right: [0, 7], up: [6, 0], down: [-6, 0] };
+      const turn = direction => {
+        const [pitch, yaw] = turns[direction];
+        setView(view.pitch + pitch, view.yaw + yaw);
+      };
+      for (let depth = 1; depth <= 18; depth++) {
+        const slice = document.createElement('div');
+        slice.className = 'rim-slice';
+        slice.style.setProperty('--depth', String(depth));
+        slice.setAttribute('aria-hidden', 'true');
+        phone.insertBefore(slice, phone.querySelector('.phone-front'));
+      }
+      image.addEventListener('error', () => document.getElementById('screen').classList.add('failed'));
+      if (image.complete && !image.naturalWidth) document.getElementById('screen').classList.add('failed');
+      fit();
+      paint();
+      window.addEventListener('resize', fit);
+      if (exportMode) {
+        root.dataset.export = '';
+        zone.tabIndex = -1;
+        zone.setAttribute('aria-label', '晴屿手机展示');
+        zone.removeAttribute('aria-describedby');
+        document.getElementById('keyboardHint').hidden = true;
+        return;
+      }
+      zone.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0 || drag) return;
+        stopEase();
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY, pitch: view.pitch, yaw: view.yaw, scale: stage.getBoundingClientRect().width / 420 };
+        zone.setPointerCapture(event.pointerId);
+        zone.classList.add('is-dragging');
+        phone.classList.add('is-moving');
+        zone.focus({ preventScroll: true });
+        event.preventDefault();
+      });
+      zone.addEventListener('pointermove', event => {
+        if (!drag || drag.id !== event.pointerId) return;
+        view.yaw = clamp(drag.yaw + (event.clientX - drag.x) / drag.scale * .13, -38, 38);
+        view.pitch = clamp(drag.pitch - (event.clientY - drag.y) / drag.scale * .09, -24, 28);
+        schedule();
+      });
+      for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) zone.addEventListener(type, event => {
+        if (drag && drag.id === event.pointerId) finishDrag();
+      });
+      zone.addEventListener('keydown', event => {
+        const directions = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+        if (directions[event.key]) { event.preventDefault(); turn(directions[event.key]); }
+        else if (event.key === 'Home' || event.key === 'Escape') { event.preventDefault(); reset(); }
+      });
+      for (const button of document.querySelectorAll('[data-turn]')) button.addEventListener('click', () => turn(button.dataset.turn));
+      document.getElementById('resetView').addEventListener('click', reset);
+      window.addEventListener('blur', finishDrag);
+      window.addEventListener('pagehide', () => { finishDrag(); stopEase(); });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) { finishDrag(); stopEase(); } });
+      reduced.addEventListener('change', stopEase);
+    })();
+  </script>
+</body>
+</html>

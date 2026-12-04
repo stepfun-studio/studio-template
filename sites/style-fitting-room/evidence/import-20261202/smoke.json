@@ -1,0 +1,114 @@
+{
+  "id": "style-fitting-room",
+  "checks": {
+    "desktop": {
+      "bodyText": "跳到试衣镜\n风格试衣间\n创刊号\n本地优先\n怎么玩\n图片服务\n\n一张照片的风格实验\n第 01 期\n\n一张照片，\n十二种可能。\n\n把日常放进不同的视觉语言里。选最多四款，并排试穿；喜欢的，再放大细看。\n\n先试一件\n人像\n风景\n动物\n01\n放入你的照片\n支持 JPG / PNG / WEBP\n点击上传，或把照片拖到这里\n建议 1000 px 以上 · 最大 20 MB\n选择照片\n\n本地效果在浏览器中完成，不会上传照片。\n\n02\n挑四款，换上身\n已选 4 / 4\n清空\n全部风格12\n摄影调色02\n复古数码02\n图形海报02\n漫画动画02\n手绘纸艺02\n立体材质02\n暖调胶片\n摄影调色\n本地\n冷调电影\n摄影调色\n本地\n掌机像素\n复古数码\n本地\nVHS 磁带\n复古数码\n本地\n双色剪影\n图形海报\n本地\n低多边形\n图形海报\n本地\n黑白漫画\n漫画动画\n本地\n赛璐璐动画\n漫画动画\n本地预览\n透明水彩\n手绘纸艺\n本地预览\n立体剪纸\n手绘纸艺\n本地预览\n金属浮雕\n立体材质\n本地\n软陶定格\n立体材质\n本地预览\n03\n试衣镜\n\n「人像演示」的四种试穿。\n\n人像演示\n1024 × 1464 · 原比例\n第 01 款\n本地效果\n放大看看\n暖调胶片\n\n摄影调色 · 本地实时渲染\n\n第 02 款\n本地效果\n放大看看\n冷调电影\n\n摄影调色 · 本地实时渲染\n\n第 03 款\n本地效果\n放大看看\n掌机像素\n\n复古数码 · 本地实时渲染\n\n第 04 款\n本地效果\n放大看看\n低多边形\n\n图形海报 · 本地实时渲染\n\n点击任一结果，可放大、与原图对比、调参并下载 PNG。所有导出保持原图长宽比。\n\n4 款风格\n风格试衣间 让同一张照片，有不同的说法。\n12 款本地预览\n4 款可切换 AI\n原比例 PNG\n照片就位，挑四款试试。",
+      "canvases": [
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 150,
+          "width": 300
+        },
+        {
+          "height": 150,
+          "width": 300
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "风格试衣间 · 一张照片，十二种可能",
+      "url": "http://127.0.0.1:8772/sites/style-fitting-room/",
+      "viewport": [
+        1280,
+        800
+      ],
+      "optional_config_probe": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8772/api/config"
+        }
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 8.56,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "跳到试衣镜\n风格试衣间\n图片服务\n\n一张照片的风格实验\n第 01 期\n\n一张照片，\n十二种可能。\n\n把日常放进不同的视觉语言里。选最多四款，并排试穿；喜欢的，再放大细看。\n\n先试一件\n人像\n风景\n动物\n01\n放入你的照片\n支持 JPG / PNG / WEBP\n点击上传，或把照片拖到这里\n建议 1000 px 以上 · 最大 20 MB\n选择照片\n\n本地效果在浏览器中完成，不会上传照片。\n\n02\n挑四款，换上身\n已选 4 / 4\n清空\n全部风格12\n摄影调色02\n复古数码02\n图形海报02\n漫画动画02\n手绘纸艺02\n立体材质02\n暖调胶片\n摄影调色\n本地\n冷调电影\n摄影调色\n本地\n掌机像素\n复古数码\n本地\nVHS 磁带\n复古数码\n本地\n双色剪影\n图形海报\n本地\n低多边形\n图形海报\n本地\n黑白漫画\n漫画动画\n本地\n赛璐璐动画\n漫画动画\n本地预览\n透明水彩\n手绘纸艺\n本地预览\n立体剪纸\n手绘纸艺\n本地预览\n金属浮雕\n立体材质\n本地\n软陶定格\n立体材质\n本地预览\n03\n试衣镜\n\n「人像演示」的四种试穿。\n\n人像演示\n1024 × 1464 · 原比例\n第 01 款\n本地效果\n放大看看\n暖调胶片\n\n摄影调色 · 本地实时渲染\n\n第 02 款\n本地效果\n放大看看\n冷调电影\n\n摄影调色 · 本地实时渲染\n\n第 03 款\n本地效果\n放大看看\n掌机像素\n\n复古数码 · 本地实时渲染\n\n第 04 款\n本地效果\n放大看看\n低多边形\n\n图形海报 · 本地实时渲染\n\n点击任一结果，可放大、与原图对比、调参并下载 PNG。所有导出保持原图长宽比。\n\n4 款风格\n风格试衣间\n让同一张照片，有不同的说法。\n12 款本地预览\n4 款可切换 AI\n原比例 PNG\n照片就位，挑四款试试。",
+      "canvases": [
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 1464,
+          "width": 1024
+        },
+        {
+          "height": 150,
+          "width": 300
+        },
+        {
+          "height": 150,
+          "width": 300
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "风格试衣间 · 一张照片，十二种可能",
+      "url": "http://127.0.0.1:8772/sites/style-fitting-room/",
+      "viewport": [
+        390,
+        844
+      ],
+      "optional_config_probe": [
+        {
+          "status": 404,
+          "url": "http://127.0.0.1:8772/api/config"
+        }
+      ]
+    },
+    "mobile_errors": []
+  },
+  "optional_service_note": "Static mode has no Node image service. The submitted checkService() explicitly catches /api/config failure and keeps all twelve local previews available. Node-service mode is checked separately.",
+  "passed": true
+}

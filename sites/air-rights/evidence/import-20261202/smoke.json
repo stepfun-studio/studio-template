@@ -1,0 +1,61 @@
+{
+  "id": "air-rights",
+  "checks": {
+    "desktop": {
+      "bodyText": "Air Rights\nReady to guide the goose?\n\nThe whole valley is open. Start your journey to follow the bar-headed goose and solve the passage together.\n\nStart journeyAuto walk full route\nThe camera will follow your goose\nFlight Cycle\nCruising\nCrossing Window\nWaiting\nOpening the winter passage…",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": true,
+      "overflow": false,
+      "resources": [],
+      "title": "Air Rights — Bar-headed Goose",
+      "url": "http://127.0.0.1:8772/sites/air-rights/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 14.52,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1600,
+        900
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "Air Rights\nReady to guide the goose?\n\nThe whole valley is open. Start your journey to follow the bar-headed goose and solve the passage together.\n\nStart journeyAuto walk full route\nThe camera will follow your goose\nFlight Cycle\nCruising\nCrossing Window\nWaiting\nOpening the winter passage…",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": true,
+      "overflow": false,
+      "resources": [],
+      "title": "Air Rights — Bar-headed Goose",
+      "url": "http://127.0.0.1:8772/sites/air-rights/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "passed": true
+}

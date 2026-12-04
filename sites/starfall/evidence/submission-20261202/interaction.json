@@ -1,0 +1,40 @@
+{
+  "id": "starfall",
+  "mobile_compose": {
+    "bottom": 392,
+    "left": 20,
+    "overflow": "auto",
+    "right": 304,
+    "viewport": [
+      320,
+      568
+    ]
+  },
+  "interaction": "Open Compose and verify the submitted scrolling panel stays within a 320×568 viewport.",
+  "metrics": {
+    "bodyText": "StarFall\n\nthe water remembers every falling star\n\nTouch water to leave a star · touch the same light to let it go\nPLAY\nSOUND\nRECORD\nEXPORT\nCLEAR\nCOMPOSE\nCOMPOSE\n×\nHARMONY\n4 BARS\n01\nCm\nAb\nEb\nBb\nFm\nGm\n02\nCm\nAb\nEb\nBb\nFm\nGm\n03\nCm\nAb\nEb\nBb\nFm\nGm\n04\nCm\nAb\nEb\nBb\nFm\nGm\nTEMPO\n96 BPM\nSLOW\nFAST\nRESONANCE\n45%\nDRY\nDREAMY\nRESET DEFAULTS",
+    "canvases": [
+      {
+        "height": 800,
+        "width": 1280
+      },
+      {
+        "height": 800,
+        "width": 1280
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "StarFall — the water remembers every falling star",
+    "url": "http://127.0.0.1:8769/sites/starfall/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- heading \"StarFall\" [level=1, ref=e1624]\n- button \"Play or pause\" [ref=e1625]\n- button \"Mute or unmute\" [ref=e1626]\n- button \"Start recording\" [ref=e1627]\n- button \"Export recording\" [disabled, ref=e1628]\n- button \"Clear all notes\" [ref=e1629]\n- button \"COMPOSE\" [expanded=true, ref=e1623]\n- button \"Close compose\" [ref=e1630]\n- combobox \"Bar 1 chord\" [expanded=false, ref=e1634]: Cm\n  - option \"Cm\" [selected, ref=e1638]\n  - option \"Ab\" [ref=e1639]\n  - option \"Eb\" [ref=e1640]\n  - option \"Bb\" [ref=e1641]\n  - option \"Fm\" [ref=e1642]\n  - option \"Gm\" [ref=e1643]\n- combobox \"Bar 2 chord\" [expanded=false, ref=e1635]: Ab\n  - option \"Cm\" [ref=e1644]\n  - option \"Ab\" [selected, ref=e1645]\n  - option \"Eb\" [ref=e1646]\n  - option \"Bb\" [ref=e1647]\n  - option \"Fm\" [ref=e1648]\n  - option \"Gm\" [ref=e1649]\n- combobox \"Bar 3 chord\" [expanded=false, ref=e1636]: Eb\n  - option \"Cm\" [ref=e1650]\n  - option \"Ab\" [ref=e1651]\n  - option \"Eb\" [selected, ref=e1652]\n  - option \"Bb\" [ref=e1653]\n  - option \"Fm\" [ref=e1654]\n  - option \"Gm\" [ref=e1655]\n- combobox \"Bar 4 chord\" [expanded=false, ref=e1637]: Bb\n  - option \"Cm\" [ref=e1656]\n  - option \"Ab\" [ref=e1657]\n  - option \"Eb\" [ref=e1658]\n  - option \"Bb\" [selected, ref=e1659]\n  - option \"Fm\" [ref=e1660]\n  - option \"Gm\" [ref=e1661]\n- slider \"Tempo in beats per minute\" [ref=e1631]: 96\n- slider \"Resonance from dry to dreamy\" [ref=e1632]: 45\n- button \"RESET DEFAULTS\" [ref=e1633]",
+  "errors": [],
+  "passed": true
+}

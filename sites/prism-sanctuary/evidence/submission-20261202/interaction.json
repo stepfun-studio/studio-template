@@ -1,0 +1,26 @@
+{
+  "id": "prism-sanctuary",
+  "interaction": "Switch the optical scene to Mirror Corridor.",
+  "metrics": {
+    "bodyText": "PRISM SANCTUARY\n棱镜圣殿\nOPTICAL ARCHITECTURE\nSTUDY / 005\nEXPERIMENT\n02 / MIRROR CORRIDOR\n艺术模式\n分析模式\n导出\nEXPERIMENTS / 03\n01\nSPECTRAL HALL\n光谱大厅\n02\nMIRROR CORRIDOR\n镜面回廊\n03\nCAPTIVE LIGHT\n光的囚室\nLIGHT AS MATERIAL\n几何塑造光，光显现几何。\n\nCANVAS 2D / RAY TRACED\n02 / MIRROR CORRIDOR\n镜面回廊\nVECTOR REFLECTION · MULTIPLE BOUNCES\n光在镜面之间建立秩序。\n拖动 光源 / 建筑对象　·　空白拖动 平移　·　Alt + 拖动 环绕\n滚轮 缩放　·　切换视图模式可 360° 拖动观看\nVIEW 100% / YAW -38° / PITCH 54°\n镜面回廊 / MIRROR CORRIDOR\nINSTRUMENT PANEL\n悬浮镜面 / MIRROR\nMIRROR · LINE / PANEL · MIRROR-1\n参数模式\n先体验三个核心参数\n基础\n高级\nLIGHT SOURCE / 光源\n01\n白光 / WHITE\n单色 / MONO\n亮度 / INTENSITY\n86%\nMATERIAL / 材料\n02\n色散系数 B\n0.012 μm²\nGEOMETRY / 几何\n03\n旋转 / ROTATION\n−45.0°\n恢复对象\nLIVE OPTICS\nλ\n550 nm\nn(λ)\n1.520\nθc\n—\nRAYS\n9\nREFLECT\n63\nREFRACT\n0\nTIR\n0\nGEOMETRY SOLVED",
+    "canvases": [
+      {
+        "height": 684,
+        "width": 760
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "棱镜圣殿 · Prism Sanctuary",
+    "url": "http://127.0.0.1:8769/sites/prism-sanctuary/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- button \"艺术模式\" [ref=e1374]\n- button \"分析模式\" [ref=e1375]\n- button \"操作指南与光学科普\" [ref=e1369]\n- button \"撤销\" [ref=e1370]\n- button \"重做\" [disabled, ref=e1371]\n- button \"重置当前场景\" [ref=e1372]\n- button \"导出\" [expanded=false, ref=e1376]\n- navigation \"实验场景\" [ref=e1373]\n  - button \"01 SPECTRAL HALL 光谱大厅\" [ref=e1377]\n  - button \"02 MIRROR CORRIDOR 镜面回廊\" [ref=e1378]\n  - button \"03 CAPTIVE LIGHT 光的囚室\" [ref=e1379]\n- Canvas \"棱镜圣殿光学建筑画布。编辑模式可拖动对象；视图模式拖动可 360 度环绕；滚轮缩放，右键拖动平移。\" [ref=e1380] focusable [tabindex]\n- heading \"镜面回廊\" [level=1, ref=e1381]\n- button \"编辑模式\" [ref=e1382]\n- button \"环绕观看模式\" [ref=e1383]\n- button \"视图左旋十五度\" [ref=e1384]\n- button \"视图右旋十五度\" [ref=e1385]\n- button \"恢复默认视图\" [ref=e1386]\n- button \"基础\" [ref=e1391]\n- button \"高级\" [ref=e1392]\n- button \"白光 / WHITE\" [ref=e1393]\n- button \"单色 / MONO\" [ref=e1394]\n- slider \"亮度 / INTENSITY\" [ref=e1387]: 86\n- slider \"色散系数 B\" [ref=e1388]: 0.012000000104308128\n- slider \"旋转 / ROTATION\" [ref=e1389]: -45\n- button \"恢复对象\" [ref=e1390]",
+  "errors": [],
+  "passed": true
+}

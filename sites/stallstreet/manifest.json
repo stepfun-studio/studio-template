@@ -1,0 +1,27 @@
+{
+  "id": "stallstreet",
+  "title": "Stall Street｜果市有风险",
+  "field": "文化与人文",
+  "theme_cluster": "文化与人文",
+  "interaction_type": "web 经营模拟",
+  "intro_zh": "Stall Street 将金融市场化为一条复古水果街，让玩家在买卖与等待中理解判断、收益和风险。点击或拖动水果，体验做多的“先买后卖”与做空的“借入、卖出、买回、归还”，收集复古邮票知识卡。三轮挑战中，玩家可以选择水果、交易方向或观望，并对比不同选择的结果。",
+  "intro_en": "Stall Street turns financial markets into a vintage fruit market, where buying, selling, and waiting reveal the relationship between judgment, reward, and risk. Click or drag fruit to learn how long and short trades work, collect retro knowledge stamps, then choose a strategy—or sit out—in a three-round challenge and compare outcomes on the same price path.",
+  "keywords": [
+    "金融",
+    "经营模拟",
+    "生活中的经济学",
+    "市场判断与不确定性",
+    "风险与收益",
+    "体验式学习",
+    "互动教育",
+    "金融素养",
+    "创意编程"
+  ],
+  "author": "彭荃艺",
+  "created_date": "2026-11-29",
+  "entry_file": "stallstreet.html",
+  "thumbnail": "thumbs/stallstreet.jpg",
+  "preview": "preview.mp4",
+  "prompt": "stallstreet.md",
+  "prompt_meta": "prompt-meta.json"
+}

@@ -1,0 +1,15 @@
+{
+  "template_id": "stallstreet",
+  "title": "Stall Street｜果市有风险",
+  "author": "彭荃艺",
+  "review_record_id": "reczz28gHkrbss31",
+  "submission_record_id": "reczz28gHkoOrO34",
+  "source_archive": "delivery-stallstreet.zip",
+  "source_archive_sha256": "00274c0c7c9da5be0fce73f7f68dde893dbc5d5824cbc4ad8a19df594f785862",
+  "submitted_entry": "stallstreet.html",
+  "submitted_entry_sha256": "e873167d554ec2d275328dd349d4e877d851df7f3d4cd9f7410af074b612f4c9",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "Keep the existing self-contained index.html; add source.html with the submitted css/ and js/ for editable source."
+  ]
+}

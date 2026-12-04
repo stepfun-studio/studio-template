@@ -1,0 +1,77 @@
+name: sunlit-isle-landscape-cover
+date: 2026-11-19
+status: shipped
+source: sites/weather-garden/index.html
+output: sites/weather-garden/preview/cover-16x9.png
+brief: Create a bold, saturated 16:9 interactive weather-app showcase and matching PNG cover.
+correction: User rejected the restrained title and palette; requests expressive tilted lettering, one angled draggable phone, stronger saturation, and removal of the visible capture-label wording.
+mode: Experience
+tier: Standard, focused on the existing cover surface and its requested interaction.
+thesis: A sun-soaked blue-and-yellow weather poster with slanted expressive serif lettering and a tactile pearl phone; one user-controlled rotation is the signature motion.
+design_dna:
+  palette: Saturated clear-sky blue, solar yellow and warm white; preserve actual screen colors.
+  type: Locally hosted Fraunces italic 700, opsz 144, SOFT 100, WONK 1; Avenir Next / PingFang SC supporting text.
+  imagery: Actual browser capture of the app with its real Three.js weather object and forecast readings.
+composition:
+  size: [1920, 1080]
+  header: Slanted two-line Sunlit Isle wordmark with contrasted letterforms, Qingyu branding and the existing tagline.
+  hero: One angled, dimensional CSS phone with the real screen image and pointer-captured drag rotation.
+  footer: Bottom-left dated provenance and Open-Meteo / CC BY 4.0 attribution.
+in_scope:
+  - Reuse the mobile capture in an interactive HTML showcase and export a 1920x1080 default-pose PNG.
+  - Amplify sky and sunshine colors; retain real forecast presentation.
+  - Drag, keyboard rotation, reset, cancelled-pointer cleanup and reduced-motion support.
+  - Remove the visible capture-label phrase requested by the user.
+  - Preserve the captured data date and source; do not fabricate weather readings.
+  - Verify full-size cover and a 640x360 thumbnail in the browser.
+out_of_scope:
+  - Weather App redesign, new weather models, native installation packages, backend or weather-provider changes.
+  - Additional video, template registration, automatic commit or MR before approval.
+acceptance:
+  - Export is exactly 1920x1080; the phone screen retains its intrinsic ratio before perspective projection.
+  - Title, temperature, 3D weather object and app navigation are recognizable in the composition.
+  - Forecast date and source in the record match the actual captured app state.
+  - No text clipping, horizontal overflow, fake store badges or decorative interactive controls.
+  - Runtime source has no diff; image and font decoding passes.
+  - Mouse and touch-style pointer dragging rotate the phone, release holds the selected angle, reset restores the default.
+  - Arrow keys and visible directional controls provide a drag alternative; Escape and Home reset.
+  - No idle animation; reduced motion makes reset and button rotation immediate.
+motion:
+  audience: Visitors exploring a playful weather App showcase.
+  concept: Dragging turns the phone as if held in the hand; the view stays where released.
+  selected: Direct pointer-controlled rotation, with short 220ms easing only for reset and discrete controls.
+  rejected: Automatic floating and cursor-following would compete with the deliberate drag gesture.
+  constraints: Front-facing yaw and pitch bounds, pointer capture, no layout reads per pointer frame, touch and keyboard access.
+states:
+  - Default tilted pose; hover grab cursor; active grabbing cursor; visible keyboard focus.
+  - Pointer cancellation or window blur ends the drag without jumping.
+  - Image failure exposes a clear screen-unavailable message; image dimensions reserve layout.
+results:
+  user_approval: explicit — 可以提pr
+  static_gate: passed
+  browser_gate: passed_in_six_live_viewports_and_three_export_viewports
+  live_checks_per_viewport: 37
+  export_checks_per_viewport: 13
+  native_drag_keyboard_capture_checks: passed
+  review_record: validation.md
+  cover_pixels: [1920, 1080]
+  cover_bytes: 688669
+  cover_sha256: 49ba6e60c14eff94502e3c60c98460be1f62d1cd63dcc94a4c4d1b42404da257
+  drag_evidence: sites/weather-garden/preview/phone-drag.png
+  source_pixels: [780, 1688]
+  source_bytes: 186535
+  source_sha256: 699d840131d25abef409ef74d36079d62faa15b8dc20fecb3f60239449cb0eef
+  capture_city: Shanghai
+  capture_forecast: 2026-11-19T14:30:00+08:00
+  capture_fetched: 2026-11-19T14:36:00+08:00
+  capture_provider: Open-Meteo
+shipping:
+  date: 2026-11-19
+  target: main
+  base_sha: 4485439bd7a49eab0ce73d201a18a2e3cc331597
+  archive: design-kb/shipped/sunlit-isle-landscape-cover
+  deliverable_location: Original preview paths retained; see output and drag_evidence above.
+  gate_a: passed_8_of_8_on_final_code
+  gate_b: fresh_render_native_drag_reset_and_37_live_plus_13_export_checks
+  visual_confirmation: 好看！
+  submission_confirmation: 可以提pr
