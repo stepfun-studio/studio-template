@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "results": [
+    {
+      "sofa": "Caramel reading sofa",
+      "samples": 16970,
+      "minimumClearance_mm": 6.333,
+      "intersections": [],
+      "inside": []
+    },
+    {
+      "sofa": "Oxblood listening sofa",
+      "samples": 16970,
+      "minimumClearance_mm": 6.317,
+      "intersections": [],
+      "inside": []
+    },
+    {
+      "sofa": "Studio leather sofa",
+      "samples": 16970,
+      "minimumClearance_mm": 7.624,
+      "intersections": [],
+      "inside": []
+    }
+  ]
+}

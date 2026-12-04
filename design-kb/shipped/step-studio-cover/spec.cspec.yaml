@@ -1,0 +1,50 @@
+name: step-studio-cover
+date: 2026-11-19
+status: shipped
+brief: Unify Step Studio's gallery cover with the other landscape template covers.
+user_scope: Cover optimization only; user authorizes a merge request after completion.
+source: sites/step-studio/index.html
+output: sites/step-studio/preview/cover.png
+cover_source: sites/step-studio/preview/cover.html
+scope:
+  - Create one authored 1600x900 cover using the existing studio identity.
+  - Reuse the existing dot-matrix wordmark, ascending-step motif and brand tokens.
+  - Verify full-size and thumbnail readability, PNG decoding and size below 1 MiB.
+  - Document reproduction and submit an independent GitLab MR to main.
+out_of_scope:
+  - Changes to the studio website, runtime styles, scripts, navigation or content.
+  - New interaction, animation, project case studies or invented company statistics.
+  - Video replacement; the user explicitly narrowed this request to the cover.
+design:
+  thesis: A calm editorial identity sheet, with oversized dot lettering, a crisp Chinese title and the studio's ascending steps.
+  palette: Existing paper white, ink black, mist cloud and sparse signal blue.
+  typography: Existing dot-matrix identity plus Chinese serif and small monospaced metadata.
+  layout: Fixed 16:9 canvas, generous safe margins, clear single reading order; no site-navigation chrome or partial next section.
+  direction_selection: White editorial chosen for continuity; dark and collage directions rejected as unnecessary departures.
+sections:
+  - Top rail with the existing studio mark, discipline and Shanghai location.
+  - Large dot-matrix studio name and Chinese service title.
+  - Existing ascending-step visual as the primary graphic.
+  - Sparse footer with existing establishment year and attribution.
+states:
+  - Static fully rendered cover; no interactive-looking controls.
+  - Wordmark text remains readable if JavaScript is unavailable.
+  - Fixed-ratio composition scales uniformly at narrow preview sizes.
+verification:
+  - Real browser screenshots at 1600x900 and 400x225, plus narrow viewport fit.
+  - PNG dimensions, actual decoding, opaque pixels and file size verified.
+  - Existing recorded video remains decodable; its original aspect ratio is preserved.
+  - Runtime files, original video and catalog remain byte-identical to origin/main.
+  - Catalog validation and source whitespace checks pass.
+results:
+  submission_authorization: explicit (做好以后可以直接提pr)
+  visual_review: delegated by user
+  browser_review: passed at 1600x900, 400x225 and 390x844
+  png_bytes: 108131
+  catalog: 6 scenes, 23 templates, zero warnings
+  archive: design-kb/shipped/step-studio-cover
+  validation: sites/step-studio/COVER-VERIFICATION.md
+  deliverables_retained_at: sites/step-studio/preview
+learnings:
+  - Keep the template's own identity while standardizing the gallery aspect ratio.
+  - Compare browser-decoded RGB hashes after stripping inherited screenshot metadata.

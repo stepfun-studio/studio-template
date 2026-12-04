@@ -1,0 +1,6 @@
+Creation method: built-in image generation for grass substrate; editable code-native SVG for tools, long blades, overlays and accurate geometry. The uncut variant shares the same base image; it is not an independently generated, unregistered tile.
+
+Grass prompt:
+Production grass texture for an elegant Wimbledon-inspired court. Square edge-to-edge orthographic top-down closely mown English ryegrass; fine short blades, deep natural green palette, soft small-scale variation, restrained botanical print character. Flat diffuse daylight and uniform macro lighting. No perspective, vignette, lines, stripe bands, bare patches, soil, objects, people, text or frame. Material texture, not a scene. Tiny olive highlights, not neon or cartoon icons.
+
+Tool direction: orthographic top view; forest green enamel, warm ivory tank or engine cover, restrained brass highlights and muted purple label. Separate body, wheels, handle, active cutting/painting head and ground shadow. No logos.

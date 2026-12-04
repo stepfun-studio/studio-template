@@ -1,0 +1,26 @@
+{
+  "id": "04",
+  "interaction": "Switch the tram track from platform 1 to platform 2.",
+  "metrics": {
+    "bodyText": "末班车之前 · 站台通告\n下一班\n2号站台\n当前选择\n2号站台\n22:22\n已选 2 号站台 · 拉铃迎车\n道岔已切到 2 号站台。\n道岔 2\n拉铃\n门\n发车",
+    "canvases": [
+      {
+        "height": 800,
+        "width": 1280
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "末班车之前 · Before the Last Tram",
+    "url": "http://127.0.0.1:8769/sites/04/",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- main \"末班车之前，三维电车站台交互体验\" [ref=e1241]\n  - navigation \"场景工具\" [ref=e1242]\n    - button \"关闭声音\" [ref=e1245]\n    - button \"恢复默认机位\" [ref=e1246]\n    - button \"开启全奖励测试\" [ref=e1247]\n    - button \"展开时间与季节测试面板\" [expanded=false, ref=e1248]\n  - region \"车站机械控制\" [ref=e1244]\n    - button \"道岔当前为2号站台，点击切换\" [ref=e1249]\n    - button \"拉铃，呼叫电车\" [ref=e1250]\n    - button \"打开列车门\" [disabled, ref=e1251]\n    - button \"关门后可以发车\" [disabled, ref=e1252]",
+  "errors": [],
+  "passed": true
+}

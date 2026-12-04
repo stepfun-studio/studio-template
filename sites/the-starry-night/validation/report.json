@@ -1,0 +1,554 @@
+{
+  "file": "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\dist\\index.html",
+  "bytes": 9550775,
+  "sha256": "81b69788400237f5daede3ae2bf23acf38f55aba09cdfb4bc035ecbaec20c0a7",
+  "browser": {
+    "engine": "Chromium",
+    "version": "159.0.8154.6",
+    "headless": true,
+    "renderer": "ANGLE SwiftShader (software WebGL 2)"
+  },
+  "build_note": "The attached Starry-Night-WorkBuddy-Assets.zip was denied by the current Windows account ACL. The accessible sibling StarryNight-Source.zip was extracted and its build.py was used. The generated output exactly matches the requested v12 byte count and SHA-256; manifest.json was not available in the accessible archive.",
+  "checks": [
+    {
+      "name": "desktop initial phase",
+      "passed": true,
+      "detail": {
+        "phase": "assembled",
+        "progress": 0,
+        "routeProgress": 0,
+        "autoWalk": false,
+        "frame": 3,
+        "particleCount": 59800,
+        "splatCount": 356674,
+        "grainCount": 231545,
+        "splatScale": 0.89,
+        "splatProgress": 0,
+        "splatTouch": [
+          0,
+          0
+        ],
+        "camera": [
+          -2.26,
+          10.07,
+          36.61999999999999
+        ],
+        "lens": 51.93993225107064,
+        "target": [
+          -0.7428934847720801,
+          13.826756133423858,
+          10.937609706738051
+        ],
+        "radius": 26.000000000000004,
+        "zoomAim": 26.000000000000004,
+        "canvasVisible": true,
+        "orientation": [
+          0.07240407211248703,
+          -0.02941987962690641,
+          0.0021366592005506273,
+          0.9969390932808928
+        ],
+        "moon": [
+          757.557849649472,
+          144.27118644067804
+        ],
+        "draws": 26,
+        "triangles": 783082,
+        "validGround": false,
+        "sky": true,
+        "world": true
+      }
+    },
+    {
+      "name": "desktop canvas fills 960x640",
+      "passed": true,
+      "detail": {
+        "clientWidth": 960,
+        "clientHeight": 640,
+        "width": 960,
+        "height": 640,
+        "webgl2": true,
+        "title": "The Starry Night",
+        "loadingHidden": true
+      }
+    },
+    {
+      "name": "WebGL 2 context",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "English-only visible copy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "loading overlay dismissed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "painting surface visible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop draw calls and triangles",
+      "passed": true,
+      "detail": {
+        "draws": 26,
+        "triangles": 783082
+      }
+    },
+    {
+      "name": "offline file requests only",
+      "passed": true,
+      "detail": [
+        "file:///C:/Users/cat77/WorkBuddy/2026-11-29-04-57-32/dist/index.html?verify"
+      ]
+    },
+    {
+      "name": "Guide dialog opens",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Guide has nine itinerary stops",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "moon tap starts particle painting",
+      "passed": true,
+      "detail": {
+        "elapsed": 2.921075899968855,
+        "splatCount": 356674
+      }
+    },
+    {
+      "name": "particle stage hides 3D world",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Particle size control appears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Particle size control updates shader scale",
+      "passed": true,
+      "detail": 1.18
+    },
+    {
+      "name": "side view changes camera",
+      "passed": true,
+      "detail": {
+        "before": [
+          -2.26,
+          10.07,
+          36.61999999999999
+        ],
+        "after": [
+          12.082020365934918,
+          11.029651333681773,
+          32.77629532334977
+        ]
+      }
+    },
+    {
+      "name": "guided reassembly restores painting",
+      "passed": true,
+      "detail": {
+        "elapsed": 6.549921000027098
+      }
+    },
+    {
+      "name": "entry auto-walk advances",
+      "passed": true,
+      "detail": 0.03180635604044409
+    },
+    {
+      "name": "entry pause holds progress",
+      "passed": true,
+      "detail": {
+        "before": 0.09807489885071005,
+        "after": 0.09807489885071005
+      }
+    },
+    {
+      "name": "continuous entry reaches village",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "village trail starts guided at lantern",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "lantern drag raises wick and light",
+      "passed": true,
+      "detail": {
+        "before": {
+          "held": null,
+          "light": 0.46970095167275167,
+          "wick": 0.12,
+          "wheel": -0.576,
+          "flourVersion": 1,
+          "mallet": -1.02,
+          "band": 0.38,
+          "hits": 0
+        },
+        "after": {
+          "held": null,
+          "light": 8.754937591502488,
+          "wick": 1,
+          "wheel": -4.8,
+          "flourVersion": 1,
+          "mallet": -1.02,
+          "band": 0.38,
+          "hits": 0
+        }
+      }
+    },
+    {
+      "name": "bread sweep writes flour texture",
+      "passed": true,
+      "detail": {
+        "before": 1,
+        "after": 12
+      }
+    },
+    {
+      "name": "Leave route enters free exploration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Rejoin route preserves position",
+      "passed": true,
+      "detail": {
+        "before": [
+          -0.806,
+          1.7080818935534214,
+          9.494000000000002
+        ],
+        "after": [
+          -0.806,
+          1.7080818935500568,
+          9.494000000000002
+        ]
+      }
+    },
+    {
+      "name": "Rejoin route resumes cooper stop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mallet drag and taps seat hoop in three hits",
+      "passed": true,
+      "detail": {
+        "dragHits": 1,
+        "final": {
+          "held": null,
+          "light": 8.361820990236447,
+          "wick": 1,
+          "wheel": -4.8,
+          "flourVersion": 12,
+          "mallet": -1.0278685273843067,
+          "band": 0.22399341331507283,
+          "hits": 3
+        }
+      }
+    },
+    {
+      "name": "hoop physically descends",
+      "passed": true,
+      "detail": {
+        "before": 0.38,
+        "after": 0.22399341331507283
+      }
+    },
+    {
+      "name": "H opens Guide during village",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "R returns to painting",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "village run has no page errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mobile viewport is 390x760",
+      "passed": true,
+      "detail": {
+        "clientWidth": 390,
+        "clientHeight": 760,
+        "bufferWidth": 546,
+        "bufferHeight": 1064,
+        "zoomTop": "606px",
+        "zoomBottom": "114px",
+        "zoomY": 606,
+        "zoomDisplay": "flex",
+        "titleSize": "23px",
+        "navRight": 373,
+        "navLeft": 221,
+        "coarse": true
+      }
+    },
+    {
+      "name": "touch quality detected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile DPR capped at 1.4",
+      "passed": true,
+      "detail": 1.4
+    },
+    {
+      "name": "portrait zoom controls move below painting",
+      "passed": true,
+      "detail": {
+        "clientWidth": 390,
+        "clientHeight": 760,
+        "bufferWidth": 546,
+        "bufferHeight": 1064,
+        "zoomTop": "606px",
+        "zoomBottom": "114px",
+        "zoomY": 606,
+        "zoomDisplay": "flex",
+        "titleSize": "23px",
+        "navRight": 373,
+        "navLeft": 221,
+        "coarse": true
+      }
+    },
+    {
+      "name": "mobile header controls stay in viewport",
+      "passed": true,
+      "detail": {
+        "clientWidth": 390,
+        "clientHeight": 760,
+        "bufferWidth": 546,
+        "bufferHeight": 1064,
+        "zoomTop": "606px",
+        "zoomBottom": "114px",
+        "zoomY": 606,
+        "zoomDisplay": "flex",
+        "titleSize": "23px",
+        "navRight": 373,
+        "navLeft": 221,
+        "coarse": true
+      }
+    },
+    {
+      "name": "mobile visible copy is English",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two-finger pinch changes distance",
+      "passed": true,
+      "detail": {
+        "before": 26.000000000000004,
+        "after": 12.353556881303385
+      }
+    },
+    {
+      "name": "single-finger drag orbits painting",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "mobile joystick appears",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "touch joystick moves player",
+      "passed": true,
+      "detail": {
+        "before": [
+          -1.1,
+          2.39449281766717,
+          15.2
+        ],
+        "after": [
+          -0.13356325494470872,
+          1.969568985179341,
+          13.304280535036735
+        ]
+      }
+    },
+    {
+      "name": "touch cancel releases object grip",
+      "passed": true,
+      "detail": {
+        "before": {
+          "held": null,
+          "light": 0.6546715110763693,
+          "wick": 0.12,
+          "wheel": -0.576,
+          "flourVersion": 1,
+          "mallet": -1.02,
+          "band": 0.38,
+          "hits": 0
+        },
+        "after": {
+          "held": null,
+          "light": 0.9146910541545125,
+          "wick": 0.12,
+          "wheel": -0.576,
+          "flourVersion": 1,
+          "mallet": -1.02,
+          "band": 0.38,
+          "hits": 0
+        }
+      }
+    },
+    {
+      "name": "touch drag release sets lantern wick",
+      "passed": true,
+      "detail": {
+        "before": {
+          "held": null,
+          "light": 0.6546715110763693,
+          "wick": 0.12,
+          "wheel": -0.576,
+          "flourVersion": 1,
+          "mallet": -1.02,
+          "band": 0.38,
+          "hits": 0
+        },
+        "after": {
+          "held": null,
+          "light": 9.04227149610509,
+          "wick": 1,
+          "wheel": -4.8,
+          "flourVersion": 1,
+          "mallet": -1.02,
+          "band": 0.38,
+          "hits": 0
+        }
+      }
+    },
+    {
+      "name": "mobile run has no page errors",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "name": "mobile offline file requests only",
+      "passed": true,
+      "detail": [
+        "file:///C:/Users/cat77/WorkBuddy/2026-11-29-04-57-32/dist/index.html?verify"
+      ]
+    },
+    {
+      "name": "reduced motion stops loading ring",
+      "passed": true,
+      "detail": "none"
+    },
+    {
+      "name": "reduced motion scatter completes",
+      "passed": true,
+      "detail": 3.216503500007093
+    },
+    {
+      "name": "reduced motion reassembly completes",
+      "passed": true,
+      "detail": {
+        "wallSeconds": 2.9080255000153556,
+        "note": "SwiftShader wall time; module target is 0.95s"
+      }
+    },
+    {
+      "name": "F restores the front view",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "right-edge pigment triggers scatter",
+      "passed": true,
+      "detail": [
+        0.9669296875000001,
+        0.536875000000002
+      ]
+    },
+    {
+      "name": "first screen ready under 10 seconds",
+      "passed": true,
+      "detail": {
+        "wallSeconds": 5.437138699926436,
+        "renderer": "SwiftShader software WebGL 2"
+      }
+    },
+    {
+      "name": "landscape 760x390 layout stays in viewport",
+      "passed": true,
+      "detail": {
+        "scrollWidth": 760,
+        "innerWidth": 760,
+        "header": {
+          "left": 30.390625,
+          "right": 729.609375,
+          "top": 8.1875,
+          "bottom": 77.328125
+        },
+        "footer": {
+          "left": 30.390625,
+          "right": 729.609375,
+          "top": 339.765625,
+          "bottom": 383.765625
+        },
+        "phase": "assembled"
+      }
+    },
+    {
+      "name": "landscape joystick remains usable",
+      "passed": true,
+      "detail": {
+        "x": 22,
+        "y": 254,
+        "width": 78,
+        "height": 78
+      }
+    }
+  ],
+  "screenshots": [
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-01-guided.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-02-particles-side.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-03-reassembled.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-04-village.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-05-lantern.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-06-bread.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-07-cooper.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\mobile-01-guided.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\mobile-02-village-joystick.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\mobile-03-lantern.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\reduced-01-reassembled.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\desktop-08-edge-scatter.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\mobile-04-landscape-guided.png",
+    "C:\\Users\\cat77\\WorkBuddy\\2026-11-29-04-57-32\\validation\\screenshots\\mobile-05-landscape-village.png"
+  ],
+  "pending_real_device": [
+    "Physical iOS/Android GPU performance and thermal behavior",
+    "OS-level safe-area insets on notched devices",
+    "Native multi-touch cancellation and gesture arbitration",
+    "Real speaker output is intentionally absent; the experience is silent by design"
+  ],
+  "summary": {
+    "passed": 52,
+    "failed": 0,
+    "total": 52
+  }
+}

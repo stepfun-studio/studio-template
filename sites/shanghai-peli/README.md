@@ -1,6 +1,8 @@
 # 沿水而生 · 小鹈走过上海
 
-横向滚动的上海历史图版页。十张时代插画挂在深色展厅墙上，每页有一只对应时代的像素小鹈住在图版里：翻页时它从画面左缘走入，沿地面/水面一直走到画面右侧站定；每页下方自动出现一条带出处的历史注记。页面本身是可交互的静态网站，可自行录屏；`preview/` 下的独立 PNG/MP4 仅用于 Studio 模板库展示，不是网站运行依赖。
+横向滚动的上海历史图版页。入口先展示九图封面：「崧泽」至「从水到世界」按时代排成 3×3，完整保留原图构图，并配上对应时代的静态像素小鹈。宋体书名与「开始漫游」引向原有十张时代图版。
+
+正文中每页的小鹈从画面左缘走入，沿地面/水面一直走到画面右侧站定；图版下方自动出现一条带出处的历史注记。页面本身是可交互的静态网站，可自行录屏；`preview/` 下的独立 PNG/MP4 仅用于 Studio 模板库展示，不是网站运行依赖。
 
 ## 运行
 
@@ -16,6 +18,8 @@ python3 -m http.server 8128 --bind 127.0.0.1 --directory sites/shanghai-peli
 
 | 操作 | 行为 |
 |---|---|
+| 封面「开始漫游」 | 进入「一笔水」，继续原来的十幅长卷；鼠标与键盘 Enter 均可使用 |
+| 左上品牌 / `Home` | 回到九图封面 |
 | 垂直滚轮 | 前进 / 后退一章（累计 40px 触发，720ms 锁，防惯性跳页） |
 | 横向滚轮 / 触控板 / 触摸 | 原生横向滚动 |
 | 鼠标按住拖动 | 临时关闭 scroll-snap，松手吸附到最近一章 |
@@ -29,9 +33,10 @@ python3 -m http.server 8128 --bind 127.0.0.1 --directory sites/shanghai-peli
 
 | 路径 | 用途 |
 |---|---|
-| `index.html` | 十页结构、画面内小鹈、自动注记、无障碍标题与史料对话框 |
+| `index.html` | 九图封面＋十页正文、画面内小鹈、自动注记、无障碍标题与史料对话框 |
 | `styles.css` | 展厅墙面、图版舞台、小鹈行走、注记、导航与动效 |
-| `app.js` | 横向翻页、滚轮/拖动/键盘、进度、资料弹层 |
+| `cover.css` | 九宫格、宋体书名、开始入口与手机封面排版 |
+| `app.js` | 横向翻页、滚轮/拖动/键盘、进度、资料弹层、非阻塞可选字体加载 |
 | `icons.js` | 单一图标注册表（Lucide 字形，24×24 / stroke 2 / currentColor） |
 | `assets/plates/` | 用户提供的十张 1200×750 时代图版 PNG |
 | `assets/birds/` | 用户提供的十只像素小鹈 SVG，逐页对应 |
@@ -41,6 +46,7 @@ python3 -m http.server 8128 --bind 127.0.0.1 --directory sites/shanghai-peli
 ## 素材来源
 
 - 图版：`shanghai-timeline-png-svg.zip`，按原文件复制，未改绘、未裁切。
+- 九图封面复用 `02…10` 原图和对应小鹈，等比完整显示；原来的「一笔水」仍作为第一幅正文图版保留。
 - 小鹈：`shanghai-pixel-birds-png-svg.zip`，使用其中的 SVG 版本；`shape-rendering="crispEdges"` 保持像素边缘。
 - 图标：Lucide（ISC）路径，统一规格后放入 `icons.js`；没有在页面里另写第二套图标。
 - 品牌图标：`assets/brand-peli-shanghai.svg`，32×32 像素网格，小鹈、东方明珠式塔身与水岸黄绿/青/紫配色。
@@ -49,6 +55,7 @@ python3 -m http.server 8128 --bind 127.0.0.1 --directory sites/shanghai-peli
 
 - 常规反馈约 180–220ms：导航箭头悬停位移、章节计数 tick、注记淡入、资料弹层 220ms 淡入。
 - 签名动效只有小鹈走入：翻页后从画面左缘外起步，沿地面线性横穿整幅画面，一直走到右侧 89% 的位置，历时 3s；同时做 6 次 500ms 的步态起伏，走完站定，不再悬空或持续上下浮动。
+- 九图封面的九只小鹈保持静止，不同时播放九组行走动画；图格是静态总览，可通过开始按钮或下方时间轴展开长卷。
 - 鸟的进场由 `.scene` 的 `overflow:hidden` 裁切，看起来是从图版左缘走出来；横向落点统一在右侧 89%，每页只用 `--by` 调整站立高度，随图版缩放。手机上小鹈不超过图版宽度的 20%，避免走到右侧时被裁切。
 - 时长统一为 `--motion-quick/fast/base/slow/gait/walk` 和 `--ease/--ease-in-out`；不在各处散写秒数。
 - 进度线用 `transform: scaleX()` 而不是宽度动画，避免布局抖动。
@@ -58,9 +65,10 @@ python3 -m http.server 8128 --bind 127.0.0.1 --directory sites/shanghai-peli
 
 ## Studio 模板库预览素材
 
-- [preview/cover.png](./preview/cover.png)：真实网页截图，1280×800，707,516 bytes（约 0.675 MiB），与视频使用同一画幅和「从河港到上海县」构图。
-- [preview/video.mp4](./preview/video.mp4)：提交版本的真实 Chrome 录屏，1280×800、30 fps、21.00 秒、2,796,540 bytes（约 2.67 MiB）；H.264 / yuv420p、无音轨、faststart。
-- 录制依次展示「建县 → 治水 → 近代大都市 → 浦东 → 未完 → 建县」，通过页面时间轴操作，每次切换保留完整的三秒小鹈横穿；回到起始章节便于循环。
+- [preview/cover.png](./preview/cover.png)：九图封面的真实网页截图，1280×720（16:9），734,465 bytes，与视频使用同一画幅和封面构图。
+- [preview/video.mp4](./preview/video.mp4)：当前版本的真实 Chrome 录屏，1280×720、30 fps、约 20.23 秒、1,710,777 bytes；H.264 / yuv420p、无音轨、faststart。
+- 录制依次展示「九图封面 → 一笔水 → 建县 → 近代大都市 → 浦东 → 九图封面」，通过真实开始按钮、时间轴和品牌入口操作；每次到达正文后保留完整的小鹈横穿。
+- 本次截图与录屏验证了 Google Fonts 不可达时的系统字体回退；联网后可选网页字体加载成功时，字形可能略有差别。
 - 预览素材仅供模板卡片、选中预览和详情展示，网页运行时不引用 `preview/`。图版、代码、封面和视频必须随同一个已合并固定 commit 使用。
 - 外观或展示行为变更后需重新录制，同时更新这两个固定文件；不要用截图拼接、GIF 或外链代替真实录屏。
 - 本次校验命令、媒体解码、浏览器播放/跳转与环境接入边界记录在 [VERIFICATION.md](./VERIFICATION.md)。
@@ -77,7 +85,8 @@ python3 -m http.server 8128 --bind 127.0.0.1 --directory sites/shanghai-peli
 - 每张图版有替代文本和图注；页标题在 DOM 中，不依赖图内文字被读出。
 - 图标按钮均有 `aria-label`；纯装饰图标 `aria-hidden`；时间轴圆点带 `aria-current="step"`。
 - 资料弹层使用原生 `<dialog>`，支持焦点约束、`Esc` 与遮罩点击关闭；打开时方向键不会翻动背景。
-- 尊重 `prefers-reduced-motion`；章节不自动翻页，无声音。唯一外部运行资源是 Google Fonts（DM Mono、Noto Sans SC、Noto Serif SC）；不可达时回退到系统字体，字形可能不同。
+- 尊重 `prefers-reduced-motion`；章节不自动翻页，无声音。唯一外部运行资源是可选 Google Fonts（DM Mono、Noto Sans SC、Noto Serif SC）；在本地页面加载后非阻塞请求，不再通过 CSS `@import` 阻塞首屏和交互。不可达时回退到系统字体，字形可能不同。
+- 封面计数为 `00 / 10`，原正文依次为 `01 / 10` 至 `10 / 10`；`#prologue`、`#county`、`#pudong` 等原有章节直达地址仍有效。非当前面板不会接收键盘焦点。
 - 纯静态文化叙事模板，无后端、账号、数据采集或导出服务。图片内文字已烘焙，改写内容需同步替换图版与可访问 HTML 图注；地图并非精确历史地形。
 - `catalog.json` 以 `shanghai-peli` 登记，归入 `creative`、使用 `ink` 配色；不提供未经部署验证的公网 `previewUrl`。PR 合并后仍需 Studio 环境负责人选择已合并固定 SHA，不能把提交 PR 当作自动上架。
 - 许可与来源见 [CREDITS.md](./CREDITS.md)，完整 Lucide ISC / Feather MIT 许可见 [licenses/lucide-LICENSE.txt](./licenses/lucide-LICENSE.txt)。应用代码与用户提供图版未附单独许可，不额外承诺无限制商用。

@@ -1,0 +1,4515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e8dfcf">
+  <meta name="description" content="墨迹山河 — 一件可以亲自作画的交互式中国水墨生成艺术作品。">
+  <title>墨迹山河 · INK FLOW</title>
+  <style>
+    :root {
+      --paper: #F2EBDD;
+      --paper-deep: #E8DFCF;
+      --ink: #171713;
+      --ink-soft: #565349;
+      --ink-faint: #8C867A;
+      --cinnabar: #B94A3B;
+      --cinnabar-dark: #973B2F;
+      --line: rgba(23, 23, 19, 0.13);
+      --line-strong: rgba(23, 23, 19, 0.22);
+      --glass: rgba(248, 244, 235, 0.78);
+      --serif-cn: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+      --serif-en: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+      --sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,.42), transparent 34%),
+        radial-gradient(circle at 82% 88%, rgba(151,123,83,.09), transparent 38%),
+        var(--paper-deep);
+      font-family: var(--serif-cn);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid rgba(185, 74, 59, .7);
+      outline-offset: 3px;
+    }
+
+    #pageTexture {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .32;
+      mix-blend-mode: multiply;
+      z-index: 0;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 28px 16px;
+      gap: 14px;
+    }
+
+    .topbar {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) auto minmax(180px, 1fr);
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-ink {
+      width: 43px;
+      height: 43px;
+      flex: 0 0 43px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+    }
+
+    .brand-ink svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 3px 4px rgba(23, 23, 19, .14));
+    }
+
+    .brand-copy { min-width: 0; }
+
+    .brand-title {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: clamp(25px, 2.3vw, 34px);
+      font-weight: 500;
+      letter-spacing: .16em;
+      line-height: 1.05;
+    }
+
+    .brand-title span {
+      font-family: var(--serif-en);
+      font-size: 11px;
+      letter-spacing: .28em;
+      color: var(--ink-faint);
+    }
+
+    .brand p {
+      margin: 7px 0 0;
+      font-size: 12px;
+      letter-spacing: .18em;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .mode-switch {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(248,244,235,.56);
+      box-shadow: 0 8px 24px rgba(66, 53, 31, .04);
+      backdrop-filter: blur(12px);
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      border-radius: 999px;
+      padding: 9px 17px;
+      font-size: 13px;
+      letter-spacing: .08em;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover { color: var(--ink); }
+
+    .mode-btn.active {
+      color: var(--paper);
+      background: var(--ink);
+      box-shadow: 0 3px 10px rgba(23,23,19,.16);
+    }
+
+    .local-badge {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .14em;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    .local-badge i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #71806A;
+      box-shadow: 0 0 0 4px rgba(113,128,106,.1);
+    }
+
+    .workspace {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 296px;
+      gap: 22px;
+    }
+
+    .stage-column {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px 10px;
+    }
+
+    .paper-stage {
+      position: relative;
+      width: min(100%, calc((100dvh - 196px) * 1.6));
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--paper);
+      border: 1px solid rgba(71, 60, 41, .18);
+      box-shadow:
+        0 24px 60px rgba(64, 49, 26, .13),
+        0 3px 10px rgba(64, 49, 26, .07),
+        inset 0 0 60px rgba(125, 101, 62, .04);
+      cursor: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .paper-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,.32),
+        inset 0 0 42px rgba(120, 96, 57, .045);
+    }
+
+    .paper-stage.generating { cursor: progress; }
+
+    .layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .brush-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 10;
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(23,23,19,.58);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .15s ease, width .12s ease, height .12s ease, border-color .12s ease;
+      box-shadow: 0 0 0 1px rgba(242,235,221,.6);
+    }
+
+    .brush-cursor.visible { opacity: 1; }
+    .brush-cursor.eraser { border-style: dashed; border-color: rgba(185,74,59,.8); }
+
+    .stage-note {
+      position: absolute;
+      z-index: 7;
+      left: 50%;
+      top: 63%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+      color: rgba(23,23,19,.42);
+      transition: opacity .7s ease, transform .7s ease;
+      white-space: nowrap;
+    }
+
+    .stage-note span {
+      display: block;
+      font-size: 15px;
+      letter-spacing: .42em;
+      text-indent: .42em;
+    }
+
+    .stage-note small {
+      display: block;
+      margin-top: 9px;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: rgba(23,23,19,.3);
+    }
+
+    .stage-note.hidden {
+      opacity: 0;
+      transform: translate(-50%, -46%);
+    }
+
+    .generation-mark {
+      position: absolute;
+      z-index: 9;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      padding: 12px 18px 12px 24px;
+      color: var(--cinnabar);
+      border-top: 1px solid rgba(185,74,59,.34);
+      border-bottom: 1px solid rgba(185,74,59,.34);
+      font-family: "STKaiti", "KaiTi", var(--serif-cn);
+      font-size: clamp(18px, 2.2vw, 28px);
+      letter-spacing: .42em;
+      text-indent: .42em;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .generation-mark.show { animation: markReveal 2s ease both; }
+
+    @keyframes markReveal {
+      0% { opacity: 0; transform: translate(-50%, -42%); filter: blur(5px); }
+      22%, 62% { opacity: .92; transform: translate(-50%, -50%); filter: blur(0); }
+      100% { opacity: 0; transform: translate(-50%, -56%); filter: blur(2px); }
+    }
+
+    .statusbar {
+      flex: 0 0 34px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 0 4px;
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .06em;
+      color: var(--ink-faint);
+    }
+
+    .status-left, .status-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cinnabar);
+    }
+
+    .divider {
+      width: 1px;
+      height: 10px;
+      background: var(--line-strong);
+      margin: 0 2px;
+    }
+
+    #hint {
+      text-align: center;
+      color: var(--ink-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .sidebar {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(23,23,19,.18) transparent;
+      background: var(--glass);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      box-shadow: 0 16px 44px rgba(64,49,26,.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .sidebar::-webkit-scrollbar { width: 5px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(23,23,19,.16); border-radius: 5px; }
+
+    .sidebar-content { padding: 4px 18px 18px; }
+
+    .mobile-handle { display: none; }
+
+    .panel-section {
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-section:last-child { border-bottom: 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: .18em;
+    }
+
+    .section-heading > span {
+      font-family: var(--serif-en);
+      font-size: 9px;
+      letter-spacing: .2em;
+      color: var(--ink-faint);
+    }
+
+    .brush-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .brush-card {
+      appearance: none;
+      min-width: 0;
+      height: 70px;
+      padding: 8px 3px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: rgba(255,255,255,.18);
+      cursor: pointer;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .brush-card:hover {
+      border-color: var(--line-strong);
+      background: rgba(255,255,255,.38);
+      transform: translateY(-1px);
+    }
+
+    .brush-card.active {
+      border-color: rgba(185,74,59,.62);
+      background: rgba(185,74,59,.055);
+      box-shadow: inset 0 0 0 1px rgba(185,74,59,.08);
+    }
+
+    .brush-card > span:nth-child(2) {
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .brush-card small {
+      font-family: var(--serif-en);
+      font-size: 7px;
+      letter-spacing: .1em;
+      color: var(--ink-faint);
+    }
+
+    .brush-preview {
+      position: relative;
+      display: block;
+      width: 34px;
+      height: 12px;
+      margin-bottom: 2px;
+    }
+
+    .brush-preview::before {
+      content: "";
+      position: absolute;
+      left: 1px;
+      right: 1px;
+      top: 5px;
+      height: 3px;
+      background: var(--ink);
+      border-radius: 50%;
+      transform: rotate(-5deg);
+    }
+
+    .brush-preview.bold::before { height: 4px; top: 4px; opacity: .95; }
+    .brush-preview.light::before { height: 6px; top: 3px; opacity: .2; filter: blur(1.4px); }
+    .brush-preview.dry::before {
+      height: 4px;
+      top: 4px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 7px);
+      opacity: .72;
+    }
+    .brush-preview.bloom::before {
+      height: 10px;
+      top: 1px;
+      opacity: .22;
+      filter: blur(3px);
+      box-shadow: 0 0 6px 2px rgba(23,23,19,.2);
+    }
+    .brush-preview.texture::before {
+      height: 9px;
+      top: 2px;
+      background: repeating-linear-gradient(112deg, var(--ink) 0 1px, transparent 1px 5px);
+      opacity: .7;
+    }
+    .brush-preview.char::before {
+      height: 5px;
+      top: 3px;
+      opacity: 1;
+      box-shadow: 0 0 0 1px rgba(23,23,19,.35);
+      clip-path: polygon(0 20%, 8% 0, 18% 24%, 31% 4%, 43% 18%, 58% 0, 69% 22%, 83% 5%, 100% 25%, 96% 82%, 82% 100%, 64% 78%, 48% 100%, 31% 76%, 14% 100%, 3% 76%);
+    }
+    .brush-preview.wet::before {
+      height: 12px;
+      top: 0;
+      opacity: .32;
+      filter: blur(2.4px);
+      box-shadow: 0 0 7px 3px rgba(23,23,19,.24);
+    }
+    .brush-preview.moss::before {
+      height: 10px;
+      top: 1px;
+      background:
+        radial-gradient(circle at 18% 58%, var(--ink) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 36% 30%, var(--ink) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 55% 66%, var(--ink) 0 1.5px, transparent 2px),
+        radial-gradient(circle at 74% 34%, var(--ink) 0 2px, transparent 2.5px),
+        radial-gradient(circle at 90% 62%, var(--ink) 0 1.5px, transparent 2px);
+      opacity: .78;
+    }
+    .brush-preview.fine::before {
+      height: 1px;
+      top: 6px;
+      opacity: .72;
+      transform: rotate(-8deg);
+    }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .color-swatch {
+      appearance: none;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--ink-faint);
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .color-swatch > span {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--swatch);
+      border: 1px solid rgba(23,23,19,.14);
+      box-shadow: inset 0 0 0 2px rgba(242,235,221,.28);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .color-swatch:hover > span { transform: translateY(-2px); }
+
+    .color-swatch.active { color: var(--ink); }
+
+    .color-swatch.active > span {
+      box-shadow:
+        inset 0 0 0 2px rgba(242,235,221,.32),
+        0 0 0 2px var(--paper),
+        0 0 0 3px rgba(23,23,19,.5);
+    }
+
+    .slider-row { margin-top: 14px; }
+    .slider-row:first-of-type { margin-top: 0; }
+
+    .slider-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--ink-soft);
+    }
+
+    .slider-label output {
+      font-family: var(--serif-en);
+      font-size: 11px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 16px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 2px;
+      background: linear-gradient(90deg, var(--ink) var(--fill, 50%), rgba(23,23,19,.16) var(--fill, 50%));
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 2px;
+      background: rgba(23,23,19,.16);
+    }
+
+    input[type="range"]::-moz-range-progress {
+      height: 2px;
+      background: var(--ink);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 11px;
+      height: 11px;
+      margin-top: -4.5px;
+      border-radius: 50%;
+      border: 2px solid var(--paper);
+      background: var(--ink);
+      box-shadow: 0 0 0 1px rgba(23,23,19,.32);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 2px solid var(--paper);
+      background: var(--ink);
+      box-shadow: 0 0 0 1px rgba(23,23,19,.32);
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .tool-btn {
+      appearance: none;
+      min-width: 0;
+      height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 2px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: rgba(255,255,255,.16);
+      font-size: 10px;
+      letter-spacing: .04em;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, opacity .18s ease;
+    }
+
+    .tool-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      background: rgba(255,255,255,.42);
+      border-color: var(--line-strong);
+    }
+
+    .tool-btn.active {
+      color: var(--cinnabar-dark);
+      border-color: rgba(185,74,59,.55);
+      background: rgba(185,74,59,.07);
+    }
+
+    .tool-btn:disabled { opacity: .3; cursor: default; }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 196px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(23,23,19,.18) transparent;
+    }
+
+    .layer-row {
+      display: grid;
+      grid-template-columns: 25px minmax(0, 1fr) 23px 23px 23px;
+      align-items: center;
+      gap: 3px;
+      min-height: 36px;
+      padding: 3px 5px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: rgba(255,255,255,.14);
+      transition: border-color .18s ease, background .18s ease;
+    }
+
+    .layer-row.active {
+      border-color: rgba(185,74,59,.55);
+      background: rgba(185,74,59,.055);
+    }
+
+    .layer-row.hidden-layer { opacity: .55; }
+
+    .layer-icon-btn {
+      appearance: none;
+      width: 23px;
+      height: 25px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .layer-icon-btn:hover { background: rgba(23,23,19,.07); color: var(--ink); }
+    .layer-icon-btn:disabled { opacity: .25; cursor: default; }
+
+    .layer-select {
+      appearance: none;
+      min-width: 0;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 5px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .layer-color-dot {
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: var(--layer-color, #171713);
+      box-shadow: 0 0 0 1px rgba(23,23,19,.16);
+    }
+
+    .layer-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+      letter-spacing: .04em;
+    }
+
+    .layer-add-btn {
+      width: 100%;
+      height: 33px;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 11px;
+      letter-spacing: .08em;
+      cursor: pointer;
+    }
+
+    .layer-add-btn:hover { background: rgba(23,23,19,.04); color: var(--ink); }
+    .layer-add-btn:disabled { opacity: .35; cursor: default; }
+
+    .layer-note {
+      margin: 9px 0 0;
+      font-family: var(--sans);
+      font-size: 9px;
+      line-height: 1.6;
+      letter-spacing: .03em;
+      color: var(--ink-faint);
+    }
+
+    .primary-btn, .secondary-btn, .save-btn {
+      appearance: none;
+      width: 100%;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+    }
+
+    .primary-btn {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid var(--cinnabar);
+      color: #FFF8EC;
+      background: var(--cinnabar);
+      font-size: 14px;
+      letter-spacing: .18em;
+      text-indent: .18em;
+      box-shadow: 0 8px 18px rgba(185,74,59,.16);
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background: var(--cinnabar-dark);
+      border-color: var(--cinnabar-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(185,74,59,.22);
+    }
+
+    .primary-btn:disabled { opacity: .55; cursor: wait; }
+
+    .primary-btn svg, .secondary-btn svg, .save-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .effect-label {
+      margin: 15px 0 8px;
+      font-size: 10px;
+      letter-spacing: .12em;
+      color: var(--ink-faint);
+    }
+
+    .effect-chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .effect-chip {
+      appearance: none;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--ink-faint);
+      font-size: 11px;
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .effect-chip::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      vertical-align: 2px;
+      opacity: .35;
+    }
+
+    .effect-chip.active {
+      color: var(--ink);
+      border-color: rgba(23,23,19,.34);
+      background: rgba(23,23,19,.045);
+    }
+
+    .effect-chip.active::before { opacity: 1; }
+
+    .secondary-btn {
+      height: 38px;
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      font-size: 12px;
+      letter-spacing: .12em;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(23,23,19,.05);
+      transform: translateY(-1px);
+    }
+
+    .seed-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 9px;
+      font-family: var(--serif-en);
+      font-size: 9px;
+      letter-spacing: .08em;
+      color: var(--ink-faint);
+    }
+
+    .toggle-row {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font-size: 12px;
+      letter-spacing: .1em;
+      cursor: pointer;
+    }
+
+    .switch {
+      position: relative;
+      width: 32px;
+      height: 17px;
+      border-radius: 999px;
+      background: rgba(23,23,19,.16);
+      transition: background .2s ease;
+    }
+
+    .switch::after {
+      content: "";
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: var(--paper);
+      transition: transform .2s ease;
+    }
+
+    .toggle-row.active .switch { background: var(--cinnabar); }
+    .toggle-row.active .switch::after { transform: translateX(15px); }
+
+    .save-btn {
+      height: 43px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--ink);
+      color: var(--paper);
+      background: var(--ink);
+      font-size: 12px;
+      letter-spacing: .14em;
+    }
+
+    .save-btn:hover {
+      background: #2B2B25;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(23,23,19,.14);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 50;
+      left: 50%;
+      bottom: 28px;
+      max-width: min(90vw, 480px);
+      padding: 11px 18px;
+      border: 1px solid rgba(242,235,221,.16);
+      border-radius: 2px;
+      color: var(--paper);
+      background: rgba(23,23,19,.9);
+      box-shadow: 0 12px 34px rgba(23,23,19,.2);
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 1060px) {
+      .app { padding: 18px 20px 14px; }
+      .workspace { grid-template-columns: minmax(0, 1fr) 272px; gap: 16px; }
+      .brand-title span { display: none; }
+      .mode-btn { padding: 8px 13px; font-size: 12px; }
+      .sidebar-content { padding-left: 15px; padding-right: 15px; }
+      .paper-stage { width: min(100%, calc((100dvh - 184px) * 1.6)); }
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        padding: 12px 12px 0;
+        gap: 9px;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr auto;
+        gap: 9px 12px;
+      }
+
+      .brand { gap: 10px; }
+      .brand-ink { width: 36px; height: 36px; flex-basis: 36px; }
+      .brand-title h1 { font-size: 25px; }
+      .brand p { margin-top: 4px; font-size: 10px; letter-spacing: .12em; }
+      .local-badge { display: none; }
+
+      .mode-switch {
+        grid-column: 1 / -1;
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .mode-btn {
+        flex: 1;
+        padding: 8px 6px;
+        font-size: 11px;
+      }
+
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-height: 0;
+      }
+
+      .stage-column {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .stage-wrap { padding: 8px 0 5px; align-items: flex-start; }
+
+      .paper-stage {
+        width: 100%;
+        max-width: 720px;
+        aspect-ratio: 4 / 3;
+        cursor: auto;
+      }
+
+      .statusbar {
+        flex-basis: 27px;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        padding: 0 2px;
+        font-size: 9px;
+      }
+
+      .status-right { display: none; }
+      #hint { text-align: right; }
+
+      .sidebar {
+        flex: 0 0 auto;
+        max-height: 46dvh;
+        overflow: hidden;
+        border-radius: 13px 13px 0 0;
+        transition: max-height .28s ease;
+      }
+
+      .sidebar.collapsed { max-height: 52px; }
+
+      .mobile-handle {
+        appearance: none;
+        width: 100%;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 17px;
+        border: 0;
+        background: transparent;
+        font-size: 12px;
+        letter-spacing: .16em;
+        cursor: pointer;
+      }
+
+      .mobile-handle span:last-child {
+        font-family: var(--sans);
+        font-size: 16px;
+        transition: transform .25s ease;
+      }
+
+      .sidebar.collapsed .mobile-handle span:last-child { transform: rotate(180deg); }
+
+      .sidebar-content {
+        max-height: calc(46dvh - 52px);
+        overflow-y: auto;
+        padding: 0 15px 18px;
+      }
+
+      .sidebar.collapsed .sidebar-content { display: none; }
+
+      .panel-section { padding: 14px 0; }
+
+      .brush-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .brush-card { height: 64px; }
+      .brush-card > span:nth-child(2) { font-size: 11px; }
+      .brush-card small { font-size: 6px; }
+      .brush-preview { width: 28px; }
+
+      .toast { bottom: 66px; }
+    }
+
+    @media (max-width: 480px) {
+      .brand p { display: none; }
+      .brand-title h1 { font-size: 23px; }
+      .stage-note span { font-size: 12px; }
+      .stage-note small { font-size: 8px; }
+      .status-left .divider, #statusMode { display: none; }
+      .brush-card { height: 60px; }
+      .brush-card small { display: none; }
+      .tool-btn { height: 50px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="pageTexture" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-ink" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="brandInkGradient" x1="9" y1="36" x2="39" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="currentColor"/>
+                <stop offset=".5" stop-color="currentColor" stop-opacity=".7"/>
+                <stop offset="1" stop-color="currentColor"/>
+              </linearGradient>
+              <filter id="brandInkTexture" x="-15%" y="-15%" width="130%" height="130%">
+                <feTurbulence type="fractalNoise" baseFrequency=".03 .09" numOctaves="2" seed="11" result="inkNoise"/>
+                <feDisplacementMap in="SourceGraphic" in2="inkNoise" scale=".55" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <path d="M37.5 11.5C32.8 5.8 24.3 4.1 16.8 7.4C9.2 10.8 5.2 19.2 7.1 27.6C9 36 17.4 41.7 25.9 40.4C32.6 39.4 38.2 34.4 40 27.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".82" filter="url(#brandInkTexture)"/>
+            <path d="M8 36L19 18L26 29L33 15L41 36" stroke="url(#brandInkGradient)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#brandInkTexture)"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title">
+            <h1>墨迹山河</h1>
+            <span>INK FLOW</span>
+          </div>
+          <p>一笔入山，万象生烟。</p>
+        </div>
+      </div>
+
+      <nav class="mode-switch" aria-label="创作模式">
+        <button class="mode-btn active" data-mode="free" aria-pressed="true">自由作画</button>
+        <button class="mode-btn" data-mode="mountain" aria-pressed="false">山河生成</button>
+        <button class="mode-btn" data-mode="random" aria-pressed="false">随机灵感</button>
+      </nav>
+
+      <div class="local-badge"><i></i> LOCAL STUDIO · 本地创作</div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage-column" aria-label="水墨画布">
+        <div class="stage-wrap">
+          <div class="paper-stage" id="stage">
+            <canvas id="paperCanvas" class="layer" aria-hidden="true"></canvas>
+            <canvas id="inkCanvas" class="layer" aria-label="水墨绘画画布"></canvas>
+            <canvas id="fxCanvas" class="layer" aria-hidden="true"></canvas>
+            <canvas id="sealCanvas" class="layer" aria-hidden="true"></canvas>
+            <div class="brush-cursor" id="brushCursor" aria-hidden="true"></div>
+            <div class="stage-note" id="stageNote">
+              <span>一笔入山</span>
+              <small>按住拖动创作，或直接生成山河</small>
+            </div>
+            <div class="generation-mark" id="generationMark" aria-hidden="true">山河初成</div>
+          </div>
+        </div>
+
+        <footer class="statusbar">
+          <div class="status-left">
+            <span class="status-dot"></span>
+            <span id="statusBrush">浓墨 · 68%</span>
+            <span class="divider"></span>
+            <span id="statusMode">自由作画</span>
+          </div>
+          <div id="hint">按住并拖动，在宣纸上落笔</div>
+          <div class="status-right">所有创作仅保存在此设备</div>
+        </footer>
+      </section>
+
+      <aside class="sidebar" id="sidebar" aria-label="水墨工具">
+        <button class="mobile-handle" id="sidebarHandle" aria-expanded="true">
+          <span>笔墨工具</span>
+          <span>⌃</span>
+        </button>
+
+        <div class="sidebar-content">
+          <section class="panel-section">
+            <div class="section-heading"><h2>笔墨</h2><span>BRUSH</span></div>
+            <div class="brush-grid" role="group" aria-label="笔刷选择">
+              <button class="brush-card active" data-brush="bold" aria-pressed="true">
+                <span class="brush-preview bold"></span><span>浓墨</span><small>BOLD</small>
+              </button>
+              <button class="brush-card" data-brush="light" aria-pressed="false">
+                <span class="brush-preview light"></span><span>淡墨</span><small>LIGHT</small>
+              </button>
+              <button class="brush-card" data-brush="dry" aria-pressed="false">
+                <span class="brush-preview dry"></span><span>飞白</span><small>DRY</small>
+              </button>
+              <button class="brush-card" data-brush="bloom" aria-pressed="false">
+                <span class="brush-preview bloom"></span><span>晕染</span><small>BLOOM</small>
+              </button>
+              <button class="brush-card" data-brush="texture" aria-pressed="false">
+                <span class="brush-preview texture"></span><span>山石皴法</span><small>TEXTURE</small>
+              </button>
+              <button class="brush-card" data-brush="char" aria-pressed="false">
+                <span class="brush-preview char"></span><span>焦墨</span><small>CHARRED</small>
+              </button>
+              <button class="brush-card" data-brush="wet" aria-pressed="false">
+                <span class="brush-preview wet"></span><span>湿笔</span><small>WET</small>
+              </button>
+              <button class="brush-card" data-brush="moss" aria-pressed="false">
+                <span class="brush-preview moss"></span><span>点苔</span><small>MOSS</small>
+              </button>
+              <button class="brush-card" data-brush="fine" aria-pressed="false">
+                <span class="brush-preview fine"></span><span>游丝</span><small>FINE</small>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading"><h2>色彩</h2><span>PIGMENT</span></div>
+            <div class="color-swatches" role="group" aria-label="墨色选择">
+              <button class="color-swatch active" data-color="#171713" data-name="墨黑" aria-pressed="true" style="--swatch:#171713"><span></span><small>墨黑</small></button>
+              <button class="color-swatch" data-color="#41697A" data-name="花青" aria-pressed="false" style="--swatch:#41697A"><span></span><small>花青</small></button>
+              <button class="color-swatch" data-color="#8A5A3B" data-name="赭石" aria-pressed="false" style="--swatch:#8A5A3B"><span></span><small>赭石</small></button>
+              <button class="color-swatch" data-color="#58705B" data-name="石绿" aria-pressed="false" style="--swatch:#58705B"><span></span><small>石绿</small></button>
+              <button class="color-swatch" data-color="#B94A3B" data-name="朱砂" aria-pressed="false" style="--swatch:#B94A3B"><span></span><small>朱砂</small></button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading"><h2>墨性</h2><span>INK</span></div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="opacityRange"><span>墨色浓度</span><output id="opacityValue">68%</output></label>
+              <input id="opacityRange" type="range" min="10" max="100" value="68" aria-label="墨色浓度">
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="sizeRange"><span>笔触大小</span><output id="sizeValue">32</output></label>
+              <input id="sizeRange" type="range" min="6" max="72" value="32" aria-label="笔触大小">
+            </div>
+
+            <div class="slider-row">
+              <label class="slider-label" for="diffusionRange"><span>晕染程度</span><output id="diffusionValue">42%</output></label>
+              <input id="diffusionRange" type="range" min="0" max="100" value="42" aria-label="晕染程度">
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading"><h2>工具</h2><span>ACTIONS</span></div>
+            <div class="tool-grid">
+              <button class="tool-btn" id="eraserBtn" aria-pressed="false" title="橡皮擦（E）">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15.5 14.5 5a2.1 2.1 0 0 1 3 0l2.5 2.5a2.1 2.1 0 0 1 0 3L10 20.5H6.5L4 18a1.4 1.4 0 0 1 0-2.5Z"/><path d="m9 10 6 6M10 20.5h10"/></svg>
+                <span>橡皮擦</span>
+              </button>
+              <button class="tool-btn" id="undoBtn" title="撤销（Ctrl/⌘ Z）" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 3 12l5 5M3 12h10a6 6 0 0 1 6 6v2"/></svg>
+                <span>撤销</span>
+              </button>
+              <button class="tool-btn" id="redoBtn" title="重做（Ctrl/⌘ Shift Z）" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 7 5 5-5 5m5-5H11a6 6 0 0 0-6 6v2"/></svg>
+                <span>重做</span>
+              </button>
+              <button class="tool-btn" id="clearBtn" title="清空画布（可撤销）">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>
+                <span>清空</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading"><h2>山水生成</h2><span>LANDSCAPE</span></div>
+            <button class="primary-btn" id="generateBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 18 6-9 4 6 3-4 5 7H3Z"/><path d="M7 6h.01M17 4h.01"/></svg>
+              <span>生成山河</span>
+            </button>
+
+            <div class="effect-label">辅助意象</div>
+            <div class="effect-chips" role="group" aria-label="山水辅助效果">
+              <button class="effect-chip active" data-effect="clouds" aria-pressed="true">云雾</button>
+              <button class="effect-chip active" data-effect="distant" aria-pressed="true">远山</button>
+              <button class="effect-chip active" data-effect="water" aria-pressed="true">流水</button>
+            </div>
+
+            <button class="secondary-btn" id="randomBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3c4 0 6 10 10 10h5M17 13l4 4-4 4M3 17h3c1.5 0 2.7-1.4 3.8-3.2M14 8c.9-1 1.7-1 2-1h5m-4-4 4 4-4 4"/></svg>
+              <span id="randomBtnText">随机灵感</span>
+            </button>
+            <div class="seed-row"><span>SEED</span><span id="seedLabel">—</span></div>
+            <p class="layer-note">无需重新绘制：系统会按现有笔触的位置、走向、起伏与墨色生成山河，不再随机翻转或重排。</p>
+          </section>
+
+          <section class="panel-section finish-section">
+            <button class="toggle-row active" id="sealBtn" aria-pressed="true">
+              <span>朱砂印章</span><span class="switch" aria-hidden="true"></span>
+            </button>
+            <button class="save-btn" id="saveBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/></svg>
+              <span>保存作品 PNG</span>
+            </button>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const PAPER = '#F2EBDD';
+      const INK = '#171713';
+      const CINNABAR = '#B94A3B';
+      const MAX_PARTICLES = 240;
+      const MAX_HISTORY = 12;
+      const MAX_LAYERS = 8;
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      const stage = $('#stage');
+      const paperCanvas = $('#paperCanvas');
+      const compositeCanvas = $('#inkCanvas');
+      const fxCanvas = $('#fxCanvas');
+      const sealCanvas = $('#sealCanvas');
+      const pageTexture = $('#pageTexture');
+
+      const paperCtx = paperCanvas.getContext('2d');
+      const compositeCtx = compositeCanvas.getContext('2d');
+      let inkCtx = compositeCtx;
+      const fxCtx = fxCanvas.getContext('2d');
+      const sealCtx = sealCanvas.getContext('2d');
+
+      const brushCursor = $('#brushCursor');
+      const stageNote = $('#stageNote');
+      const generationMark = $('#generationMark');
+      const toastEl = $('#toast');
+      const sidebar = $('#sidebar');
+      const sidebarHandle = $('#sidebarHandle');
+      const layerList = $('#layerList');
+
+      const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let reduceMotion = reduceMotionQuery.matches;
+      reduceMotionQuery.addEventListener?.('change', (event) => {
+        reduceMotion = event.matches;
+        if (reduceMotion) cancelParticles();
+      });
+
+      const brushNames = {
+        bold: '浓墨',
+        light: '淡墨',
+        dry: '飞白',
+        bloom: '晕染',
+        texture: '山石皴法',
+        char: '焦墨',
+        wet: '湿笔',
+        moss: '点苔',
+        fine: '游丝'
+      };
+
+      const colorNames = {
+        '#171713': '墨黑',
+        '#41697A': '花青',
+        '#8A5A3B': '赭石',
+        '#58705B': '石绿',
+        '#B94A3B': '朱砂'
+      };
+
+      const modeNames = {
+        free: '自由作画',
+        mountain: '山河生成',
+        random: '随机灵感'
+      };
+
+      const compositionNames = {
+        towering: '高远',
+        valley: '平远',
+        gorge: '幽谷',
+        river: '江天',
+        cascade: '飞瀑'
+      };
+
+      const state = {
+        mode: 'free',
+        brush: 'bold',
+        color: '#171713',
+        size: 32,
+        opacity: 0.68,
+        diffusion: 0.42,
+        eraser: false,
+        seal: true,
+        generating: false,
+        effects: { clouds: true, distant: true, water: true }
+      };
+
+      const world = { w: 1600, h: 1000, dpr: 1 };
+      let layers = [];
+      let activeLayerId = null;
+      let layerCounter = 0;
+      let compositeRaf = 0;
+      let currentStroke = null;
+      let contours = [];
+      let hasGenerated = false;
+      let lastSeed = null;
+      let particles = [];
+      let animationId = 0;
+      let lastFrameTime = 0;
+      let toastTimer = 0;
+      let resizeTimer = 0;
+      let history = [];
+      let historyIndex = -1;
+      let restoreToken = 0;
+      let revealCanvas = document.createElement('canvas');
+      let revealCtx = revealCanvas.getContext('2d');
+
+      const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+      const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      function hexToRgba(hex, alpha = 1) {
+        let value = hex.replace('#', '');
+        if (value.length === 3) value = value.split('').map((char) => char + char).join('');
+        const number = parseInt(value, 16);
+        const r = (number >> 16) & 255;
+        const g = (number >> 8) & 255;
+        const b = number & 255;
+        return `rgba(${r},${g},${b},${clamp(alpha, 0, 1)})`;
+      }
+
+      function mixHexColors(a, b, t) {
+        const parse = (hex) => {
+          let value = hex.replace('#', '');
+          if (value.length === 3) value = value.split('').map((char) => char + char).join('');
+          const number = parseInt(value, 16);
+          return [(number >> 16) & 255, (number >> 8) & 255, number & 255];
+        };
+        const ca = parse(a);
+        const cb = parse(b);
+        const channel = (index) => Math.round(lerp(ca[index], cb[index], clamp(t, 0, 1)));
+        return `#${[channel(0), channel(1), channel(2)].map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+      }
+
+      function mulberry32(seed) {
+        let value = seed >>> 0;
+        return function random() {
+          value += 0x6D2B79F5;
+          let t = value;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function randomSeed() {
+        if (window.crypto?.getRandomValues) {
+          const values = new Uint32Array(1);
+          window.crypto.getRandomValues(values);
+          return values[0] % 0xFFFFFFFF;
+        }
+        return (Date.now() ^ Math.floor(Math.random() * 0xFFFFFFFF)) >>> 0;
+      }
+
+      function seedText(seed) {
+        if (seed === null || seed === undefined) return '—';
+        return seed.toString(16).toUpperCase().padStart(8, '0').slice(-6);
+      }
+
+      function showToast(message, duration = 2400) {
+        window.clearTimeout(toastTimer);
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), duration);
+      }
+
+      function setRangeFill(input) {
+        const min = Number(input.min) || 0;
+        const max = Number(input.max) || 100;
+        const value = Number(input.value);
+        const percent = ((value - min) / (max - min)) * 100;
+        input.style.setProperty('--fill', `${percent}%`);
+      }
+
+      function updateCursorSize() {
+        const diameter = Math.max(7, state.size * (state.eraser ? 1.8 : 1));
+        brushCursor.style.width = `${diameter}px`;
+        brushCursor.style.height = `${diameter}px`;
+        brushCursor.classList.toggle('eraser', state.eraser);
+        if (!state.eraser) brushCursor.style.borderColor = state.color;
+      }
+
+      function updateUI() {
+        $$('.brush-card').forEach((button) => {
+          const active = button.dataset.brush === state.brush && !state.eraser;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        $$('.color-swatch').forEach((button) => {
+          const active = button.dataset.color === state.color;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        $$('.mode-btn').forEach((button) => {
+          const active = button.dataset.mode === state.mode;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        $$('.effect-chip').forEach((button) => {
+          const active = Boolean(state.effects[button.dataset.effect]);
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+
+        $('#eraserBtn').classList.toggle('active', state.eraser);
+        $('#eraserBtn').setAttribute('aria-pressed', String(state.eraser));
+        $('#sealBtn').classList.toggle('active', state.seal);
+        $('#sealBtn').setAttribute('aria-pressed', String(state.seal));
+
+        $('#opacityRange').value = String(Math.round(state.opacity * 100));
+        $('#sizeRange').value = String(state.size);
+        $('#diffusionRange').value = String(Math.round(state.diffusion * 100));
+        $('#opacityValue').textContent = `${Math.round(state.opacity * 100)}%`;
+        $('#sizeValue').textContent = String(state.size);
+        $('#diffusionValue').textContent = `${Math.round(state.diffusion * 100)}%`;
+        $$('input[type="range"]').forEach(setRangeFill);
+
+        $('#statusBrush').textContent = state.eraser
+          ? `橡皮擦 · ${state.size}`
+          : `${brushNames[state.brush]} · ${colorNames[state.color] || '墨色'} · ${Math.round(state.opacity * 100)}%`;
+        $('#statusMode').textContent = modeNames[state.mode];
+        $('#randomBtnText').textContent = state.mode === 'random' ? '再来一幅' : '随机灵感';
+        $('#seedLabel').textContent = seedText(lastSeed);
+
+        const hints = {
+          free: '按住并拖动，在宣纸上落笔',
+          mountain: hasGenerated ? '可继续落笔修改，再点击「生成山河」重新提炼' : '点击「生成山河」，系统会从现有画面提炼山形与墨色',
+          random: '每一幅都来自新的随机种子，可继续落笔补景'
+        };
+        $('#hint').textContent = hints[state.mode];
+
+        $('#generateBtn').disabled = state.generating;
+        $('#randomBtn').disabled = state.generating;
+        $('#generateBtn span').textContent = state.generating ? '山河生长中…' : '生成山河';
+        stage.classList.toggle('generating', state.generating);
+
+        $('#undoBtn').disabled = state.generating || historyIndex <= 0;
+        $('#redoBtn').disabled = state.generating || historyIndex < 0 || historyIndex >= history.length - 1;
+        $('#clearBtn').disabled = state.generating;
+
+        updateCursorSize();
+      }
+
+      function drawPageTexture() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        pageTexture.width = width;
+        pageTexture.height = height;
+        const ctx = pageTexture.getContext('2d');
+        const rng = mulberry32(0x1A2B3C4D);
+        ctx.clearRect(0, 0, width, height);
+
+        const count = Math.min(15000, Math.floor(width * height / 150));
+        for (let i = 0; i < count; i++) {
+          const x = rng() * width;
+          const y = rng() * height;
+          const alpha = 0.015 + rng() * 0.035;
+          ctx.fillStyle = rng() > 0.52 ? `rgba(72,58,35,${alpha})` : `rgba(255,255,255,${alpha * 1.8})`;
+          ctx.fillRect(x, y, 0.6 + rng() * 1.2, 0.6 + rng() * 1.2);
+        }
+
+        ctx.lineWidth = 0.55 * dpr;
+        for (let i = 0; i < 180; i++) {
+          const x = rng() * width;
+          const y = rng() * height;
+          const length = (4 + rng() * 18) * dpr;
+          const angle = rng() * Math.PI;
+          ctx.strokeStyle = `rgba(92,74,45,${0.012 + rng() * 0.018})`;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + Math.cos(angle) * length, y + Math.sin(angle) * length);
+          ctx.stroke();
+        }
+      }
+
+      function generatePaper() {
+        const { w, h } = world;
+        const rng = mulberry32(0x51A7E);
+        paperCtx.clearRect(0, 0, w, h);
+        paperCtx.fillStyle = PAPER;
+        paperCtx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 22; i++) {
+          const x = rng() * w;
+          const y = rng() * h;
+          const radius = (0.04 + rng() * 0.16) * Math.max(w, h);
+          const gradient = paperCtx.createRadialGradient(x, y, 0, x, y, radius);
+          const warm = rng() > 0.5;
+          gradient.addColorStop(0, warm ? 'rgba(160,128,78,.025)' : 'rgba(255,255,255,.055)');
+          gradient.addColorStop(1, 'rgba(242,235,221,0)');
+          paperCtx.fillStyle = gradient;
+          paperCtx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
+
+        const image = paperCtx.getImageData(0, 0, w, h);
+        const data = image.data;
+        for (let i = 0; i < data.length; i += 4) {
+          const noise = (rng() - 0.5) * 7;
+          data[i] = clamp(data[i] + noise, 0, 255);
+          data[i + 1] = clamp(data[i + 1] + noise, 0, 255);
+          data[i + 2] = clamp(data[i + 2] + noise, 0, 255);
+        }
+        paperCtx.putImageData(image, 0, 0);
+
+        paperCtx.lineCap = 'round';
+        for (let i = 0; i < 520; i++) {
+          const x = rng() * w;
+          const y = rng() * h;
+          const length = (2 + rng() * 16) * (w / 1600);
+          const angle = rng() * Math.PI;
+          paperCtx.strokeStyle = rng() > 0.45
+            ? `rgba(111,91,57,${0.018 + rng() * 0.028})`
+            : `rgba(255,255,255,${0.04 + rng() * 0.06})`;
+          paperCtx.lineWidth = (0.35 + rng() * 0.7) * (w / 1600);
+          paperCtx.beginPath();
+          paperCtx.moveTo(x, y);
+          paperCtx.quadraticCurveTo(
+            x + Math.cos(angle + 0.4) * length * 0.55,
+            y + Math.sin(angle + 0.4) * length * 0.55,
+            x + Math.cos(angle) * length,
+            y + Math.sin(angle) * length
+          );
+          paperCtx.stroke();
+        }
+      }
+
+      function drawSeal() {
+        const { w, h } = world;
+        sealCtx.clearRect(0, 0, w, h);
+        if (!state.seal) return;
+
+        const size = Math.min(w, h) * 0.061;
+        const x = w - size * 1.75;
+        const y = h - size * 1.72;
+        const rng = mulberry32(0x5EA1);
+
+        sealCtx.save();
+        sealCtx.strokeStyle = 'rgba(185,74,59,.88)';
+        sealCtx.fillStyle = 'rgba(185,74,59,.9)';
+        sealCtx.lineWidth = Math.max(1.5, size * 0.045);
+        sealCtx.strokeRect(x, y, size, size);
+        sealCtx.lineWidth = Math.max(0.8, size * 0.014);
+        sealCtx.strokeRect(x + size * 0.08, y + size * 0.08, size * 0.84, size * 0.84);
+
+        const chars = ['墨', '迹', '山', '河'];
+        sealCtx.font = `600 ${size * 0.35}px "STKaiti", "KaiTi", "Songti SC", serif`;
+        sealCtx.textAlign = 'center';
+        sealCtx.textBaseline = 'middle';
+        chars.forEach((char, index) => {
+          const col = index % 2;
+          const row = Math.floor(index / 2);
+          sealCtx.save();
+          sealCtx.translate(x + size * (0.3 + col * 0.4), y + size * (0.3 + row * 0.4));
+          sealCtx.rotate((rng() - 0.5) * 0.08);
+          sealCtx.fillText(char, 0, 0);
+          sealCtx.restore();
+        });
+
+        sealCtx.globalCompositeOperation = 'destination-out';
+        for (let i = 0; i < 90; i++) {
+          sealCtx.fillStyle = `rgba(0,0,0,${0.1 + rng() * 0.5})`;
+          sealCtx.fillRect(x + rng() * size, y + rng() * size, size * (0.008 + rng() * 0.025), size * (0.008 + rng() * 0.025));
+        }
+        sealCtx.restore();
+      }
+
+      function createLayer(name, color = state.color, sourceCanvas = null) {
+        const canvas = document.createElement('canvas');
+        canvas.width = world.w;
+        canvas.height = world.h;
+        const ctx = canvas.getContext('2d');
+        if (sourceCanvas) ctx.drawImage(sourceCanvas, 0, 0, world.w, world.h);
+        return {
+          id: ++layerCounter,
+          name: name || `图层 ${layerCounter}`,
+          color: color || '#171713',
+          visible: true,
+          opacity: 1,
+          canvas,
+          ctx
+        };
+      }
+
+      function ensureLayers() {
+        if (layers.length) return;
+        const layer = createLayer('墨稿');
+        layers.push(layer);
+        activeLayerId = layer.id;
+        inkCtx = layer.ctx;
+      }
+
+      function getActiveLayer() {
+        return layers.find((layer) => layer.id === activeLayerId) || layers[0] || null;
+      }
+
+      function setActiveLayer(id) {
+        const layer = layers.find((item) => item.id === id);
+        if (!layer) return;
+        activeLayerId = layer.id;
+        inkCtx = layer.ctx;
+        updateLayerUI();
+      }
+
+      function renderComposite() {
+        compositeCtx.clearRect(0, 0, world.w, world.h);
+        layers.forEach((layer) => {
+          if (!layer.visible || layer.opacity <= 0) return;
+          compositeCtx.save();
+          compositeCtx.globalAlpha = layer.opacity;
+          compositeCtx.drawImage(layer.canvas, 0, 0);
+          compositeCtx.restore();
+        });
+      }
+
+      function requestComposite() {
+        if (compositeRaf || state.generating) return;
+        compositeRaf = requestAnimationFrame(() => {
+          compositeRaf = 0;
+          renderComposite();
+        });
+      }
+
+      function updateLayerUI() {
+        if (!layerList) return;
+        const active = getActiveLayer();
+        layerList.innerHTML = '';
+        layers.slice().reverse().forEach((layer) => {
+          const index = layers.indexOf(layer);
+          const row = document.createElement('div');
+          row.className = `layer-row${layer.id === activeLayerId ? ' active' : ''}${layer.visible ? '' : ' hidden-layer'}`;
+          row.dataset.id = String(layer.id);
+          row.style.setProperty('--layer-color', layer.color);
+          row.innerHTML = `
+            <button class="layer-icon-btn layer-visibility" type="button" title="${layer.visible ? '隐藏图层' : '显示图层'}" aria-label="${layer.visible ? '隐藏图层' : '显示图层'}">${layer.visible ? '●' : '○'}</button>
+            <button class="layer-select" type="button" title="切换当前图层">
+              <span class="layer-color-dot"></span><span class="layer-name"></span>
+            </button>
+            <button class="layer-icon-btn layer-up" type="button" title="上移图层" aria-label="上移图层" ${index >= layers.length - 1 ? 'disabled' : ''}>↑</button>
+            <button class="layer-icon-btn layer-down" type="button" title="下移图层" aria-label="下移图层" ${index <= 0 ? 'disabled' : ''}>↓</button>
+            <button class="layer-icon-btn layer-delete" type="button" title="删除图层" aria-label="删除图层" ${layers.length <= 1 ? 'disabled' : ''}>×</button>
+          `;
+          row.querySelector('.layer-name').textContent = layer.name;
+          layerList.appendChild(row);
+        });
+
+        const opacityRange = $('#layerOpacityRange');
+        const opacityValue = $('#layerOpacityValue');
+        if (active) {
+          opacityRange.value = String(Math.round(active.opacity * 100));
+          opacityValue.textContent = `${Math.round(active.opacity * 100)}%`;
+          setRangeFill(opacityRange);
+        }
+        $('#addLayerBtn').disabled = layers.length >= MAX_LAYERS || state.generating;
+      }
+
+      function addLayer(name, color = state.color, sourceCanvas = null, commit = true) {
+        if (layers.length >= MAX_LAYERS) {
+          showToast(`最多支持 ${MAX_LAYERS} 个图层`);
+          return null;
+        }
+        const layer = createLayer(name, color, sourceCanvas);
+        layers.push(layer);
+        activeLayerId = layer.id;
+        inkCtx = layer.ctx;
+        renderComposite();
+        updateLayerUI();
+        if (commit) commitHistory();
+        return layer;
+      }
+
+      function deleteLayer(id) {
+        if (layers.length <= 1) return;
+        const index = layers.findIndex((layer) => layer.id === id);
+        if (index < 0) return;
+        const wasActive = activeLayerId === id;
+        layers.splice(index, 1);
+        if (wasActive) {
+          const next = layers[Math.min(index, layers.length - 1)];
+          activeLayerId = next.id;
+          inkCtx = next.ctx;
+        }
+        renderComposite();
+        updateLayerUI();
+        commitHistory();
+      }
+
+      function toggleLayerVisibility(id) {
+        const layer = layers.find((item) => item.id === id);
+        if (!layer) return;
+        layer.visible = !layer.visible;
+        renderComposite();
+        updateLayerUI();
+        commitHistory();
+      }
+
+      function moveLayer(id, direction) {
+        const index = layers.findIndex((layer) => layer.id === id);
+        const target = index + direction;
+        if (index < 0 || target < 0 || target >= layers.length) return;
+        [layers[index], layers[target]] = [layers[target], layers[index]];
+        renderComposite();
+        updateLayerUI();
+        commitHistory();
+      }
+
+      function snapshotLayers() {
+        return layers.map((layer) => ({
+          id: layer.id,
+          name: layer.name,
+          color: layer.color,
+          visible: layer.visible,
+          opacity: layer.opacity,
+          data: layer.canvas.toDataURL('image/png')
+        }));
+      }
+
+      async function restoreLayers(snapshot) {
+        const restored = await Promise.all((snapshot || []).map(async (entry) => {
+          const layer = createLayer(entry.name, entry.color);
+          layer.id = entry.id;
+          layer.visible = entry.visible !== false;
+          layer.opacity = clamp(entry.opacity ?? 1, 0, 1);
+          const image = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = entry.data;
+          });
+          layer.ctx.clearRect(0, 0, world.w, world.h);
+          layer.ctx.drawImage(image, 0, 0, world.w, world.h);
+          return layer;
+        }));
+        if (!restored.length) ensureLayers();
+        else {
+          layers = restored;
+          layerCounter = Math.max(layerCounter, ...layers.map((layer) => layer.id));
+          const active = layers.find((layer) => layer.id === activeLayerId) || layers[layers.length - 1];
+          activeLayerId = active.id;
+          inkCtx = active.ctx;
+        }
+        renderComposite();
+        updateLayerUI();
+      }
+
+      function resizeCanvases() {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width < 2 || rect.height < 2) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const newW = Math.round(clamp(rect.width * dpr, 1400, 2300));
+        const newH = Math.round(newW * rect.height / rect.width);
+
+        if (Math.abs(newW - world.w) < 2 && Math.abs(newH - world.h) < 2) {
+          world.dpr = dpr;
+          updateCursorSize();
+          return;
+        }
+
+        const layerSnapshots = layers.map((layer) => {
+          const snapshot = document.createElement('canvas');
+          snapshot.width = world.w;
+          snapshot.height = world.h;
+          snapshot.getContext('2d').drawImage(layer.canvas, 0, 0);
+          return snapshot;
+        });
+
+        world.w = newW;
+        world.h = newH;
+        world.dpr = dpr;
+
+        [paperCanvas, compositeCanvas, fxCanvas, sealCanvas, revealCanvas].forEach((canvas) => {
+          canvas.width = newW;
+          canvas.height = newH;
+        });
+
+        layers.forEach((layer, index) => {
+          layer.canvas.width = newW;
+          layer.canvas.height = newH;
+          layer.ctx = layer.canvas.getContext('2d');
+          layer.ctx.drawImage(layerSnapshots[index], 0, 0, newW, newH);
+        });
+        inkCtx = getActiveLayer()?.ctx || compositeCtx;
+
+        generatePaper();
+        drawSeal();
+        renderComposite();
+        cancelParticles();
+        updateCursorSize();
+      }
+
+      function queueResize() {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(resizeCanvases, 100);
+      }
+
+      function copyContours(source) {
+        return source.map((stroke) => ({
+          brush: stroke.brush,
+          color: stroke.color || '#171713',
+          size: stroke.size,
+          opacity: stroke.opacity,
+          diffusion: stroke.diffusion,
+          points: stroke.points.map((point) => ({ x: point.x, y: point.y }))
+        }));
+      }
+
+      function commitHistory() {
+        const entry = {
+          layers: snapshotLayers(),
+          activeLayerId,
+          contours: copyContours(contours),
+          seed: lastSeed,
+          generated: hasGenerated
+        };
+        history = history.slice(0, historyIndex + 1);
+        history.push(entry);
+        if (history.length > MAX_HISTORY) history.shift();
+        historyIndex = history.length - 1;
+        updateUI();
+      }
+
+      function initHistory() {
+        ensureLayers();
+        renderComposite();
+        history = [{
+          layers: snapshotLayers(),
+          activeLayerId,
+          contours: [],
+          seed: null,
+          generated: false
+        }];
+        historyIndex = 0;
+        updateUI();
+      }
+
+      async function restoreHistory(index) {
+        if (state.generating || index < 0 || index >= history.length || index === historyIndex) return;
+        historyIndex = index;
+        const entry = history[index];
+        const token = ++restoreToken;
+        try {
+          await restoreLayers(entry.layers);
+          if (token !== restoreToken) return;
+          activeLayerId = entry.activeLayerId ?? activeLayerId;
+          const active = getActiveLayer();
+          if (active) inkCtx = active.ctx;
+          contours = copyContours(entry.contours || []);
+          lastSeed = entry.seed ?? null;
+          hasGenerated = Boolean(entry.generated);
+          cancelParticles();
+          renderComposite();
+          updateLayerUI();
+          updateUI();
+        } catch (_) {
+          showToast('撤销恢复失败，请重试');
+        }
+      }
+
+      function undo() {
+        if (historyIndex > 0) restoreHistory(historyIndex - 1);
+      }
+
+      function redo() {
+        if (historyIndex < history.length - 1) restoreHistory(historyIndex + 1);
+      }
+
+      function clearArtwork() {
+        if (state.generating) return;
+        cancelParticles();
+        const active = getActiveLayer();
+        if (active) active.ctx.clearRect(0, 0, world.w, world.h);
+        contours = [];
+        hasGenerated = false;
+        lastSeed = null;
+        stageNote.classList.remove('hidden');
+        renderComposite();
+        commitHistory();
+        showToast('画布已清空，可撤销恢复');
+      }
+
+      function getPoint(event) {
+        const rect = stage.getBoundingClientRect();
+        return {
+          x: clamp((event.clientX - rect.left) / rect.width, 0, 1) * world.w,
+          y: clamp((event.clientY - rect.top) / rect.height, 0, 1) * world.h,
+          time: event.timeStamp || performance.now(),
+          pressure: event.pressure || 0,
+          pointerType: event.pointerType || 'mouse'
+        };
+      }
+
+      function hideStageNote() {
+        stageNote.classList.add('hidden');
+      }
+
+      function drawBoldSegment(a, b, width, alpha, pressure, color) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.fillStyle = color;
+        inkCtx.lineCap = 'round';
+        inkCtx.lineJoin = 'round';
+
+        inkCtx.globalAlpha = alpha * 0.12;
+        inkCtx.lineWidth = width * 1.16;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        inkCtx.globalAlpha = alpha * (0.84 + pressure * 0.16);
+        inkCtx.lineWidth = width;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        inkCtx.globalAlpha = alpha * 0.2;
+        inkCtx.lineWidth = Math.max(0.6, width * 0.36);
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+        inkCtx.restore();
+      }
+
+      function drawLightSegment(a, b, width, alpha, pressure, color) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.lineCap = 'round';
+
+        inkCtx.globalAlpha = alpha * 0.1;
+        inkCtx.lineWidth = width * 1.5;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        inkCtx.globalAlpha = alpha * 0.15;
+        inkCtx.lineWidth = width * 0.72;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        const radius = width * 0.82;
+        const gradient = inkCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, radius);
+        gradient.addColorStop(0, hexToRgba(color, alpha * 0.12));
+        gradient.addColorStop(0.55, hexToRgba(color, alpha * 0.05));
+        gradient.addColorStop(1, hexToRgba(color, 0));
+        inkCtx.globalAlpha = 1;
+        inkCtx.fillStyle = gradient;
+        inkCtx.beginPath();
+        inkCtx.arc(b.x, b.y, radius, 0, Math.PI * 2);
+        inkCtx.fill();
+        inkCtx.restore();
+      }
+
+      function drawDrySegment(a, b, width, alpha, pressure, dryness, rng, color) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const length = Math.hypot(dx, dy) || 1;
+        const nx = -dy / length;
+        const ny = dx / length;
+        const streaks = Math.max(4, Math.round(width / 2.4));
+
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.lineCap = 'round';
+
+        for (let i = 0; i < streaks; i++) {
+          if (rng() < dryness * 0.58) continue;
+          const offset = (i / (streaks - 1) - 0.5) * width * 0.92 + (rng() - 0.5) * width * 0.08;
+          const jitter = (rng() - 0.5) * width * 0.12;
+          inkCtx.globalAlpha = alpha * (0.28 + rng() * 0.62);
+          inkCtx.lineWidth = Math.max(0.55, width * (0.035 + rng() * 0.055));
+          inkCtx.beginPath();
+          inkCtx.moveTo(a.x + nx * offset, a.y + ny * offset);
+          inkCtx.lineTo(b.x + nx * (offset + jitter), b.y + ny * (offset + jitter));
+          inkCtx.stroke();
+        }
+
+        if (rng() > 0.45) {
+          inkCtx.globalAlpha = alpha * 0.5;
+          inkCtx.fillStyle = color;
+          const count = 2 + Math.floor(rng() * 5);
+          for (let i = 0; i < count; i++) {
+            const t = rng();
+            const x = lerp(a.x, b.x, t) + (rng() - 0.5) * width;
+            const y = lerp(a.y, b.y, t) + (rng() - 0.5) * width;
+            inkCtx.beginPath();
+            inkCtx.arc(x, y, (0.35 + rng() * 1.1) * (world.w / 1600), 0, Math.PI * 2);
+            inkCtx.fill();
+          }
+        }
+        inkCtx.restore();
+      }
+
+      function drawBloomSegment(a, b, width, alpha, pressure, diffusion, color) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.lineCap = 'round';
+        inkCtx.globalAlpha = alpha * 0.2;
+        inkCtx.lineWidth = width * 0.82;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        const radius = width * (0.72 + diffusion * 1.05);
+        const gradient = inkCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, radius);
+        gradient.addColorStop(0, hexToRgba(color, alpha * 0.24));
+        gradient.addColorStop(0.38, hexToRgba(color, alpha * 0.13));
+        gradient.addColorStop(0.76, hexToRgba(color, alpha * 0.045));
+        gradient.addColorStop(1, hexToRgba(color, 0));
+        inkCtx.globalAlpha = 1;
+        inkCtx.fillStyle = gradient;
+        inkCtx.beginPath();
+        inkCtx.arc(b.x, b.y, radius, 0, Math.PI * 2);
+        inkCtx.fill();
+
+        inkCtx.globalAlpha = alpha * 0.36;
+        inkCtx.fillStyle = color;
+        inkCtx.beginPath();
+        inkCtx.arc(b.x, b.y, Math.max(0.6, width * 0.14), 0, Math.PI * 2);
+        inkCtx.fill();
+        inkCtx.restore();
+      }
+
+      function drawTextureSegment(a, b, width, alpha, pressure, rng, color) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const length = Math.hypot(dx, dy) || 1;
+        const angle = Math.atan2(dy, dx);
+        const nx = -dy / length;
+        const ny = dx / length;
+
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.lineCap = 'round';
+        inkCtx.globalAlpha = alpha * 0.2;
+        inkCtx.lineWidth = Math.max(0.7, width * 0.2);
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        const count = 3 + Math.floor(pressure * 5);
+        for (let i = 0; i < count; i++) {
+          const t = rng();
+          const side = rng() > 0.5 ? 1 : -1;
+          const x = lerp(a.x, b.x, t) + nx * side * width * (0.1 + rng() * 0.42);
+          const y = lerp(a.y, b.y, t) + ny * side * width * (0.1 + rng() * 0.42);
+          const strokeAngle = angle + side * (0.45 + rng() * 1.05);
+          const strokeLength = width * (0.32 + rng() * 0.95);
+          inkCtx.globalAlpha = alpha * (0.28 + rng() * 0.62);
+          inkCtx.lineWidth = Math.max(0.55, width * (0.035 + rng() * 0.06));
+          inkCtx.beginPath();
+          inkCtx.moveTo(x, y);
+          inkCtx.quadraticCurveTo(
+            x + Math.cos(strokeAngle + 0.25) * strokeLength * 0.55,
+            y + Math.sin(strokeAngle + 0.25) * strokeLength * 0.55,
+            x + Math.cos(strokeAngle) * strokeLength,
+            y + Math.sin(strokeAngle) * strokeLength
+          );
+          inkCtx.stroke();
+        }
+        inkCtx.restore();
+      }
+
+      function drawCharSegment(a, b, width, alpha, pressure, rng, color) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.fillStyle = color;
+        inkCtx.lineCap = 'round';
+        inkCtx.lineJoin = 'round';
+        inkCtx.globalAlpha = clamp(alpha * 1.18, 0, 1);
+        inkCtx.lineWidth = Math.max(1, width * 0.82);
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const length = Math.hypot(dx, dy) || 1;
+        const nx = -dy / length;
+        const ny = dx / length;
+        const count = 3 + Math.floor(rng() * 5);
+        for (let i = 0; i < count; i++) {
+          const t = rng();
+          const side = rng() > 0.5 ? 1 : -1;
+          const x = lerp(a.x, b.x, t) + nx * side * width * (0.32 + rng() * 0.24);
+          const y = lerp(a.y, b.y, t) + ny * side * width * (0.32 + rng() * 0.24);
+          inkCtx.globalAlpha = alpha * (0.35 + rng() * 0.55);
+          inkCtx.beginPath();
+          inkCtx.arc(x, y, width * (0.025 + rng() * 0.07), 0, Math.PI * 2);
+          inkCtx.fill();
+        }
+        inkCtx.restore();
+      }
+
+      function drawWetSegment(a, b, width, alpha, pressure, diffusion, color) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.lineCap = 'round';
+        inkCtx.lineJoin = 'round';
+
+        inkCtx.globalAlpha = alpha * 0.08;
+        inkCtx.lineWidth = width * (1.7 + diffusion * 0.8);
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        inkCtx.globalAlpha = alpha * 0.16;
+        inkCtx.lineWidth = width * 1.15;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        const radius = width * (0.85 + diffusion * 1.4);
+        const gradient = inkCtx.createRadialGradient(b.x, b.y, 0, b.x, b.y, radius);
+        gradient.addColorStop(0, hexToRgba(color, alpha * 0.18));
+        gradient.addColorStop(0.5, hexToRgba(color, alpha * 0.08));
+        gradient.addColorStop(1, hexToRgba(color, 0));
+        inkCtx.globalAlpha = 1;
+        inkCtx.fillStyle = gradient;
+        inkCtx.beginPath();
+        inkCtx.arc(b.x, b.y, radius, 0, Math.PI * 2);
+        inkCtx.fill();
+        inkCtx.restore();
+      }
+
+      function drawMossSegment(a, b, width, alpha, pressure, rng, color) {
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const length = Math.hypot(dx, dy) || 1;
+        const nx = -dy / length;
+        const ny = dx / length;
+        const clusters = 2 + Math.floor(rng() * 4);
+
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.fillStyle = color;
+        for (let cluster = 0; cluster < clusters; cluster++) {
+          const t = rng();
+          const cx = lerp(a.x, b.x, t) + (rng() - 0.5) * width * 1.4;
+          const cy = lerp(a.y, b.y, t) + (rng() - 0.5) * width * 1.4;
+          const dots = 3 + Math.floor(rng() * 7);
+          for (let i = 0; i < dots; i++) {
+            const angle = rng() * Math.PI * 2;
+            const distance = rng() * width * 0.72;
+            inkCtx.globalAlpha = alpha * (0.25 + rng() * 0.7);
+            inkCtx.beginPath();
+            inkCtx.ellipse(
+              cx + Math.cos(angle) * distance + nx * (rng() - 0.5) * width * 0.3,
+              cy + Math.sin(angle) * distance + ny * (rng() - 0.5) * width * 0.3,
+              width * (0.035 + rng() * 0.09),
+              width * (0.025 + rng() * 0.07),
+              rng() * Math.PI,
+              0,
+              Math.PI * 2
+            );
+            inkCtx.fill();
+          }
+        }
+        inkCtx.restore();
+      }
+
+      function drawFineSegment(a, b, width, alpha, pressure, color) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'source-over';
+        inkCtx.strokeStyle = color;
+        inkCtx.lineCap = 'round';
+        inkCtx.lineJoin = 'round';
+        inkCtx.globalAlpha = alpha * 0.16;
+        inkCtx.lineWidth = Math.max(1.2, width * 0.32);
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+
+        inkCtx.globalAlpha = alpha * (0.62 + pressure * 0.28);
+        inkCtx.lineWidth = Math.max(0.45, width * (0.07 + pressure * 0.05));
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.quadraticCurveTo((a.x + b.x) * 0.5, (a.y + b.y) * 0.5 - width * 0.025, b.x, b.y);
+        inkCtx.stroke();
+        inkCtx.restore();
+      }
+
+      function eraseSegment(a, b, width) {
+        inkCtx.save();
+        inkCtx.globalCompositeOperation = 'destination-out';
+        inkCtx.strokeStyle = 'rgba(0,0,0,.92)';
+        inkCtx.fillStyle = 'rgba(0,0,0,.92)';
+        inkCtx.lineCap = 'round';
+        inkCtx.lineJoin = 'round';
+        inkCtx.lineWidth = width;
+        inkCtx.beginPath();
+        inkCtx.moveTo(a.x, a.y);
+        inkCtx.lineTo(b.x, b.y);
+        inkCtx.stroke();
+        inkCtx.beginPath();
+        inkCtx.arc(b.x, b.y, width * 0.5, 0, Math.PI * 2);
+        inkCtx.fill();
+        inkCtx.restore();
+      }
+
+      function spawnBloomParticle(point, width, alpha, diffusion, color) {
+        if (reduceMotion || particles.length >= MAX_PARTICLES) return;
+        particles.push({
+          type: 'bloom',
+          x: point.x,
+          y: point.y,
+          radius: width * 0.32,
+          maxRadius: width * (0.9 + diffusion * 2.8),
+          life: 0,
+          duration: 850 + diffusion * 1500,
+          alpha: alpha * 0.2,
+          color,
+          vx: 0,
+          vy: 0
+        });
+        startAnimationLoop();
+      }
+
+      function spawnFogParticle(seed = Math.random()) {
+        if (reduceMotion || particles.length >= MAX_PARTICLES) return;
+        const rng = mulberry32(Math.floor(seed * 0xFFFFFFFF));
+        const y = world.h * (0.36 + rng() * 0.42);
+        particles.push({
+          type: 'fog',
+          x: world.w * (rng() * 1.3 - 0.15),
+          y,
+          radius: world.w * (0.08 + rng() * 0.12),
+          maxRadius: world.w * (0.1 + rng() * 0.14),
+          life: 0,
+          duration: 3600 + rng() * 3200,
+          alpha: 0.1 + rng() * 0.12,
+          vx: world.w * (0.004 + rng() * 0.008),
+          vy: 0,
+          aspect: 0.1 + rng() * 0.08
+        });
+        startAnimationLoop();
+      }
+
+      function startAnimationLoop() {
+        if (animationId || document.hidden || reduceMotion) return;
+        lastFrameTime = performance.now();
+        animationId = requestAnimationFrame(animateParticles);
+      }
+
+      function animateParticles(now) {
+        animationId = 0;
+        const dt = Math.min(40, now - lastFrameTime || 16);
+        lastFrameTime = now;
+        fxCtx.clearRect(0, 0, world.w, world.h);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const particle = particles[i];
+          particle.life += dt;
+          const t = clamp(particle.life / particle.duration, 0, 1);
+          if (t >= 1) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          if (particle.type === 'bloom') {
+            const radius = lerp(particle.radius, particle.maxRadius, easeOutCubic(t));
+            const alpha = particle.alpha * Math.pow(1 - t, 1.4);
+            const gradient = fxCtx.createRadialGradient(particle.x, particle.y, 0, particle.x, particle.y, radius);
+            gradient.addColorStop(0, hexToRgba(particle.color, alpha * 0.28));
+            gradient.addColorStop(0.62, hexToRgba(particle.color, alpha * 0.16));
+            gradient.addColorStop(0.9, hexToRgba(particle.color, alpha * 0.04));
+            gradient.addColorStop(1, hexToRgba(particle.color, 0));
+            fxCtx.fillStyle = gradient;
+            fxCtx.beginPath();
+            fxCtx.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else if (particle.type === 'fog') {
+            particle.x += particle.vx * dt;
+            const fade = Math.sin(Math.PI * t);
+            const radius = lerp(particle.radius, particle.maxRadius, t);
+            fxCtx.save();
+            fxCtx.translate(particle.x, particle.y);
+            fxCtx.scale(1, particle.aspect);
+            const gradient = fxCtx.createRadialGradient(0, 0, 0, 0, 0, radius);
+            gradient.addColorStop(0, `rgba(242,235,221,${particle.alpha * fade})`);
+            gradient.addColorStop(0.58, `rgba(242,235,221,${particle.alpha * fade * 0.72})`);
+            gradient.addColorStop(1, 'rgba(242,235,221,0)');
+            fxCtx.fillStyle = gradient;
+            fxCtx.beginPath();
+            fxCtx.arc(0, 0, radius, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.restore();
+          }
+        }
+
+        if (particles.length > 0) {
+          animationId = requestAnimationFrame(animateParticles);
+        } else {
+          fxCtx.clearRect(0, 0, world.w, world.h);
+        }
+      }
+
+      function cancelParticles() {
+        particles = [];
+        if (animationId) cancelAnimationFrame(animationId);
+        animationId = 0;
+        fxCtx.clearRect(0, 0, world.w, world.h);
+      }
+
+      function processStrokePoint(point) {
+        if (!currentStroke) return;
+        const stroke = currentStroke;
+        const previous = stroke.last;
+        const dx = point.x - previous.x;
+        const dy = point.y - previous.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < 0.35) return;
+
+        const dt = Math.max(6, point.time - previous.time);
+        const speed = distance / dt;
+        const speedNorm = clamp(speed / 2.4, 0, 1);
+        const realPressure = point.pointerType === 'pen' && point.pressure > 0 ? point.pressure : 0;
+        const pressure = clamp(realPressure * 0.55 + (1 - speedNorm) * 0.65, 0.22, 1);
+        const scale = world.w / Math.max(1, stage.clientWidth);
+        const baseWidth = stroke.size * scale;
+        const width = Math.max(1.2, baseWidth * (0.42 + pressure * 0.78));
+        const dryness = clamp(speedNorm * 0.82 + (1 - stroke.opacity) * 0.28, 0, 1);
+        const angle = Math.atan2(dy, dx);
+        const steps = Math.max(1, Math.ceil(distance / Math.max(1.2, width * 0.18)));
+        const rng = stroke.rng;
+
+        for (let step = 1; step <= steps; step++) {
+          const t = step / steps;
+          const a = { x: lerp(previous.x, point.x, (step - 1) / steps), y: lerp(previous.y, point.y, (step - 1) / steps) };
+          const b = { x: lerp(previous.x, point.x, t), y: lerp(previous.y, point.y, t) };
+
+          if (stroke.brush === 'eraser') {
+            eraseSegment(a, b, width * 1.8);
+          } else if (stroke.brush === 'bold') {
+            drawBoldSegment(a, b, width, stroke.opacity, pressure, stroke.color);
+          } else if (stroke.brush === 'light') {
+            drawLightSegment(a, b, width, stroke.opacity, pressure, stroke.color);
+          } else if (stroke.brush === 'dry') {
+            drawDrySegment(a, b, width, stroke.opacity, pressure, dryness, rng, stroke.color);
+          } else if (stroke.brush === 'bloom') {
+            drawBloomSegment(a, b, width, stroke.opacity, pressure, stroke.diffusion, stroke.color);
+            if (step % 2 === 0 || steps < 3) spawnBloomParticle(b, width, stroke.opacity, stroke.diffusion, stroke.color);
+          } else if (stroke.brush === 'texture') {
+            drawTextureSegment(a, b, width, stroke.opacity, pressure, rng, stroke.color);
+          } else if (stroke.brush === 'char') {
+            drawCharSegment(a, b, width, stroke.opacity, pressure, rng, stroke.color);
+          } else if (stroke.brush === 'wet') {
+            drawWetSegment(a, b, width, stroke.opacity, pressure, stroke.diffusion, stroke.color);
+            if (step % 3 === 0 || steps < 3) spawnBloomParticle(b, width, stroke.opacity, stroke.diffusion * 0.8, stroke.color);
+          } else if (stroke.brush === 'moss') {
+            drawMossSegment(a, b, width, stroke.opacity, pressure, rng, stroke.color);
+          } else if (stroke.brush === 'fine') {
+            drawFineSegment(a, b, width, stroke.opacity, pressure, stroke.color);
+          }
+        }
+
+        stroke.distance += distance;
+        stroke.last = point;
+        stroke.points.push(point);
+        stroke.speed = speed;
+        stroke.pressure = pressure;
+        stroke.angle = angle;
+      }
+
+      function startStroke(event) {
+        if (state.generating || (event.pointerType === 'mouse' && event.button !== 0)) return;
+        event.preventDefault();
+        hideStageNote();
+
+        if (state.mode === 'mountain' && hasGenerated && !state.eraser) {
+          contours = [];
+          hasGenerated = false;
+        }
+
+        const point = getPoint(event);
+        const brush = state.eraser ? 'eraser' : state.brush;
+        currentStroke = {
+          pointerId: event.pointerId,
+          brush,
+          color: state.color,
+          size: state.size,
+          opacity: state.opacity,
+          diffusion: state.diffusion,
+          points: [point],
+          last: point,
+          distance: 0,
+          rng: mulberry32(randomSeed()),
+          speed: 0,
+          pressure: 0.5,
+          angle: 0
+        };
+
+        try { stage.setPointerCapture(event.pointerId); } catch (_) {}
+
+        const width = Math.max(1.2, state.size * (world.w / Math.max(1, stage.clientWidth)) * 0.82);
+        if (brush === 'eraser') eraseSegment(point, point, width * 1.8);
+        else if (brush === 'bold') drawBoldSegment(point, point, width, state.opacity, 0.72, state.color);
+        else if (brush === 'light') drawLightSegment(point, point, width, state.opacity, 0.72, state.color);
+        else if (brush === 'dry') drawDrySegment(point, point, width, state.opacity, 0.72, 0.25, currentStroke.rng, state.color);
+        else if (brush === 'bloom') {
+          drawBloomSegment(point, point, width, state.opacity, 0.72, state.diffusion, state.color);
+          spawnBloomParticle(point, width, state.opacity, state.diffusion, state.color);
+        } else if (brush === 'texture') drawTextureSegment(point, point, width, state.opacity, 0.72, currentStroke.rng, state.color);
+        else if (brush === 'char') drawCharSegment(point, point, width, state.opacity, 0.72, currentStroke.rng, state.color);
+        else if (brush === 'wet') {
+          drawWetSegment(point, point, width, state.opacity, 0.72, state.diffusion, state.color);
+          spawnBloomParticle(point, width, state.opacity, state.diffusion * 0.8, state.color);
+        } else if (brush === 'moss') drawMossSegment(point, point, width, state.opacity, 0.72, currentStroke.rng, state.color);
+        else if (brush === 'fine') drawFineSegment(point, point, width, state.opacity, 0.72, state.color);
+
+        updateCursorFromEvent(event);
+        requestComposite();
+      }
+
+      function moveStroke(event) {
+        updateCursorFromEvent(event);
+        if (!currentStroke || currentStroke.pointerId !== event.pointerId || state.generating) return;
+        event.preventDefault();
+
+        const events = typeof event.getCoalescedEvents === 'function' ? event.getCoalescedEvents() : [event];
+        if (!events.length) events.push(event);
+        events.forEach((coalesced) => processStrokePoint(getPoint(coalesced)));
+        requestComposite();
+      }
+
+      function endStroke(event) {
+        if (!currentStroke || currentStroke.pointerId !== event.pointerId) return;
+        event.preventDefault();
+        const finished = currentStroke;
+        currentStroke = null;
+
+        try { stage.releasePointerCapture(event.pointerId); } catch (_) {}
+
+        if (finished.brush !== 'eraser' && state.mode === 'mountain') {
+          contours.push(copyContours([finished])[0]);
+          if (contours.length > 5) contours.shift();
+        }
+
+        renderComposite();
+        commitHistory();
+        if (event.pointerType !== 'mouse') brushCursor.classList.remove('visible');
+      }
+
+      function updateCursorFromEvent(event) {
+        if (event.pointerType === 'touch') return;
+        const rect = stage.getBoundingClientRect();
+        brushCursor.style.left = `${event.clientX - rect.left}px`;
+        brushCursor.style.top = `${event.clientY - rect.top}px`;
+        brushCursor.classList.add('visible');
+      }
+
+      function normalizeStroke(stroke) {
+        return {
+          brush: stroke.brush,
+          color: stroke.color || '#171713',
+          size: stroke.size,
+          opacity: stroke.opacity,
+          diffusion: stroke.diffusion,
+          points: stroke.points.map((point) => ({
+            x: clamp(point.x / world.w, 0, 1),
+            y: clamp(point.y / world.h, 0, 1)
+          }))
+        };
+      }
+
+      function resamplePoints(points, count) {
+        if (!points.length) return [];
+        if (points.length === 1) return Array.from({ length: count }, () => ({ ...points[0] }));
+        const distances = [0];
+        for (let i = 1; i < points.length; i++) {
+          distances.push(distances[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+        }
+        const total = distances[distances.length - 1] || 1;
+        const result = [];
+        let segment = 1;
+        for (let i = 0; i < count; i++) {
+          const target = total * i / (count - 1);
+          while (segment < distances.length - 1 && distances[segment] < target) segment++;
+          const span = distances[segment] - distances[segment - 1] || 1;
+          const t = clamp((target - distances[segment - 1]) / span, 0, 1);
+          result.push({
+            x: lerp(points[segment - 1].x, points[segment].x, t),
+            y: lerp(points[segment - 1].y, points[segment].y, t)
+          });
+        }
+        return result;
+      }
+
+      function smoothPoints(points, iterations = 2) {
+        let result = points.map((point) => ({ ...point }));
+        for (let iteration = 0; iteration < iterations; iteration++) {
+          const next = [result[0]];
+          for (let i = 0; i < result.length - 1; i++) {
+            next.push({
+              x: result[i].x * 0.75 + result[i + 1].x * 0.25,
+              y: result[i].y * 0.75 + result[i + 1].y * 0.25
+            });
+            next.push({
+              x: result[i].x * 0.25 + result[i + 1].x * 0.75,
+              y: result[i].y * 0.25 + result[i + 1].y * 0.75
+            });
+          }
+          next.push(result[result.length - 1]);
+          result = next;
+        }
+        return result;
+      }
+
+      function transformRidge(points, options) {
+        const {
+          scaleX = 1,
+          offsetX = 0,
+          scaleY = 1,
+          offsetY = 0,
+          amplitude = 1,
+          phase = 0,
+          wobble = 0,
+          rng = Math.random
+        } = options;
+        return points.map((point, index) => {
+          const t = index / Math.max(1, points.length - 1);
+          const wave = Math.sin(t * Math.PI * 2 + phase) * wobble;
+          return {
+            x: clamp(point.x * scaleX + offsetX + wave * 0.35, -0.05, 1.05),
+            y: clamp((point.y - 0.5) * scaleY * amplitude + 0.5 + offsetY + wave, 0.08, 0.94)
+          };
+        });
+      }
+
+      function makeRandomRidge(rng) {
+        const points = [];
+        const count = 70;
+        const phase = rng() * Math.PI * 2;
+        const peaks = 2 + Math.floor(rng() * 3);
+        for (let i = 0; i < count; i++) {
+          const t = i / (count - 1);
+          const envelope = Math.pow(Math.sin(Math.PI * t), 0.55);
+          const wave =
+            Math.sin(t * Math.PI * (peaks * 2 - 1) + phase) * 0.11 +
+            Math.sin(t * Math.PI * 5.3 + phase * 1.7) * 0.035 +
+            (rng() - 0.5) * 0.018;
+          points.push({
+            x: 0.055 + t * 0.89,
+            y: 0.55 - envelope * (0.17 + wave) + wave * 0.18
+          });
+        }
+        return smoothPoints(points, 2);
+      }
+
+      function getRidgeBaseline(ridge, fallback = 0.9) {
+        const maxY = ridge.reduce((max, point) => Math.max(max, point.y), 0);
+        return clamp(Math.max(fallback, maxY + 0.055), fallback, 0.985);
+      }
+
+      function buildFaithfulRidges(strokes, rng) {
+        const primaryStroke = strokes[0];
+        const primary = smoothPoints(primaryStroke.points, 1);
+        const allPoints = strokes.flatMap((stroke) => stroke.points);
+        const minX = Math.min(...allPoints.map((point) => point.x));
+        const maxX = Math.max(...allPoints.map((point) => point.x));
+        const minY = Math.min(...allPoints.map((point) => point.y));
+        const maxY = Math.max(...allPoints.map((point) => point.y));
+        const width = maxX - minX;
+        const height = maxY - minY;
+
+        let composition = 'towering';
+        if (width < 0.38 && height > 0.2) composition = 'gorge';
+        else if (height < 0.1) composition = 'river';
+        else if (strokes.length >= 3) composition = 'cascade';
+        else if (width > 0.55) composition = 'valley';
+
+        const attachSource = (ridge, stroke, fallbackColor = INK) => {
+          ridge.sourceColor = stroke?.color || fallbackColor;
+          ridge.sourceSize = stroke?.size || 42;
+          ridge.sourceOpacity = stroke?.opacity ?? 0.68;
+          ridge.sourceDiffusion = stroke?.diffusion ?? 0.42;
+          return ridge;
+        };
+
+        const offsetRidge = (points, desiredOffset, scaleX = 1, offsetX = 0, wobble = 0.002, phase = 0) => {
+          const ys = points.map((point) => point.y);
+          const ridgeMinY = Math.min(...ys);
+          const ridgeMaxY = Math.max(...ys);
+          const safeOffset = clamp(desiredOffset, 0.06 - ridgeMinY, 0.93 - ridgeMaxY);
+          return smoothPoints(transformRidge(points, {
+            scaleX,
+            offsetX,
+            scaleY: 1,
+            offsetY: safeOffset,
+            amplitude: 1,
+            phase,
+            wobble,
+            rng
+          }), 1);
+        };
+
+        const secondary = strokes.slice(1, 4).map((stroke) => attachSource(smoothPoints(stroke.points, 1), stroke));
+        while (secondary.length < 2) {
+          const offset = secondary.length === 0 ? 0.075 : 0.12;
+          const derived = offsetRidge(primary, offset, 1, 0, 0.002, secondary.length * 0.9);
+          secondary.push(attachSource(derived, primaryStroke));
+        }
+
+        const distant = [0, 1, 2].map((index) => attachSource(
+          offsetRidge(primary, -0.035 - index * 0.022, 1.015 + index * 0.015, -index * 0.004, 0.002, index * 0.9),
+          primaryStroke
+        ));
+
+        const foregroundSource = strokes.length > 2 ? strokes[strokes.length - 1] : primaryStroke;
+        const foreground = [0, 1].map((index) => attachSource(
+          offsetRidge(foregroundSource.points, 0.055 + index * 0.035, 0.99 - index * 0.02, index * 0.004, 0.0025, index * 1.2),
+          foregroundSource
+        ));
+
+        attachSource(primary, primaryStroke);
+        return {
+          primary,
+          secondary,
+          distant,
+          foreground,
+          sourceStrokes: strokes,
+          composition,
+          variation: rng(),
+          flip: false
+        };
+      }
+
+      function buildRidges(sourceContours, rng) {
+        const normalized = sourceContours
+          .map((stroke) => {
+            const normalizedStroke = normalizeStroke(stroke);
+            return { ...normalizedStroke, points: resamplePoints(normalizedStroke.points, 72) };
+          })
+          .filter((stroke) => stroke.points.length > 3)
+          .sort((a, b) => {
+            const lengthA = a.points.reduce((sum, point, index) => index ? sum + Math.hypot(point.x - a.points[index - 1].x, point.y - a.points[index - 1].y) : 0, 0);
+            const lengthB = b.points.reduce((sum, point, index) => index ? sum + Math.hypot(point.x - b.points[index - 1].x, point.y - b.points[index - 1].y) : 0, 0);
+            return lengthB - lengthA;
+          });
+
+        if (normalized.length) return buildFaithfulRidges(normalized, rng);
+
+        const compositionTypes = ['towering', 'valley', 'gorge', 'river', 'cascade'];
+        const composition = compositionTypes[Math.floor(rng() * compositionTypes.length)];
+        const variation = rng();
+        const flip = rng() > 0.5;
+
+        let primary = normalized[0]?.points || makeRandomRidge(rng);
+        primary = smoothPoints(primary, 2);
+
+        const xs = primary.map((point) => point.x);
+        const minX = Math.min(...xs);
+        const maxX = Math.max(...xs);
+        if (maxX - minX < 0.42) {
+          const center = (minX + maxX) * 0.5;
+          const half = Math.max(0.23, (maxX - minX) * 0.72);
+          primary = primary.map((point) => ({
+            x: clamp(center + (point.x - center) * (half / Math.max(0.08, (maxX - minX) * 0.5)), 0.04, 0.96),
+            y: clamp(point.y, 0.2, 0.72)
+          }));
+        }
+
+        if (composition === 'towering') {
+          primary = primary.map((point) => ({ x: 0.07 + point.x * 0.86, y: clamp(0.54 + (point.y - 0.5) * 1.24, 0.1, 0.76) }));
+        } else if (composition === 'valley') {
+          primary = primary.map((point) => ({ x: 0.05 + point.x * 0.9, y: clamp(0.55 + (point.y - 0.5) * 0.74, 0.27, 0.73) }));
+        } else if (composition === 'gorge') {
+          primary = primary.map((point) => ({ x: clamp(0.025 + point.x * 0.5, 0.02, 0.54), y: clamp(0.5 + (point.y - 0.5) * 1.08, 0.14, 0.76) }));
+        } else if (composition === 'river') {
+          primary = primary.map((point) => ({ x: clamp(0.015 + point.x * 0.64, 0.02, 0.68), y: clamp(0.58 + (point.y - 0.5) * 0.64, 0.31, 0.75) }));
+        } else {
+          primary = primary.map((point) => ({ x: 0.1 + point.x * 0.8, y: clamp(0.5 + (point.y - 0.5) * 1.36, 0.08, 0.77) }));
+        }
+
+        if (flip) primary = primary.map((point) => ({ x: 1 - point.x, y: point.y })).reverse();
+
+        const secondaryConfigs = {
+          towering: [
+            { scaleX: 0.68, offsetX: 0.25, scaleY: 0.8, offsetY: 0.12, amplitude: 0.9, phase: 0.7, wobble: 0.014 },
+            { scaleX: 0.58, offsetX: 0.01, scaleY: 0.72, offsetY: 0.17, amplitude: 0.84, phase: 1.8, wobble: 0.016 }
+          ],
+          valley: [
+            { scaleX: 0.9, offsetX: 0.04, scaleY: 0.56, offsetY: 0.16, amplitude: 0.76, phase: 1.1, wobble: 0.012 },
+            { scaleX: 0.78, offsetX: 0.13, scaleY: 0.5, offsetY: 0.23, amplitude: 0.72, phase: 2.2, wobble: 0.014 }
+          ],
+          gorge: [
+            { scaleX: 0.58, offsetX: 0.43, scaleY: 1.02, offsetY: 0.08, amplitude: 0.94, phase: 0.4, wobble: 0.012 },
+            { scaleX: 0.44, offsetX: 0.08, scaleY: 0.76, offsetY: 0.19, amplitude: 0.82, phase: 1.7, wobble: 0.018 }
+          ],
+          river: [
+            { scaleX: 0.55, offsetX: 0.45, scaleY: 0.5, offsetY: 0.22, amplitude: 0.72, phase: 0.8, wobble: 0.012 },
+            { scaleX: 0.7, offsetX: 0.06, scaleY: 0.44, offsetY: 0.26, amplitude: 0.68, phase: 2.1, wobble: 0.014 }
+          ],
+          cascade: [
+            { scaleX: 0.62, offsetX: 0.29, scaleY: 0.86, offsetY: 0.13, amplitude: 0.9, phase: 0.9, wobble: 0.014 },
+            { scaleX: 0.56, offsetX: 0.02, scaleY: 0.74, offsetY: 0.18, amplitude: 0.82, phase: 2.4, wobble: 0.016 }
+          ]
+        };
+
+        const secondary = normalized.slice(1, 3).map((stroke, index) => {
+          const config = secondaryConfigs[composition][index % 2];
+          return smoothPoints(transformRidge(stroke.points, { ...config, rng }), 1);
+        });
+
+        while (secondary.length < 2) {
+          const config = secondaryConfigs[composition][secondary.length % 2];
+          secondary.push(smoothPoints(transformRidge(primary, { ...config, rng }), 1));
+        }
+
+        const distantConfigs = {
+          towering: [
+            { scaleX: 1.08, offsetX: -0.04, scaleY: 0.68, offsetY: 0.16, amplitude: 0.74, phase: 0.5, wobble: 0.012 },
+            { scaleX: 0.94, offsetX: 0.05, scaleY: 0.6, offsetY: 0.23, amplitude: 0.68, phase: 1.8, wobble: 0.016 },
+            { scaleX: 1.16, offsetX: -0.08, scaleY: 0.5, offsetY: 0.29, amplitude: 0.62, phase: 2.7, wobble: 0.014 }
+          ],
+          valley: [
+            { scaleX: 1.12, offsetX: -0.06, scaleY: 0.5, offsetY: 0.2, amplitude: 0.62, phase: 0.4, wobble: 0.01 },
+            { scaleX: 0.96, offsetX: 0.04, scaleY: 0.44, offsetY: 0.27, amplitude: 0.58, phase: 1.6, wobble: 0.014 },
+            { scaleX: 1.2, offsetX: -0.1, scaleY: 0.38, offsetY: 0.33, amplitude: 0.54, phase: 2.8, wobble: 0.012 }
+          ],
+          gorge: [
+            { scaleX: 0.78, offsetX: -0.02, scaleY: 0.72, offsetY: 0.15, amplitude: 0.76, phase: 0.6, wobble: 0.012 },
+            { scaleX: 0.82, offsetX: 0.22, scaleY: 0.66, offsetY: 0.21, amplitude: 0.7, phase: 1.9, wobble: 0.014 },
+            { scaleX: 1.04, offsetX: -0.04, scaleY: 0.52, offsetY: 0.29, amplitude: 0.6, phase: 3.1, wobble: 0.012 }
+          ],
+          river: [
+            { scaleX: 1.16, offsetX: -0.08, scaleY: 0.4, offsetY: 0.24, amplitude: 0.54, phase: 0.3, wobble: 0.009 },
+            { scaleX: 0.92, offsetX: 0.08, scaleY: 0.36, offsetY: 0.3, amplitude: 0.5, phase: 1.7, wobble: 0.012 },
+            { scaleX: 1.24, offsetX: -0.12, scaleY: 0.32, offsetY: 0.35, amplitude: 0.46, phase: 2.9, wobble: 0.01 }
+          ],
+          cascade: [
+            { scaleX: 1.04, offsetX: -0.02, scaleY: 0.74, offsetY: 0.15, amplitude: 0.78, phase: 0.5, wobble: 0.012 },
+            { scaleX: 0.9, offsetX: 0.08, scaleY: 0.64, offsetY: 0.23, amplitude: 0.7, phase: 1.9, wobble: 0.015 },
+            { scaleX: 1.14, offsetX: -0.07, scaleY: 0.54, offsetY: 0.29, amplitude: 0.62, phase: 3.2, wobble: 0.013 }
+          ]
+        };
+        const distant = distantConfigs[composition].map((config) => smoothPoints(transformRidge(primary, { ...config, rng }), 1));
+
+        const foregroundConfigs = {
+          towering: [
+            { scaleX: 0.52, offsetX: -0.03, scaleY: 0.54, offsetY: 0.31, amplitude: 0.74, phase: 0.4, wobble: 0.02 },
+            { scaleX: 0.48, offsetX: 0.55, scaleY: 0.5, offsetY: 0.34, amplitude: 0.7, phase: 2.2, wobble: 0.018 }
+          ],
+          valley: [
+            { scaleX: 0.58, offsetX: -0.04, scaleY: 0.4, offsetY: 0.37, amplitude: 0.66, phase: 0.6, wobble: 0.018 },
+            { scaleX: 0.54, offsetX: 0.52, scaleY: 0.38, offsetY: 0.39, amplitude: 0.64, phase: 2.4, wobble: 0.017 }
+          ],
+          gorge: [
+            { scaleX: 0.56, offsetX: -0.05, scaleY: 0.68, offsetY: 0.26, amplitude: 0.8, phase: 0.3, wobble: 0.022 },
+            { scaleX: 0.52, offsetX: 0.53, scaleY: 0.66, offsetY: 0.28, amplitude: 0.78, phase: 2.1, wobble: 0.02 }
+          ],
+          river: [
+            { scaleX: 0.48, offsetX: -0.04, scaleY: 0.32, offsetY: 0.47, amplitude: 0.58, phase: 0.5, wobble: 0.016 },
+            { scaleX: 0.44, offsetX: 0.6, scaleY: 0.3, offsetY: 0.49, amplitude: 0.56, phase: 2.3, wobble: 0.015 }
+          ],
+          cascade: [
+            { scaleX: 0.5, offsetX: -0.03, scaleY: 0.58, offsetY: 0.3, amplitude: 0.76, phase: 0.4, wobble: 0.021 },
+            { scaleX: 0.46, offsetX: 0.57, scaleY: 0.54, offsetY: 0.33, amplitude: 0.72, phase: 2.2, wobble: 0.019 }
+          ]
+        };
+        const foreground = foregroundConfigs[composition].map((config) => smoothPoints(transformRidge(primary, { ...config, rng }), 1));
+
+        return {
+          primary: smoothPoints(primary, 1),
+          secondary: secondary.map((points) => smoothPoints(points, 1)),
+          distant,
+          foreground,
+          sourceStrokes: normalized,
+          composition,
+          variation,
+          flip
+        };
+      }
+
+      function traceRidge(ctx, points, move = true) {
+        if (!points.length) return;
+        if (move) ctx.moveTo(points[0].x, points[0].y);
+        if (points.length === 2) {
+          ctx.lineTo(points[1].x, points[1].y);
+          return;
+        }
+        for (let i = 1; i < points.length - 1; i++) {
+          const midX = (points[i].x + points[i + 1].x) * 0.5;
+          const midY = (points[i].y + points[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(points[i].x, points[i].y, midX, midY);
+        }
+        const last = points[points.length - 1];
+        ctx.lineTo(last.x, last.y);
+      }
+
+      function drawMountainLayer(ctx, ridge, options) {
+        const { w, h } = world;
+        const {
+          baseline = 0.94,
+          alpha = 0.5,
+          edgeAlpha = 0.55,
+          textureCount = 150,
+          textureStrength = 0.5,
+          rng,
+          fill = true,
+          lineWidth = 1.2,
+          color = '#171713',
+          textureColor = color,
+          washColor = color,
+          volume = 0.12
+        } = options;
+
+        const points = ridge.map((point, index) => ({
+          x: clamp(point.x * w + (rng() - 0.5) * w * 0.0022 + Math.sin(index * 1.73) * w * 0.0008, 0, w),
+          y: clamp(point.y * h + (rng() - 0.5) * h * 0.0032 + Math.cos(index * 1.31) * h * 0.0007, 0, h)
+        }));
+        if (points.length < 2) return;
+        const baseY = h * baseline;
+        const minY = Math.min(...points.map((point) => point.y));
+
+        const mountainPath = () => {
+          ctx.beginPath();
+          ctx.moveTo(points[0].x, baseY);
+          ctx.lineTo(points[0].x, points[0].y);
+          traceRidge(ctx, points, false);
+          ctx.lineTo(points[points.length - 1].x, baseY);
+          ctx.closePath();
+        };
+
+        ctx.save();
+        mountainPath();
+
+        if (fill) {
+          const gradient = ctx.createLinearGradient(0, minY, 0, baseY);
+          gradient.addColorStop(0, hexToRgba(color, alpha * 0.64));
+          gradient.addColorStop(0.16, hexToRgba(color, alpha * 0.52));
+          gradient.addColorStop(0.46, hexToRgba(color, alpha * 0.27));
+          gradient.addColorStop(0.78, hexToRgba(color, alpha * 0.08));
+          gradient.addColorStop(1, hexToRgba(color, 0));
+          ctx.fillStyle = gradient;
+          ctx.fill();
+
+          ctx.save();
+          mountainPath();
+          ctx.clip();
+          ctx.globalCompositeOperation = 'multiply';
+
+          for (let i = 0; i < 7; i++) {
+            const index = Math.floor((0.08 + rng() * 0.84) * (points.length - 1));
+            const point = points[index];
+            const radius = w * (0.055 + rng() * 0.15);
+            const wash = ctx.createRadialGradient(point.x, point.y + h * 0.018, 0, point.x, point.y + h * 0.018, radius);
+            wash.addColorStop(0, hexToRgba(i % 3 === 0 ? washColor : color, volume * (0.32 + rng() * 0.62)));
+            wash.addColorStop(0.52, hexToRgba(i % 3 === 0 ? washColor : color, volume * 0.16));
+            wash.addColorStop(1, hexToRgba(color, 0));
+            ctx.fillStyle = wash;
+            ctx.fillRect(point.x - radius, point.y - radius, radius * 2, radius * 2);
+          }
+
+          for (let i = 0; i < 5; i++) {
+            const index = Math.floor((0.12 + rng() * 0.76) * (points.length - 1));
+            const point = points[index];
+            const radius = w * (0.035 + rng() * 0.085);
+            ctx.beginPath();
+            for (let side = 0; side < 10; side++) {
+              const angle = side / 10 * Math.PI * 2;
+              const rough = radius * (0.58 + rng() * 0.55);
+              const px = point.x + Math.cos(angle) * rough;
+              const py = point.y + h * 0.035 + Math.sin(angle) * rough * 0.72;
+              if (side === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fillStyle = hexToRgba(i % 2 === 0 ? color : washColor, volume * (0.16 + rng() * 0.34));
+            ctx.fill();
+          }
+
+          ctx.globalCompositeOperation = 'source-over';
+          for (let i = 0; i < Math.floor(textureCount * 0.62); i++) {
+            const index = 1 + Math.floor(rng() * (points.length - 2));
+            const point = points[index];
+            const depth = clamp((point.y - minY) / Math.max(1, baseY - minY), 0, 1);
+            const length = h * (0.025 + rng() * 0.12) * (0.45 + depth);
+            const drift = (rng() - 0.5) * w * 0.018;
+            ctx.strokeStyle = hexToRgba(color, 0.04 + rng() * 0.13);
+            ctx.lineWidth = (0.45 + rng() * 1.8) * (w / 1600);
+            ctx.beginPath();
+            ctx.moveTo(point.x + (rng() - 0.5) * w * 0.01, point.y + rng() * h * 0.01);
+            ctx.bezierCurveTo(point.x + drift, point.y + length * 0.32, point.x - drift, point.y + length * 0.7, point.x + drift * 0.4, point.y + length);
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        traceRidge(ctx, points);
+        ctx.strokeStyle = hexToRgba(color, edgeAlpha * 0.24);
+        ctx.lineWidth = lineWidth * (w / 1600) * 1.35;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        for (let i = 0; i < points.length - 1; i++) {
+          if (rng() < 0.06) continue;
+          const p0 = points[i];
+          const p1 = points[i + 1];
+          const midX = (p0.x + p1.x) * 0.5 + (rng() - 0.5) * w * 0.002;
+          const midY = (p0.y + p1.y) * 0.5 + (rng() - 0.5) * h * 0.002;
+          ctx.strokeStyle = hexToRgba(color, edgeAlpha * (0.48 + rng() * 0.72));
+          ctx.lineWidth = lineWidth * (w / 1600) * (0.5 + rng() * 1.15);
+          ctx.beginPath();
+          ctx.moveTo(p0.x, p0.y);
+          ctx.quadraticCurveTo(midX, midY, p1.x, p1.y);
+          ctx.stroke();
+        }
+
+        ctx.save();
+        ctx.translate(0, h * 0.004);
+        ctx.strokeStyle = hexToRgba(color, edgeAlpha * 0.18);
+        for (let i = 1; i < points.length - 2; i += 3) {
+          if (rng() < 0.35) continue;
+          ctx.lineWidth = lineWidth * (w / 1600) * (0.45 + rng() * 0.65);
+          ctx.beginPath();
+          ctx.moveTo(points[i].x, points[i].y);
+          ctx.quadraticCurveTo((points[i].x + points[i + 2].x) * 0.5, (points[i].y + points[i + 2].y) * 0.5 + h * 0.004, points[i + 2].x, points[i + 2].y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = hexToRgba(textureColor, textureStrength);
+        for (let i = 0; i < textureCount; i++) {
+          const index = 1 + Math.floor(Math.pow(rng(), 1.18) * (points.length - 2));
+          const point = points[index];
+          const next = points[Math.min(points.length - 1, index + 1)];
+          const slope = Math.atan2(next.y - point.y, next.x - point.x);
+          const direction = Math.PI / 2 + (rng() - 0.5) * 1.45 + (slope - Math.PI / 2) * 0.2;
+          const depth = clamp((point.y - minY) / Math.max(1, baseY - minY), 0, 1);
+          const length = (10 + rng() * 62) * (h / 1000) * (0.45 + depth * 1.05);
+          const startX = point.x + (rng() - 0.5) * 12 * (w / 1600);
+          const startY = point.y + rng() * 15 * (h / 1000);
+          ctx.globalAlpha = 0.1 + rng() * 0.62;
+          ctx.lineWidth = (0.35 + rng() * 1.45) * (w / 1600);
+          ctx.beginPath();
+          ctx.moveTo(startX, startY);
+          ctx.quadraticCurveTo(
+            startX + Math.cos(direction + 0.28) * length * 0.48,
+            startY + Math.sin(direction + 0.28) * length * 0.48,
+            startX + Math.cos(direction) * length,
+            startY + Math.sin(direction) * length
+          );
+          ctx.stroke();
+
+          if (i % 5 === 0) {
+            ctx.globalAlpha *= 0.55;
+            for (let strand = 1; strand <= 2; strand++) {
+              ctx.beginPath();
+              ctx.moveTo(startX + strand * 3 * (w / 1600), startY + strand * 2 * (h / 1000));
+              ctx.quadraticCurveTo(
+                startX + Math.cos(direction + 0.18) * length * 0.5 + strand * 2,
+                startY + Math.sin(direction + 0.18) * length * 0.5,
+                startX + Math.cos(direction + 0.1) * length * 0.86 + strand * 2,
+                startY + Math.sin(direction + 0.1) * length * 0.86
+              );
+              ctx.stroke();
+            }
+          }
+
+          if (rng() > 0.74) {
+            ctx.globalAlpha *= 0.7;
+            ctx.fillStyle = hexToRgba(textureColor, 0.5);
+            ctx.beginPath();
+            ctx.arc(startX + Math.cos(direction) * length, startY + Math.sin(direction) * length, (0.5 + rng() * 1.4) * (w / 1600), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.save();
+        mountainPath();
+        ctx.clip();
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'multiply';
+        for (let i = 0; i < 90; i++) {
+          const x = w * rng();
+          const y = minY + (baseY - minY) * rng();
+          ctx.fillStyle = hexToRgba(color, 0.035 + rng() * 0.13);
+          ctx.beginPath();
+          ctx.arc(x, y, (0.25 + rng() * 1.15) * (w / 1600), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.restore();
+      }
+
+      function drawMist(ctx, rng, composition = 'towering') {
+        const { w, h } = world;
+        ctx.save();
+        const baseBands = [
+          { y: 0.5, x: 0.28, rx: 0.34, ry: 0.052, alpha: 0.72 },
+          { y: 0.61, x: 0.72, rx: 0.38, ry: 0.06, alpha: 0.66 },
+          { y: 0.7, x: 0.38, rx: 0.42, ry: 0.07, alpha: 0.52 },
+          { y: 0.43, x: 0.77, rx: 0.24, ry: 0.038, alpha: 0.46 }
+        ];
+        if (composition === 'river' || composition === 'valley') {
+          baseBands.push({ y: 0.77, x: 0.58, rx: 0.46, ry: 0.045, alpha: 0.42 });
+        }
+
+        baseBands.forEach((band) => {
+          const x = clamp(band.x + (rng() - 0.5) * 0.14, 0.12, 0.88);
+          const y = clamp(band.y + (rng() - 0.5) * 0.055, 0.28, 0.84);
+          const rx = band.rx * (0.86 + rng() * 0.28);
+          const ry = band.ry * (0.82 + rng() * 0.36);
+          const alpha = band.alpha * (0.82 + rng() * 0.28);
+          ctx.save();
+          ctx.translate(w * x, h * y);
+          ctx.scale(1, ry / rx);
+          const radius = w * rx;
+          const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+          gradient.addColorStop(0, `rgba(242,235,221,${alpha})`);
+          gradient.addColorStop(0.48, `rgba(242,235,221,${alpha * 0.78})`);
+          gradient.addColorStop(1, 'rgba(242,235,221,0)');
+          ctx.fillStyle = gradient;
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        if (composition === 'gorge') {
+          for (let i = 0; i < 3; i++) {
+            const x = w * (0.42 + i * 0.07 + rng() * 0.03);
+            const y = h * (0.46 + rng() * 0.12);
+            const rx = w * 0.035;
+            const ry = h * 0.18;
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(rx / ry, 1);
+            const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+            gradient.addColorStop(0, 'rgba(242,235,221,.42)');
+            gradient.addColorStop(1, 'rgba(242,235,221,0)');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(0, 0, ry, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        ctx.strokeStyle = 'rgba(83,80,71,.1)';
+        ctx.lineWidth = Math.max(0.6, w / 2200);
+        for (let i = 0; i < 9; i++) {
+          const y = h * (0.47 + rng() * 0.22);
+          const x = w * (0.12 + rng() * 0.62);
+          const length = w * (0.1 + rng() * 0.2);
+          ctx.globalAlpha = 0.25 + rng() * 0.5;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.bezierCurveTo(x + length * 0.3, y - h * 0.012, x + length * 0.68, y + h * 0.01, x + length, y - h * 0.002);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawWater(ctx, rng, palette = null, composition = 'towering') {
+        const { w, h } = world;
+        const waterColor = palette?.water || '#41697A';
+        const deepColor = palette?.foreground || '#3D4B4C';
+        ctx.save();
+        ctx.lineCap = 'round';
+        const count = composition === 'river' ? 108 : composition === 'cascade' ? 82 : 72;
+        for (let i = 0; i < count; i++) {
+          const y = h * ((composition === 'river' ? 0.68 : 0.75) + rng() * (composition === 'river' ? 0.29 : 0.21));
+          const x = w * (0.02 + rng() * 0.8);
+          const length = w * (0.025 + rng() * (composition === 'river' ? 0.22 : 0.17));
+          const alpha = 0.025 + rng() * 0.11;
+          ctx.strokeStyle = hexToRgba(i % 4 === 0 ? waterColor : deepColor, alpha);
+          ctx.lineWidth = (0.45 + rng() * 1.05) * (w / 1600);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.bezierCurveTo(x + length * 0.3, y - h * 0.003, x + length * 0.7, y + h * 0.003, x + length, y);
+          ctx.stroke();
+        }
+
+        const rippleCount = composition === 'river' ? 11 : 7;
+        for (let i = 0; i < rippleCount; i++) {
+          const y = h * (0.79 + i * 0.016);
+          const x = w * (0.14 + rng() * 0.68);
+          const length = w * (0.04 + rng() * 0.12);
+          ctx.strokeStyle = hexToRgba(waterColor, Math.max(0.018, 0.085 - i * 0.006));
+          ctx.lineWidth = (1.1 - i * 0.05) * (w / 1600);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + length, y);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawPine(ctx, x, y, size, rng, color = '#263A35') {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = hexToRgba(color, 0.78);
+        ctx.lineWidth = Math.max(0.65, size * 0.038);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.bezierCurveTo(x - size * 0.05, y - size * 0.34, x + size * 0.09, y - size * 0.66, x + size * 0.02, y - size);
+        ctx.stroke();
+
+        for (let level = 0; level < 6; level++) {
+          const t = 0.24 + level * 0.125;
+          const py = y - size * t;
+          const side = level % 2 === 0 ? -1 : 1;
+          const spread = size * (0.27 - t * 0.12) * (0.82 + rng() * 0.35);
+          const bx = x + side * spread;
+          const by = py - size * (0.045 + rng() * 0.035);
+          ctx.strokeStyle = hexToRgba(color, 0.66);
+          ctx.lineWidth = Math.max(0.5, size * 0.018);
+          ctx.beginPath();
+          ctx.moveTo(x + size * 0.015, py + size * 0.02);
+          ctx.quadraticCurveTo(x + side * spread * 0.45, py - size * 0.01, bx, by);
+          ctx.stroke();
+
+          const clusters = 3 + Math.floor(rng() * 3);
+          for (let cluster = 0; cluster < clusters; cluster++) {
+            const cx = bx + (rng() - 0.5) * spread * 0.9;
+            const cy = by + (rng() - 0.5) * size * 0.075;
+            const rx = size * (0.07 + rng() * 0.06);
+            const ry = size * (0.022 + rng() * 0.022);
+            ctx.fillStyle = hexToRgba(color, 0.24 + rng() * 0.34);
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rx, ry, (rng() - 0.5) * 0.3, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = hexToRgba(color, 0.28 + rng() * 0.34);
+            ctx.lineWidth = Math.max(0.35, size * 0.007);
+            for (let needle = 0; needle < 7; needle++) {
+              const angle = Math.PI + rng() * Math.PI;
+              const length = size * (0.025 + rng() * 0.045);
+              ctx.beginPath();
+              ctx.moveTo(cx, cy);
+              ctx.lineTo(cx + Math.cos(angle) * length, cy + Math.sin(angle) * length);
+              ctx.stroke();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawTreeCluster(ctx, x, y, size, rng, count = 4, color = '#263A35') {
+        for (let i = 0; i < count; i++) {
+          const offsetX = (i - (count - 1) * 0.5) * size * 0.34 + (rng() - 0.5) * size * 0.16;
+          const offsetY = Math.abs(i - (count - 1) * 0.5) * size * 0.035;
+          drawPine(ctx, x + offsetX, y + offsetY, size * (0.72 + rng() * 0.42), rng, color);
+        }
+      }
+
+      function drawBroadleaf(ctx, x, y, size, rng, color = '#4C604E') {
+        ctx.save();
+        ctx.strokeStyle = hexToRgba('#5A4635', 0.72);
+        ctx.lineWidth = Math.max(0.6, size * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x - size * 0.04, y - size * 0.45, x + size * 0.03, y - size * 0.78);
+        ctx.stroke();
+
+        for (let i = 0; i < 18; i++) {
+          const angle = rng() * Math.PI * 2;
+          const distance = Math.sqrt(rng()) * size * 0.3;
+          const cx = x + Math.cos(angle) * distance;
+          const cy = y - size * 0.78 + Math.sin(angle) * distance * 0.72;
+          ctx.fillStyle = hexToRgba(i % 3 === 0 ? '#8A5A3B' : color, 0.16 + rng() * 0.3);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, size * (0.05 + rng() * 0.06), size * (0.035 + rng() * 0.045), rng() * Math.PI, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawWaterfall(ctx, x, y, width, height, rng, color = '#41697A') {
+        ctx.save();
+        ctx.lineCap = 'round';
+        const cliff = ctx.createLinearGradient(x - width, y, x + width, y);
+        cliff.addColorStop(0, hexToRgba('#263A35', 0.28));
+        cliff.addColorStop(0.45, hexToRgba('#263A35', 0.08));
+        cliff.addColorStop(1, hexToRgba('#263A35', 0.24));
+        ctx.fillStyle = cliff;
+        ctx.beginPath();
+        ctx.moveTo(x - width * 0.72, y);
+        ctx.bezierCurveTo(x - width * 0.9, y + height * 0.32, x - width * 0.36, y + height * 0.68, x - width * 0.58, y + height);
+        ctx.lineTo(x + width * 0.62, y + height);
+        ctx.bezierCurveTo(x + width * 0.32, y + height * 0.64, x + width * 0.88, y + height * 0.3, x + width * 0.66, y);
+        ctx.closePath();
+        ctx.fill();
+
+        for (let i = 0; i < 11; i++) {
+          const offset = (i / 10 - 0.5) * width * 1.05;
+          const drift = (rng() - 0.5) * width * 0.24;
+          ctx.strokeStyle = i % 3 === 0 ? hexToRgba(color, 0.16 + rng() * 0.18) : `rgba(242,235,221,${0.24 + rng() * 0.34})`;
+          ctx.lineWidth = Math.max(0.6, width * (0.018 + rng() * 0.04));
+          ctx.beginPath();
+          ctx.moveTo(x + offset, y + height * 0.03);
+          ctx.bezierCurveTo(x + offset + drift, y + height * 0.3, x + offset - drift, y + height * 0.66, x + offset + drift * 0.4, y + height * (0.9 + rng() * 0.1));
+          ctx.stroke();
+        }
+
+        for (let i = 0; i < 5; i++) {
+          ctx.strokeStyle = hexToRgba(color, 0.12 - i * 0.014);
+          ctx.lineWidth = Math.max(0.5, width * 0.018);
+          ctx.beginPath();
+          ctx.ellipse(x, y + height + i * height * 0.025, width * (0.55 + i * 0.18), height * (0.018 + i * 0.006), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawBamboo(ctx, x, y, size, rng, count = 6, color = '#405C49') {
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < count; i++) {
+          const sx = x + (i - (count - 1) * 0.5) * size * 0.13 + (rng() - 0.5) * size * 0.08;
+          const height = size * (0.78 + rng() * 0.55);
+          const lean = (rng() - 0.5) * size * 0.24;
+          ctx.strokeStyle = hexToRgba(color, 0.44 + rng() * 0.26);
+          ctx.lineWidth = Math.max(0.55, size * 0.016);
+          ctx.beginPath();
+          ctx.moveTo(sx, y);
+          ctx.quadraticCurveTo(sx + lean * 0.25, y - height * 0.52, sx + lean, y - height);
+          ctx.stroke();
+
+          const nodes = 4 + Math.floor(rng() * 3);
+          for (let node = 1; node <= nodes; node++) {
+            const t = node / (nodes + 1);
+            const nx = sx + lean * t * t;
+            const ny = y - height * t;
+            ctx.lineWidth = Math.max(0.45, size * 0.011);
+            ctx.beginPath();
+            ctx.moveTo(nx - size * 0.026, ny);
+            ctx.lineTo(nx + size * 0.026, ny);
+            ctx.stroke();
+
+            const leaves = 2 + Math.floor(rng() * 3);
+            for (let leaf = 0; leaf < leaves; leaf++) {
+              const side = leaf % 2 === 0 ? -1 : 1;
+              const angle = side > 0 ? -0.25 - rng() * 0.7 : Math.PI + 0.25 + rng() * 0.7;
+              const length = size * (0.09 + rng() * 0.09);
+              const lx = nx + Math.cos(angle) * length;
+              const ly = ny + Math.sin(angle) * length;
+              ctx.fillStyle = hexToRgba(color, 0.24 + rng() * 0.34);
+              ctx.beginPath();
+              ctx.moveTo(nx, ny);
+              ctx.quadraticCurveTo(nx + Math.cos(angle + 0.35) * length * 0.6, ny + Math.sin(angle + 0.35) * length * 0.6, lx, ly);
+              ctx.quadraticCurveTo(nx + Math.cos(angle - 0.35) * length * 0.55, ny + Math.sin(angle - 0.35) * length * 0.55, nx, ny);
+              ctx.fill();
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawCottage(ctx, x, y, size, rng) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(23,23,19,.68)';
+        ctx.fillStyle = 'rgba(242,235,221,.34)';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(0.55, size * 0.032);
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.52, y - size * 0.42);
+        ctx.lineTo(x, y - size * 0.72);
+        ctx.lineTo(x + size * 0.55, y - size * 0.4);
+        ctx.lineTo(x + size * 0.42, y - size * 0.34);
+        ctx.lineTo(x - size * 0.42, y - size * 0.34);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.38, y - size * 0.33);
+        ctx.lineTo(x - size * 0.38, y);
+        ctx.lineTo(x + size * 0.38, y);
+        ctx.lineTo(x + size * 0.38, y - size * 0.33);
+        ctx.stroke();
+        ctx.strokeRect(x - size * 0.09, y - size * 0.25, size * 0.18, size * 0.25);
+        ctx.strokeRect(x + size * 0.17, y - size * 0.25, size * 0.12, size * 0.12);
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.62, y + size * 0.02);
+        ctx.lineTo(x + size * 0.64, y + size * 0.02);
+        for (let i = 0; i < 5; i++) {
+          const fx = x - size * 0.58 + i * size * 0.29;
+          ctx.moveTo(fx, y + size * 0.02);
+          ctx.lineTo(fx, y + size * 0.16);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawReeds(ctx, x, y, size, rng, count = 12, color = '#4B5B4B') {
+        ctx.save();
+        ctx.lineCap = 'round';
+        for (let i = 0; i < count; i++) {
+          const rx = x + (rng() - 0.5) * size * 1.4;
+          const height = size * (0.45 + rng() * 0.75);
+          const lean = (rng() - 0.5) * size * 0.38;
+          ctx.strokeStyle = hexToRgba(color, 0.32 + rng() * 0.34);
+          ctx.lineWidth = Math.max(0.4, size * 0.012);
+          ctx.beginPath();
+          ctx.moveTo(rx, y);
+          ctx.quadraticCurveTo(rx + lean * 0.2, y - height * 0.55, rx + lean, y - height);
+          ctx.stroke();
+          if (rng() > 0.42) {
+            ctx.fillStyle = hexToRgba('#7A6247', 0.34 + rng() * 0.26);
+            ctx.beginPath();
+            ctx.ellipse(rx + lean, y - height, size * 0.018, size * 0.052, lean * 0.004, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawRock(ctx, x, y, size, rng, color = '#3D4B45') {
+        ctx.save();
+        const points = 7;
+        ctx.beginPath();
+        for (let i = 0; i < points; i++) {
+          const angle = Math.PI + i / (points - 1) * Math.PI;
+          const radius = size * (0.55 + rng() * 0.45);
+          const px = x + Math.cos(angle) * radius;
+          const py = y + Math.sin(angle) * radius * 0.62;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const wash = ctx.createLinearGradient(x, y - size, x, y);
+        wash.addColorStop(0, hexToRgba(color, 0.36));
+        wash.addColorStop(1, hexToRgba(color, 0.08));
+        ctx.fillStyle = wash;
+        ctx.fill();
+        ctx.strokeStyle = hexToRgba(color, 0.52);
+        ctx.lineWidth = Math.max(0.55, size * 0.025);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPerson(ctx, x, y, size, rng, options = {}) {
+        const color = options.color || '#171713';
+        ctx.save();
+        ctx.strokeStyle = hexToRgba(color, 0.82);
+        ctx.fillStyle = hexToRgba(color, 0.82);
+        ctx.lineCap = 'round';
+        ctx.lineWidth = Math.max(0.55, size * 0.09);
+
+        ctx.beginPath();
+        ctx.arc(x, y - size * 0.82, size * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(x, y - size * 0.66);
+        ctx.quadraticCurveTo(x - size * 0.16, y - size * 0.36, x - size * 0.12, y - size * 0.08);
+        ctx.lineTo(x + size * 0.14, y - size * 0.08);
+        ctx.quadraticCurveTo(x + size * 0.13, y - size * 0.38, x, y - size * 0.66);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.06, y - size * 0.08);
+        ctx.lineTo(x - size * 0.13, y);
+        ctx.moveTo(x + size * 0.07, y - size * 0.08);
+        ctx.lineTo(x + size * 0.14, y);
+        ctx.stroke();
+
+        if (options.umbrella) {
+          ctx.beginPath();
+          ctx.arc(x + size * 0.12, y - size * 0.92, size * 0.34, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x + size * 0.12, y - size * 0.92);
+          ctx.lineTo(x + size * 0.12, y - size * 0.52);
+          ctx.stroke();
+        }
+
+        if (options.staff) {
+          ctx.beginPath();
+          ctx.moveTo(x + size * 0.18, y - size * 0.58);
+          ctx.lineTo(x + size * 0.3, y);
+          ctx.stroke();
+        }
+
+        if (options.hat) {
+          ctx.beginPath();
+          ctx.moveTo(x - size * 0.22, y - size * 0.88);
+          ctx.quadraticCurveTo(x, y - size * 1.04, x + size * 0.22, y - size * 0.88);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawBoat(ctx, x, y, size, rng) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(23,23,19,.76)';
+        ctx.fillStyle = 'rgba(23,23,19,.12)';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = Math.max(0.7, size * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.6, y);
+        ctx.quadraticCurveTo(x, y + size * 0.2, x + size * 0.62, y - size * 0.02);
+        ctx.quadraticCurveTo(x, y + size * 0.08, x - size * 0.6, y);
+        ctx.fill();
+        ctx.stroke();
+
+        drawPerson(ctx, x + size * 0.05, y - size * 0.02, size * 0.42, rng, { hat: true, staff: true });
+        ctx.beginPath();
+        ctx.moveTo(x + size * 0.22, y - size * 0.28);
+        ctx.lineTo(x + size * 0.68, y + size * 0.38);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(64,105,120,.22)';
+        ctx.lineWidth = Math.max(0.5, size * 0.025);
+        ctx.beginPath();
+        ctx.ellipse(x, y + size * 0.24, size * 0.78, size * 0.08, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPavilion(ctx, x, y, size, rng) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(23,23,19,.7)';
+        ctx.fillStyle = 'rgba(23,23,19,.08)';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(0.55, size * 0.035);
+
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.55, y - size * 0.52);
+        ctx.quadraticCurveTo(x, y - size * 0.82, x + size * 0.55, y - size * 0.52);
+        ctx.quadraticCurveTo(x, y - size * 0.62, x - size * 0.55, y - size * 0.52);
+        ctx.fill();
+        ctx.stroke();
+
+        for (const side of [-1, 1]) {
+          ctx.beginPath();
+          ctx.moveTo(x + side * size * 0.34, y - size * 0.5);
+          ctx.lineTo(x + side * size * 0.34, y);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.44, y - size * 0.16);
+        ctx.lineTo(x + size * 0.44, y - size * 0.16);
+        ctx.moveTo(x - size * 0.48, y);
+        ctx.lineTo(x + size * 0.48, y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBridge(ctx, x, y, size, rng) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(23,23,19,.62)';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = Math.max(0.65, size * 0.045);
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.6, y);
+        ctx.quadraticCurveTo(x, y - size * 0.42, x + size * 0.6, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x - size * 0.56, y + size * 0.09);
+        ctx.quadraticCurveTo(x, y - size * 0.29, x + size * 0.56, y + size * 0.09);
+        ctx.stroke();
+        for (let i = 0; i < 7; i++) {
+          const t = i / 6;
+          const px = x - size * 0.54 + t * size * 1.08;
+          const py = y - Math.sin(t * Math.PI) * size * 0.31;
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px, py - size * 0.12);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawBirds(ctx, x, y, size, rng, count = 5) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(23,23,19,.48)';
+        ctx.lineCap = 'round';
+        ctx.lineWidth = Math.max(0.5, size * 0.07);
+        for (let i = 0; i < count; i++) {
+          const bx = x + (rng() - 0.5) * size * 2.6;
+          const by = y + (rng() - 0.5) * size * 0.9;
+          const wing = size * (0.18 + rng() * 0.16);
+          ctx.beginPath();
+          ctx.moveTo(bx - wing, by);
+          ctx.quadraticCurveTo(bx - wing * 0.45, by - wing * 0.55, bx, by);
+          ctx.quadraticCurveTo(bx + wing * 0.45, by - wing * 0.55, bx + wing, by);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function buildRegionMask(sourceContours, seed, randomMode = false, regionBounds = null) {
+        const canvas = document.createElement('canvas');
+        canvas.width = world.w;
+        canvas.height = world.h;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, world.w, world.h);
+        return canvas;
+      }
+
+      function applyRegionMask(sceneCanvas, maskCanvas) {
+        const canvas = document.createElement('canvas');
+        canvas.width = world.w;
+        canvas.height = world.h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(sceneCanvas, 0, 0);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(maskCanvas, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+        return canvas;
+      }
+
+      function applyInkTexture(ctx, rng, strength = 1) {
+        const { w, h } = world;
+        ctx.save();
+        ctx.globalCompositeOperation = 'multiply';
+        for (let i = 0; i < 1050; i++) {
+          const x = rng() * w;
+          const y = rng() * h;
+          const radius = (0.25 + rng() * 1.25) * (w / 1600);
+          ctx.fillStyle = `rgba(23,23,19,${(0.012 + rng() * 0.05) * strength})`;
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawEdgeAtmosphere(ctx, rng, palette) {
+        const { w, h } = world;
+        ctx.save();
+
+        ctx.fillStyle = hexToRgba(palette.distant, 0.025);
+        ctx.fillRect(0, 0, w, h);
+
+        const edgeBands = [
+          { x: 0, y: 0, w, h: h * 0.24, c0: palette.distant, c1: palette.distant, a0: 0.16, a1: 0 },
+          { x: 0, y: h, w, h: h * 0.26, c0: palette.foreground, c1: palette.foreground, a0: 0.14, a1: 0 },
+          { x: 0, y: 0, w: w * 0.18, h, c0: palette.distant, c1: palette.distant, a0: 0.1, a1: 0 },
+          { x: w, y: 0, w: w * 0.18, h, c0: palette.distant, c1: palette.distant, a0: 0.1, a1: 0 }
+        ];
+        edgeBands.forEach((band) => {
+          const gradient = ctx.createLinearGradient(band.x, band.y, band.x + band.w, band.y + band.h);
+          gradient.addColorStop(0, hexToRgba(band.c0, band.a0));
+          gradient.addColorStop(0.42, hexToRgba(band.c1, band.a0 * 0.28));
+          gradient.addColorStop(1, hexToRgba(band.c1, band.a1));
+          ctx.fillStyle = gradient;
+          ctx.fillRect(band.x, band.y, band.w, band.h);
+        });
+
+        for (let i = 0; i < 28; i++) {
+          const edge = i % 4;
+          const x = edge === 0 ? -w * 0.02 : edge === 1 ? w * 1.02 : rng() * w;
+          const y = edge === 2 ? -h * 0.02 : edge === 3 ? h * 1.02 : rng() * h;
+          const radius = w * (0.045 + rng() * 0.11);
+          const bloom = ctx.createRadialGradient(x, y, 0, x, y, radius);
+          bloom.addColorStop(0, hexToRgba(i % 3 === 0 ? palette.mid : palette.distant, 0.035 + rng() * 0.055));
+          bloom.addColorStop(1, hexToRgba(palette.distant, 0));
+          ctx.fillStyle = bloom;
+          ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
+
+        ctx.fillStyle = 'rgba(23,23,19,.08)';
+        for (let i = 0; i < 90; i++) {
+          const edge = i % 4;
+          const x = edge === 0 ? rng() * w * 0.035 : edge === 1 ? w - rng() * w * 0.035 : rng() * w;
+          const y = edge === 2 ? rng() * h * 0.035 : edge === 3 ? h - rng() * h * 0.035 : rng() * h;
+          ctx.fillRect(x, y, (0.4 + rng() * 1.2) * (w / 1600), (0.4 + rng() * 1.2) * (w / 1600));
+        }
+        ctx.restore();
+      }
+
+      function createLandscape(sourceContours, seed, options = {}) {
+        const canvas = document.createElement('canvas');
+        canvas.width = world.w;
+        canvas.height = world.h;
+        const ctx = canvas.getContext('2d');
+        const rng = mulberry32(seed);
+        const ridges = buildRidges(sourceContours, rng);
+        const scale = world.w / 1600;
+        const strokes = ridges.sourceStrokes || [];
+        const extractedColors = options.paletteColors || [];
+        const primaryStroke = strokes[0];
+        const primaryColor = primaryStroke?.color || extractedColors[0] || ['#2E4742', '#333D38', '#28424A', '#41697A', '#8A5A3B', '#58705B'][Math.floor(rng() * 6)];
+        const secondaryColor = strokes[1]?.color || extractedColors[1] || primaryColor;
+        const accentColor = strokes[2]?.color || extractedColors[2] || (primaryColor === '#8A5A3B' ? '#58705B' : '#8A5A3B');
+        const mineralColor = strokes[3]?.color || extractedColors[3] || (primaryColor === '#58705B' ? '#41697A' : '#58705B');
+        const palette = {
+          distant: mixHexColors(primaryColor, '#DCE6E3', 0.56),
+          mid: mixHexColors(secondaryColor, '#F2EBDD', 0.24),
+          main: mixHexColors(primaryColor, '#171713', 0.12),
+          foreground: mixHexColors(primaryColor, '#171713', 0.34),
+          accent: mixHexColors(accentColor, '#8A5A3B', 0.22),
+          mineral: mixHexColors(mineralColor, '#58705B', 0.34),
+          water: mixHexColors(primaryColor, '#41697A', 0.56)
+        };
+        const inkAlpha = clamp(0.18 + (primaryStroke?.opacity ?? 0.68) * 0.22, 0.2, 0.42);
+        const washVolume = clamp(0.08 + (primaryStroke?.diffusion ?? 0.42) * 0.16, 0.08, 0.25);
+        const inkDensity = clamp(options.inkDensity || 1, 0.6, 1.35);
+        const composition = ridges.composition;
+        palette.mineralAlt = mixHexColors(mineralColor, accentColor, 0.42);
+
+        if (state.effects.distant) {
+          const distantLayers = composition === 'river' || composition === 'valley' ? ridges.distant : ridges.distant.slice(0, 3);
+          distantLayers.slice().reverse().forEach((ridge, index) => {
+            drawMountainLayer(ctx, ridge, {
+              baseline: getRidgeBaseline(ridge, (composition === 'river' ? 0.82 : 0.79) + index * 0.035),
+              alpha: (composition === 'river' ? 0.045 : 0.035) + index * 0.015,
+              edgeAlpha: 0.07 + index * 0.016,
+              textureCount: composition === 'river' ? 14 : 20,
+              textureStrength: 0.035,
+              rng,
+              lineWidth: 0.7,
+              color: palette.distant,
+              textureColor: palette.distant,
+              washColor: palette.mid,
+              volume: 0.045
+            });
+          });
+        }
+
+        ridges.secondary.forEach((ridge, index) => {
+          const ridgeColor = ridge.sourceColor || palette.mid;
+          const ridgeOpacity = clamp(ridge.sourceOpacity ?? 0.68, 0.35, 0.92);
+          drawMountainLayer(ctx, ridge, {
+            baseline: getRidgeBaseline(ridge, composition === 'river' ? 0.9 : 0.88),
+            alpha: ((composition === 'gorge' ? 0.17 : 0.12) + index * 0.045) * (0.78 + ridgeOpacity * 0.32),
+            edgeAlpha: (composition === 'gorge' ? 0.27 : 0.2) + index * 0.04,
+            textureCount: Math.round((composition === 'gorge' ? 92 : 65) * inkDensity),
+            textureStrength: 0.12,
+            rng,
+            lineWidth: clamp((ridge.sourceSize || 42) / 42, 0.7, 1.65),
+            color: mixHexColors(ridgeColor, '#171713', 0.08),
+            textureColor: index === 0 ? palette.accent : ridgeColor,
+            washColor: index === 0 ? palette.mineralAlt : palette.mineral,
+            volume: 0.09
+          });
+        });
+
+        if (composition === 'river') {
+          const islandConfigs = [
+            { scaleX: 0.24, offsetX: 0.56, scaleY: 0.38, offsetY: 0.31, amplitude: 0.72, phase: 0.8, wobble: 0.012 },
+            { scaleX: 0.19, offsetX: 0.77, scaleY: 0.32, offsetY: 0.37, amplitude: 0.66, phase: 2.1, wobble: 0.014 }
+          ];
+          islandConfigs.forEach((config, index) => {
+            const island = smoothPoints(transformRidge(ridges.primary, { ...config, rng }), 1);
+            drawMountainLayer(ctx, island, {
+              baseline: 0.91,
+              alpha: 0.13 - index * 0.018,
+              edgeAlpha: 0.2,
+              textureCount: 36,
+              textureStrength: 0.12,
+              rng,
+              lineWidth: 0.8,
+              color: palette.mid,
+              textureColor: palette.accent,
+              washColor: palette.mineral,
+              volume: 0.07
+            });
+          });
+        }
+
+        const primaryPeak = ridges.primary.reduce((best, point) => point.y < best.y ? point : best, ridges.primary[0]);
+        const primaryAlpha = inkAlpha * (composition === 'river' ? 0.8 : composition === 'valley' ? 0.9 : 1);
+        drawMountainLayer(ctx, ridges.primary, {
+          baseline: getRidgeBaseline(ridges.primary, composition === 'river' ? 0.92 : 0.9),
+          alpha: primaryAlpha,
+          edgeAlpha: 0.42 + primaryAlpha * 0.18,
+          textureCount: Math.round((composition === 'cascade' ? 225 : composition === 'gorge' ? 205 : 185) * inkDensity),
+          textureStrength: composition === 'valley' ? 0.24 : 0.3,
+          rng,
+          lineWidth: clamp((primaryStroke?.size || 42) / 34, 0.95, 1.9),
+          color: mixHexColors(primaryStroke?.color || palette.main, '#171713', 0.08),
+          textureColor: mixHexColors(primaryStroke?.color || palette.accent, palette.accent, 0.32),
+          washColor: ridges.variation > 0.5 ? palette.mineralAlt : palette.mineral,
+          volume: washVolume
+        });
+
+        if (composition === 'cascade') {
+          drawWaterfall(
+            ctx,
+            primaryPeak.x * world.w + world.w * (0.012 + ridges.variation * 0.018),
+            primaryPeak.y * world.h + world.h * 0.018,
+            (30 + ridges.variation * 16) * scale,
+            world.h * (0.2 + ridges.variation * 0.08),
+            rng,
+            palette.water
+          );
+        }
+
+        if (state.effects.clouds) drawMist(ctx, rng, composition);
+
+        ridges.foreground.forEach((ridge, index) => {
+          const foregroundAlpha = composition === 'river' ? 0.22 : composition === 'valley' ? 0.29 : composition === 'gorge' ? 0.38 : 0.31;
+          const foregroundColor = ridge.sourceColor || palette.foreground;
+          drawMountainLayer(ctx, ridge, {
+            baseline: 0.985,
+            alpha: index === 0 ? foregroundAlpha : foregroundAlpha * 0.84,
+            edgeAlpha: composition === 'river' ? 0.32 : 0.42,
+            textureCount: Math.round((composition === 'gorge' ? 105 : 80) * inkDensity),
+            textureStrength: 0.3,
+            rng,
+            lineWidth: clamp((ridge.sourceSize || 42) / 40, 0.85, 1.55),
+            color: mixHexColors(foregroundColor, '#171713', 0.22),
+            textureColor: foregroundColor,
+            washColor: index === 0 ? palette.mineral : palette.mineralAlt,
+            volume: 0.12
+          });
+        });
+
+        if (state.effects.water) drawWater(ctx, rng, palette, composition);
+
+        const leftRidge = ridges.foreground[0];
+        const rightRidge = ridges.foreground[1];
+        const leftTree = leftRidge[Math.floor(leftRidge.length * (0.16 + ridges.variation * 0.14))];
+        const rightTree = rightRidge[Math.floor(rightRidge.length * (0.56 + rng() * 0.18))];
+        drawTreeCluster(
+          ctx,
+          leftTree.x * world.w,
+          leftTree.y * world.h + world.h * 0.025,
+          (64 + rng() * 24) * scale,
+          rng,
+          composition === 'river' ? 3 : 4,
+          palette.foreground
+        );
+        drawTreeCluster(
+          ctx,
+          rightTree.x * world.w,
+          rightTree.y * world.h + world.h * 0.02,
+          (56 + rng() * 22) * scale,
+          rng,
+          composition === 'gorge' ? 4 : 3,
+          palette.foreground
+        );
+
+        if (composition === 'valley' || composition === 'river') {
+          drawBamboo(ctx, world.w * (0.12 + rng() * 0.08), world.h * 0.82, (58 + rng() * 18) * scale, rng, 6, palette.mineral);
+          drawBamboo(ctx, world.w * (0.84 + rng() * 0.06), world.h * 0.83, (50 + rng() * 16) * scale, rng, 5, palette.foreground);
+        } else {
+          drawBroadleaf(ctx, rightTree.x * world.w + world.w * 0.025, rightTree.y * world.h + world.h * 0.02, (34 + rng() * 12) * scale, rng, palette.mineralAlt);
+        }
+
+        const shoulder = ridges.primary[Math.floor(ridges.primary.length * (0.64 + rng() * 0.16))];
+        drawPine(ctx, shoulder.x * world.w, shoulder.y * world.h + world.h * 0.018, (36 + rng() * 18) * scale, rng, palette.main);
+
+        drawRock(ctx, world.w * (0.08 + rng() * 0.05), world.h * (0.9 + rng() * 0.025), (24 + rng() * 14) * scale, rng, palette.foreground);
+        drawRock(ctx, world.w * (0.9 + rng() * 0.04), world.h * (0.88 + rng() * 0.03), (20 + rng() * 12) * scale, rng, palette.foreground);
+        if (composition === 'river') {
+          drawReeds(ctx, world.w * 0.2, world.h * 0.88, (30 + rng() * 12) * scale, rng, 14, palette.foreground);
+          drawReeds(ctx, world.w * 0.79, world.h * 0.9, (26 + rng() * 10) * scale, rng, 11, palette.mineral);
+        }
+
+        const pavilionX = composition === 'river' ? 0.7 + rng() * 0.08 : 0.78 + rng() * 0.06;
+        const pavilionY = composition === 'gorge' ? 0.79 : 0.755 + rng() * 0.02;
+        const pathStartX = composition === 'gorge' ? 0.4 : 0.34 + rng() * 0.1;
+        const pathStartY = composition === 'river' ? 0.84 : 0.76;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = hexToRgba('#C9B892', 0.3);
+        ctx.lineWidth = 7 * scale;
+        ctx.beginPath();
+        ctx.moveTo(world.w * pathStartX, world.h * pathStartY);
+        ctx.bezierCurveTo(world.w * (pathStartX + 0.08), world.h * (pathStartY + 0.035), world.w * (pavilionX - 0.1), world.h * 0.84, world.w * pavilionX, world.h * pavilionY);
+        ctx.stroke();
+        ctx.strokeStyle = hexToRgba(palette.accent, 0.16);
+        ctx.lineWidth = 1 * scale;
+        ctx.stroke();
+        ctx.restore();
+
+        drawPavilion(ctx, world.w * pavilionX, world.h * pavilionY, (40 + rng() * 10) * scale, rng);
+        if (composition === 'valley' || composition === 'river') {
+          drawCottage(ctx, world.w * (pavilionX + 0.075), world.h * (pavilionY + 0.018), (30 + rng() * 8) * scale, rng);
+        } else {
+          drawBroadleaf(ctx, world.w * (pavilionX + 0.07), world.h * (pavilionY + 0.02), (36 + rng() * 12) * scale, rng, palette.mineral);
+        }
+        drawPerson(ctx, world.w * (pavilionX - 0.035), world.h * pavilionY, (12 + rng() * 3) * scale, rng, { staff: true });
+        drawPerson(ctx, world.w * (pathStartX + 0.11), world.h * (pathStartY + 0.045), (10 + rng() * 3) * scale, rng, { umbrella: true });
+        if (composition === 'valley' || composition === 'river') {
+          drawPerson(ctx, world.w * (pathStartX + 0.045), world.h * (pathStartY + 0.025), (9 + rng() * 2) * scale, rng, { hat: true });
+        }
+
+        if (state.effects.water) {
+          drawBridge(ctx, world.w * (0.58 + rng() * 0.06), world.h * 0.82, (60 + rng() * 14) * scale, rng);
+          drawPerson(ctx, world.w * 0.605, world.h * 0.792, (10 + rng() * 2) * scale, rng, { staff: true });
+          drawBoat(ctx, world.w * (0.66 + rng() * 0.08), world.h * (0.88 + rng() * 0.025), (44 + rng() * 10) * scale, rng);
+        }
+
+        drawBirds(ctx, world.w * (0.18 + rng() * 0.16), world.h * (0.2 + rng() * 0.07), (10 + rng() * 6) * scale, rng, 3 + Math.floor(rng() * 4));
+
+        drawEdgeAtmosphere(ctx, rng, palette);
+        applyInkTexture(ctx, rng, 1);
+
+        return {
+          canvas,
+          color: palette.main,
+          composition,
+          center: { x: primaryPeak.x * world.w, y: primaryPeak.y * world.h },
+          ridges
+        };
+      }
+
+      function drawContourGhost(ctx, sourceContours, alpha) {
+        if (!sourceContours.length || alpha <= 0) return;
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        sourceContours.forEach((stroke) => {
+          const points = resamplePoints(stroke.points.map((point) => ({ x: point.x * world.w, y: point.y * world.h })), 80);
+          if (!points.length) return;
+          ctx.strokeStyle = hexToRgba(stroke.color || '#171713', alpha);
+          ctx.lineWidth = Math.max(0.8, stroke.size * (world.w / Math.max(1, stage.clientWidth)) * 0.22);
+          ctx.beginPath();
+          traceRidge(ctx, points);
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function showGenerationMark() {
+        generationMark.classList.remove('show');
+        void generationMark.offsetWidth;
+        generationMark.classList.add('show');
+        window.setTimeout(() => generationMark.classList.remove('show'), 2100);
+      }
+
+      function finishGeneration(scene, sourceContours, seed) {
+        state.generating = false;
+        lastSeed = seed;
+        hasGenerated = true;
+        if (state.mode === 'mountain') contours = copyContours(sourceContours);
+        const layer = layers.find((item) => item.name === '墨稿') || getActiveLayer();
+        if (layer) {
+          activeLayerId = layer.id;
+          inkCtx = layer.ctx;
+          layer.ctx.clearRect(0, 0, world.w, world.h);
+          layer.ctx.drawImage(scene.maskedCanvas, 0, 0);
+          layer.color = scene.color;
+          layer.visible = true;
+          layer.opacity = 1;
+        }
+        renderComposite();
+        commitHistory();
+        showGenerationMark();
+        if (state.effects.clouds && !reduceMotion) {
+          for (let i = 0; i < 6; i++) {
+            window.setTimeout(() => spawnFogParticle((seed + i * 977) % 0xFFFFFFFF / 0xFFFFFFFF), i * 170);
+          }
+        }
+        updateUI();
+        showToast(`山河已成 · ${compositionNames[scene.composition] || '山水'}构图，已铺满画布`);
+      }
+
+      function generateLandscape(sourceContours, seed, animate = true, options = {}) {
+        if (state.generating) return;
+        const worldSource = copyContours(sourceContours);
+        const scene = createLandscape(worldSource, seed, options);
+        scene.hasContourRegion = worldSource.length > 0;
+        scene.regionBounds = options.regionBounds || null;
+        scene.maskCanvas = buildRegionMask(worldSource, seed, !scene.hasContourRegion, scene.regionBounds);
+        scene.maskedCanvas = applyRegionMask(scene.canvas, scene.maskCanvas);
+        state.generating = true;
+        cancelParticles();
+        updateUI();
+
+        if (reduceMotion || !animate) {
+          finishGeneration(scene, worldSource, seed);
+          return;
+        }
+
+        renderComposite();
+        drawContourGhost(compositeCtx, worldSource, 0.2);
+
+        const start = performance.now();
+        const duration = 1850;
+        const maxRadius = Math.hypot(world.w, world.h) * 0.72;
+        let fogTimer = 0;
+
+        function frame(now) {
+          if (!state.generating) return;
+          const progress = clamp((now - start) / duration, 0, 1);
+          const eased = easeInOutCubic(progress);
+          const radius = Math.max(1, eased * maxRadius);
+
+          revealCtx.clearRect(0, 0, world.w, world.h);
+          revealCtx.globalCompositeOperation = 'source-over';
+          revealCtx.drawImage(scene.maskedCanvas, 0, 0);
+          revealCtx.globalCompositeOperation = 'destination-in';
+          const gradient = revealCtx.createRadialGradient(scene.center.x, scene.center.y, 0, scene.center.x, scene.center.y, radius);
+          gradient.addColorStop(0, 'rgba(0,0,0,1)');
+          gradient.addColorStop(0.7, 'rgba(0,0,0,.98)');
+          gradient.addColorStop(1, 'rgba(0,0,0,0)');
+          revealCtx.fillStyle = gradient;
+          revealCtx.fillRect(0, 0, world.w, world.h);
+          revealCtx.globalCompositeOperation = 'source-over';
+
+          renderComposite();
+          drawContourGhost(compositeCtx, worldSource, 0.16 * (1 - clamp(progress / 0.62, 0, 1)));
+          compositeCtx.drawImage(revealCanvas, 0, 0);
+
+          if (progress > 0.38 && state.effects.clouds && now - fogTimer > 260) {
+            fogTimer = now;
+            spawnFogParticle(((seed + Math.floor(progress * 1000)) % 0xFFFFFFFF) / 0xFFFFFFFF);
+          }
+
+          if (progress < 1) requestAnimationFrame(frame);
+          else finishGeneration(scene, worldSource, seed);
+        }
+
+        requestAnimationFrame(frame);
+      }
+
+      function analyzeLayerForContours(layer) {
+        if (!layer) return [];
+        const { width: w, height: h } = layer.canvas;
+        if (!w || !h) return [];
+        const data = layer.ctx.getImageData(0, 0, w, h).data;
+        const step = Math.max(2, Math.floor(Math.sqrt(w * h / 260000)));
+        const minAlpha = 18;
+        let minX = w;
+        let minY = h;
+        let maxX = 0;
+        let maxY = 0;
+        let inkCount = 0;
+        const colorBins = new Map();
+
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) {
+            const index = (y * w + x) * 4;
+            const alpha = data[index + 3];
+            if (alpha < minAlpha) continue;
+            inkCount++;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            if (alpha > 64) {
+              const r = data[index];
+              const g = data[index + 1];
+              const b = data[index + 2];
+              const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+              colorBins.set(key, (colorBins.get(key) || 0) + 1);
+            }
+          }
+        }
+
+        if (inkCount < 24 || maxX <= minX || maxY <= minY) return [];
+
+        const colorCandidates = Array.from(colorBins.entries()).sort((a, b) => b[1] - a[1]);
+        const colors = [];
+        for (const [key] of colorCandidates) {
+          const r = ((key >> 8) & 15) * 16 + 8;
+          const g = ((key >> 4) & 15) * 16 + 8;
+          const b = (key & 15) * 16 + 8;
+          if (colors.every((color) => {
+            const cr = parseInt(color.slice(1, 3), 16);
+            const cg = parseInt(color.slice(3, 5), 16);
+            const cb = parseInt(color.slice(5, 7), 16);
+            return Math.hypot(cr - r, cg - g, cb - b) > 46;
+          })) {
+            colors.push(`#${[r, g, b].map((value) => value.toString(16).padStart(2, '0')).join('')}`);
+          }
+          if (colors.length >= 3) break;
+        }
+        if (!colors.length) colors.push(INK);
+
+        const binCount = 84;
+        const spanX = Math.max(1, maxX - minX);
+        const tops = new Array(binCount).fill(null);
+        const counts = new Array(binCount).fill(0);
+        for (let y = minY; y <= maxY; y += step) {
+          for (let x = minX; x <= maxX; x += step) {
+            const index = (y * w + x) * 4;
+            if (data[index + 3] < minAlpha) continue;
+            const bin = clamp(Math.floor((x - minX) / spanX * binCount), 0, binCount - 1);
+            counts[bin]++;
+            if (tops[bin] === null || y < tops[bin]) tops[bin] = y;
+          }
+        }
+        for (let i = 0; i < binCount; i++) {
+          if (counts[i] < 2) tops[i] = null;
+        }
+
+        const filledTops = tops.slice();
+        for (let i = 0; i < binCount; i++) {
+          if (filledTops[i] !== null) continue;
+          let left = i - 1;
+          let right = i + 1;
+          while (left >= 0 && i - left <= 5 && filledTops[left] === null) left--;
+          while (right < binCount && right - i <= 5 && filledTops[right] === null) right++;
+          if (left >= 0 && right < binCount && filledTops[left] !== null && filledTops[right] !== null) {
+            const t = (i - left) / (right - left);
+            filledTops[i] = lerp(filledTops[left], filledTops[right], t);
+          }
+        }
+
+        const segments = [];
+        let current = [];
+        for (let i = 0; i < binCount; i++) {
+          if (filledTops[i] !== null) {
+            if (current.length) {
+              const previous = current[current.length - 1];
+              const horizontalGap = i - previous.index > 6;
+              const verticalJump = Math.abs(filledTops[i] - previous.y) > h * 0.14;
+              if (horizontalGap || verticalJump) {
+                segments.push(current);
+                current = [];
+              }
+            }
+            current.push({ index: i, y: filledTops[i] });
+          }
+        }
+        if (current.length) segments.push(current);
+
+        const segmentInfos = segments
+          .filter((segment) => segment.length >= 4)
+          .map((segment) => {
+            const width = (segment[segment.length - 1].index - segment[0].index + 1) / binCount * spanX;
+            const averageY = segment.reduce((sum, item) => sum + item.y, 0) / segment.length;
+            return { segment, width, averageY };
+          })
+          .sort((a, b) => b.width - a.width);
+        if (!segmentInfos.length) return [];
+
+        const largestWidth = segmentInfos[0].width;
+        const significant = segmentInfos.filter((info) => {
+          const tooSmall = info.width < Math.max(w * 0.14, largestWidth * 0.42);
+          const topDecoration = info.averageY < h * 0.24 && info.width < largestWidth * 0.58;
+          return !tooSmall && !topDecoration;
+        });
+        const selectedSegments = significant.length ? significant : segmentInfos.slice(0, 1);
+
+        const keyToHex = (key) => {
+          const r = ((key >> 8) & 15) * 16 + 8;
+          const g = ((key >> 4) & 15) * 16 + 8;
+          const b = (key & 15) * 16 + 8;
+          return `#${[r, g, b].map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+        };
+
+        const strokes = selectedSegments.slice(0, 3).map((info, index) => {
+          const points = info.segment.map((item) => ({
+            x: minX + (item.index + 0.5) / binCount * spanX,
+            y: item.y
+          }));
+          const segmentColors = new Map();
+          info.segment.forEach((item) => {
+            const x = clamp(Math.round(minX + (item.index + 0.5) / binCount * spanX), 0, w - 1);
+            for (let dy = -step * 2; dy <= step * 2; dy += step) {
+              const y = clamp(Math.round(item.y + dy), 0, h - 1);
+              const pixel = (y * w + x) * 4;
+              if (data[pixel + 3] <= 64) continue;
+              const key = ((data[pixel] >> 4) << 8) | ((data[pixel + 1] >> 4) << 4) | (data[pixel + 2] >> 4);
+              segmentColors.set(key, (segmentColors.get(key) || 0) + 1);
+            }
+          });
+          const dominant = Array.from(segmentColors.entries()).sort((a, b) => b[1] - a[1])[0]?.[0];
+          return {
+            brush: 'texture',
+            color: dominant === undefined ? colors[index % colors.length] : keyToHex(dominant),
+            size: clamp(w * 0.035, 24, 80),
+            opacity: 0.72,
+            diffusion: 0.5,
+            points: smoothPoints(points, 2),
+            source: 'layer'
+          };
+        });
+
+        strokes.regionBounds = { minX, maxX, minY, maxY };
+        strokes.paletteColors = colors;
+        strokes.inkDensity = clamp(inkCount / (w * h) * 18, 0.45, 1.55);
+        return strokes;
+      }
+
+      function generateFromUserContours() {
+        if (state.generating) return;
+        const layer = layers.find((item) => item.name === '墨稿') || getActiveLayer();
+        const analysis = analyzeLayerForContours(layer);
+        const useVectorContours = state.mode === 'mountain' && !hasGenerated && contours.length > 0;
+        let source = useVectorContours ? copyContours(contours) : analysis;
+        const options = {
+          regionBounds: analysis.regionBounds || null,
+          paletteColors: analysis.paletteColors || [],
+          inkDensity: analysis.inkDensity || 1
+        };
+        if (!source.length && contours.length) source = copyContours(contours);
+
+        if (!source.length) {
+          generateLandscape([], randomSeed(), true);
+          if (!reduceMotion) showToast('墨稿为空，正在生成随机山河');
+          return;
+        }
+
+        contours = copyContours(source);
+        generateLandscape(source, randomSeed(), true, options);
+        if (!reduceMotion) showToast('已从现有画面提炼山形与墨色');
+      }
+
+      function generateRandom() {
+        if (state.generating) return;
+        const seed = randomSeed();
+        contours = [];
+        hasGenerated = false;
+        generateLandscape([], seed, true);
+        if (!reduceMotion) showToast('新的山水种子正在落纸');
+      }
+
+      function setMode(mode) {
+        if (state.generating || !modeNames[mode]) return;
+        state.mode = mode;
+        state.eraser = false;
+        updateUI();
+        if (mode === 'mountain') {
+          showToast('点击「生成山河」，会从现有画面自动提炼山形');
+        } else if (mode === 'random') {
+          generateRandom();
+        }
+      }
+
+      function toggleEraser() {
+        if (state.generating) return;
+        state.eraser = !state.eraser;
+        updateUI();
+        showToast(state.eraser ? '橡皮擦已启用' : `已回到${brushNames[state.brush]}`);
+      }
+
+      function savePNG() {
+        if (state.generating) {
+          showToast('请等山河生长完成后再保存');
+          return;
+        }
+        const output = document.createElement('canvas');
+        output.width = world.w;
+        output.height = world.h;
+        const ctx = output.getContext('2d');
+        ctx.drawImage(paperCanvas, 0, 0);
+        ctx.drawImage(compositeCanvas, 0, 0);
+        ctx.drawImage(fxCanvas, 0, 0);
+        ctx.drawImage(sealCanvas, 0, 0);
+
+        output.toBlob((blob) => {
+          if (!blob) {
+            showToast('保存失败，请重试');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const now = new Date();
+          const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+          link.href = url;
+          link.download = `墨迹山河-${stamp}.png`;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('作品已保存为 PNG');
+        }, 'image/png');
+      }
+
+      function toggleSidebar() {
+        sidebar.classList.toggle('collapsed');
+        const expanded = !sidebar.classList.contains('collapsed');
+        sidebarHandle.setAttribute('aria-expanded', String(expanded));
+        queueResize();
+      }
+
+      stage.addEventListener('pointerdown', startStroke);
+      stage.addEventListener('pointermove', moveStroke);
+      stage.addEventListener('pointerup', endStroke);
+      stage.addEventListener('pointercancel', endStroke);
+      stage.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'touch') updateCursorFromEvent(event);
+      });
+      stage.addEventListener('pointerleave', () => {
+        if (!currentStroke) brushCursor.classList.remove('visible');
+      });
+      stage.addEventListener('contextmenu', (event) => event.preventDefault());
+
+      $$('.brush-card').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (state.generating) return;
+          state.brush = button.dataset.brush;
+          state.eraser = false;
+          updateUI();
+        });
+      });
+
+      $$('.color-swatch').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (state.generating) return;
+          state.color = button.dataset.color;
+          state.eraser = false;
+          updateUI();
+          showToast(`已蘸取${button.dataset.name}`);
+        });
+      });
+
+      $$('.mode-btn').forEach((button) => {
+        button.addEventListener('click', () => setMode(button.dataset.mode));
+      });
+
+      $$('.effect-chip').forEach((button) => {
+        button.addEventListener('click', () => {
+          const effect = button.dataset.effect;
+          state.effects[effect] = !state.effects[effect];
+          updateUI();
+        });
+      });
+
+      $('#opacityRange').addEventListener('input', (event) => {
+        state.opacity = Number(event.target.value) / 100;
+        updateUI();
+      });
+
+      $('#sizeRange').addEventListener('input', (event) => {
+        state.size = Number(event.target.value);
+        updateUI();
+      });
+
+      $('#diffusionRange').addEventListener('input', (event) => {
+        state.diffusion = Number(event.target.value) / 100;
+        updateUI();
+      });
+
+      $('#eraserBtn').addEventListener('click', toggleEraser);
+      $('#undoBtn').addEventListener('click', undo);
+      $('#redoBtn').addEventListener('click', redo);
+      $('#clearBtn').addEventListener('click', clearArtwork);
+      $('#generateBtn').addEventListener('click', generateFromUserContours);
+      $('#randomBtn').addEventListener('click', () => {
+        if (state.mode !== 'random') {
+          state.mode = 'random';
+          updateUI();
+        }
+        generateRandom();
+      });
+      $('#sealBtn').addEventListener('click', () => {
+        state.seal = !state.seal;
+        drawSeal();
+        updateUI();
+        showToast(state.seal ? '朱砂印章已显示' : '朱砂印章已隐藏');
+      });
+      $('#saveBtn').addEventListener('click', savePNG);
+      $('#sidebarHandle').addEventListener('click', toggleSidebar);
+
+      window.addEventListener('keydown', (event) => {
+        const target = event.target;
+        const isInput = target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+        const modifier = event.ctrlKey || event.metaKey;
+
+        if (modifier && event.key.toLowerCase() === 'z') {
+          event.preventDefault();
+          if (event.shiftKey) redo();
+          else undo();
+          return;
+        }
+        if (modifier && event.key.toLowerCase() === 'y') {
+          event.preventDefault();
+          redo();
+          return;
+        }
+        if (modifier && event.key.toLowerCase() === 's') {
+          event.preventDefault();
+          savePNG();
+          return;
+        }
+        if (isInput || state.generating) return;
+
+        if (event.key.toLowerCase() === 'e') toggleEraser();
+        if (event.key === '[') {
+          state.size = clamp(state.size - 2, 6, 72);
+          updateUI();
+        }
+        if (event.key === ']') {
+          state.size = clamp(state.size + 2, 6, 72);
+          updateUI();
+        }
+        if (event.key === 'Escape' && state.eraser) {
+          state.eraser = false;
+          updateUI();
+        }
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (animationId) cancelAnimationFrame(animationId);
+          animationId = 0;
+        } else if (particles.length) {
+          startAnimationLoop();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        drawPageTexture();
+        queueResize();
+      });
+      window.addEventListener('orientationchange', () => {
+        window.setTimeout(() => {
+          drawPageTexture();
+          resizeCanvases();
+        }, 220);
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(queueResize).observe(stage);
+      }
+
+      const mobileQuery = window.matchMedia('(max-width: 860px)');
+      function applyMobileLayout() {
+        if (mobileQuery.matches) {
+          sidebar.classList.add('collapsed');
+          sidebarHandle.setAttribute('aria-expanded', 'false');
+        } else {
+          sidebar.classList.remove('collapsed');
+          sidebarHandle.setAttribute('aria-expanded', 'true');
+        }
+        queueResize();
+      }
+      mobileQuery.addEventListener?.('change', applyMobileLayout);
+
+      ensureLayers();
+      drawPageTexture();
+      resizeCanvases();
+      initHistory();
+      applyMobileLayout();
+      requestAnimationFrame(() => {
+        resizeCanvases();
+        updateUI();
+      });
+    })();
+  </script>
+</body>
+</html>

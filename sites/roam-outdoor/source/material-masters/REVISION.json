@@ -1,0 +1,376 @@
+{
+  "baseline": "c685cb97d72fb1c792e7933313a5afc4c4a8d408",
+  "rights": "Modified third-party photographs; no commercial-use or open-redistribution license established.",
+  "images": [
+    {
+      "file": "shell-mint.webp",
+      "replaces": "shell-blue.webp",
+      "source_sha256": "72022747c91c00827dd323dd35d72658d17f21387471b180a0d7e4b119eba666",
+      "sha256": "77a8ca49195e14915a9ff608fae95aa79da200e06aa4bff805965b19ec9d6840",
+      "color": "#68b399",
+      "mean_rgb_change": 56.72,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "heal": [
+        [
+          350,
+          289,
+          430,
+          310
+        ]
+      ]
+    },
+    {
+      "file": "shell-lilac.webp",
+      "replaces": "shell-pink.webp",
+      "source_sha256": "ab96f72898222ccdb2100db707e6e60d8dc864cd36e3a63c29ab5ca81c505bfb",
+      "sha256": "b64520636b18576b153b5687d2ec6106faef5591ce8719e09704ebcb494516e0",
+      "color": "#a681c2",
+      "mean_rgb_change": 52.87,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "heal": [
+        [
+          359,
+          301,
+          440,
+          322
+        ]
+      ]
+    },
+    {
+      "file": "shell-peach.webp",
+      "replaces": "shell-white.webp",
+      "source_sha256": "750b4047d0ccb584a5ccfc67fb59169f2a0551d8a7ddd7e1a80def6f59106d66",
+      "sha256": "a689835b14af6079a1a729c516080f6508620e64dcbc9340c04ddf875c0c4af7",
+      "color": "#d6aa8b",
+      "mean_rgb_change": 41.81,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "heal": [
+        [
+          389,
+          216,
+          481,
+          241
+        ]
+      ]
+    },
+    {
+      "file": "fleece-sage.webp",
+      "replaces": "fleece.webp",
+      "source_sha256": "b21957be7db813023e11e1938dae45773ddca96c853ce24656aa5d1ca7c2d7b0",
+      "sha256": "efc3e9a89e35c3ce675f617e368646222b64f605f3fb1eb86770691bd18526da",
+      "color": "#809a85",
+      "mean_rgb_change": 24.96,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "clone": [
+        [
+          [
+            368,
+            170,
+            436,
+            190
+          ],
+          [
+            368,
+            206,
+            436,
+            226
+          ]
+        ]
+      ],
+      "heal": [
+        [
+          276,
+          57,
+          329,
+          72
+        ]
+      ]
+    },
+    {
+      "file": "puffer-olive.webp",
+      "replaces": "puffer.webp",
+      "source_sha256": "a113c9df1ebbe321f9c4e97f41a4376fe282a2bfe3c56e5acb2cfbacdb0772fe",
+      "sha256": "3a1ce948f19080be127d65a1b9ed924ba2d0b0bcc648ef9cdb4e84239d291c89",
+      "color": "#828955",
+      "mean_rgb_change": 46.87,
+      "alpha_preserved": false,
+      "exterior_pixels_cleaned": 21205,
+      "heal": [
+        [
+          312,
+          212,
+          375,
+          232
+        ]
+      ]
+    },
+    {
+      "file": "cap-mint.webp",
+      "replaces": "cap-blue.webp",
+      "source_sha256": "9b491e0faff2ae30825d46c264f8f09fc817739a81b8b839ada007081c31c3e3",
+      "sha256": "e9a529d4bde373d5d691d00334078464c1bc105e4f1201d950c240a74b0dc96c",
+      "color": "#68b399",
+      "mean_rgb_change": 50.8,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "patch": [
+        [
+          [
+            217,
+            216,
+            331,
+            386
+          ],
+          [
+            340,
+            214,
+            430,
+            382
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "cap-lilac.webp",
+      "replaces": "cap-pink.webp",
+      "source_sha256": "8cc964bcef77a4d577856741362d7eedf42e0d91c8a1833f612a565d2b7871ee",
+      "sha256": "5f6dafcfe461b30f258474cadbd5ebd1cc699b16a16915b86bf46fe21036815c",
+      "color": "#a681c2",
+      "mean_rgb_change": 50.18,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "patch": [
+        [
+          [
+            217,
+            216,
+            331,
+            386
+          ],
+          [
+            340,
+            214,
+            430,
+            382
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "cap-peach.webp",
+      "replaces": "cap-white.webp",
+      "source_sha256": "dcf4d6de924bd0c6afb0cb1ed72d5e324bb3e47b5f1a136b1a9af0a5d6dcdc47",
+      "sha256": "a6e9730c4e6a145d53f594d1ff6b7c2c717b99be539aab138564c0f732c7acc2",
+      "color": "#d6aa8b",
+      "mean_rgb_change": 34.06,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "patch": [
+        [
+          [
+            220,
+            192,
+            335,
+            363
+          ],
+          [
+            348,
+            202,
+            438,
+            373
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "pack-mint.webp",
+      "replaces": "pack-blue.webp",
+      "source_sha256": "9589ce9059bb1df93984c287abf3d0f3d30a8e75b88715f7ea49f6316d4c65a2",
+      "sha256": "e855a263e4060a804b0c676e91758099622cab5da4602093d81bde9266f23829",
+      "color": "#68b399",
+      "mean_rgb_change": 44.76,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "clone": [
+        [
+          [
+            75,
+            238,
+            183,
+            397
+          ],
+          [
+            188,
+            250,
+            296,
+            409
+          ]
+        ]
+      ],
+      "heal_polygons": [
+        [
+          [
+            304,
+            685
+          ],
+          [
+            379,
+            624
+          ],
+          [
+            397,
+            648
+          ],
+          [
+            315,
+            718
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "pack-lilac.webp",
+      "replaces": "pack-pink.webp",
+      "source_sha256": "3c38138369f9d36d26244a63bf65796cb8680051f5b61b72f506242af19d64d1",
+      "sha256": "23ecf1dcabcfb2333e21758829746674dae513ad7c9abd1368710cc62bf76f3e",
+      "color": "#a681c2",
+      "mean_rgb_change": 62.92,
+      "alpha_preserved": true,
+      "exterior_pixels_cleaned": 0,
+      "clone": [
+        [
+          [
+            75,
+            215,
+            163,
+            351
+          ],
+          [
+            171,
+            223,
+            259,
+            359
+          ]
+        ]
+      ],
+      "heal_polygons": [
+        [
+          [
+            275,
+            590
+          ],
+          [
+            330,
+            531
+          ],
+          [
+            349,
+            548
+          ],
+          [
+            288,
+            614
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "boot-plum.webp",
+      "replaces": "boot-blue.webp",
+      "source_sha256": "3720af4475e4e0dd6d0dfff113fa5d14832e9d7286f5f1d2e384fe6356d82e87",
+      "sha256": "b7aad76459912c132bd31baba46d2ea8e3cd1df12e9226a9823d67b2969fe917",
+      "color": "#816283",
+      "mean_rgb_change": 47.0,
+      "alpha_preserved": false,
+      "exterior_pixels_cleaned": 13400,
+      "patch": [
+        [
+          [
+            78,
+            145,
+            156,
+            220
+          ],
+          [
+            100,
+            233,
+            178,
+            308
+          ]
+        ]
+      ]
+    },
+    {
+      "file": "boot-moss.webp",
+      "replaces": "boot-brown.webp",
+      "source_sha256": "0d60ced34cf2e23e13e1724d9e8776700596c37ce74a26c8f40a1fdf4d151f41",
+      "sha256": "0b266096a1aa5d4c0a15561ab8f31f570bc7ba7f42feb0700520bc3be3eb0401",
+      "color": "#73895a",
+      "mean_rgb_change": 23.68,
+      "alpha_preserved": false,
+      "exterior_pixels_cleaned": 21001,
+      "patch": [
+        [
+          [
+            43,
+            132,
+            98,
+            182
+          ],
+          [
+            97,
+            190,
+            152,
+            240
+          ]
+        ]
+      ],
+      "heal_polygons": [
+        [
+          [
+            224,
+            48
+          ],
+          [
+            246,
+            31
+          ],
+          [
+            270,
+            37
+          ],
+          [
+            287,
+            81
+          ],
+          [
+            243,
+            96
+          ]
+        ],
+        [
+          [
+            202,
+            301
+          ],
+          [
+            213,
+            296
+          ],
+          [
+            244,
+            325
+          ],
+          [
+            231,
+            341
+          ]
+        ]
+      ]
+    }
+  ]
+}

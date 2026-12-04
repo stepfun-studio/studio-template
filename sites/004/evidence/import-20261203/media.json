@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "cover": [
+    1280,
+    720
+  ],
+  "decoded": true,
+  "duration": 29,
+  "looped": true,
+  "played": true,
+  "sought": true,
+  "video": [
+    1280,
+    720
+  ]
+}

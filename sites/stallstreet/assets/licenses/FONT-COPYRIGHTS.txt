@@ -1,0 +1,13 @@
+Fraunces
+Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+License: SIL Open Font License 1.1
+
+DM Sans
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+License: SIL Open Font License 1.1
+
+Special Elite
+Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved.
+Available under the Apache 2.0 licence.
+http://www.apache.org/licenses/LICENSE-2.0.html
+License: Apache License 2.0

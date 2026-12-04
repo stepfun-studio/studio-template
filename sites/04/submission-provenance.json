@@ -1,0 +1,16 @@
+{
+  "template_id": "04",
+  "title": "末班车之前",
+  "author": "林萌萌",
+  "review_record_id": "reczz28gETxuWugx",
+  "submission_record_id": "reczz28gETtskkyv",
+  "source_archive": "末班车之前_源文件.zip",
+  "source_archive_sha256": "07be8bb65a9cf328f4190394973bc9a1de15df15629f6ceff4afc3ece20ab7c0",
+  "submitted_entry": "末班车之前.html",
+  "submitted_entry_sha256": "1d7cbd9dda9ac88eba811e451a2ae9d481b91927b38c18cf8a80143fa1c58e2a",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "Keep the existing self-contained index.html; add source.html with the submitted css/ and js/ for editable source.",
+    "Keep the upstream favicon and existing license/skill files; the submitted single-file runtime differs only in favicon and line endings."
+  ]
+}

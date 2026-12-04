@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "version": "step-5-ga-alpha-c-261120"
+  },
+  "temperature": null,
+  "seed": null,
+  "iterationRounds": 6,
+  "generatedAt": "2026-11-28",
+  "notes": "用户提供模型标识 step-5-ga-alpha-c-261120，未提供单独模型名称，因此 name 与 version 均使用该标识。temperature 与 seed 经确认不适用，如实记为 null。迭代轮次按用户确认的 6 轮记录。"
+}

@@ -1,0 +1,97 @@
+{
+  "id": "11",
+  "checks": {
+    "desktop": {
+      "bodyText": "墨迹山河\nINK FLOW\n\n一笔入山，万象生烟。\n\n自由作画\n山河生成\n随机灵感\nLOCAL STUDIO · 本地创作\n一笔入山\n按住拖动创作，或直接生成山河\n山河初成\n浓墨 · 墨黑 · 68%\n自由作画\n按住并拖动，在宣纸上落笔\n所有创作仅保存在此设备\n笔墨\nBRUSH\n浓墨\nBOLD\n淡墨\nLIGHT\n飞白\nDRY\n晕染\nBLOOM\n山石皴法\nTEXTURE\n焦墨\nCHARRED\n湿笔\nWET\n点苔\nMOSS\n游丝\nFINE\n色彩\nPIGMENT\n墨黑\n花青\n赭石\n石绿\n朱砂\n墨性\nINK\n墨色浓度\n68%\n笔触大小\n32\n晕染程度\n42%\n工具\nACTIONS\n橡皮擦\n撤销\n重做\n清空\n山水生成\nLANDSCAPE\n生成山河\n辅助意象\n云雾\n远山\n流水\n随机灵感\nSEED\n—\n\n无需重新绘制：系统会按现有笔触的位置、走向、起伏与墨色生成山河，不再随机翻转或重排。\n\n朱砂印章\n保存作品 PNG",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        },
+        {
+          "height": 875,
+          "width": 1400
+        },
+        {
+          "height": 875,
+          "width": 1400
+        },
+        {
+          "height": 875,
+          "width": 1400
+        },
+        {
+          "height": 875,
+          "width": 1400
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "墨迹山河 · INK FLOW",
+      "url": "http://127.0.0.1:8769/sites/11/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 13.333333,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "墨迹山河\n自由作画\n山河生成\n随机灵感\n一笔入山\n按住拖动创作，或直接生成山河\n山河初成\n浓墨 · 墨黑 · 68%\n按住并拖动，在宣纸上落笔\n笔墨工具\n⌃",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        },
+        {
+          "height": 875,
+          "width": 1400
+        },
+        {
+          "height": 875,
+          "width": 1400
+        },
+        {
+          "height": 875,
+          "width": 1400
+        },
+        {
+          "height": 875,
+          "width": 1400
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "墨迹山河 · INK FLOW",
+      "url": "http://127.0.0.1:8769/sites/11/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

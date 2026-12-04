@@ -1,0 +1,2438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#E7E1D5">
+  <title>诗歌小票机 · 空间互动原型</title>
+  <style>
+    :root {
+      --cream: #E9E4D8;
+      --paper: #F7F2E8;
+      --graphite: #30363A;
+      --graphite-deep: #202528;
+      --orange: #D95A3C;
+      --orange-dark: #A83D26;
+      --table: #B8B2A4;
+      --ink: #242424;
+      --muted: #6E6A61;
+      --line: rgba(48,54,58,.16);
+      --font-ui: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-poem: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--table); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--font-ui);
+      background:
+        radial-gradient(circle at 24% 8%, rgba(255,255,255,.34), transparent 34%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 26px),
+        repeating-linear-gradient(-45deg, rgba(48,54,58,.028) 0 2px, transparent 2px 26px),
+        linear-gradient(180deg, #C8C2B5 0%, var(--table) 48%, #A9A294 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button, [role="button"], [role="slider"], [tabindex] { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, [role="button"]:focus-visible, [role="slider"]:focus-visible, [tabindex]:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid rgba(217,90,60,.58); outline-offset: 4px;
+    }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .app { min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      width: min(1480px, 100%); margin: 0 auto; padding: 20px clamp(18px, 4vw, 54px) 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--graphite); text-decoration: none; font-weight: 700; letter-spacing: .05em; }
+    .brand-mark {
+      width: 34px; height: 38px; display: grid; place-items: center; color: var(--paper); background: var(--graphite);
+      border-radius: 9px 9px 12px 12px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), 0 5px 10px rgba(48,54,58,.16);
+    }
+    .brand-mark svg { width: 19px; height: 23px; }
+    .top-actions { display: flex; align-items: center; gap: 9px; }
+    .top-edit {
+      min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(48,54,58,.22);
+      color: var(--graphite); background: rgba(247,242,232,.62); box-shadow: 0 5px 12px rgba(48,54,58,.08);
+    }
+    .top-edit:hover { background: rgba(247,242,232,.94); }
+    .icon-btn {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+      color: var(--graphite); background: rgba(247,242,232,.62); border: 1px solid rgba(48,54,58,.18);
+      box-shadow: 0 5px 12px rgba(48,54,58,.08); transition: background .2s, transform .2s;
+    }
+    .icon-btn:hover { background: rgba(247,242,232,.94); transform: translateY(-1px); }
+    .icon-btn svg { width: 20px; height: 20px; }
+    .icon-btn[aria-pressed="true"] { color: var(--paper); background: var(--graphite); }
+
+    .stage {
+      width: min(1480px, 100%); margin: 0 auto; padding: 10px clamp(18px, 4vw, 54px) 24px;
+      display: grid; grid-template-columns: minmax(560px, 1.28fr) minmax(320px, .72fr); gap: clamp(24px, 4vw, 58px);
+      align-items: start; flex: 1;
+    }
+    .machine-zone { position: relative; height: 980px; min-width: 0; perspective: 1400px; }
+    .machine {
+      position: absolute; z-index: 3; top: 18px; left: 50%; transform: translateX(-50%) rotateX(1.5deg);
+      width: 520px; height: 600px; filter: drop-shadow(0 34px 24px rgba(49,43,34,.24)); user-select: none;
+    }
+    .machine::before, .machine::after {
+      content: ""; position: absolute; bottom: -16px; width: 54px; height: 24px; border-radius: 0 0 12px 12px;
+      background: linear-gradient(180deg, #4A4F4E, #252A2C); box-shadow: 0 8px 10px rgba(0,0,0,.2); z-index: -1;
+    }
+    .machine::before { left: 54px; }
+    .machine::after { right: 54px; }
+    .machine-shell {
+      position: absolute; inset: 0; border-radius: 40px; overflow: hidden;
+      background: linear-gradient(145deg, #F4EFE4 0%, var(--cream) 48%, #D6CEBE 100%);
+      border: 1px solid rgba(255,255,255,.72);
+      box-shadow:
+        inset 0 2px 0 rgba(255,255,255,.85),
+        inset 0 -12px 22px rgba(93,80,61,.16),
+        inset 10px 0 20px rgba(255,255,255,.26),
+        10px 12px 0 #B9B1A1,
+        12px 16px 0 rgba(48,54,58,.12);
+    }
+    .machine-shell::before {
+      content: ""; position: absolute; inset: 12px; border-radius: 30px; border: 1px solid rgba(48,54,58,.09); pointer-events: none;
+    }
+    .machine-brand {
+      position: absolute; top: 4.4%; left: 0; right: 0; display: flex; align-items: baseline; justify-content: center; gap: 10px;
+      color: var(--graphite); letter-spacing: .12em;
+    }
+    .machine-brand strong { font-size: 20px; letter-spacing: .16em; }
+    .machine-brand span { font: 10px var(--font-mono); color: var(--muted); }
+    .status-light {
+      position: absolute; top: 5.4%; right: 9%; width: 10px; height: 10px; border-radius: 50%;
+      background: #5D7B58; box-shadow: 0 0 0 4px rgba(93,123,88,.14), inset 0 1px 1px rgba(255,255,255,.5);
+      transition: background .25s, box-shadow .25s;
+    }
+    body[data-state="printing"] .status-light { background: #E2A13B; box-shadow: 0 0 0 5px rgba(226,161,59,.17); animation: pulse .8s infinite; }
+    body[data-state="waiting"] .status-light, body[data-state="torn"] .status-light { background: var(--orange); box-shadow: 0 0 0 5px rgba(217,90,60,.16); }
+
+    .machine-panel {
+      position: absolute; top: 12.5%; left: 7.5%; right: 7.5%; height: 43%;
+      border-radius: 24px; padding: 5.2% 6% 4%;
+      background: linear-gradient(160deg, #3D464A 0%, var(--graphite) 48%, var(--graphite-deep) 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.17), inset 0 -9px 18px rgba(0,0,0,.3), 0 2px 0 rgba(255,255,255,.55);
+      color: var(--paper); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; gap: 5% 7%;
+    }
+    .panel-display {
+      grid-column: 1 / -1; min-height: 50px; border-radius: 9px; padding: 9px 13px;
+      background: #151A1C; box-shadow: inset 0 2px 8px rgba(0,0,0,.6);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font: 11px var(--font-mono); color: #C9D3B6; letter-spacing: .06em;
+    }
+    .display-state { display: inline-flex; align-items: center; gap: 8px; }
+    .display-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #9BB47C; }
+    body[data-state="printing"] .display-state::before { background: #E2A13B; }
+    body[data-state="waiting"] .display-state::before, body[data-state="torn"] .display-state::before { background: var(--orange); }
+    .display-pages { color: #7F8C86; }
+    .knob-unit { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; }
+    .knob-label { font-size: 12px; letter-spacing: .12em; color: #C9CEC9; }
+    .knob-row { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; }
+    .step-btn {
+      position: relative; width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%;
+      border: 1px solid rgba(247,242,232,.24); color: var(--paper); background: rgba(255,255,255,.06);
+      display: grid; place-items: center; font-size: 17px; line-height: 1; transition: background .18s, transform .18s;
+    }
+    .step-btn::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+    .step-btn:hover { background: rgba(255,255,255,.16); }
+    .step-btn:active { transform: scale(.92); }
+    .knob {
+      --rotation: 0deg; position: relative; width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%;
+      background:
+        repeating-conic-gradient(from -140deg, rgba(48,54,58,.55) 0deg 2deg, transparent 2deg 14deg),
+        radial-gradient(circle at 36% 30%, #DEDDD6 0%, #B8B7AF 54%, #8F8E88 100%);
+      border: 1px solid rgba(255,255,255,.48);
+      box-shadow: 0 8px 13px rgba(0,0,0,.36), inset 0 2px 3px rgba(255,255,255,.58);
+      touch-action: none; cursor: ns-resize;
+    }
+    .knob::before {
+      content: ""; position: absolute; inset: 10px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #DAD9D2, #B8B7AF 66%, #A3A29C);
+      border: 1px solid rgba(48,54,58,.18);
+    }
+    .knob-indicator { position: absolute; inset: 0; transform: rotate(var(--rotation)); transition: transform .12s var(--ease); }
+    .knob-indicator::after {
+      content: ""; position: absolute; top: 7px; left: calc(50% - 2px); width: 4px; height: 15px;
+      border-radius: 3px; background: var(--graphite); box-shadow: 0 1px 0 rgba(255,255,255,.35);
+    }
+    .knob-value { font: 11px var(--font-mono); color: #AEB8B1; min-height: 14px; }
+    .layout-switch { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .layout-btn {
+      min-height: 50px; border-radius: 9px; border: 1px solid rgba(247,242,232,.16);
+      background: rgba(255,255,255,.05); color: #BFC6C1; display: flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 12px; letter-spacing: .05em; transition: background .2s, color .2s, border-color .2s, transform .15s;
+    }
+    .layout-btn svg { width: 18px; height: 22px; }
+    .layout-btn:hover { background: rgba(255,255,255,.12); color: var(--paper); }
+    .layout-btn:active { transform: translateY(1px); }
+    .layout-btn[aria-pressed="true"] { color: var(--graphite); background: var(--cream); border-color: var(--cream); box-shadow: 0 3px 10px rgba(0,0,0,.24); }
+
+    .paper-slot {
+      position: absolute; z-index: 6; top: 80%; left: 12%; right: 12%; height: 20px; border-radius: 6px;
+      background: linear-gradient(180deg, #111618, #3B4347);
+      box-shadow: 0 2px 0 rgba(255,255,255,.58), inset 0 4px 6px rgba(0,0,0,.7); overflow: hidden;
+    }
+    .paper-slot::after {
+      content: ""; position: absolute; left: 4%; right: 4%; top: 5px; height: 3px; border-radius: 2px; background: rgba(247,242,232,.26);
+    }
+    .roller {
+      position: absolute; top: 5px; left: 8%; right: 8%; height: 8px; border-radius: 999px;
+      background: repeating-linear-gradient(90deg, #737A78 0 6px, #3B4347 6px 12px); opacity: .7;
+    }
+    body[data-state="printing"] .machine.is-feeding .roller { animation: roller .35s linear infinite; }
+    .print-btn {
+      position: absolute; z-index: 7; top: 60%; left: 50%; transform: translateX(-50%);
+      width: 176px; height: 70px; border-radius: 17px; border: 1px solid rgba(255,255,255,.34);
+      color: #FFF8F0; background: linear-gradient(180deg, #E76C4D 0%, var(--orange) 58%, #C84C30 100%);
+      box-shadow: 0 9px 0 #963621, 0 17px 24px rgba(104,45,29,.3), inset 0 2px 0 rgba(255,255,255,.32);
+      font-weight: 700; letter-spacing: .13em; font-size: 18px; transition: transform .12s, box-shadow .12s, filter .2s;
+    }
+    .print-btn:hover { filter: brightness(1.04); }
+    .print-btn:active, body[data-state="printing"] .print-btn {
+      transform: translate(-50%, 7px); box-shadow: 0 2px 0 #963621, 0 7px 12px rgba(104,45,29,.24), inset 0 2px 0 rgba(255,255,255,.2);
+    }
+    .print-btn small { display: block; margin-top: 3px; font-size: 9px; font-weight: 400; letter-spacing: .18em; opacity: .76; }
+    .machine-footer {
+      position: absolute; left: 10%; right: 10%; bottom: 5.2%; display: flex; align-items: center; justify-content: space-between;
+      color: var(--muted); font: 9px var(--font-mono); letter-spacing: .08em;
+    }
+    .vents { display: flex; gap: 5px; }
+    .vents i { width: 22px; height: 3px; border-radius: 2px; background: rgba(48,54,58,.22); }
+
+    .paper-anchor {
+      --paper-total-height: 438px;
+      position: absolute; z-index: 4; top: 498px; left: 50%; width: 320px; height: var(--paper-total-height);
+      transform: translateX(-50%); overflow: hidden;
+      filter: drop-shadow(0 16px 14px rgba(49,43,34,.18)); --tear-progress: 0%;
+    }
+    .paper-feed {
+      position: relative; width: 100%; height: 100%; transform: translate3d(0,-100%,0);
+      transform-origin: 50% 0; will-change: transform;
+    }
+    .paper-feed::after {
+      content: ""; position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 14px;
+      opacity: 0; pointer-events: none; border-bottom: 1px solid rgba(93,80,61,.24);
+      background: linear-gradient(180deg, rgba(255,253,248,0) 0%, rgba(255,253,248,.82) 46%, rgba(93,80,61,.14) 100%);
+      box-shadow: 0 6px 9px rgba(49,43,34,.16); transition: opacity .18s ease;
+    }
+    .paper-anchor.is-feeding .paper-feed::after { opacity: 1; animation: feedEdge .34s ease-in-out infinite alternate; }
+    .tear-strip {
+      position: relative; z-index: 4; width: 100%; height: 38px; background: var(--paper);
+      cursor: grab; touch-action: none; user-select: none; transform-origin: 50% 100%;
+      transition: transform .18s var(--ease), opacity .3s; will-change: transform;
+      -webkit-mask-image: radial-gradient(circle at 6px 38px, transparent 0 3.8px, #000 4.4px);
+      mask-image: radial-gradient(circle at 6px 38px, transparent 0 3.8px, #000 4.4px);
+      -webkit-mask-size: 12px 38px; mask-size: 12px 38px;
+      -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+    }
+    .tear-strip::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38px;
+      background: linear-gradient(180deg, rgba(255,255,255,.34), transparent 34%, rgba(48,43,35,.1) 82%, transparent);
+      pointer-events: none;
+    }
+    .tear-grip {
+      position: relative; height: 100%; padding: 0 16px; display: flex; align-items: center; justify-content: flex-start;
+      color: var(--muted); background: transparent; font: 10px var(--font-mono); letter-spacing: .06em;
+      cursor: grab; touch-action: none; user-select: none; pointer-events: auto;
+    }
+    #tearGripText { position: relative; z-index: 1; }
+    .tear-grip:active, .tear-strip:active { cursor: grabbing; }
+    .tear-seam { position: absolute; left: var(--tear-progress, 0%); top: 4px; bottom: 4px; width: 1px; background: var(--orange); opacity: .58; transition: left .04s linear; }
+    .tear-gap {
+      position: absolute; z-index: 3; left: 0; top: 35px; width: var(--tear-progress, 0%); height: 8px;
+      background: linear-gradient(180deg, rgba(35,31,26,.82), rgba(67,58,47,.34));
+      opacity: 0; pointer-events: none;
+    }
+    .tear-front { position: absolute; z-index: 6; left: var(--tear-progress, 0%); top: 27px; width: 22px; height: 22px; opacity: 0; transform: translateX(-50%); pointer-events: none; transition: opacity .1s; }
+    .tear-front::before {
+      content: ""; position: absolute; left: 7px; top: 3px; width: 9px; height: 15px; background: var(--paper);
+      clip-path: polygon(0 0,100% 12%,78% 100%,18% 86%); filter: drop-shadow(1px 2px 1px rgba(48,43,35,.28));
+    }
+    .tear-front i { position: absolute; left: 10px; top: 9px; width: 1px; height: 9px; background: #8B8172; transform-origin: 50% 0; }
+    .tear-front i:nth-child(1) { transform: rotate(-58deg); }
+    .tear-front i:nth-child(2) { transform: rotate(-34deg); }
+    .tear-front i:nth-child(3) { transform: rotate(-12deg); }
+    .tear-front i:nth-child(4) { transform: rotate(12deg); }
+    .tear-front i:nth-child(5) { transform: rotate(34deg); }
+    .tear-front i:nth-child(6) { transform: rotate(58deg); }
+    .paper-anchor.is-tearing .tear-gap, .paper-anchor.is-tearing .tear-front { opacity: 1; }
+    .paper-anchor.is-tearing .tear-strip, .paper-anchor.is-tearing .paper-roll { transition: none; }
+    .paper-roll {
+      position: relative; z-index: 2; width: 100%; height: 430px; transform-origin: 50% 0;
+      transition: transform .28s var(--ease), opacity .35s; pointer-events: none; will-change: transform, left, top;
+      -webkit-mask-image: radial-gradient(circle at 6px 0, transparent 0 3.8px, #000 4.4px);
+      mask-image: radial-gradient(circle at 6px 0, transparent 0 3.8px, #000 4.4px);
+      -webkit-mask-size: 12px 100%; mask-size: 12px 100%;
+      -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+    }
+    .poem-paper {
+      position: relative; width: 100%; height: 100%; min-height: 0; padding: 24px 26px 30px; color: var(--ink); background: var(--paper);
+      box-shadow: inset 0 0 0 1px rgba(48,54,58,.05), 0 12px 22px rgba(49,43,34,.14);
+    }
+    .paper-topline {
+      display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 18px;
+      border-bottom: 1px dashed rgba(48,54,58,.26); font: 9px var(--font-mono); letter-spacing: .1em; color: var(--muted);
+    }
+    .paper-content {
+      height: 310px; font-family: var(--font-poem); font-size: var(--poem-font-size, 20px); line-height: 1.8;
+      letter-spacing: var(--letter-spacing, .04em); overflow-wrap: anywhere; word-break: break-word;
+    }
+    .paper-content p { margin: 0 0 .75em; white-space: pre-wrap; }
+    .paper-content > :last-child, .fold-page > :last-child { margin-bottom: 0; }
+    .paper-content .poem-title { font-size: 1.1em; font-weight: 600; margin-bottom: .45em; }
+    .paper-content .poem-author { font-size: .66em; color: var(--muted); margin-top: 1.1em; text-align: right; }
+    .poem-paper[data-layout="vertical"] .paper-content {
+      display: flex; flex-direction: row-reverse; justify-content: center; align-items: flex-start;
+      gap: 0; overflow: hidden; line-height: var(--line-height, 1.75);
+    }
+    .paper-content .v-column { writing-mode: vertical-rl; text-orientation: upright; white-space: nowrap; height: 100%; flex: 0 0 auto; margin: 0; padding-top: .08em; }
+    .v-column.poem-title { font-size: 1.12em; font-weight: 700; color: var(--graphite); }
+    .v-column.poem-author { height: auto; margin-top: auto; align-self: flex-end; font-size: .62em; color: var(--muted); }
+    .poem-paper[data-layout="horizontal"] .paper-content { line-height: var(--line-height, 1.8); }
+    .poem-paper[data-layout="fold"] .paper-content { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; font-size: var(--poem-font-size, 18px); line-height: var(--line-height, 1.72); }
+    .fold-page { position: relative; min-width: 0; }
+    .fold-page + .fold-page { border-left: 1px dashed rgba(48,54,58,.24); padding-left: 18px; }
+    .paper-footer {
+      margin-top: 20px; padding-top: 11px; border-top: 1px dashed rgba(48,54,58,.2);
+      display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font: 9px var(--font-mono); letter-spacing: .07em;
+    }
+    .paper-roll.is-torn {
+      pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    }
+    .paper-roll.is-torn:active, .paper-roll.is-dragging { cursor: grabbing; }
+    .paper-roll.floating-paper { position: fixed; z-index: 100; margin: 0; filter: drop-shadow(0 24px 20px rgba(49,43,34,.26)); transition: none; }
+    .paper-roll.floating-paper.is-dragging { filter: drop-shadow(0 34px 26px rgba(49,43,34,.32)); }
+    .tear-strip.floating-strip { position: fixed; z-index: 130; margin: 0; pointer-events: none; transition: none; }
+    .tear-debris { position: fixed; inset: 0; z-index: 140; overflow: hidden; pointer-events: none; }
+    .tear-debris span { position: absolute; width: 4px; height: 1px; border-radius: 1px; background: #8B8172; }
+    .paper-anchor.is-feeding .paper-feed { animation: paperFeed 1.35s cubic-bezier(.25,1,.5,1) forwards; }
+
+    .paper-toolbar {
+      position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; width: min(420px, 92%);
+      color: var(--graphite);
+    }
+    .page-nav { display: flex; align-items: center; gap: 9px; font-size: 12px; color: #4F4D47; }
+    .page-nav button {
+      width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(48,54,58,.2);
+      color: var(--graphite); background: rgba(247,242,232,.55); display: grid; place-items: center;
+    }
+    .export-btn {
+      min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--graphite);
+      color: var(--paper); background: var(--graphite); box-shadow: 0 7px 14px rgba(48,54,58,.16);
+    }
+
+    .album-zone { position: sticky; top: 34px; padding-top: 126px; min-width: 0; }
+    .album {
+      position: relative; width: min(100%, 390px); min-height: 540px; margin: 0 auto;
+      border-radius: 16px; transform: rotate(1.2deg); transform-origin: 50% 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(48,54,58,.025) 0 1px, transparent 1px 22px),
+        linear-gradient(145deg, #C7B99D, #AC9B7D);
+      border: 1px solid rgba(48,54,58,.24);
+      box-shadow: 18px 24px 38px rgba(49,43,34,.24), inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 9px rgba(247,242,232,.14);
+      transition: transform .28s var(--ease), box-shadow .28s, outline-color .2s;
+      outline: 3px solid transparent; outline-offset: 10px;
+    }
+    .album-clip {
+      position: absolute; z-index: 2; top: -22px; left: 50%; transform: translateX(-50%);
+      width: 126px; height: 48px; border-radius: 10px 10px 16px 16px;
+      background: linear-gradient(180deg, #F0F1ED 0%, #AEB4B1 42%, #6F7774 100%);
+      border: 1px solid rgba(48,54,58,.38);
+      box-shadow: 0 8px 12px rgba(48,54,58,.24), inset 0 2px 0 rgba(255,255,255,.75);
+    }
+    .album-clip::after {
+      content: ""; position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
+      width: 46px; height: 9px; border-radius: 999px; background: #4E5653; box-shadow: inset 0 2px 3px rgba(0,0,0,.35);
+    }
+    .album-head {
+      padding: 42px 24px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      color: #332F28; font: 600 17px var(--font-poem); letter-spacing: .08em;
+    }
+    .album-count {
+      min-width: 30px; height: 30px; padding: 0 9px; border-radius: 999px; display: grid; place-items: center;
+      color: var(--paper); background: var(--graphite); font: 12px var(--font-mono);
+    }
+    .album-empty {
+      margin: 8px 22px 22px; min-height: 330px; padding: 28px 20px; border: 2px dashed rgba(48,54,58,.26); border-radius: 12px;
+      display: grid; place-items: center; text-align: center; color: #5B5345; font: 14px/1.9 var(--font-poem);
+      background: rgba(247,242,232,.16);
+    }
+    .album-empty strong { display: block; font-size: 18px; font-weight: 600; margin-bottom: 8px; color: #3D372D; }
+    .album-empty[hidden] { display: none; }
+    .album-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 22px 26px; }
+    .album-grid:empty { display: none; }
+    .ticket-card {
+      position: relative; padding: 0; border: 0; background: var(--paper); text-align: left; color: var(--ink);
+      border-radius: 3px; overflow: hidden; box-shadow: 0 8px 16px rgba(49,43,34,.2);
+      transform: rotate(-1deg); transition: transform .2s var(--ease), box-shadow .2s;
+    }
+    .ticket-card:nth-child(even) { transform: rotate(1.4deg); }
+    .ticket-card:hover { transform: translateY(-4px) rotate(0); box-shadow: 0 14px 22px rgba(49,43,34,.24); }
+    .ticket-thumb { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; padding: 6px; background: #D8CFBB; }
+    .ticket-meta { display: block; padding: 8px 9px; background: var(--paper); font-size: 10px; color: var(--muted); }
+    .ticket-meta strong { display: block; color: var(--graphite); font-size: 11px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .album.is-near { transform: rotate(.35deg) scale(1.012); outline-color: rgba(217,90,60,.34); }
+    .album.is-over { transform: rotate(0) scale(1.03); outline-color: rgba(217,90,60,.82); box-shadow: 0 0 0 12px rgba(217,90,60,.13), 18px 24px 38px rgba(49,43,34,.24); }
+    .album.is-pulsing { animation: albumPulse .55s var(--ease); }
+    .album-help { margin: 24px auto 0; max-width: 330px; text-align: center; color: #4F4D47; font-size: 12px; line-height: 1.7; }
+
+    dialog {
+      width: min(620px, calc(100% - 32px)); max-height: min(88vh, 860px); padding: 0;
+      border: 1px solid rgba(48,54,58,.2); border-radius: 22px; color: var(--ink); background: var(--paper);
+      box-shadow: 0 30px 90px rgba(28,25,20,.36);
+    }
+    dialog::backdrop { background: rgba(32,37,40,.5); backdrop-filter: blur(5px); }
+    .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding: 25px 28px 17px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0 0 6px; font: 600 24px/1.3 var(--font-poem); color: var(--graphite); }
+    .dialog-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .close-btn { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%; border: 1px solid var(--line); color: var(--graphite); background: transparent; font-size: 23px; line-height: 1; }
+    .dialog-body { padding: 22px 28px 28px; }
+    .field { display: grid; gap: 8px; margin-bottom: 18px; }
+    .field label { font-size: 13px; color: var(--graphite); font-weight: 600; }
+    .field input, .field textarea { width: 100%; border: 1px solid rgba(48,54,58,.24); border-radius: 12px; padding: 12px 14px; color: var(--ink); background: #FBF8F1; }
+    .field textarea { min-height: 220px; resize: vertical; line-height: 1.8; font-family: var(--font-poem); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field-help { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; }
+    .font-preset-hint { margin-top: 9px; padding: 8px 10px; border-radius: 8px; color: var(--muted); background: rgba(48,54,58,.05); font-size: 12px; line-height: 1.5; }
+    .font-preset-hint strong { color: var(--graphite); font-weight: 600; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+    .primary-btn, .secondary-btn { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--graphite); }
+    .primary-btn { color: var(--paper); background: var(--graphite); }
+    .secondary-btn { color: var(--graphite); background: transparent; }
+    .help-list { margin: 0; padding-left: 20px; color: var(--graphite); line-height: 1.9; font-size: 14px; }
+    .help-list li + li { margin-top: 8px; }
+    .lightbox-content { display: grid; place-items: center; padding: 24px; }
+    .lightbox-content img { max-width: 100%; max-height: 62vh; padding: 8px; background: #D8CFBB; box-shadow: 0 18px 40px rgba(49,43,34,.2); }
+    .lightbox-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 24px 24px; }
+
+    #toast {
+      position: fixed; z-index: 200; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px);
+      max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; color: var(--paper); background: var(--graphite);
+      box-shadow: 0 12px 30px rgba(32,37,40,.28); font-size: 13px; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s var(--ease);
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+    #toast button { margin-left: 10px; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(247,242,232,.4); color: var(--paper); background: transparent; font-size: 12px; pointer-events: auto; }
+
+    @keyframes pulse { 50% { opacity: .42; } }
+    @keyframes roller { to { transform: translateX(12px); } }
+    @keyframes paperFeed {
+      0% { transform: translate3d(0,-100%,0); animation-timing-function: cubic-bezier(.2,.75,.3,1); }
+      40% { transform: translate3d(0,-56%,0); animation-timing-function: cubic-bezier(.4,0,.2,1); }
+      58% { transform: translate3d(0,-48%,0); animation-timing-function: cubic-bezier(.16,1,.3,1); }
+      100% { transform: translate3d(0,0,0); }
+    }
+    @keyframes feedEdge {
+      from { opacity: .58; transform: translateY(-1px); }
+      to { opacity: .96; transform: translateY(1px); }
+    }
+    @keyframes albumPulse { 0% { transform: rotate(1.2deg) scale(1); } 45% { transform: rotate(0) scale(1.035); } 100% { transform: rotate(1.2deg) scale(1); } }
+
+    @media (max-width: 980px) {
+      .stage { grid-template-columns: 1fr; gap: 0; }
+      .machine-zone { height: 960px; }
+      .album-zone { position: relative; top: auto; padding: 0 0 40px; display: flex; flex-direction: column; align-items: center; }
+      .album { width: min(100%, 430px); }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 13px 16px 4px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 30px; height: 34px; }
+      .stage { padding: 6px 14px 18px; }
+      .machine-zone { height: 820px; }
+      .machine { top: 10px; width: 360px; height: 500px; transform: translateX(-50%) rotateX(1deg); }
+      .machine-shell { border-radius: 30px; box-shadow: inset 0 2px 0 rgba(255,255,255,.85), inset 0 -10px 18px rgba(93,80,61,.15), 7px 9px 0 #B9B1A1, 9px 12px 0 rgba(48,54,58,.12); }
+      .machine::before, .machine::after { width: 42px; height: 18px; bottom: -12px; }
+      .machine::before { left: 40px; }
+      .machine::after { right: 40px; }
+      .machine-brand strong { font-size: 16px; }
+      .machine-brand span { font-size: 8px; }
+      .machine-panel { top: 12.5%; height: 43%; border-radius: 18px; padding: 4.5% 5% 3.5%; gap: 4% 5%; }
+      .panel-display { min-height: 42px; padding: 7px 10px; font-size: 9px; }
+      .knob-label { font-size: 10px; }
+      .knob-row { gap: 4px; }
+      .step-btn { width: 28px; height: 28px; flex-basis: 28px; font-size: 15px; }
+      .step-btn::before { inset: -8px; }
+      .knob { width: 54px; height: 54px; flex-basis: 54px; }
+      .knob::before { inset: 8px; }
+      .knob-indicator::after { top: 5px; height: 12px; }
+      .knob-value { font-size: 9px; }
+      .layout-switch { gap: 6px; }
+      .layout-btn { min-height: 42px; font-size: 10px; gap: 4px; }
+      .layout-btn svg { width: 15px; height: 18px; }
+      .paper-slot { top: 80%; height: 16px; }
+      .print-btn { width: 142px; height: 56px; font-size: 15px; border-radius: 14px; box-shadow: 0 7px 0 #963621, 0 13px 18px rgba(104,45,29,.28), inset 0 2px 0 rgba(255,255,255,.3); }
+      .print-btn small { display: none; }
+      .machine-footer { font-size: 7px; }
+      .vents i { width: 15px; }
+      .paper-anchor { top: 410px; width: 260px; }
+      .paper-roll { height: 360px; }
+      .poem-paper { min-height: 0; padding: 18px 19px 24px; }
+      .paper-topline { padding-bottom: 9px; margin-bottom: 14px; font-size: 8px; }
+      .paper-content { height: 250px; }
+      .poem-paper[data-layout="fold"] .paper-content { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .fold-page + .fold-page { border-left: 1px dashed rgba(48,54,58,.24); border-top: 0; padding-left: 10px; padding-top: 0; }
+      .paper-footer { margin-top: 15px; font-size: 8px; }
+      .paper-toolbar { bottom: 4px; gap: 10px; }
+      .page-nav { gap: 6px; font-size: 11px; }
+      .page-nav button { width: 38px; height: 38px; }
+      .export-btn { min-height: 42px; padding: 0 14px; font-size: 12px; }
+      .album { width: calc(100% - 10px); min-height: 470px; }
+      .album-head { padding: 38px 20px 12px; font-size: 16px; }
+      .album-empty { margin: 6px 18px 18px; min-height: 290px; font-size: 13px; }
+      .album-grid { padding: 4px 18px 22px; gap: 11px; }
+      .album-help { margin-top: 18px; }
+      .field-row { grid-template-columns: 1fr; }
+      .dialog-head, .dialog-body { padding-left: 20px; padding-right: 20px; }
+    }
+    @media (max-width: 380px) {
+      .machine { width: min(330px, calc(100vw - 28px)); height: auto; aspect-ratio: 330 / 470; }
+      .machine-brand span { display: none; }
+      .knob { width: 50px; height: 50px; flex-basis: 50px; }
+      .step-btn { width: 26px; height: 26px; flex-basis: 26px; }
+      .layout-btn svg { display: none; }
+      .paper-anchor { top: 386px; width: 246px; }
+      .machine-zone { height: 790px; }
+    }
+    @media (max-width: 350px) {
+      .machine-panel { padding-left: 4%; padding-right: 4%; }
+      .knob { width: 46px; height: 46px; flex-basis: 46px; }
+      .step-btn { width: 24px; height: 24px; flex-basis: 24px; }
+      .knob-row { gap: 2px; }
+      .layout-btn { font-size: 9px; }
+      .poem-paper[data-layout="fold"] .paper-content { gap: 10px; }
+      .fold-page + .fold-page { padding-left: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+    :root {
+      --cream: #E7E1D5;
+      --paper: #FBF8F1;
+      --paper-bright: #FFFDF8;
+      --graphite: #303532;
+      --graphite-deep: #202522;
+      --orange: #C95638;
+      --orange-dark: #9F412A;
+      --table: #F3EFE6;
+      --ink: #252723;
+      --muted: #6F7068;
+      --line: #D8D2C5;
+      --line-strong: #C6BBA7;
+      --accent-soft: #F7E7DE;
+      --success: #5F735F;
+      --font-ui: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+      --font-poem: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+      --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 16px 34px rgba(49,43,34,.12);
+    }
+    html { background: var(--table); }
+    body {
+      color: var(--ink); font-family: var(--font-ui);
+      background-color: var(--table);
+      background-image: radial-gradient(rgba(48,53,50,.045) .55px, transparent .55px);
+      background-size: 5px 5px;
+    }
+    .app { min-height: 100vh; min-height: 100dvh; }
+    body.is-loading { overflow: hidden; }
+    .page-loader {
+      position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 24px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255,253,248,.92), transparent 42%),
+        rgba(243,239,230,.96);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      opacity: 1; visibility: visible; transition: opacity .42s ease, visibility 0s linear 0s;
+    }
+    .page-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .42s ease, visibility 0s linear .42s; }
+    .loader-card {
+      width: min(292px, 100%); padding: 24px 28px 23px; border: 1px solid rgba(255,255,255,.92);
+      border-radius: var(--radius-xl); text-align: center;
+      background: linear-gradient(180deg, var(--paper-bright), var(--paper));
+      box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(48,53,50,.04);
+    }
+    .loader-scene { position: relative; width: 140px; height: 126px; margin: 0 auto 12px; }
+    .loader-machine {
+      position: absolute; z-index: 2; top: 4px; left: 18px; width: 104px; height: 82px; border-radius: 16px;
+      background: linear-gradient(145deg, #F1ECE3, #E7E1D5 62%, #DCD4C6); border: 1px solid var(--line-strong);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 0 #D1C8B8, 0 15px 22px rgba(49,43,34,.16);
+    }
+    .loader-machine::before {
+      content: ""; position: absolute; inset: 12px 12px 23px; border-radius: 9px;
+      background: var(--graphite); box-shadow: inset 0 -4px 8px rgba(0,0,0,.2);
+    }
+    .loader-brand { position: absolute; z-index: 3; top: 17px; left: 19px; color: var(--paper); font-size: 9px; font-weight: 600; letter-spacing: .08em; }
+    .loader-led {
+      position: absolute; z-index: 3; top: 18px; right: 19px; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--orange); box-shadow: 0 0 0 3px rgba(201,86,56,.14); animation: loaderLed 1s ease-in-out infinite;
+    }
+    .loader-slot {
+      position: absolute; z-index: 4; left: 20px; right: 20px; bottom: 13px; height: 6px; border-radius: 4px;
+      background: var(--graphite-deep); box-shadow: inset 0 2px 3px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.7);
+    }
+    .loader-paper {
+      position: absolute; z-index: 1; top: 76px; left: 36px; width: 68px; height: 50px; padding: 9px 10px;
+      background: var(--paper-bright); box-shadow: 0 8px 12px rgba(49,43,34,.14);
+      clip-path: polygon(0 0,100% 0,100% 84%,94% 100%,88% 86%,82% 100%,76% 86%,70% 100%,64% 86%,58% 100%,52% 86%,46% 100%,40% 86%,34% 100%,28% 86%,22% 100%,16% 86%,10% 100%,4% 86%,0 100%);
+      animation: loaderPaper .82s var(--ease) both;
+    }
+    .loader-paper i { display: block; height: 2px; margin-bottom: 5px; border-radius: 2px; background: rgba(48,53,50,.22); }
+    .loader-paper i:nth-child(1) { width: 72%; }
+    .loader-paper i:nth-child(2) { width: 92%; }
+    .loader-paper i:nth-child(3) { width: 56%; }
+    .loader-copy strong { display: block; color: var(--graphite); font-size: 16px; font-weight: 600; letter-spacing: .04em; }
+    .loader-copy span { display: block; margin-top: 5px; color: var(--muted); font: 9px var(--font-mono); letter-spacing: .14em; }
+    .loader-progress { width: 176px; height: 4px; margin: 18px auto 0; overflow: hidden; border-radius: 999px; background: rgba(48,53,50,.1); }
+    .loader-progress i {
+      display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--orange);
+      transform: scaleX(.04); transform-origin: left center; animation: loaderProgress .9s var(--ease) both;
+    }
+    @keyframes loaderPaper { from { transform: translateY(-44px); } to { transform: translateY(0); } }
+    @keyframes loaderProgress { 0% { transform: scaleX(.04); } 55% { transform: scaleX(.68); } 100% { transform: scaleX(1); } }
+    @keyframes loaderLed { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .page-loader { transition: none; }
+      .loader-paper, .loader-progress i, .loader-led { animation: none !important; }
+      .loader-paper { transform: none; }
+      .loader-progress i { transform: scaleX(1); }
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, [role="button"]:focus-visible, [role="slider"]:focus-visible, [tabindex]:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--orange); outline-offset: 3px;
+    }
+
+    .topbar {
+      width: min(1280px, 100%); margin: 0 auto; padding: 18px 32px 10px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+    }
+    .brand { justify-self: start; gap: 10px; font-size: 18px; font-weight: 600; letter-spacing: .02em; }
+    .brand-mark { width: 32px; height: 36px; border-radius: var(--radius-sm); box-shadow: none; }
+    .brand-mark svg { width: 18px; height: 22px; }
+    .flow-steps { display: flex; align-items: center; justify-content: center; gap: 26px; color: var(--muted); font-size: 12px; }
+    .flow-step { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .2s; }
+    .flow-step b { font: 10px var(--font-mono); color: #9A968C; }
+    .flow-step[aria-current="step"] { color: var(--orange); }
+    .flow-step[aria-current="step"] b { color: var(--orange); }
+    .top-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
+    .top-edit {
+      min-height: 40px; padding: 0 15px; border-radius: 10px; border: 1px solid var(--line-strong);
+      color: var(--graphite); background: rgba(251,248,241,.72); box-shadow: none; font-size: 13px;
+    }
+    .top-edit:hover { background: var(--paper-bright); }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line-strong);
+      color: var(--graphite); background: rgba(251,248,241,.72); box-shadow: none;
+    }
+    .icon-btn:hover { background: var(--paper-bright); transform: none; }
+    .icon-btn[aria-pressed="true"] { color: var(--paper); background: var(--graphite); }
+
+    .stage {
+      width: min(1280px, 100%); margin: 0 auto; padding: 14px 32px 32px;
+      display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 28px; align-items: start;
+    }
+    .machine-zone {
+      position: relative; height: 900px; min-width: 0; padding: 24px; perspective: 1400px;
+      border: 1px solid var(--line); border-radius: var(--radius-xl); background: rgba(251,248,241,.74); overflow: hidden;
+    }
+    .machine-zone::before {
+      content: ""; position: absolute; left: 50%; top: 54%; width: 460px; height: 460px; transform: translate(-50%,-50%);
+      border-radius: 50%; background: rgba(231,225,213,.42); pointer-events: none;
+    }
+    .machine {
+      position: absolute; z-index: 3; top: 8px; left: 50%; transform: translateX(-50%) rotateX(1deg);
+      width: 480px; height: 480px; filter: drop-shadow(0 24px 22px rgba(49,43,34,.18)); user-select: none;
+    }
+    .machine::before, .machine::after {
+      bottom: -12px; width: 46px; height: 18px; border-radius: 0 0 9px 9px;
+      background: #4A4F4E; box-shadow: none;
+    }
+    .machine::before { left: 48px; }
+    .machine::after { right: 48px; }
+    .machine-shell {
+      border-radius: 28px; background: linear-gradient(145deg, #F1ECE3 0%, #E7E1D5 58%, #DCD4C6 100%);
+      border: 1px solid #C9C2B5;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.86), inset 0 -8px 18px rgba(93,80,61,.1), 0 16px 28px rgba(49,43,34,.14);
+    }
+    .machine-shell::before { inset: 10px; border-radius: 22px; border-color: rgba(48,53,50,.07); }
+    .machine-brand { top: 4.2%; }
+    .machine-brand strong { font-size: 22px; font-weight: 600; letter-spacing: .08em; }
+    .machine-brand span { font-size: 9px; color: #858177; letter-spacing: .08em; }
+    .status-light { top: 5%; right: 8%; width: 9px; height: 9px; }
+    .machine-panel {
+      top: 13%; left: 7.5%; right: 7.5%; height: 42%; border-radius: var(--radius-lg); padding: 16px 18px 14px;
+      background: #303532; box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -7px 14px rgba(0,0,0,.22);
+      gap: 12px 18px;
+    }
+    .panel-display {
+      min-height: 42px; border-radius: var(--radius-sm); padding: 8px 12px;
+      background: #202522; box-shadow: inset 0 2px 6px rgba(0,0,0,.42);
+      font-size: 11px; color: #D3DCCB;
+    }
+    .display-pages { color: #98A39B; }
+    .knob-unit { gap: 5px; }
+    .knob-label { font-size: 13px; letter-spacing: .08em; color: #E1E5DF; }
+    .knob-row { gap: 8px; }
+    .step-btn {
+      width: 34px; height: 34px; flex-basis: 34px; border-radius: var(--radius-sm);
+      border-color: rgba(247,242,232,.22); background: rgba(255,255,255,.05); font-size: 18px;
+    }
+    .step-btn::before { inset: -5px; }
+    .step-btn:hover { background: rgba(255,255,255,.13); }
+    .knob {
+      width: 68px; height: 68px; flex-basis: 68px;
+      background:
+        repeating-conic-gradient(from -140deg, rgba(48,53,50,.42) 0deg 1.5deg, transparent 1.5deg 14deg),
+        radial-gradient(circle at 36% 30%, #E2E1DA 0%, #B8B7AF 56%, #96958F 100%);
+      box-shadow: 0 6px 10px rgba(0,0,0,.3), inset 0 2px 2px rgba(255,255,255,.52);
+    }
+    .knob::before { inset: 9px; background: radial-gradient(circle at 38% 32%, #DEDDD6, #B8B7AF 68%, #A8A7A1); }
+    .knob-indicator::after { top: 6px; height: 14px; }
+    .knob-value { font-size: 11px; color: #B9C2BA; }
+    .layout-switch { gap: 6px; }
+    .layout-btn {
+      min-height: 44px; border-radius: var(--radius-sm); border-color: rgba(247,242,232,.14);
+      background: rgba(255,255,255,.04); color: #C7CEC8; font-size: 12px; letter-spacing: .02em;
+    }
+    .layout-btn svg { width: 17px; height: 20px; }
+    .layout-btn:hover { background: rgba(255,255,255,.1); color: var(--paper-bright); }
+    .layout-btn[aria-pressed="true"] { color: var(--graphite); background: var(--cream); border-color: var(--cream); box-shadow: none; }
+    .paper-slot { top: 80%; height: 18px; border-radius: 5px; }
+    .print-btn {
+      width: 180px; height: 64px; border-radius: var(--radius-md); font-size: 17px;
+      background: linear-gradient(180deg, #D56547 0%, var(--orange) 62%, #B7482F 100%);
+      box-shadow: 0 6px 0 var(--orange-dark), 0 12px 18px rgba(104,45,29,.22), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .print-btn small { font-size: 8px; letter-spacing: .16em; }
+    .machine-footer { bottom: 4.8%; font-size: 8px; color: #7D796F; }
+    .vents i { width: 18px; background: rgba(48,53,50,.18); }
+
+    .paper-anchor { filter: drop-shadow(0 14px 12px rgba(49,43,34,.16)); }
+    .paper-roll { height: 400px; }
+    .poem-paper {
+      padding: 24px 26px 28px; background: var(--paper-bright);
+      box-shadow: inset 0 0 0 1px rgba(48,53,50,.04), 0 10px 18px rgba(49,43,34,.1);
+    }
+    .paper-topline { padding-bottom: 11px; margin-bottom: 16px; color: #7B776D; }
+    .paper-content { height: 280px; }
+    .paper-footer { margin-top: 18px; color: #7B776D; }
+    .paper-roll.floating-paper { filter: drop-shadow(0 22px 18px rgba(49,43,34,.24)); }
+    .paper-roll.floating-paper.is-dragging { filter: drop-shadow(0 30px 22px rgba(49,43,34,.3)); }
+
+    .paper-toolbar {
+      position: absolute; z-index: 8; left: 50%; bottom: 14px; transform: translateX(-50%);
+      width: min(440px, calc(100% - 48px)); padding: 8px 10px; border: 1px solid var(--line);
+      border-radius: var(--radius-md); background: rgba(251,248,241,.94); box-shadow: 0 8px 18px rgba(49,43,34,.08);
+    }
+    .page-nav { gap: 8px; font-size: 12px; color: var(--muted); }
+    .page-nav button {
+      width: 38px; height: 38px; border-radius: var(--radius-sm); border-color: var(--line);
+      color: var(--graphite); background: var(--paper); font-size: 20px;
+    }
+    .export-btn {
+      min-height: 40px; padding: 0 16px; border-radius: var(--radius-sm); border-color: var(--graphite);
+      color: var(--paper); background: var(--graphite); box-shadow: none; font-size: 13px;
+    }
+
+    .album-zone { position: sticky; top: 24px; padding-top: 8px; min-width: 0; }
+    .album {
+      width: 350px; min-height: 520px; border-radius: var(--radius-md); transform: rotate(.6deg);
+      background:
+        repeating-linear-gradient(0deg, rgba(48,53,50,.022) 0 1px, transparent 1px 22px),
+        #E3DAC8;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 18px 32px rgba(49,43,34,.16), inset 0 1px 0 rgba(255,255,255,.42);
+      outline: 2px solid transparent; outline-offset: 8px;
+    }
+    .album-clip {
+      top: -18px; width: 96px; height: 36px; border-radius: 7px 7px 12px 12px;
+      background: linear-gradient(180deg, #E5E7E2 0%, #B7BDB8 48%, #7E8681 100%);
+      border-color: rgba(48,53,50,.32); box-shadow: 0 5px 8px rgba(48,53,50,.18), inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .album-clip::after { bottom: 5px; width: 38px; height: 7px; }
+    .album-head { padding: 34px 22px 12px; font-size: 18px; font-weight: 600; letter-spacing: .04em; }
+    .album-count { min-width: 28px; height: 28px; font-size: 11px; }
+    .album-empty {
+      margin: 4px 20px 20px; min-height: 300px; padding: 24px 18px; border: 1px dashed rgba(48,53,50,.24);
+      border-radius: var(--radius-sm); background: rgba(255,253,248,.16); color: #625D52; font-size: 14px; line-height: 1.8;
+    }
+    .album-empty strong { font-size: 17px; font-weight: 600; margin-bottom: 6px; color: var(--graphite); }
+    .album-grid { gap: 12px; padding: 4px 20px 24px; }
+    .ticket-card { border-radius: 2px; box-shadow: 0 7px 13px rgba(49,43,34,.16); }
+    .ticket-card:hover { box-shadow: 0 12px 18px rgba(49,43,34,.2); }
+    .ticket-meta { font-size: 10px; }
+    .album.is-near { transform: rotate(.2deg) scale(1.01); outline-color: rgba(201,86,56,.34); }
+    .album.is-over { transform: rotate(0) scale(1.02); outline-color: rgba(201,86,56,.78); box-shadow: 0 0 0 8px rgba(201,86,56,.1), 0 18px 32px rgba(49,43,34,.18); }
+    .album-help { max-width: 310px; margin-top: 18px; color: var(--muted); font-size: 12px; }
+
+    dialog { border-radius: var(--radius-lg); background: var(--paper); }
+    .dialog-head { padding: 22px 24px 16px; }
+    .dialog-head h2 { font-size: 23px; font-weight: 600; }
+    .dialog-body { padding: 20px 24px 24px; }
+    .field label { font-weight: 500; }
+    .field input, .field textarea { border-radius: 10px; background: var(--paper-bright); }
+    .primary-btn, .secondary-btn { border-radius: 10px; }
+    #toast { border-radius: 10px; font-size: 13px; }
+    #toast button { border-radius: var(--radius-sm); }
+    @keyframes albumPulse { 0% { transform: rotate(.6deg) scale(1); } 45% { transform: rotate(0) scale(1.025); } 100% { transform: rotate(.6deg) scale(1); } }
+
+    @media (max-width: 980px) {
+      .topbar { grid-template-columns: 1fr auto; }
+      .flow-steps { grid-column: 1 / -1; grid-row: 2; justify-self: center; margin-top: -4px; }
+      .stage { grid-template-columns: 1fr; gap: 0; padding-top: 10px; }
+      .machine-zone { height: 900px; }
+      .album-zone { position: relative; top: auto; padding: 0 0 40px; display: flex; flex-direction: column; align-items: center; }
+      .album { width: min(100%, 420px); }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 16px 4px; gap: 10px; }
+      .brand { font-size: 15px; }
+      .brand-mark { width: 29px; height: 32px; }
+      .flow-steps { gap: 22px; margin-top: 0; font-size: 11px; }
+      .top-edit { min-height: 38px; padding: 0 12px; font-size: 12px; }
+      .icon-btn { width: 38px; height: 38px; }
+      .stage { padding: 8px 12px 96px; }
+      .machine-zone { height: 850px; padding: 14px; border-radius: 20px; }
+      .machine-zone::before { width: 340px; height: 340px; top: 40%; }
+      .machine { top: 6px; width: min(360px, calc(100vw - 48px)); height: 500px; }
+      .machine-shell { border-radius: 24px; }
+      .machine-shell::before { inset: 9px; border-radius: 19px; }
+      .machine::before, .machine::after { width: 38px; height: 15px; bottom: -9px; }
+      .machine::before { left: 36px; }
+      .machine::after { right: 36px; }
+      .machine-brand strong { font-size: 18px; }
+      .machine-brand span { font-size: 8px; }
+      .machine-panel { top: 13%; height: 42%; border-radius: 14px; padding: 13px 14px 11px; gap: 9px 10px; }
+      .panel-display { min-height: 38px; padding: 7px 10px; font-size: 10px; }
+      .knob-label { font-size: 12px; }
+      .knob-row { gap: 5px; }
+      .step-btn { width: 32px; height: 32px; flex-basis: 32px; font-size: 16px; }
+      .step-btn::before { inset: -6px; }
+      .knob { width: 56px; height: 56px; flex-basis: 56px; }
+      .knob::before { inset: 8px; }
+      .knob-indicator::after { top: 5px; height: 12px; }
+      .knob-value { font-size: 10px; }
+      .layout-switch { gap: 5px; }
+      .layout-btn { min-height: 44px; font-size: 11px; gap: 4px; }
+      .layout-btn svg { width: 15px; height: 18px; }
+      .paper-slot { height: 16px; }
+      .print-btn { width: 152px; height: 58px; font-size: 16px; border-radius: 12px; }
+      .print-btn small { display: none; }
+      .machine-footer { font-size: 7px; }
+      .vents i { width: 14px; }
+      .paper-anchor { width: 260px; --paper-total-height: 398px; }
+      .paper-roll { height: 360px; }
+      .poem-paper { padding: 18px 19px 24px; }
+      .paper-topline { padding-bottom: 9px; margin-bottom: 14px; font-size: 8px; }
+      .paper-content { height: 250px; }
+      .poem-paper[data-layout="fold"] .paper-content { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .fold-page + .fold-page { padding-left: 10px; }
+      .paper-footer { margin-top: 15px; font-size: 8px; }
+      .paper-toolbar {
+        position: fixed; z-index: 150; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+        width: auto; transform: none; padding: 7px 8px; background: rgba(251,248,241,.97);
+      }
+      .page-nav { gap: 6px; font-size: 11px; }
+      .page-nav button { width: 40px; height: 40px; }
+      .export-btn { min-height: 42px; padding: 0 14px; font-size: 12px; }
+      .album-zone { padding-bottom: 24px; }
+      .album { width: calc(100% - 8px); min-height: 390px; }
+      .album.has-tickets { min-height: 0; }
+      .album-head { padding: 32px 18px 10px; font-size: 17px; }
+      .album-empty { margin: 4px 16px 16px; min-height: 230px; font-size: 13px; }
+      .album-grid { padding: 4px 16px 20px; gap: 10px; }
+      .album-help { margin-top: 14px; }
+      .field-row { grid-template-columns: 1fr; }
+      .dialog-head, .dialog-body { padding-left: 20px; padding-right: 20px; }
+      #toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 380px) {
+      .machine { width: min(330px, calc(100vw - 40px)); height: auto; aspect-ratio: 330 / 470; }
+      .machine-brand span { display: none; }
+      .knob { width: 52px; height: 52px; flex-basis: 52px; }
+      .step-btn { width: 30px; height: 30px; flex-basis: 30px; }
+      .layout-btn svg { display: none; }
+      .paper-anchor { width: 246px; }
+      .machine-zone { height: 820px; }
+    }
+    @media (max-width: 350px) {
+      .machine-panel { padding-left: 10px; padding-right: 10px; }
+      .knob { width: 48px; height: 48px; flex-basis: 48px; }
+      .step-btn { width: 28px; height: 28px; flex-basis: 28px; }
+      .knob-row { gap: 3px; }
+      .layout-btn { font-size: 10px; }
+      .poem-paper[data-layout="fold"] .paper-content { gap: 10px; }
+      .fold-page + .fold-page { padding-left: 10px; }
+    }
+    @media (max-height: 500px) and (max-width: 900px) {
+      .machine-zone { height: 900px; }
+      .paper-toolbar { position: absolute; left: 50%; right: auto; bottom: 14px; width: min(440px, calc(100% - 48px)); transform: translateX(-50%); }
+    }
+
+    /* Spatial workshop refinement: clear controls, bounded album, tactile machine. */
+    .machine-zone { height: 920px; }
+    .machine {
+      --rx: 1deg; --ry: 0deg; transform-style: preserve-3d;
+      transform: translateX(-50%) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform .35s var(--ease);
+    }
+    .machine-side {
+      position: absolute; z-index: 0; inset: 9px -13px -13px 10px; border-radius: 28px;
+      background: linear-gradient(125deg, #D8D0C2 0 57%, #B8AE9D 57% 82%, #9F9687 82% 100%);
+      box-shadow: 10px 16px 25px rgba(49,43,34,.2), inset 0 1px 0 rgba(255,255,255,.45);
+      transform: translateZ(-2px);
+    }
+    .machine-shell {
+      z-index: 1; border-radius: 28px; border-color: #C8BFB0;
+      background:
+        radial-gradient(circle at 22% 0%, rgba(255,255,255,.76), transparent 34%),
+        linear-gradient(145deg, #F4EFE6 0%, #E9E3D7 56%, #D9D1C2 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.92), inset 0 -9px 18px rgba(93,80,61,.13),
+        inset 9px 0 16px rgba(255,255,255,.22), 0 2px 0 rgba(255,255,255,.55);
+      transform: translateZ(1px);
+    }
+    .machine-shell::before { inset: 10px; border-radius: 22px; border-color: rgba(48,53,50,.08); }
+    .machine-shell::after {
+      content: ""; position: absolute; z-index: 0; left: 26px; right: 26px; top: 8px; height: 38px;
+      border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.54), transparent);
+      pointer-events: none;
+    }
+    .screw {
+      position: absolute; z-index: 5; width: 7px; height: 7px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #F7F3EA, #A9A294 68%, #80796D);
+      box-shadow: 0 1px 1px rgba(255,255,255,.7), 0 1px 2px rgba(48,53,50,.28);
+    }
+    .screw::after {
+      content: ""; position: absolute; left: 1.5px; right: 1.5px; top: 3px; height: 1px;
+      background: rgba(48,53,50,.48); transform: rotate(-28deg);
+    }
+    .screw-tl { top: 15px; left: 15px; }
+    .screw-tr { top: 15px; right: 15px; }
+    .screw-bl { bottom: 15px; left: 15px; }
+    .screw-br { bottom: 15px; right: 15px; }
+    .machine-panel {
+      position: absolute; isolation: isolate; overflow: visible;
+      top: 12%; left: 7.5%; right: 7.5%; height: 34%; padding: 12px 16px 11px;
+      grid-template-rows: auto minmax(0, 1fr); gap: 8px 18px; border-radius: 15px;
+      border: 1px solid rgba(255,255,255,.1);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(255,255,255,.13), transparent 42%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, rgba(255,255,255,0) 1px 3px),
+        linear-gradient(155deg, #3D4548 0%, #2B3235 56%, #1E2427 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18), inset 0 -8px 16px rgba(0,0,0,.34),
+        inset 2px 0 5px rgba(255,255,255,.04), 0 1px 0 rgba(255,255,255,.64),
+        0 5px 12px rgba(28,32,33,.16);
+    }
+    .machine-panel::before {
+      content: ""; position: absolute; z-index: 0; inset: 0; border-radius: inherit;
+      border: 1px solid rgba(255,255,255,.055); box-shadow: inset 0 0 0 3px rgba(0,0,0,.08);
+      pointer-events: none;
+    }
+    .machine-panel::after {
+      content: ""; position: absolute; z-index: 0; inset: 0; border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255,255,255,.09), rgba(255,255,255,0) 36%);
+      pointer-events: none;
+    }
+    .machine-panel > * { position: relative; z-index: 1; min-width: 0; }
+    .panel-display {
+      min-height: 34px; padding: 6px 11px; border-radius: 7px;
+      border: 1px solid rgba(173,194,180,.16); line-height: 1.2;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, rgba(255,255,255,0) 1px 3px),
+        linear-gradient(180deg, #18201F 0%, #101615 100%);
+      box-shadow: inset 0 2px 7px rgba(0,0,0,.66), 0 1px 0 rgba(255,255,255,.1);
+      color: #D6E1CE; text-shadow: 0 0 8px rgba(174,199,151,.22);
+    }
+    .panel-display::after {
+      content: ""; position: absolute; z-index: 0; inset: 0; border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), transparent 48%);
+      pointer-events: none;
+    }
+    .display-state, .display-pages { position: relative; z-index: 1; }
+    .knob-unit { gap: 3px; justify-content: flex-start; }
+    .knob-label { color: #E4E8E2; line-height: 1.2; }
+    .knob-value { color: #BCC6BF; line-height: 1.2; }
+    .knob-row { gap: 6px; }
+    .step-btn {
+      width: 30px; height: 30px; flex-basis: 30px; border-radius: 8px;
+      color: #E5E9E3; border-color: rgba(247,242,232,.2);
+      background: linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+      box-shadow: 0 2px 0 rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.12);
+    }
+    .step-btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.19), rgba(255,255,255,.07)); }
+    .knob {
+      width: 58px; height: 58px; flex-basis: 58px;
+      background:
+        repeating-conic-gradient(from -140deg, rgba(28,33,35,.62) 0deg 1.5deg, transparent 1.5deg 12deg),
+        radial-gradient(circle at 34% 27%, #F4F3ED 0%, #CAC9C1 48%, #93928C 100%);
+      border-color: rgba(255,255,255,.42);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.24), 0 7px 12px rgba(0,0,0,.42),
+        inset 0 2px 2px rgba(255,255,255,.72), inset 0 -3px 4px rgba(0,0,0,.24);
+    }
+    .knob::before {
+      inset: 7px;
+      background:
+        repeating-conic-gradient(from 20deg, rgba(48,53,50,.035) 0deg 2deg, transparent 2deg 6deg),
+        radial-gradient(circle at 36% 30%, rgba(255,255,255,.62), transparent 38%),
+        radial-gradient(circle at 38% 32%, #E7E6DF, #BDBCB5 70%, #A3A29C);
+      border-color: rgba(48,53,50,.2);
+      box-shadow: inset 0 -1px 2px rgba(48,53,50,.2), inset 0 1px 1px rgba(255,255,255,.56);
+    }
+    .knob-indicator::after { background: var(--orange); box-shadow: 0 0 0 1px rgba(255,255,255,.16); }
+    .font-controls { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+    .font-stepper { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+    .font-step {
+      width: 26px; height: 26px; padding: 0; border-radius: 6px; border: 1px solid rgba(173,194,180,.2);
+      color: #D6E1CE; background: rgba(255,255,255,.055); font: 600 10px/1 var(--font-ui);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.07); transition: background .18s, border-color .18s;
+    }
+    .font-step:hover { background: rgba(255,255,255,.12); border-color: rgba(173,194,180,.34); }
+    .font-size-readout { min-width: 38px; color: #D6E1CE; font: 11px/1 var(--font-mono); text-align: center; }
+    .font-size-readout small { margin-left: 1px; color: #8F9D93; font-size: 8px; }
+    .font-auto {
+      height: 24px; padding: 0 6px; border-radius: 6px; border: 1px solid rgba(173,194,180,.16);
+      color: #9EAEA3; background: transparent; font-size: 9px; line-height: 1; transition: color .18s, background .18s, border-color .18s;
+    }
+    .font-auto:hover { color: #D6E1CE; background: rgba(255,255,255,.07); }
+    .font-auto[aria-pressed="true"] { color: #F0C7B9; border-color: rgba(217,90,60,.42); background: rgba(217,90,60,.12); }
+    .layout-tray { position: absolute; z-index: 4; top: 49%; left: 7.5%; right: 7.5%; }
+    .layout-caption {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin: 0 2px 6px; color: var(--graphite); font-size: 11px; font-weight: 600; letter-spacing: .04em;
+    }
+    .layout-caption span:last-child { color: var(--muted); font-size: 10px; font-weight: 400; letter-spacing: 0; }
+    .layout-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .layout-btn {
+      min-height: 44px; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 9px;
+      color: var(--muted); background: rgba(255,253,248,.56); box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+      font-size: 12px; letter-spacing: .02em;
+    }
+    .layout-btn svg { width: 16px; height: 19px; }
+    .layout-btn:hover { color: var(--graphite); background: var(--paper-bright); }
+    .layout-btn[aria-pressed="true"] {
+      color: #FFF9F3; background: var(--graphite); border-color: var(--graphite);
+      box-shadow: 0 3px 7px rgba(48,53,50,.2), inset 0 1px 0 rgba(255,255,255,.14);
+    }
+    .action-zone { position: absolute; z-index: 7; top: 65.5%; left: 7.5%; right: 7.5%; display: grid; justify-items: center; }
+    .print-btn {
+      position: relative; top: auto; left: auto; display: block; margin: 0 auto; transform: none;
+      width: 180px; height: 62px; border-radius: 13px;
+      background: linear-gradient(180deg, #DA684A 0%, var(--orange) 58%, #B7482F 100%);
+      box-shadow: 0 6px 0 var(--orange-dark), 0 12px 18px rgba(104,45,29,.22), inset 0 1px 0 rgba(255,255,255,.32);
+    }
+    .print-btn:active, body[data-state="printing"] .print-btn {
+      transform: translateY(6px); box-shadow: 0 1px 0 var(--orange-dark), 0 6px 11px rgba(104,45,29,.2), inset 0 1px 0 rgba(255,255,255,.2);
+    }
+    .action-hint { margin-top: 9px; color: var(--muted); font-size: 10px; line-height: 1.4; text-align: center; }
+    .paper-slot {
+      top: 84%; height: 19px; border-radius: 5px;
+      background: linear-gradient(180deg, #141918 0%, #414945 46%, #222825 52%, #0F1413 100%);
+      box-shadow: 0 1px 0 rgba(255,255,255,.72), 0 -1px 0 rgba(48,53,50,.24), inset 0 3px 5px rgba(0,0,0,.72);
+    }
+    .paper-slot::before {
+      content: ""; position: absolute; z-index: 2; left: 7%; right: 7%; top: -2px; height: 3px; border-radius: 3px;
+      background: linear-gradient(180deg, #E8E4DA, #8D938E); opacity: .72;
+    }
+    .paper-slot::after { top: 6px; height: 2px; background: rgba(247,242,232,.2); }
+    .machine-footer { z-index: 4; bottom: 4.4%; }
+    body[data-state="printing"] .machine.is-priming { animation: machinePrime .18s var(--ease); }
+    body[data-state="printing"] .machine.is-feeding { animation: machineHum .16s steps(2, end) infinite; }
+    @keyframes machinePrime {
+      0%, 100% { transform: translateX(-50%) rotateX(var(--rx)) rotateY(var(--ry)); }
+      32% { transform: translateX(-50%) translateY(1.5px) rotateX(calc(var(--rx) + .35deg)) rotateY(var(--ry)); }
+      68% { transform: translateX(-50%) translateY(-.6px) rotateX(calc(var(--rx) - .15deg)) rotateY(var(--ry)); }
+    }
+    @keyframes machineHum {
+      0%, 100% { transform: translateX(-50%) rotateX(var(--rx)) rotateY(var(--ry)); }
+      50% { transform: translateX(calc(-50% + .55px)) rotateX(var(--rx)) rotateY(var(--ry)); }
+    }
+
+    .album {
+      width: 350px; height: 520px; min-height: 0; display: flex; flex-direction: column;
+      transform: rotate(.6deg); transform-origin: 50% 0;
+    }
+    .album-head { flex: 0 0 auto; }
+    .album-scroll {
+      flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+      scrollbar-width: thin; scrollbar-color: rgba(48,53,50,.28) transparent;
+      border-radius: 0 0 11px 11px;
+    }
+    .album-scroll::-webkit-scrollbar { width: 6px; }
+    .album-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(48,53,50,.24); }
+    .album-empty { height: calc(100% - 20px); min-height: 0; margin: 4px 16px 16px; }
+    .album-grid { padding: 4px 18px 22px; }
+    .album-scroll-hint {
+      flex: 0 0 auto; padding: 0 16px 11px; color: var(--muted); font-size: 10px; text-align: center; letter-spacing: .04em;
+    }
+    .album-scroll-hint[hidden] { display: none; }
+    .album.has-tickets .album-scroll { background: linear-gradient(90deg, rgba(48,53,50,.025), transparent 12%, transparent 88%, rgba(48,53,50,.025)); }
+
+    @media (max-width: 980px) {
+      .machine-zone { height: 920px; }
+      .album { width: min(100%, 420px); height: 520px; }
+    }
+    @media (max-width: 600px) {
+      .machine-zone { height: 860px; }
+      .machine-side { inset: 7px -10px -10px 8px; border-radius: 24px; }
+      .machine-shell { border-radius: 24px; }
+      .machine-shell::before { inset: 9px; border-radius: 19px; }
+      .screw-tl, .screw-tr { top: 12px; }
+      .screw-bl, .screw-br { bottom: 12px; }
+      .screw-tl, .screw-bl { left: 12px; }
+      .screw-tr, .screw-br { right: 12px; }
+      .machine-panel { top: 12%; height: 34%; padding: 11px 14px 10px; gap: 8px 10px; border-radius: 14px; }
+      .panel-display { min-height: 34px; padding: 6px 9px; gap: 4px; }
+      .font-step { width: 24px; height: 24px; }
+      .font-size-readout { min-width: 34px; font-size: 10px; }
+      .font-auto { height: 22px; padding: 0 4px; font-size: 8px; }
+      .knob-row { gap: 4px; }
+      .step-btn { width: 30px; height: 30px; flex-basis: 30px; }
+      .knob { width: 54px; height: 54px; flex-basis: 54px; }
+      .layout-tray { top: 49%; }
+      .layout-caption { margin-bottom: 5px; font-size: 10px; }
+      .layout-caption span:last-child { font-size: 9px; }
+      .layout-btn { min-height: 42px; padding: 0 4px; font-size: 11px; }
+      .action-zone { top: 65.5%; }
+      .print-btn { width: 156px; height: 56px; border-radius: 12px; }
+      .action-hint { margin-top: 8px; font-size: 9px; }
+      .paper-slot { top: 84.5%; height: 16px; }
+      .album { width: calc(100% - 8px); height: 500px; }
+      .album-grid { padding: 4px 16px 20px; }
+      .album-empty { margin: 4px 14px 14px; }
+    }
+    @media (max-width: 380px) {
+      .machine-zone { height: 830px; }
+      .machine-panel { top: 11.5%; height: 35%; padding: 9px 11px 8px; gap: 7px 8px; }
+      .panel-display { min-height: 31px; padding: 5px 8px; font-size: 9px; gap: 3px; }
+      .display-state { max-width: 52px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .knob-label { font-size: 11px; }
+      .knob-value { font-size: 9px; }
+      .knob-row { gap: 3px; }
+      .step-btn { width: 27px; height: 27px; flex-basis: 27px; }
+      .knob { width: 47px; height: 47px; flex-basis: 47px; }
+      .layout-tray { top: 49%; }
+      .layout-btn { min-height: 40px; font-size: 10px; }
+      .action-zone { top: 66%; }
+      .print-btn { width: 148px; height: 52px; font-size: 15px; }
+      .action-hint { margin-top: 7px; }
+      .paper-slot { top: 86%; }
+      .album { height: 480px; }
+    }
+    @media (max-width: 350px) {
+      .machine-panel { padding-left: 9px; padding-right: 9px; }
+      .display-state { max-width: 42px; }
+      .font-step { width: 22px; height: 22px; }
+      .font-size-readout { min-width: 30px; }
+      .font-auto { padding: 0 3px; }
+      .knob-row { gap: 2px; }
+      .step-btn { width: 26px; height: 26px; flex-basis: 26px; }
+      .knob { width: 44px; height: 44px; flex-basis: 44px; }
+      .layout-caption span:last-child { display: none; }
+      .album-grid { grid-template-columns: 1fr; }
+      .ticket-thumb { aspect-ratio: auto; }
+    }
+    @media (max-height: 500px) and (max-width: 900px) {
+      .machine-zone { height: 920px; }
+    }
+
+    /* Reworked workbench: physical props, printed artifacts, material contrast. */
+    .machine-zone {
+      background:
+        radial-gradient(ellipse at 48% 10%, rgba(255,253,248,.82) 0%, rgba(255,253,248,0) 46%),
+        repeating-linear-gradient(90deg, rgba(75,62,45,.026) 0 1px, rgba(75,62,45,0) 1px 5px),
+        repeating-linear-gradient(0deg, rgba(75,62,45,.02) 0 1px, rgba(75,62,45,0) 1px 7px),
+        linear-gradient(180deg, #DED8CC 0%, #D2CABC 54%, #C5BBAA 100%);
+      border-color: #BDB3A1;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.66), inset 0 -22px 34px rgba(75,62,45,.13);
+    }
+    .machine-zone::before {
+      left: 50%; top: 40%; width: 640px; height: 640px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,253,248,.54) 0%, rgba(255,253,248,.16) 42%, rgba(255,253,248,0) 70%);
+    }
+    .machine-zone::after {
+      content: ""; position: absolute; z-index: 9; left: 0; right: 0; bottom: 0; height: 15px; pointer-events: none;
+      background: linear-gradient(180deg, #B8AE9D, #9F9585); border-top: 1px solid rgba(255,255,255,.4);
+      box-shadow: inset 0 4px 8px rgba(75,62,45,.16);
+    }
+    .desk-prop { position: absolute; z-index: 2; pointer-events: none; user-select: none; }
+    .loose-note {
+      left: 24px; top: 34px; width: 152px; padding: 16px 15px 13px; transform: rotate(-3deg);
+      color: #5E563F; background: #EBDDA8; border: 1px solid rgba(120,101,58,.24);
+      box-shadow: 5px 8px 14px rgba(75,62,45,.16), inset 0 1px 0 rgba(255,255,255,.42);
+    }
+    .loose-note::before {
+      content: ""; position: absolute; left: 50%; top: -8px; width: 52px; height: 17px; transform: translateX(-50%) rotate(2deg);
+      background: rgba(247,242,232,.58); border-left: 1px dashed rgba(120,101,58,.18); border-right: 1px dashed rgba(120,101,58,.18);
+    }
+    .loose-note span { display: block; margin-bottom: 8px; color: #8A7440; font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+    .loose-note p { margin: 0; font: 14px/1.75 var(--font-poem); }
+    .loose-note i { display: block; margin-top: 9px; color: #9A8653; font: normal 9px var(--font-mono); text-align: right; }
+    .paper-stack {
+      left: 34px; bottom: 104px; width: 108px; height: 74px; padding: 14px 12px; transform: rotate(-7deg);
+      background: #F8F4EB; border: 1px solid #C6BBA7;
+      box-shadow: 3px 4px 0 #E4DCCD, 6px 8px 0 #F1EBDF, 10px 14px 18px rgba(75,62,45,.16);
+    }
+    .paper-stack i { display: block; height: 3px; margin-bottom: 7px; border-radius: 2px; background: rgba(48,53,50,.18); }
+    .paper-stack i:nth-child(2) { width: 78%; }
+    .paper-stack i:nth-child(3) { width: 56%; }
+    .date-stamp {
+      right: 30px; bottom: 112px; width: 88px; height: 60px; display: grid; place-content: center; gap: 2px;
+      transform: rotate(8deg); color: #9F412A; border: 2px solid rgba(159,65,42,.78); border-radius: 6px;
+      box-shadow: inset 0 0 0 3px rgba(159,65,42,.08); opacity: .76; text-align: center;
+    }
+    .date-stamp b { font: 18px/1.1 var(--font-mono); letter-spacing: .04em; }
+    .date-stamp span { font-size: 9px; letter-spacing: .16em; }
+    .paper-clip {
+      right: 58px; top: 48px; width: 18px; height: 56px; border: 2px solid #7E8681; border-radius: 11px;
+      transform: rotate(18deg); box-shadow: 2px 3px 4px rgba(48,53,50,.18), inset 1px 1px 0 rgba(255,255,255,.55);
+    }
+    .paper-clip::after {
+      content: ""; position: absolute; left: 3px; top: 7px; width: 8px; height: 34px; border: 1.5px solid #7E8681; border-radius: 7px;
+    }
+
+    .machine-side::after {
+      content: ""; position: absolute; right: 2px; top: 44px; bottom: 42px; width: 5px; border-radius: 4px;
+      background: repeating-linear-gradient(180deg, rgba(48,53,50,.34) 0 2px, rgba(48,53,50,0) 2px 7px);
+      opacity: .65;
+    }
+    .machine-shell {
+      background:
+        radial-gradient(circle at 22% 0%, rgba(255,255,255,.78), transparent 34%),
+        repeating-linear-gradient(0deg, rgba(48,53,50,.018) 0 1px, rgba(48,53,50,0) 1px 4px),
+        linear-gradient(145deg, #F4EFE6 0%, #E9E3D7 56%, #D9D1C2 100%);
+    }
+    .machine-panel { overflow: visible; }
+    .machine-panel::after {
+      content: ""; position: absolute; z-index: 0; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(125deg, rgba(255,255,255,.075), rgba(255,255,255,0) 38%);
+    }
+
+    .poem-paper {
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255,255,255,.72), transparent 32%),
+        linear-gradient(145deg, #FFFDF8, #F8F3E9);
+      box-shadow: inset 0 0 0 1px rgba(48,53,50,.05), inset -5px 0 10px rgba(93,80,61,.05), 0 12px 22px rgba(49,43,34,.16);
+      text-shadow: 0 0 .35px rgba(36,39,35,.22);
+    }
+    .poem-paper::before {
+      content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: .34;
+      background-image:
+        radial-gradient(circle, rgba(93,80,61,.2) .45px, rgba(93,80,61,0) .65px),
+        radial-gradient(circle, rgba(255,255,255,.8) .5px, rgba(255,255,255,0) .7px);
+      background-position: 0 0, 2px 3px; background-size: 5px 5px, 7px 7px;
+    }
+    .poem-paper::after {
+      content: ""; position: absolute; z-index: 3; right: -1px; bottom: -1px; width: 52px; height: 52px; pointer-events: none;
+      clip-path: polygon(100% 0, 100% 100%, 0 100%);
+      background: linear-gradient(135deg, rgba(255,255,255,0) 48%, rgba(93,80,61,.13) 49%, rgba(255,255,255,.66) 53%, rgba(93,80,61,.08) 100%);
+    }
+    .paper-topline, .paper-content, .paper-footer { position: relative; z-index: 2; }
+    .paper-reg { position: absolute; z-index: 3; width: 9px; height: 9px; border-color: rgba(201,86,56,.58); border-style: solid; opacity: .72; pointer-events: none; }
+    .reg-tl { left: 8px; top: 8px; border-width: 1px 0 0 1px; }
+    .reg-tr { right: 8px; top: 8px; border-width: 1px 1px 0 0; }
+    .reg-bl { left: 8px; bottom: 8px; border-width: 0 0 1px 1px; }
+    .reg-br { right: 8px; bottom: 8px; border-width: 0 1px 1px 0; }
+    .paper-footer { align-items: center; }
+    .paper-barcode {
+      width: 52px; height: 10px; opacity: .62;
+      background: repeating-linear-gradient(90deg, #4A4740 0 1px, transparent 1px 3px, #4A4740 3px 5px, transparent 5px 6px, #4A4740 6px 7px, transparent 7px 10px);
+    }
+
+    .album {
+      background:
+        repeating-linear-gradient(90deg, rgba(48,53,50,.038) 0 1px, rgba(48,53,50,0) 1px 4px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.09) 0 1px, rgba(255,255,255,0) 1px 5px),
+        linear-gradient(145deg, #D8CFBB 0%, #C8BDA6 58%, #B8AB91 100%);
+      border-color: #A99C84;
+      box-shadow: 16px 22px 34px rgba(49,43,34,.2), inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 7px rgba(247,242,232,.12);
+    }
+    .album::before {
+      content: ""; position: absolute; z-index: 4; inset: 9px; border: 1px dashed rgba(80,66,48,.3); border-radius: 9px; pointer-events: none;
+    }
+    .album::after {
+      content: ""; position: absolute; z-index: 4; right: -5px; bottom: -5px; width: 27px; height: 27px;
+      border-right: 3px solid #8C8170; border-bottom: 3px solid #8C8170; border-radius: 0 0 8px 0; opacity: .55; pointer-events: none;
+    }
+    .album-head, .album-scroll, .album-scroll-hint { position: relative; z-index: 1; }
+    .album-clip {
+      background: linear-gradient(180deg, #F4F5F1 0%, #C2C7C3 38%, #8B938E 70%, #69716D 100%);
+      box-shadow: 0 7px 10px rgba(48,53,50,.24), inset 0 2px 0 rgba(255,255,255,.8), inset 0 -2px 2px rgba(48,53,50,.2);
+    }
+    .ticket-card { border: 1px solid rgba(198,187,167,.72); background: linear-gradient(145deg, #FFFDF8, #F8F3E9); }
+    .ticket-card:hover { box-shadow: 0 14px 20px rgba(49,43,34,.24); }
+
+    @media (max-width: 1180px) {
+      .loose-note, .paper-clip { display: none; }
+    }
+    @media (max-width: 980px) {
+      .paper-stack { left: 22px; bottom: 100px; }
+      .date-stamp { right: 22px; bottom: 106px; }
+    }
+    @media (max-width: 600px) {
+      .machine-zone::after { height: 11px; }
+      .paper-stack { left: 7px; bottom: 88px; width: 74px; height: 52px; padding: 10px 9px; opacity: .92; }
+      .paper-stack i { height: 2px; margin-bottom: 5px; }
+      .date-stamp { right: 7px; bottom: 94px; width: 64px; height: 45px; border-width: 1.5px; opacity: .68; }
+      .date-stamp b { font-size: 14px; }
+      .date-stamp span { font-size: 7px; }
+      .paper-barcode { width: 42px; height: 9px; }
+    }
+    @media (max-width: 380px) {
+      .date-stamp { right: 4px; bottom: 90px; width: 58px; height: 41px; }
+      .paper-stack { left: 4px; bottom: 84px; width: 66px; height: 47px; }
+    }
+    @media (max-width: 600px) {
+      .top-actions { gap: 6px; }
+    }
+    @media (max-width: 380px) {
+      .topbar { padding-left: 12px; padding-right: 12px; gap: 8px; }
+      .brand { font-size: 14px; gap: 7px; }
+      .brand-mark { width: 28px; height: 32px; }
+      .top-actions { gap: 5px; }
+      .top-edit { min-height: 34px; padding: 0 10px; font-size: 12px; }
+      .icon-btn { width: 34px; height: 34px; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (max-width: 980px) {
+      .topbar { grid-template-columns: 1fr auto 1fr; padding: 6px 16px 2px; gap: 10px; }
+      .brand { font-size: 14px; gap: 7px; }
+      .brand-mark { width: 26px; height: 30px; }
+      .flow-steps { grid-column: auto; grid-row: auto; justify-self: center; margin-top: 0; gap: 14px; font-size: 10px; }
+      .top-edit { min-height: 32px; padding: 0 10px; font-size: 11px; }
+      .icon-btn { width: 32px; height: 32px; }
+      .stage { grid-template-columns: minmax(0, 1fr) minmax(200px, 250px); gap: 12px; padding: 4px 16px 16px; align-items: start; }
+      .machine-zone { height: 860px; padding: 14px; }
+      .machine { top: 6px; width: min(360px, calc(100% - 36px)); height: 500px; }
+      .album-zone { position: sticky; top: 8px; padding: 26px 0 16px; display: flex; flex-direction: column; align-items: stretch; }
+      .album { width: 100%; height: calc(100vh - 92px); min-height: 210px; max-height: 340px; transform: rotate(.3deg); }
+      .album-head { padding: 28px 14px 8px; font-size: 15px; }
+      .album-count { min-width: 24px; height: 24px; }
+      .album-empty { margin: 4px 12px 12px; min-height: 0; padding: 16px 12px; font-size: 12px; }
+      .album-empty strong { font-size: 14px; }
+      .album-grid { padding: 4px 12px 16px; gap: 8px; }
+      .album-help { display: none; }
+      .paper-toolbar { position: absolute; left: 50%; right: auto; bottom: 14px; width: min(400px, calc(100% - 32px)); transform: translateX(-50%); }
+    }
+
+    /* Accessibility refinement: readable print and comfortable touch targets. */
+    :root { --muted: #67685F; }
+    .machine-brand span, .machine-footer { color: #6F6B62; }
+    .paper-topline, .paper-footer { color: #726E65; }
+    .flow-step b { color: #7B776D; }
+    .tear-grip::after { content: ""; position: absolute; inset: -3px 0; }
+    .print-btn { background: linear-gradient(180deg, #C24E34 0%, #B7482F 58%, #9F3A26 100%); }
+    @media (max-width: 600px) {
+      .brand { min-height: 44px; }
+      .top-edit { min-height: 44px; }
+      .icon-btn { width: 44px; height: 44px; }
+      .layout-btn { min-height: 44px; }
+      .page-nav button { width: 44px; height: 44px; }
+      .export-btn { min-height: 44px; }
+      .step-btn::before { inset: -7px; }
+      .font-controls { gap: 6px; }
+      .font-stepper { gap: 4px; }
+      .font-step { width: 40px; height: 40px; }
+      .font-size-readout { min-width: 30px; }
+      .font-auto { min-width: 40px; height: 40px; }
+      .font-step, .font-auto { position: relative; }
+      .font-step::before, .font-auto::before { content: ""; position: absolute; inset: -2px; border-radius: 8px; }
+    }
+    @media (max-width: 380px) {
+      .font-controls { gap: 6px; }
+      .font-size-readout { min-width: 26px; }
+      .display-state { max-width: 38px; }
+      .step-btn { width: 28px; height: 28px; flex-basis: 28px; }
+      .step-btn::before { inset: -8px; }
+      .knob { width: 42px; height: 42px; flex-basis: 42px; }
+      .knob-row { gap: 2px; }
+    }
+    @media (max-width: 350px) {
+      .font-step { width: 40px; height: 40px; }
+      .font-step::before { inset: -2px; }
+      .font-auto { min-width: 40px; height: 40px; }
+      .font-auto::before { inset: -2px; }
+      .step-btn { width: 26px; height: 26px; flex-basis: 26px; }
+      .step-btn::before { inset: -9px; }
+      .knob { width: 40px; height: 40px; flex-basis: 40px; }
+      .knob::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
+    }
+    @media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) and (max-width: 980px) {
+      .top-edit { min-height: 40px; }
+      .icon-btn { width: 40px; height: 40px; }
+      .album { height: calc(100vh - 100px); }
+    }
+  </style>
+</head>
+<body data-state="ready" class="is-loading">
+  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="正在准备诗歌小票机">
+    <div class="loader-card">
+      <div class="loader-scene" aria-hidden="true">
+        <div class="loader-machine">
+          <span class="loader-brand">诗</span>
+          <span class="loader-led"></span>
+          <span class="loader-slot"></span>
+          <span class="loader-paper"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <div class="loader-copy"><strong>正在准备诗签</strong><span>POEM RECEIPT</span></div>
+      <div class="loader-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <div class="app" id="app" aria-busy="true">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="诗歌小票机首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 28" fill="none"><path d="M5 2.5h14v20l-2.3-1.6-2.4 1.6-2.3-1.6L9.6 22.5 7.3 20.9 5 22.5v-20Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 7.5h7M8.5 11h7M8.5 14.5h4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span>诗歌小票机</span>
+      </a>
+      <nav class="flow-steps" aria-label="制作流程">
+        <span class="flow-step" data-phase="print" aria-current="step"><b>01</b>打印</span>
+        <span class="flow-step" data-phase="tear"><b>02</b>撕开</span>
+        <span class="flow-step" data-phase="collect"><b>03</b>收藏</span>
+      </nav>
+      <div class="top-actions">
+        <button class="top-edit" id="editBtn" type="button">写诗</button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="查看使用帮助">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M9.8 9a2.3 2.3 0 1 1 3.4 2c-.8.4-1.2.9-1.2 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".9" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="开启声音" aria-pressed="false">
+          <svg id="soundIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4v-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m17 9 4 6m0-6-4 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <section class="machine-zone" aria-label="诗歌小票机与出纸区域">
+        <div class="desk-prop loose-note" aria-hidden="true"><span>今日一句</span><p>把字距调大一点，<br>让句子呼吸。</p><i id="deskNoteDate">-- / --</i></div>
+        <div class="desk-prop paper-stack" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="desk-prop date-stamp" aria-hidden="true"><b id="deskStampDate">--.--</b><span>已 印 刷</span></div>
+        <div class="desk-prop paper-clip" aria-hidden="true"></div>
+        <div class="machine" id="machine">
+          <div class="machine-side" aria-hidden="true"></div>
+          <div class="machine-shell">
+            <i class="screw screw-tl" aria-hidden="true"></i><i class="screw screw-tr" aria-hidden="true"></i>
+            <i class="screw screw-bl" aria-hidden="true"></i><i class="screw screw-br" aria-hidden="true"></i>
+            <div class="machine-brand"><strong>诗歌小票机</strong><span>POEM RECEIPT</span></div>
+            <div class="status-light" aria-hidden="true"></div>
+            <div class="machine-panel">
+              <div class="panel-display" aria-live="polite">
+                <span class="display-state" id="displayState">就绪</span>
+                <div class="font-controls" role="group" aria-label="诗签字号">
+                  <div class="font-stepper">
+                    <button class="font-step" id="fontMinus" type="button" aria-label="减小字号">A−</button>
+                    <span class="font-size-readout" id="fontSizeValue" aria-label="当前字号">20<small>px</small></span>
+                    <button class="font-step" id="fontPlus" type="button" aria-label="增大字号">A+</button>
+                  </div>
+                  <button class="font-auto" id="fontAutoBtn" type="button" aria-pressed="true" title="按标题、正文与署名字数自动推荐字号">自动</button>
+                </div>
+                <span class="display-pages" id="displayPages">01 / 01</span>
+              </div>
+              <div class="knob-unit">
+                <span class="knob-label" id="letterLabel">字距</span>
+                <div class="knob-row">
+                  <button class="step-btn" type="button" data-step="letter" data-dir="-1" aria-label="减小字距">−</button>
+                  <div class="knob" id="letterKnob" role="slider" tabindex="0" aria-labelledby="letterLabel" aria-valuemin="0" aria-valuemax="60" aria-valuenow="20" aria-valuetext="字距 0.20em"><span class="knob-indicator"></span></div>
+                  <button class="step-btn" type="button" data-step="letter" data-dir="1" aria-label="增大字距">+</button>
+                </div>
+                <span class="knob-value" id="letterValue">0.20 em</span>
+              </div>
+              <div class="knob-unit">
+                <span class="knob-label" id="lineLabel">列距</span>
+                <div class="knob-row">
+                  <button class="step-btn" type="button" data-step="line" data-dir="-1" aria-label="减小列距">−</button>
+                  <div class="knob" id="lineKnob" role="slider" tabindex="0" aria-labelledby="lineLabel" aria-valuemin="140" aria-valuemax="220" aria-valuenow="180" aria-valuetext="列距 1.80"><span class="knob-indicator"></span></div>
+                  <button class="step-btn" type="button" data-step="line" data-dir="1" aria-label="增大列距">+</button>
+                </div>
+                <span class="knob-value" id="lineValue">1.80</span>
+              </div>
+            </div>
+            <div class="layout-tray">
+              <div class="layout-caption"><span>票纸版式</span><span id="layoutCurrent">当前：长签票</span></div>
+              <div class="layout-switch" role="group" aria-label="选择诗签版式">
+                <button class="layout-btn" type="button" data-layout="vertical" aria-pressed="true">
+                  <svg viewBox="0 0 20 26" fill="none" aria-hidden="true"><path d="M4 2.5h12v21H4z" stroke="currentColor" stroke-width="1.3"/><path d="M8 6v9M12 6v9M8 18h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>长签票
+                </button>
+                <button class="layout-btn" type="button" data-layout="horizontal" aria-pressed="false">
+                  <svg viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M2.5 4h19v14h-19z" stroke="currentColor" stroke-width="1.3"/><path d="M6 8h12M6 11.5h12M6 15h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>便笺票
+                </button>
+                <button class="layout-btn" type="button" data-layout="fold" aria-pressed="false">
+                  <svg viewBox="0 0 26 22" fill="none" aria-hidden="true"><path d="M2.5 4h10v14h-10zM13.5 4h10v14h-10z" stroke="currentColor" stroke-width="1.3"/><path d="M13.5 4v14" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/></svg>折页票
+                </button>
+              </div>
+            </div>
+            <div class="action-zone">
+              <button class="print-btn" id="printBtn" type="button"><span id="printBtnText">印一首</span><small id="printBtnHint">PRINT A POEM</small></button>
+              <span class="action-hint" id="actionHint" aria-live="polite">下一步：打印诗签</span>
+            </div>
+            <div class="paper-slot" aria-hidden="true"><div class="roller"></div></div>
+            <div class="machine-footer" aria-hidden="true"><span>LOCAL POETRY WORKSHOP</span><span class="vents"><i></i><i></i><i></i><i></i></span><span>NO. 001</span></div>
+          </div>
+        </div>
+
+        <div class="paper-anchor" id="paperAnchor" aria-hidden="false">
+          <div class="paper-feed" id="paperFeed">
+            <div class="tear-strip" id="tearStrip">
+              <div class="tear-grip" id="tearGrip" role="button" tabindex="0" aria-label="按住齿孔向右拖拽撕开诗签">
+                <span id="tearGripText">按住齿孔 · 向右撕开</span>
+                <span class="tear-seam" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="tear-gap" aria-hidden="true"></div>
+            <div class="tear-front" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="paper-roll" id="paperRoll">
+              <article class="poem-paper" id="proofPaper" data-layout="vertical" aria-label="诗签预览">
+                <i class="paper-reg reg-tl" aria-hidden="true"></i><i class="paper-reg reg-tr" aria-hidden="true"></i>
+                <i class="paper-reg reg-bl" aria-hidden="true"></i><i class="paper-reg reg-br" aria-hidden="true"></i>
+                <div class="paper-topline"><span>POEM RECEIPT</span><span id="paperNo">NO. 001</span></div>
+                <div class="paper-content" id="paperContent"></div>
+                <div class="paper-footer"><span id="paperLayout">长签票 · 竖排</span><span class="paper-barcode" aria-hidden="true"></span><span id="paperPage">01 / 01</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-toolbar">
+          <div class="page-nav" aria-label="诗签分页">
+            <button id="prevPage" type="button" aria-label="上一页">‹</button>
+            <span id="pageIndicator">第 1 / 1 张</span>
+            <button id="nextPage" type="button" aria-label="下一页">›</button>
+          </div>
+          <button class="export-btn" id="exportBtn" type="button">保存 PNG</button>
+        </div>
+      </section>
+
+      <aside class="album-zone" aria-label="本地诗夹">
+        <div class="album" id="albumTarget">
+          <div class="album-clip" aria-hidden="true"></div>
+          <div class="album-head"><span>本地诗夹</span><span class="album-count" id="ticketCount">0</span></div>
+          <div class="album-scroll" id="albumScroll" tabindex="0" aria-label="诗签列表，可上下滚动">
+            <div class="album-empty" id="albumEmpty"><div><strong>把诗签放到这里</strong>撕开后拖入诗夹，打印区会自动清空。</div></div>
+            <div class="album-grid" id="ticketList"></div>
+          </div>
+          <div class="album-scroll-hint" id="albumScrollHint" hidden>上下滑动查看更多</div>
+        </div>
+        <p class="album-help">诗签只保存在这台设备的浏览器里。最多收藏 30 张，可打开、再印或删除。</p>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="editorDialog" aria-labelledby="editorTitle">
+    <form id="editorForm">
+      <div class="dialog-head">
+        <div><h2 id="editorTitle">换成我的诗</h2><p>正文、标题与署名会保存在本机草稿中，应用后才更新校样。</p></div>
+        <button class="close-btn" type="button" data-close="editorDialog" aria-label="关闭编辑面板">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="field-row">
+          <div class="field"><label for="poemTitle">标题（可选）</label><input id="poemTitle" maxlength="40" autocomplete="off"></div>
+          <div class="field"><label for="poemAuthor">署名（可选）</label><input id="poemAuthor" maxlength="30" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="poemText">正文</label>
+          <textarea id="poemText" maxlength="10000" required></textarea>
+          <div class="field-help"><span>保留换行；支持中英文、数字与 emoji。</span><span id="charCount">0 / 10000</span></div>
+          <div class="font-preset-hint" id="fontPresetHint" aria-live="polite">输入后会按字数推荐字号。</div>
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-btn" type="button" id="useExampleBtn">使用示例诗</button>
+          <button class="primary-btn" type="submit">应用到校样</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-head">
+      <div><h2 id="helpTitle">怎么玩</h2><p>先印出来，再撕开，最后把诗签放进诗夹。</p></div>
+      <button class="close-btn" type="button" data-close="helpDialog" aria-label="关闭帮助">×</button>
+    </div>
+    <div class="dialog-body">
+      <ol class="help-list">
+        <li>首屏已有一首示例诗，直接点“印一首”。</li>
+        <li>纸张会从机器出纸口慢慢伸出。</li>
+        <li>出纸后仍可调字号、字距、列距与版式，校样会实时重排。</li>
+        <li>写诗时会按字数推荐字号；点“自动”可恢复推荐值。</li>
+        <li>按住顶部齿孔，向右拖拽，把诗签撕开。</li>
+        <li>撕开后按住纸面，把诗签拖进右侧或下方诗夹。</li>
+        <li>成功放入诗夹后，打印区才会清空。</li>
+        <li>也可以使用按钮完成撕纸和归档，键盘同样可操作。</li>
+      </ol>
+    </div>
+  </dialog>
+
+  <dialog id="lightboxDialog" aria-labelledby="lightboxTitle">
+    <div class="dialog-head">
+      <div><h2 id="lightboxTitle">诗签</h2><p id="lightboxMeta"></p></div>
+      <button class="close-btn" type="button" data-close="lightboxDialog" aria-label="关闭诗签预览">×</button>
+    </div>
+    <div class="lightbox-content"><img id="lightboxImg" alt="诗签作品预览"></div>
+    <div class="lightbox-actions">
+      <button class="secondary-btn" id="reprintBtn" type="button">按这个设置再印</button>
+      <button class="primary-btn" id="saveTicketBtn" type="button">保存 PNG</button>
+      <button class="secondary-btn" id="deleteTicketBtn" type="button">删除</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="tearDebris" class="tear-debris" aria-hidden="true"></div>
+
+  <script>
+    'use strict';
+    const SAMPLE_POEMS = [
+      { title: '小票', author: '诗歌小票机', text: '把今天折成窄窄的一条\n留白处留给风\n按钮轻响\n一句诗从机器里醒来\n它说：不必有用\n只要被谁带走' },
+      { title: '慢一点', author: '午后', text: '阳光在桌面上挪了半寸\n茶还没有凉\n我把一句话\n读了第二遍\n世界就跟着慢了一点' },
+      { title: '晚风', author: '窗边', text: '晚风把窗帘吹成一面帆\n灯火在远处靠岸\n我写下你的名字\n又轻轻划掉\n让这一页替我记得' },
+      { title: '印一首', author: '给你', text: '把字距调大一点\n让句子呼吸\n把行距留宽一点\n让沉默也有位置\n然后按下按钮\n听一首诗慢慢出来' }
+    ];
+    const STORAGE_KEY = 'poem-receipt-spatial-v1';
+    const FONT_MIN = 8, FONT_MAX = 24;
+    const DEFAULT_SPACING = {
+      vertical: { letter: 20, line: 180, font: 20, auto: true },
+      horizontal: { letter: 20, line: 180, font: 20, auto: true },
+      fold: { letter: 16, line: 176, font: 18, auto: true }
+    };
+    const $ = (id) => document.getElementById(id);
+    const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function updateDeskDate() {
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const noteDate = $('deskNoteDate'), stampDate = $('deskStampDate');
+      if (noteDate) noteDate.textContent = `${month} / ${day}`;
+      if (stampDate) stampDate.textContent = `${month}.${day}`;
+    }
+    updateDeskDate();
+    window.setInterval(updateDeskDate, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateDeskDate(); });
+    const state = {
+      draft: { ...SAMPLE_POEMS[0] }, applied: { ...SAMPLE_POEMS[0] }, layout: 'vertical',
+      spacing: {
+        vertical: { ...DEFAULT_SPACING.vertical },
+        horizontal: { ...DEFAULT_SPACING.horizontal },
+        fold: { ...DEFAULT_SPACING.fold }
+      },
+      pages: [], pageIndex: 0, nextNumber: 1, sampleIndex: 0, sound: false, printSnapshot: null, tickets: []
+    };
+    let printTimer = null, printPrimeTimer = null, relayoutTimer = null, toastTimer = null, audioCtx = null, reflowAnimation = null, archiveAnimation = null;
+    let tearStart = null, tearProgress = 0, lastTearDebrisProgress = 0, paperDrag = null, homeRect = null, currentLightboxId = null;
+    const graphemeSegmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-CN', { granularity: 'grapheme' }) : null;
+    const paperAnchor = $('paperAnchor'), paperFeed = $('paperFeed'), paperRoll = $('paperRoll'), tearStrip = $('tearStrip'), tearGrip = $('tearGrip'), albumTarget = $('albumTarget'), tearDebris = $('tearDebris');
+
+    function graphemes(text) {
+      const source = String(text || '');
+      return graphemeSegmenter ? Array.from(graphemeSegmenter.segment(source), (item) => item.segment) : Array.from(source);
+    }
+    function recommendFontSize(poem) {
+      const source = [poem?.title, poem?.text, poem?.author].filter(Boolean).join('\n');
+      const count = graphemes(source).filter((char) => !/\s/.test(char)).length;
+      if (count <= 30) return 22;
+      if (count <= 60) return 20;
+      if (count <= 120) return 18;
+      if (count <= 240) return 16;
+      if (count <= 480) return 14;
+      return 12;
+    }
+    function normalizeSpacing(layout, value) {
+      const base = DEFAULT_SPACING[layout] || DEFAULT_SPACING.vertical, saved = value && typeof value === 'object' ? value : {};
+      const numberOr = (input, fallback) => input !== null && input !== '' && Number.isFinite(Number(input)) ? Number(input) : fallback;
+      return {
+        letter: clamp(Math.round(numberOr(saved.letter, base.letter) / 2) * 2, 0, 60),
+        line: clamp(Math.round(numberOr(saved.line, base.line) / 5) * 5, 140, 220),
+        font: clamp(Math.round(numberOr(saved.font, base.font)), FONT_MIN, FONT_MAX),
+        auto: saved.auto !== false
+      };
+    }
+    function chunkText(text, maxChars, kind) {
+      const chars = graphemes(text), chunks = [];
+      for (let i = 0; i < chars.length; i += maxChars) chunks.push({ text: chars.slice(i, i + maxChars).join(''), kind });
+      return chunks;
+    }
+    function storageGet() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) { return null; } }
+    function storageSet(value) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); return true; } catch (_) { return false; } }
+    function persist() {
+      return storageSet({ draft: state.draft, applied: state.applied, layout: state.layout, spacing: state.spacing, nextNumber: state.nextNumber, sampleIndex: state.sampleIndex, sound: state.sound, tickets: state.tickets });
+    }
+    function restore() {
+      const saved = storageGet();
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.draft && typeof saved.draft.text === 'string') state.draft = saved.draft;
+      if (saved.applied && typeof saved.applied.text === 'string') state.applied = saved.applied;
+      if (['vertical','horizontal','fold'].includes(saved.layout)) state.layout = saved.layout;
+      if (saved.spacing) for (const layout of ['vertical','horizontal','fold']) if (saved.spacing[layout]) state.spacing[layout] = normalizeSpacing(layout, saved.spacing[layout]);
+      for (const layout of ['vertical','horizontal','fold']) if (state.spacing[layout].auto) state.spacing[layout].font = recommendFontSize(state.applied);
+      if (Number.isFinite(saved.nextNumber)) state.nextNumber = Math.max(1, saved.nextNumber);
+      if (Number.isFinite(saved.sampleIndex)) state.sampleIndex = saved.sampleIndex;
+      state.sound = Boolean(saved.sound);
+      if (Array.isArray(saved.tickets)) state.tickets = saved.tickets.filter((ticket) => ticket && typeof ticket.id === 'string' && ['vertical','horizontal','fold'].includes(ticket.layout) && Array.isArray(ticket.pages) && ticket.pages.length).slice(0, 30);
+    }
+
+    function computeMetrics() {
+      const content = $('paperContent'), paper = $('proofPaper');
+      const topLine = paper.querySelector('.paper-topline'), footer = paper.querySelector('.paper-footer');
+      const paperRect = paper.getBoundingClientRect(), contentRect = content.getBoundingClientRect();
+      const topRect = topLine.getBoundingClientRect(), footerRect = footer.getBoundingClientRect();
+      const topStyle = getComputedStyle(topLine), footerStyle = getComputedStyle(footer);
+      const fontSize = state.spacing[state.layout].font;
+      const width = Math.max(120, content.clientWidth), height = Math.max(160, content.clientHeight);
+      const letter = state.spacing[state.layout].letter / 100, line = state.spacing[state.layout].line / 100;
+      const geometry = {
+        compact: window.innerWidth <= 600,
+        paperWidth: paperRect.width,
+        paperHeight: paperRect.height,
+        contentX: contentRect.left - paperRect.left,
+        contentY: contentRect.top - paperRect.top,
+        headerY: topRect.top - paperRect.top,
+        headerRuleY: topRect.bottom - paperRect.top,
+        headerFont: parseFloat(topStyle.fontSize),
+        footerY: footerRect.top - paperRect.top,
+        footerContentY: footerRect.top - paperRect.top + parseFloat(footerStyle.paddingTop),
+        footerFont: parseFloat(footerStyle.fontSize)
+      };
+      if (state.layout === 'vertical') {
+        const maxCols = Math.max(1, Math.floor(width / (fontSize * line * 1.03)));
+        const maxChars = Math.max(1, Math.floor((height - 2) / (fontSize * 1.08 * (1.3 + letter))));
+        return { fontSize, width, height, maxCols, maxChars, perPage: maxCols, ...geometry };
+      }
+      if (state.layout === 'fold') {
+        const compact = geometry.compact;
+        const gap = compact ? 10 : 18, foldPadding = compact ? 10 : 18;
+        const pageWidth = Math.max(fontSize, (width - gap) / 2 - foldPadding - 1);
+        const maxLines = Math.max(1, Math.floor((height - fontSize * 1.5) / (fontSize * line)));
+        const maxChars = Math.max(1, Math.floor(pageWidth / (fontSize * (1 + letter))));
+        return { fontSize, width, height, maxLines, maxChars, perPage: Math.max(2, maxLines * 2), ...geometry };
+      }
+      const maxLines = Math.max(1, Math.floor((height - fontSize * 1.5) / (fontSize * line)));
+      const maxChars = Math.max(1, Math.floor((width - 1) / (fontSize * (1 + letter))));
+      return { fontSize, width, height, maxLines, maxChars, perPage: maxLines, ...geometry };
+    }
+    function buildUnits(metrics) {
+      const units = [], { title, author, text } = state.applied;
+      if (title && title.trim()) units.push(...chunkText(title.trim(), metrics.maxChars, 'title'));
+      for (const line of String(text || '').replace(/\r\n?/g, '\n').split('\n')) {
+        if (!line) units.push({ text: '', kind: 'body' });
+        else units.push(...chunkText(line, metrics.maxChars, 'body'));
+      }
+      if (author && author.trim()) units.push(...chunkText(author.trim(), metrics.maxChars, 'author'));
+      return units;
+    }
+    function paginate(units, perPage) {
+      const pages = [];
+      for (let i = 0; i < units.length; i += perPage) pages.push(units.slice(i, i + perPage));
+      return pages.length ? pages : [[{ text: '', kind: 'body' }]];
+    }
+    function relayout() {
+      const metrics = computeMetrics();
+      state.pages = paginate(buildUnits(metrics), metrics.perPage);
+      state.pageIndex = clamp(state.pageIndex, 0, state.pages.length - 1);
+      renderPage();
+    }
+    function syncPrintSnapshot() {
+      if (document.body.dataset.state !== 'waiting' || !state.printSnapshot) return;
+      Object.assign(state.printSnapshot, {
+        layout: state.layout,
+        spacing: { ...state.spacing[state.layout] },
+        metrics: computeMetrics(),
+        pages: JSON.parse(JSON.stringify(state.pages)),
+        pageIndex: state.pageIndex
+      });
+    }
+    function scheduleRelayout() { clearTimeout(relayoutTimer); relayoutTimer = setTimeout(relayout, 90); }
+    function renderLines(container, units) {
+      let body = [];
+      const flushBody = () => { if (!body.length) return; const p = document.createElement('p'); p.textContent = body.join('\n'); container.appendChild(p); body = []; };
+      for (const unit of units) {
+        if (unit.kind === 'body') body.push(unit.text);
+        else { flushBody(); const p = document.createElement('p'); p.className = unit.kind === 'title' ? 'poem-title' : 'poem-author'; p.textContent = unit.text; container.appendChild(p); }
+      }
+      flushBody();
+    }
+    function renderPage() {
+      const page = state.pages[state.pageIndex] || [], content = $('paperContent');
+      $('proofPaper').style.setProperty('--poem-font-size', state.spacing[state.layout].font + 'px');
+      content.innerHTML = '';
+      if (state.layout === 'vertical') {
+        for (const unit of page) { const col = document.createElement('span'); col.className = 'v-column' + (unit.kind === 'title' ? ' poem-title' : unit.kind === 'author' ? ' poem-author' : ''); col.textContent = unit.text || '\u00A0'; content.appendChild(col); }
+      } else if (state.layout === 'fold') {
+        const middle = Math.ceil(page.length / 2);
+        [page.slice(0, middle), page.slice(middle)].forEach((half) => { const section = document.createElement('section'); section.className = 'fold-page'; renderLines(section, half); content.appendChild(section); });
+      } else renderLines(content, page);
+      const letter = state.spacing[state.layout].letter / 100, line = state.spacing[state.layout].line / 100;
+      $('proofPaper').style.setProperty('--letter-spacing', letter + 'em');
+      $('proofPaper').style.setProperty('--line-height', String(line));
+      const total = state.pages.length, current = state.pageIndex + 1, number = String(state.nextNumber).padStart(3, '0');
+      $('paperNo').textContent = 'NO. ' + number;
+      $('paperLayout').textContent = state.layout === 'vertical' ? '长签票 · 竖排' : state.layout === 'horizontal' ? '便笺票 · 横排' : '折页票 · 对页';
+      $('paperPage').textContent = String(current).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      $('pageIndicator').textContent = '第 ' + current + ' / ' + total + ' 张';
+      $('displayPages').textContent = String(current).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+      $('prevPage').disabled = current <= 1 || isLocked() || Boolean(tearStart);
+      $('nextPage').disabled = current >= total || isLocked() || Boolean(tearStart);
+      syncPrintSnapshot();
+    }
+    function updateKnobUI() {
+      const spacing = state.spacing[state.layout], letter = spacing.letter, line = spacing.line;
+      $('fontSizeValue').innerHTML = spacing.font + '<small>px</small>';
+      $('fontSizeValue').setAttribute('aria-label', '当前字号 ' + spacing.font + ' 像素');
+      $('fontAutoBtn').setAttribute('aria-pressed', String(spacing.auto));
+      $('fontMinus').disabled = spacing.font <= FONT_MIN;
+      $('fontPlus').disabled = spacing.font >= FONT_MAX;
+      $('letterKnob').style.setProperty('--rotation', (-140 + letter / 60 * 280) + 'deg');
+      $('lineKnob').style.setProperty('--rotation', (-140 + (line - 140) / 80 * 280) + 'deg');
+      $('letterKnob').setAttribute('aria-valuenow', String(letter));
+      $('letterKnob').setAttribute('aria-valuetext', '字距 ' + (letter / 100).toFixed(2) + 'em');
+      $('lineKnob').setAttribute('aria-valuenow', String(line));
+      $('lineKnob').setAttribute('aria-valuetext', (state.layout === 'vertical' ? '列距 ' : '行距 ') + (line / 100).toFixed(2));
+      $('letterValue').textContent = (letter / 100).toFixed(2) + ' em';
+      $('lineValue').textContent = (line / 100).toFixed(2);
+      $('lineLabel').textContent = state.layout === 'vertical' ? '列距' : '行距';
+      $('layoutCurrent').textContent = '当前：' + layoutName(state.layout).replace(/ · .*$/, '');
+      document.querySelectorAll('.layout-btn').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.layout === state.layout)));
+      $('proofPaper').dataset.layout = state.layout;
+    }
+    function animateProofReflow() {
+      if (reducedMotion || document.body.dataset.state !== 'waiting') return;
+      if (reflowAnimation) reflowAnimation.cancel();
+      reflowAnimation = $('proofPaper').animate([
+        { transform: 'scaleY(.988)', opacity: .78 },
+        { transform: 'scaleY(1)', opacity: 1 }
+      ], { duration: 190, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    function setSpacing(key, value) {
+      if (!canEdit() || !['letter','line','font'].includes(key)) return;
+      const limits = key === 'letter' ? [0, 60, 2] : key === 'line' ? [140, 220, 5] : [FONT_MIN, FONT_MAX, 1], [min, max, step] = limits;
+      state.spacing[state.layout][key] = clamp(Math.round(value / step) * step, min, max);
+      if (key === 'font') state.spacing[state.layout].auto = false;
+      updateKnobUI(); scheduleRelayout(); persist(); animateProofReflow();
+    }
+    function applyRecommendedFont(layout = state.layout) {
+      const spacing = state.spacing[layout];
+      if (!spacing?.auto) return false;
+      spacing.font = recommendFontSize(state.applied);
+      return true;
+    }
+    function setAutoFont() {
+      if (!canEdit()) return;
+      state.spacing[state.layout].auto = true;
+      applyRecommendedFont();
+      updateKnobUI(); relayout(); persist(); animateProofReflow(); playSound('click');
+      showToast('已自动匹配为 ' + state.spacing[state.layout].font + 'px 字号。');
+    }
+    function setLayout(layout) {
+      if (!canEdit() || !['vertical','horizontal','fold'].includes(layout)) return;
+      state.layout = layout; state.pageIndex = 0; applyRecommendedFont(); updateKnobUI(); relayout(); persist(); animateProofReflow(); playSound('click');
+    }
+    function bindKnob(id, key) {
+      const el = $(id), limits = key === 'letter' ? [0, 60] : [140, 220];
+      let startY = 0, startX = 0, startValue = 0, active = false;
+      el.addEventListener('pointerdown', (event) => { if (!canEdit()) return; active = true; startY = event.clientY; startX = event.clientX; startValue = state.spacing[state.layout][key]; el.setPointerCapture(event.pointerId); event.preventDefault(); });
+      el.addEventListener('pointermove', (event) => { if (!active) return; const delta = (startY - event.clientY) + (event.clientX - startX) * .45; setSpacing(key, startValue + delta / 150 * (limits[1] - limits[0])); });
+      const end = () => { active = false; };
+      el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+      el.addEventListener('keydown', (event) => {
+        if (!canEdit()) return;
+        const current = state.spacing[state.layout][key], step = key === 'letter' ? 2 : 5;
+        if (['ArrowUp','ArrowRight'].includes(event.key)) { event.preventDefault(); setSpacing(key, current + step); }
+        if (['ArrowDown','ArrowLeft'].includes(event.key)) { event.preventDefault(); setSpacing(key, current - step); }
+        if (event.key === 'Home') { event.preventDefault(); setSpacing(key, limits[0]); }
+        if (event.key === 'End') { event.preventDefault(); setSpacing(key, limits[1]); }
+      });
+    }
+
+    function openEditor() {
+      $('poemTitle').value = state.draft.title || ''; $('poemAuthor').value = state.draft.author || ''; $('poemText').value = state.draft.text || '';
+      updateCharCount(); $('editorDialog').showModal(); setTimeout(() => $('poemText').focus(), 30);
+    }
+    function updateCharCount() {
+      const draft = { title: $('poemTitle').value, author: $('poemAuthor').value, text: $('poemText').value };
+      const bodyCount = graphemes(draft.text).length, recommended = recommendFontSize(draft);
+      $('charCount').textContent = bodyCount + ' / 10000';
+      $('fontPresetHint').innerHTML = '标题、正文与署名合计约 <strong>' + graphemes([draft.title, draft.text, draft.author].filter(Boolean).join('')).filter((char) => !/\s/.test(char)).length + '</strong> 字，建议使用 <strong>' + recommended + 'px</strong> 字号。应用后自动调整，也可在机身上微调。';
+    }
+    function applyEditor(event) {
+      event.preventDefault();
+      const text = $('poemText').value;
+      if (!graphemes(text.trim()).length) { showToast('先写一句诗，再把它印出来。'); $('poemText').focus(); return; }
+      state.draft = { title: $('poemTitle').value.trim(), author: $('poemAuthor').value.trim(), text };
+      state.applied = { ...state.draft }; state.pageIndex = 0;
+      for (const layout of ['vertical','horizontal','fold']) { state.spacing[layout].auto = true; applyRecommendedFont(layout); }
+      persist(); $('editorDialog').close(); relayout(); showToast('校样已更新，字号已按字数匹配。'); playSound('click');
+    }
+
+    function isLocked() { return ['printing','torn','dragging'].includes(document.body.dataset.state); }
+    function canEdit() { return ['ready','waiting','collected'].includes(document.body.dataset.state) && !tearStart && !paperDrag; }
+    function refreshControls() {
+      const locked = isLocked() || Boolean(tearStart), spacing = state.spacing[state.layout];
+      document.querySelectorAll('.layout-btn, .step-btn, .knob, .font-auto').forEach((el) => { el.disabled = locked; });
+      $('fontMinus').disabled = locked || spacing.font <= FONT_MIN;
+      $('fontPlus').disabled = locked || spacing.font >= FONT_MAX;
+      $('editBtn').disabled = !['ready','collected'].includes(document.body.dataset.state) || Boolean(tearStart);
+      $('prevPage').disabled = locked || state.pageIndex <= 0;
+      $('nextPage').disabled = locked || state.pageIndex >= state.pages.length - 1;
+      $('exportBtn').disabled = locked;
+    }
+    function setState(next) {
+      document.body.dataset.state = next;
+      const labels = { ready: '就绪', printing: '正在出纸', waiting: '校样可调', torn: '等待归档', dragging: '拖入诗夹', collected: '已收藏' };
+      const buttonLabels = { ready: '印一首', printing: '取消打印', waiting: '撕下诗签', torn: '放入诗夹', dragging: '松手放入诗夹', collected: '再印一张' };
+      const buttonHints = { ready: 'PRINT A POEM', printing: 'PRINTING', waiting: 'TEAR THE PAPER', torn: 'COLLECT THE POEM', dragging: 'RELEASE TO COLLECT', collected: 'PRINT AGAIN' };
+      const actionHints = {
+        ready: '下一步：选好版式，打印诗签',
+        printing: '正在出纸，可随时取消',
+        waiting: '校样可调；满意后向右撕开',
+        torn: '按住纸面，拖进诗夹',
+        dragging: '拖到诗夹高亮处松手',
+        collected: '已放入诗夹，可再印一张'
+      };
+      $('displayState').textContent = labels[next] || '就绪'; $('printBtnText').textContent = buttonLabels[next] || '印一首'; $('printBtnHint').textContent = buttonHints[next] || 'PRINT A POEM';
+      $('actionHint').textContent = actionHints[next] || actionHints.ready;
+      if (['printing','torn','dragging'].includes(next)) $('machine').style.setProperty('--ry', '0deg');
+      const phase = ['ready','printing'].includes(next) ? 'print' : ['waiting','torn'].includes(next) ? 'tear' : 'collect';
+      document.querySelectorAll('.flow-step').forEach((step) => {
+        if (step.dataset.phase === phase) step.setAttribute('aria-current', 'step');
+        else step.removeAttribute('aria-current');
+      });
+      refreshControls();
+    }
+    function paperHeight() { return window.innerWidth <= 600 ? 360 : 400; }
+    function paperTotalHeight() { return paperHeight() + 38; }
+    function applyTearEdge() {
+      tearStrip.style.clipPath = '';
+      paperRoll.style.clipPath = '';
+    }
+    function syncPaperGeometry() {
+      const zone = document.querySelector('.machine-zone').getBoundingClientRect();
+      const slot = document.querySelector('.paper-slot').getBoundingClientRect();
+      const maxWidth = Math.min(window.innerWidth <= 380 ? 246 : window.innerWidth <= 600 ? 260 : 320, Math.max(180, zone.width - 32));
+      paperAnchor.style.top = (slot.top - zone.top) + 'px';
+      paperAnchor.style.width = Math.min(slot.width, maxWidth) + 'px';
+      paperAnchor.style.height = paperTotalHeight() + 'px';
+      applyTearEdge();
+    }
+    function setTearProgress(progress) {
+      tearProgress = clamp(progress, 0, 1);
+      const percent = (tearProgress * 100).toFixed(2) + '%';
+      paperAnchor.style.setProperty('--tear-progress', percent);
+      tearGrip.style.setProperty('--tear-progress', percent);
+      if (paperAnchor.classList.contains('is-tearing')) {
+        tearStrip.style.clipPath = `polygon(${percent} 0,100% 0,100% 38px,${percent} 38px)`;
+      } else if (tearProgress === 0) {
+        applyTearEdge();
+      }
+    }
+    function resetPaperRoll() {
+      if (reflowAnimation) { reflowAnimation.cancel(); reflowAnimation = null; }
+      if (archiveAnimation) { archiveAnimation.cancel(); archiveAnimation = null; }
+      paperFeed.getAnimations().forEach((animation) => animation.cancel());
+      paperRoll.getAnimations().forEach((animation) => animation.cancel());
+      tearStrip.getAnimations().forEach((animation) => animation.cancel());
+      paperRoll.classList.remove('is-torn','floating-paper','is-dragging');
+      tearStrip.classList.remove('is-detached','floating-strip');
+      paperRoll.removeAttribute('style'); paperRoll.removeAttribute('tabindex');
+      tearStrip.removeAttribute('style'); tearGrip.style.pointerEvents = '';
+      if (tearStrip.parentNode !== paperFeed) paperFeed.insertBefore(tearStrip, paperFeed.firstChild);
+      if (paperRoll.parentNode !== paperFeed) paperFeed.appendChild(paperRoll);
+      paperAnchor.classList.remove('is-tearing','is-feeding');
+      $('machine').classList.remove('is-priming','is-feeding');
+      tearStart = null; paperDrag = null; homeRect = null; lastTearDebrisProgress = 0; setTearProgress(0);
+      paperFeed.style.transition = 'none'; paperFeed.style.transform = 'translate3d(0,-100%,0)';
+      void paperFeed.offsetWidth;
+      requestAnimationFrame(() => { paperFeed.style.transition = ''; paperFeed.style.transform = ''; });
+      $('tearGripText').textContent = '按住齿孔 · 向右撕开';
+      applyTearEdge(); refreshControls();
+    }
+    function startPrint() {
+      const current = document.body.dataset.state;
+      if (current === 'printing') { cancelPrint(); return; }
+      if (current === 'waiting') { completeTear(); return; }
+      if (current === 'torn' || current === 'dragging') { archivePaper(); return; }
+      relayout();
+      state.printSnapshot = { id: 'ticket-' + Date.now() + '-' + Math.random().toString(36).slice(2,7), number: state.nextNumber, title: state.applied.title, author: state.applied.author, text: state.applied.text, layout: state.layout, spacing: { ...state.spacing[state.layout] }, metrics: computeMetrics(), pages: JSON.parse(JSON.stringify(state.pages)), pageIndex: state.pageIndex, createdAt: new Date().toISOString() };
+      resetPaperRoll(); setState('printing'); haptic(8); playSound('prime');
+      $('machine').classList.add('is-priming');
+      const beginFeed = () => {
+        printPrimeTimer = null;
+        if (document.body.dataset.state !== 'printing') return;
+        $('machine').classList.remove('is-priming');
+        $('machine').classList.add('is-feeding');
+        paperFeed.style.transform = 'translate3d(0,-100%,0)';
+        void paperFeed.offsetWidth;
+        paperAnchor.classList.add('is-feeding');
+        playSound('print');
+        printTimer = setTimeout(() => {
+          paperFeed.style.transform = 'translate3d(0,0,0)';
+          paperAnchor.classList.remove('is-feeding');
+          $('machine').classList.remove('is-feeding');
+          setState('waiting'); $('tearGripText').textContent = '可调间距 · 向右撕开'; tearGrip.focus({ preventScroll: true });
+        }, reducedMotion ? 80 : 1350);
+      };
+      if (reducedMotion) beginFeed();
+      else printPrimeTimer = setTimeout(beginFeed, 180);
+    }
+    function cancelPrint() {
+      clearTimeout(printTimer); clearTimeout(printPrimeTimer); printTimer = null; printPrimeTimer = null;
+      state.printSnapshot = null; resetPaperRoll(); setState('ready'); showToast('已取消，本次不会收入诗夹。');
+    }
+    function haptic(pattern) { try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {} }
+    function spawnTearFibers(count = 3, burst = false) {
+      if (reducedMotion) return;
+      const rect = paperAnchor.getBoundingClientRect();
+      const originX = rect.left + rect.width * tearProgress, originY = rect.top + 36;
+      for (let index = 0; index < count; index++) {
+        const fiber = document.createElement('span');
+        fiber.style.left = (originX + (Math.random() - .5) * 8) + 'px'; fiber.style.top = (originY + (Math.random() - .5) * 5) + 'px';
+        fiber.style.width = (2 + Math.random() * (burst ? 5 : 3)).toFixed(1) + 'px';
+        fiber.style.height = (Math.random() > .72 ? 2 : 1) + 'px';
+        tearDebris.appendChild(fiber);
+        const dx = (Math.random() - (burst ? .35 : .58)) * (burst ? 110 : 52), dy = (burst ? 24 : 8) + Math.random() * (burst ? 80 : 34), rotation = (Math.random() - .5) * 260;
+        const animation = fiber.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: .9 },
+          { transform: `translate(${dx}px,${dy}px) rotate(${rotation}deg)`, opacity: 0 }
+        ], { duration: (burst ? 420 : 260) + Math.random() * (burst ? 260 : 180), easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+        animation.onfinish = () => fiber.remove();
+      }
+    }
+    function spawnTearDebris() { spawnTearFibers(12, true); }
+    function detachStrip() {
+      const rect = tearStrip.getBoundingClientRect();
+      const startTransform = getComputedStyle(tearStrip).transform;
+      tearStrip.classList.add('is-detached','floating-strip');
+      Object.assign(tearStrip.style, { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px', transform: 'none', visibility: 'visible' });
+      document.body.appendChild(tearStrip);
+      if (reducedMotion) { tearStrip.style.opacity = '0'; return; }
+      const animation = tearStrip.animate([
+        { transform: startTransform, opacity: 1 },
+        { transform: `translate(${Math.max(26, rect.width * .14)}px, 96px) rotate(17deg)`, opacity: 0 }
+      ], { duration: 560, easing: 'cubic-bezier(.25,.7,.35,1)', fill: 'forwards' });
+      animation.onfinish = () => { tearStrip.style.visibility = 'hidden'; };
+    }
+    function completeTear() {
+      if (document.body.dataset.state !== 'waiting' || !state.printSnapshot) return;
+      setTearProgress(1); playSound('tear'); haptic(12);
+      const rect = paperRoll.getBoundingClientRect();
+      homeRect = { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+      paperRoll.style.transition = 'none'; paperRoll.style.transform = 'none';
+      paperRoll.classList.add('is-torn','floating-paper'); paperRoll.tabIndex = 0;
+      Object.assign(paperRoll.style, { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px', transform: 'none' });
+      document.body.appendChild(paperRoll);
+      detachStrip(); spawnTearDebris(); paperAnchor.classList.remove('is-tearing');
+      setState('torn'); $('tearGripText').textContent = '拖到诗夹';
+      showToast('诗签已撕开，拖到诗夹。');
+      if (window.innerWidth <= 980) setTimeout(() => albumTarget.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' }), 180);
+      setTimeout(() => paperRoll.focus({ preventScroll: true }), 60);
+    }
+    function pointOverAlbum(x, y) {
+      const rect = albumTarget.getBoundingClientRect(), pad = 26;
+      return x >= rect.left - pad && x <= rect.right + pad && y >= rect.top - pad && y <= rect.bottom + pad;
+    }
+    function albumProximity(x, y) {
+      const rect = albumTarget.getBoundingClientRect();
+      const dx = Math.max(rect.left - x, 0, x - rect.right), dy = Math.max(rect.top - y, 0, y - rect.bottom);
+      return clamp(1 - Math.hypot(dx, dy) / 96, 0, 1);
+    }
+    function updateAlbumMagnet(x, y) {
+      const proximity = albumProximity(x, y);
+      albumTarget.classList.toggle('is-near', proximity > .16);
+      albumTarget.classList.toggle('is-over', pointOverAlbum(x, y));
+    }
+    function clearAlbumMagnet() { albumTarget.classList.remove('is-near','is-over'); }
+    function springPaperHome() {
+      setState('torn'); clearAlbumMagnet();
+      const left = parseFloat(paperRoll.style.left) || homeRect.left, top = parseFloat(paperRoll.style.top) || homeRect.top;
+      const transform = paperRoll.style.transform || 'none';
+      if (reducedMotion) {
+        paperRoll.style.left = homeRect.left + 'px'; paperRoll.style.top = homeRect.top + 'px'; paperRoll.style.transform = 'rotate(0deg) scale(1)';
+        return;
+      }
+      const animation = paperRoll.animate([
+        { left: left + 'px', top: top + 'px', transform, offset: 0 },
+        { left: (homeRect.left + 9) + 'px', top: (homeRect.top - 7) + 'px', transform: 'rotate(1.2deg) scale(1.012)', offset: .72 },
+        { left: homeRect.left + 'px', top: homeRect.top + 'px', transform: 'rotate(0deg) scale(1)', offset: 1 }
+      ], { duration: 470, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+      animation.onfinish = () => {
+        paperRoll.style.left = homeRect.left + 'px'; paperRoll.style.top = homeRect.top + 'px'; paperRoll.style.transform = 'rotate(0deg) scale(1)';
+        animation.cancel();
+      };
+    }
+    function archivePaper() {
+      if (!['torn','dragging'].includes(document.body.dataset.state) || !state.printSnapshot || archiveAnimation) return;
+      if (state.tickets.length >= 30) { springPaperHome(); showToast('诗夹已满，请先导出或删除旧诗签。'); return; }
+      setState('dragging'); albumTarget.classList.add('is-over'); paperDrag = null;
+      const albumRect = albumTarget.getBoundingClientRect();
+      const targetLeft = albumRect.left + albumRect.width / 2 - paperRoll.offsetWidth / 2;
+      const targetTop = albumRect.top + 70;
+      const startLeft = parseFloat(paperRoll.style.left) || homeRect.left, startTop = parseFloat(paperRoll.style.top) || homeRect.top;
+      const startTransform = paperRoll.style.transform || 'none';
+      const finish = () => {
+        const snapshot = state.printSnapshot;
+        createTicket(snapshot); state.nextNumber += 1; state.printSnapshot = null; archiveAnimation = null;
+        resetPaperRoll(); setState('collected'); persist(); renderTickets(); clearAlbumMagnet();
+        albumTarget.classList.add('is-pulsing'); setTimeout(() => albumTarget.classList.remove('is-pulsing'), 560);
+        showToast('已放入诗夹。'); haptic(18);
+        if (window.innerWidth <= 980) setTimeout(() => albumTarget.scrollIntoView({ block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' }), 80);
+      };
+      if (reducedMotion) { finish(); return; }
+      archiveAnimation = paperRoll.animate([
+        { left: startLeft + 'px', top: startTop + 'px', transform: startTransform, opacity: 1, offset: 0 },
+        { left: targetLeft + 'px', top: targetTop + 'px', transform: 'rotate(0deg) scale(.94)', opacity: 1, offset: .44 },
+        { left: (targetLeft + 10) + 'px', top: (targetTop + 86) + 'px', transform: 'rotate(-3deg) scale(.22)', opacity: 0, offset: 1 }
+      ], { duration: 640, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+      archiveAnimation.onfinish = finish;
+    }
+
+    function bindTearDrag() {
+      tearGrip.addEventListener('pointerdown', (event) => {
+        if (document.body.dataset.state !== 'waiting' || tearStart) return;
+        const rect = paperAnchor.getBoundingClientRect();
+        tearStart = { x: event.clientX, y: event.clientY, moved: false, travel: Math.max(120, rect.right - event.clientX + 24) };
+        setTearProgress(0); lastTearDebrisProgress = 0;
+        refreshControls();
+        tearGrip.setPointerCapture(event.pointerId); event.preventDefault();
+      });
+      tearGrip.addEventListener('pointermove', (event) => {
+        if (!tearStart) return;
+        const dx = Math.max(0, event.clientX - tearStart.x);
+        if (!tearStart.moved) {
+          if (dx < 4) return;
+          tearStart.moved = true; paperAnchor.classList.add('is-tearing');
+        }
+        setTearProgress(dx / tearStart.travel);
+        tearStrip.style.transform = `translateX(${(dx * .018).toFixed(2)}px)`;
+        paperRoll.style.transform = `translateX(${(dx * -.004).toFixed(2)}px) scaleY(.998)`;
+        if (tearProgress - lastTearDebrisProgress > .06) {
+          spawnTearFibers(2); lastTearDebrisProgress = tearProgress;
+        }
+      });
+      const release = () => {
+        if (!tearStart) return;
+        const completed = tearProgress > .88; tearStart = null;
+        if (completed) { completeTear(); return; }
+        paperAnchor.classList.remove('is-tearing'); setTearProgress(0); lastTearDebrisProgress = 0; refreshControls();
+        if (reducedMotion) { tearStrip.style.transform = 'none'; paperRoll.style.transform = 'none'; return; }
+        tearStrip.animate([{ transform: tearStrip.style.transform }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+        paperRoll.animate([{ transform: paperRoll.style.transform }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      };
+      tearGrip.addEventListener('pointerup', release); tearGrip.addEventListener('pointercancel', release);
+      tearGrip.addEventListener('keydown', (event) => { if (document.body.dataset.state === 'waiting' && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); event.stopPropagation(); completeTear(); } });
+    }
+    function bindPaperDrag() {
+      paperRoll.addEventListener('pointerdown', (event) => {
+        if (document.body.dataset.state !== 'torn') return;
+        const now = performance.now(), rect = paperRoll.getBoundingClientRect();
+        paperRoll.getAnimations().forEach((animation) => animation.cancel());
+        paperDrag = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top, lastX: event.clientX, lastY: event.clientY, lastTime: now, velocityX: 0, tilt: 0 };
+        paperRoll.setPointerCapture(event.pointerId); paperRoll.classList.add('is-dragging'); setState('dragging'); event.preventDefault();
+      });
+      paperRoll.addEventListener('pointermove', (event) => {
+        if (!paperDrag) return;
+        const now = performance.now(), dt = Math.max(10, now - paperDrag.lastTime);
+        paperDrag.velocityX = (event.clientX - paperDrag.lastX) / dt;
+        paperDrag.lastX = event.clientX; paperDrag.lastY = event.clientY; paperDrag.lastTime = now;
+        const dx = event.clientX - paperDrag.x, dy = event.clientY - paperDrag.y;
+        const targetTilt = clamp(paperDrag.velocityX * 5.5, -7, 7);
+        paperDrag.tilt += (targetTilt - paperDrag.tilt) * .28;
+        paperRoll.style.left = (paperDrag.left + dx) + 'px'; paperRoll.style.top = (paperDrag.top + dy) + 'px';
+        paperRoll.style.transform = `rotate(${paperDrag.tilt.toFixed(2)}deg) scale(1.018)`;
+        updateAlbumMagnet(event.clientX, event.clientY);
+      });
+      const release = (event) => {
+        if (!paperDrag) return;
+        paperDrag = null; paperRoll.classList.remove('is-dragging');
+        if (pointOverAlbum(event.clientX, event.clientY) || albumProximity(event.clientX, event.clientY) > .55) archivePaper();
+        else { springPaperHome(); showToast('还没放进诗夹，再拖一次。'); }
+      };
+      paperRoll.addEventListener('pointerup', release);
+      paperRoll.addEventListener('pointercancel', () => { if (!paperDrag) return; paperDrag = null; paperRoll.classList.remove('is-dragging'); springPaperHome(); });
+      paperRoll.addEventListener('keydown', (event) => { if (document.body.dataset.state === 'torn' && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); archivePaper(); } });
+    }
+
+    function playSound(type) {
+      if (!state.sound) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        if (type === 'tear') {
+          const buffer = audioCtx.createBuffer(1, audioCtx.sampleRate * .28, audioCtx.sampleRate), data = buffer.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+          const source = audioCtx.createBufferSource(), gain = audioCtx.createGain(); gain.gain.value = .12; source.buffer = buffer; source.connect(gain).connect(audioCtx.destination); source.start(now); return;
+        }
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = type === 'print' ? 'square' : type === 'prime' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(type === 'print' ? 180 : type === 'prime' ? 132 : 520, now);
+        if (type === 'print') osc.frequency.exponentialRampToValueAtTime(90, now + .18);
+        if (type === 'prime') osc.frequency.exponentialRampToValueAtTime(72, now + .12);
+        gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(type === 'prime' ? .035 : .055, now + .01); gain.gain.exponentialRampToValueAtTime(.0001, now + (type === 'print' ? .22 : type === 'prime' ? .14 : .08));
+        osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + .25);
+      } catch (_) {}
+    }
+    function updateSoundUI() {
+      $('soundBtn').setAttribute('aria-pressed', String(state.sound)); $('soundBtn').setAttribute('aria-label', state.sound ? '关闭声音' : '开启声音');
+      $('soundIcon').innerHTML = state.sound
+        ? '<path d="M4 9.5h4l5-4v13l-5-4H4v-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+        : '<path d="M4 9.5h4l5-4v13l-5-4H4v-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m17 9 4 6m0-6-4 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    function toggleSound() { state.sound = !state.sound; updateSoundUI(); persist(); if (state.sound) playSound('click'); }
+    function showToast(message, actionLabel, action) {
+      const toast = $('toast'); toast.textContent = '';
+      const text = document.createElement('span'); text.textContent = message; toast.appendChild(text);
+      if (actionLabel && typeof action === 'function') { const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = actionLabel; btn.addEventListener('click', () => { action(); toast.classList.remove('show'); }); toast.appendChild(btn); }
+      toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), actionLabel ? 5200 : 2800);
+    }
+
+    function layoutName(layout) { return layout === 'vertical' ? '长签票' : layout === 'horizontal' ? '便笺票' : '折页票'; }
+    function snapshotFromState() {
+      return { id: 'current-' + Date.now(), number: state.nextNumber, title: state.applied.title, author: state.applied.author, text: state.applied.text, layout: state.layout, spacing: { ...state.spacing[state.layout] }, metrics: computeMetrics(), pages: JSON.parse(JSON.stringify(state.pages)), pageIndex: state.pageIndex, createdAt: new Date().toISOString() };
+    }
+    function canvasFont(size, weight = 400, family = '--font-poem') {
+      const stack = getComputedStyle(document.body).getPropertyValue(family).trim();
+      return weight + ' ' + size + 'px ' + (stack || 'serif');
+    }
+    function canvasBaseline(ctx, top, size, lineRatio = 1) {
+      const metrics = ctx.measureText('诗');
+      const ascent = metrics.fontBoundingBoxAscent ?? size * .82;
+      const descent = metrics.fontBoundingBoxDescent ?? size * .18;
+      return top + (size * lineRatio - ascent - descent) / 2 + ascent;
+    }
+    function drawTrackedText(ctx, text, x, y, letterSpacing, align = 'left') {
+      const chars = graphemes(text || '\u00A0');
+      if (!letterSpacing) { ctx.textAlign = align; ctx.fillText(chars.join(''), x, y); return; }
+      const widths = chars.map((char) => ctx.measureText(char).width);
+      const total = widths.reduce((sum, value) => sum + value, 0) + letterSpacing * Math.max(0, chars.length - 1);
+      let cursor = align === 'right' ? x - total : x;
+      ctx.textAlign = 'left';
+      chars.forEach((char, index) => { ctx.fillText(char, cursor, y); cursor += widths[index] + letterSpacing; });
+    }
+    function drawHorizontalUnits(ctx, units, x, y, width, fontSize, lineRatio, letterSpacing) {
+      let cursorY = y, previousMargin = 0, hasPrevious = false;
+      const drawBlock = (lines, kind, isLast) => {
+        const isTitle = kind === 'title', isAuthor = kind === 'author';
+        const size = isTitle ? fontSize * 1.1 : isAuthor ? fontSize * .66 : fontSize;
+        const marginTop = isAuthor ? size * 1.1 : 0;
+        const marginBottom = isLast ? 0 : isTitle ? size * .45 : size * .75;
+        cursorY += hasPrevious ? Math.max(previousMargin, marginTop) : marginTop;
+        ctx.font = canvasFont(size, isTitle ? 600 : 400);
+        ctx.fillStyle = isTitle ? '#303532' : isAuthor ? '#6F7068' : '#252723';
+        ctx.textBaseline = 'alphabetic';
+        for (const text of lines) {
+          const baseline = canvasBaseline(ctx, cursorY, size, lineRatio);
+          drawTrackedText(ctx, text, isAuthor ? x + width : x, baseline, size * letterSpacing, isAuthor ? 'right' : 'left');
+          cursorY += size * lineRatio;
+        }
+        previousMargin = marginBottom;
+        hasPrevious = true;
+      };
+      for (let index = 0; index < units.length;) {
+        if (units[index].kind === 'body') {
+          const body = [];
+          while (index < units.length && units[index].kind === 'body') body.push(units[index++].text);
+          drawBlock(body, 'body', index === units.length);
+        } else {
+          const unit = units[index++];
+          drawBlock([unit.text], unit.kind, index === units.length);
+        }
+      }
+    }
+    function drawVerticalUnits(ctx, units, x, y, width, height, fontSize, lineRatio, letterSpacing) {
+      const columns = units.map((unit) => {
+        const isTitle = unit.kind === 'title', isAuthor = unit.kind === 'author';
+        const size = isTitle ? fontSize * 1.12 : isAuthor ? fontSize * .62 : fontSize;
+        return { unit, isTitle, isAuthor, size, width: size * lineRatio, charStep: size * (1 + letterSpacing) };
+      });
+      const totalW = columns.reduce((sum, column) => sum + column.width, 0);
+      let right = x + (width + totalW) / 2;
+      for (const column of columns) {
+        const chars = graphemes(column.unit.text || ' ');
+        const startY = column.isAuthor ? y + height - chars.length * column.charStep : y + column.size * .08;
+        ctx.font = canvasFont(column.size, column.isTitle ? 700 : 400);
+        ctx.fillStyle = column.isTitle ? '#303532' : column.isAuthor ? '#6F7068' : '#252723';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        const centerX = right - column.width / 2;
+        chars.forEach((char, charIndex) => ctx.fillText(char, centerX, startY + charIndex * column.charStep));
+        right -= column.width;
+      }
+    }
+    function drawPaperDetails(ctx, paperW, paperH, footerY) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(201,86,56,.58)'; ctx.globalAlpha = .72; ctx.lineWidth = 1;
+      const marks = [[8, 8, 1, 1], [paperW - 8, 8, -1, 1], [8, paperH - 8, 1, -1], [paperW - 8, paperH - 8, -1, -1]];
+      for (const [x, y, sx, sy] of marks) {
+        ctx.beginPath(); ctx.moveTo(x, y + sy * 9); ctx.lineTo(x, y); ctx.lineTo(x + sx * 9, y); ctx.stroke();
+      }
+      ctx.restore();
+      ctx.save(); ctx.globalAlpha = .62; ctx.fillStyle = '#4A4740';
+      const barcodeX = paperW / 2 - 26, barcodeY = footerY + 1;
+      for (let x = 0; x < 52;) {
+        const bar = x % 10 < 5 ? 1 : 2, gap = x % 10 < 5 ? 2 : 1;
+        ctx.fillRect(barcodeX + x, barcodeY, bar, 9); x += bar + gap;
+      }
+      ctx.restore();
+    }
+    function drawStampPerforation(ctx, paperWidth) {
+      ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000';
+      for (let x = 6; x < paperWidth; x += 12) { ctx.beginPath(); ctx.arc(x, 0, 4.2, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+    function drawTicketCanvas(snapshot, pageIndex, targetWidth) {
+      const page = snapshot.pages?.[pageIndex] || snapshot.pages?.[0] || [], metrics = snapshot.metrics || computeMetrics();
+      const compact = Boolean(metrics.compact ?? (metrics.width <= 240));
+      const contentW = metrics.width || (compact ? 221 : 268), contentH = metrics.height || (compact ? 250 : 280);
+      const paperW = metrics.paperWidth || contentW + (compact ? 38 : 52), paperH = metrics.paperHeight || contentH + (compact ? 110 : 120);
+      const contentX = metrics.contentX ?? (compact ? 19 : 26), contentY = metrics.contentY ?? (compact ? 51 : 62);
+      const width = targetWidth || 820, scale = width / paperW, canvas = document.createElement('canvas');
+      canvas.width = width; canvas.height = Math.round(paperH * scale);
+      const ctx = canvas.getContext('2d'); ctx.scale(scale, scale);
+      ctx.fillStyle = '#FFFDF8'; ctx.fillRect(0, 0, paperW, paperH);
+      const snapshotFont = clamp(Math.round(Number(snapshot.spacing?.font ?? metrics.fontSize ?? (snapshot.layout === 'fold' ? 18 : 20))), FONT_MIN, FONT_MAX);
+      const letter = (snapshot.spacing?.letter ?? 20) / 100, line = (snapshot.spacing?.line ?? 180) / 100;
+      const rightPad = compact ? 19 : 26, headerY = metrics.headerY ?? (compact ? 18 : 24), headerFont = metrics.headerFont ?? (compact ? 8 : 9);
+      const headerRuleY = metrics.headerRuleY ?? contentY - (compact ? 14 : 16);
+      const footerRuleY = metrics.footerY ?? contentY + contentH + (compact ? 15 : 18);
+      const footerContentY = metrics.footerContentY ?? footerRuleY + 11, footerFont = metrics.footerFont ?? headerFont;
+      ctx.strokeStyle = 'rgba(48,54,58,.26)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(contentX, headerRuleY); ctx.lineTo(paperW - rightPad, headerRuleY); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#7B776D'; ctx.font = canvasFont(headerFont, 400, '--font-mono'); ctx.textBaseline = 'alphabetic';
+      drawTrackedText(ctx, 'POEM RECEIPT', contentX, canvasBaseline(ctx, headerY, headerFont, 1.2), headerFont * .1, 'left');
+      drawTrackedText(ctx, 'NO. ' + String(snapshot.number || 1).padStart(3, '0'), paperW - rightPad, canvasBaseline(ctx, headerY, headerFont, 1.2), headerFont * .1, 'right');
+      if (snapshot.layout === 'vertical') {
+        drawVerticalUnits(ctx, page, contentX, contentY, contentW, contentH, snapshotFont, line, letter);
+      } else if (snapshot.layout === 'fold') {
+        const gap = compact ? 10 : 18, foldPadding = compact ? 10 : 18, pageWidth = (contentW - gap) / 2, middle = Math.ceil(page.length / 2);
+        drawHorizontalUnits(ctx, page.slice(0, middle), contentX, contentY, pageWidth, snapshotFont, line, letter);
+        drawHorizontalUnits(ctx, page.slice(middle), contentX + pageWidth + gap + foldPadding, contentY, pageWidth - foldPadding, snapshotFont, line, letter);
+        ctx.strokeStyle = 'rgba(48,54,58,.22)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(contentX + pageWidth + gap / 2, contentY); ctx.lineTo(contentX + pageWidth + gap / 2, contentY + contentH); ctx.stroke(); ctx.setLineDash([]);
+      } else {
+        drawHorizontalUnits(ctx, page, contentX, contentY, contentW, snapshotFont, line, letter);
+      }
+      ctx.strokeStyle = 'rgba(48,54,58,.2)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(contentX, footerRuleY); ctx.lineTo(paperW - rightPad, footerRuleY); ctx.stroke(); ctx.setLineDash([]);
+      const layoutLabel = snapshot.layout === 'vertical' ? '长签票 · 竖排' : snapshot.layout === 'horizontal' ? '便笺票 · 横排' : '折页票 · 对页';
+      ctx.fillStyle = '#7B776D'; ctx.font = canvasFont(footerFont, 400, '--font-mono'); ctx.textBaseline = 'alphabetic';
+      drawTrackedText(ctx, layoutLabel, contentX, canvasBaseline(ctx, footerContentY, footerFont, 1.2), footerFont * .07, 'left');
+      drawTrackedText(ctx, String(pageIndex + 1).padStart(2, '0') + ' / ' + String(snapshot.pages?.length || 1).padStart(2, '0'), paperW - rightPad, canvasBaseline(ctx, footerContentY, footerFont, 1.2), footerFont * .07, 'right');
+      drawPaperDetails(ctx, paperW, paperH, footerContentY);
+      drawStampPerforation(ctx, paperW);
+      return canvas;
+    }
+    function downloadCanvas(canvas, filename) {
+      canvas.toBlob((blob) => { if (!blob) { showToast('图片生成失败，请重试。'); return; } const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 15000); }, 'image/png');
+    }
+    function exportSnapshot(snapshot, pageIndex) { downloadCanvas(drawTicketCanvas(snapshot, pageIndex, 820), String(snapshot.number || 1).padStart(3, '0') + '.png'); showToast('PNG 已生成，正在下载。'); }
+    function createTicket(snapshot) {
+      const ticket = { ...snapshot, thumb: '' };
+      try { ticket.thumb = drawTicketCanvas(ticket, ticket.pageIndex || 0, 180).toDataURL('image/png'); } catch (_) {}
+      state.tickets.unshift(ticket); renderTickets(); const saved = persist();
+      if (!saved) showToast('本次作品尚未持久保存，仍可查看及导出。');
+    }
+    function ensureTicketThumb(ticket) {
+      if (typeof ticket.thumb === 'string' && ticket.thumb.startsWith('data:image/png')) return ticket.thumb;
+      try { ticket.thumb = drawTicketCanvas(ticket, ticket.pageIndex || 0, 180).toDataURL('image/png'); } catch (_) { ticket.thumb = ''; }
+      return ticket.thumb;
+    }
+    function updateAlbumScrollHint() {
+      const scroller = $('albumScroll'), hint = $('albumScrollHint');
+      hint.hidden = scroller.scrollHeight <= scroller.clientHeight + 2;
+    }
+    function renderTickets() {
+      const list = $('ticketList'); $('ticketCount').textContent = String(state.tickets.length); $('albumEmpty').hidden = state.tickets.length > 0; albumTarget.classList.toggle('has-tickets', state.tickets.length > 0); list.innerHTML = '';
+      let thumbsUpgraded = false;
+      for (const ticket of state.tickets) {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ticket-card'; btn.setAttribute('aria-label', '查看第 ' + ticket.number + ' 张诗签');
+        const img = document.createElement('img'); img.className = 'ticket-thumb'; img.alt = '';
+        const previousThumb = ticket.thumb, thumb = ensureTicketThumb(ticket);
+        if (thumb !== previousThumb) thumbsUpgraded = true;
+        if (thumb) img.src = thumb; else img.remove();
+        const meta = document.createElement('span'); meta.className = 'ticket-meta'; const strong = document.createElement('strong'); strong.textContent = ticket.title || '无题诗签'; const sub = document.createElement('span'); sub.textContent = 'NO. ' + String(ticket.number).padStart(3, '0') + ' · ' + layoutName(ticket.layout); meta.append(strong, sub); btn.append(img, meta); btn.addEventListener('click', () => openTicket(ticket)); list.appendChild(btn);
+      }
+      if (thumbsUpgraded) persist();
+      updateAlbumScrollHint();
+      requestAnimationFrame(updateAlbumScrollHint);
+    }
+    function openTicket(ticket) {
+      currentLightboxId = ticket.id;
+      try { $('lightboxImg').src = drawTicketCanvas(ticket, ticket.pageIndex || 0, 820).toDataURL('image/png'); } catch (_) { $('lightboxImg').removeAttribute('src'); }
+      $('lightboxTitle').textContent = ticket.title || '无题诗签'; $('lightboxMeta').textContent = 'NO. ' + String(ticket.number).padStart(3, '0') + ' · ' + layoutName(ticket.layout) + ' · ' + new Date(ticket.createdAt).toLocaleDateString('zh-CN'); $('lightboxDialog').showModal();
+    }
+    function getCurrentTicket() { return state.tickets.find((ticket) => ticket.id === currentLightboxId); }
+    function reprintCurrentTicket() {
+      const ticket = getCurrentTicket(); if (!ticket) return;
+      const restored = normalizeSpacing(ticket.layout, ticket.spacing);
+      if (!Number.isFinite(Number(ticket.spacing?.font)) && Number.isFinite(Number(ticket.metrics?.fontSize))) restored.font = clamp(Math.round(Number(ticket.metrics.fontSize)), FONT_MIN, FONT_MAX);
+      restored.auto = ticket.spacing?.auto === true;
+      state.applied = { title: ticket.title, author: ticket.author, text: ticket.text }; state.draft = { ...state.applied }; state.layout = ticket.layout; state.spacing[ticket.layout] = restored; state.pageIndex = 0; updateKnobUI(); relayout(); persist(); $('lightboxDialog').close(); setState('ready'); window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' }); showToast('已载入这张诗签的版式与字号。');
+    }
+    function deleteCurrentTicket() {
+      const index = state.tickets.findIndex((ticket) => ticket.id === currentLightboxId); if (index < 0) return;
+      const [deleted] = state.tickets.splice(index, 1); persist(); renderTickets(); $('lightboxDialog').close();
+      showToast('已删除第 ' + deleted.number + ' 张诗签。', '撤销', () => { state.tickets.splice(Math.min(index, state.tickets.length), 0, deleted); persist(); renderTickets(); showToast('已恢复。'); });
+    }
+
+    function resetMachineTilt() { $('machine').style.setProperty('--ry', '0deg'); }
+    function bindMachineParallax() {
+      if (reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const zone = document.querySelector('.machine-zone'), machine = $('machine');
+      zone.addEventListener('pointermove', (event) => {
+        if (!['ready','waiting','collected'].includes(document.body.dataset.state)) return;
+        const rect = zone.getBoundingClientRect();
+        const nx = clamp((event.clientX - rect.left) / rect.width, 0, 1) - .5;
+        const ny = clamp((event.clientY - rect.top) / rect.height, 0, 1) - .5;
+        machine.style.setProperty('--ry', (nx * 3.2).toFixed(2) + 'deg');
+        machine.style.setProperty('--rx', (1 - ny * 2.2).toFixed(2) + 'deg');
+      });
+      zone.addEventListener('pointerleave', () => { machine.style.setProperty('--ry', '0deg'); machine.style.setProperty('--rx', '1deg'); });
+    }
+    function bindEvents() {
+      document.querySelectorAll('.layout-btn').forEach((btn) => btn.addEventListener('click', () => setLayout(btn.dataset.layout)));
+      document.querySelectorAll('.step-btn').forEach((btn) => btn.addEventListener('click', () => { const key = btn.dataset.step, current = state.spacing[state.layout][key]; setSpacing(key, current + Number(btn.dataset.dir) * (key === 'letter' ? 2 : 5)); playSound('click'); }));
+      $('fontMinus').addEventListener('click', () => { setSpacing('font', state.spacing[state.layout].font - 1); playSound('click'); });
+      $('fontPlus').addEventListener('click', () => { setSpacing('font', state.spacing[state.layout].font + 1); playSound('click'); });
+      $('fontAutoBtn').addEventListener('click', setAutoFont);
+      bindKnob('letterKnob', 'letter'); bindKnob('lineKnob', 'line'); bindTearDrag(); bindPaperDrag();
+      $('printBtn').addEventListener('click', startPrint);
+      $('editBtn').addEventListener('click', openEditor);
+      $('editorForm').addEventListener('submit', applyEditor);
+      ['poemTitle','poemAuthor','poemText'].forEach((id) => $(id).addEventListener('input', () => { state.draft = { title: $('poemTitle').value, author: $('poemAuthor').value, text: $('poemText').value }; updateCharCount(); persist(); }));
+      $('useExampleBtn').addEventListener('click', () => { state.sampleIndex = (state.sampleIndex + 1) % SAMPLE_POEMS.length; const sample = SAMPLE_POEMS[state.sampleIndex]; $('poemTitle').value = sample.title; $('poemAuthor').value = sample.author; $('poemText').value = sample.text; state.draft = { ...sample }; updateCharCount(); persist(); });
+      $('prevPage').addEventListener('click', () => { if (isLocked() || tearStart || state.pageIndex <= 0) return; state.pageIndex -= 1; renderPage(); });
+      $('nextPage').addEventListener('click', () => { if (isLocked() || tearStart || state.pageIndex >= state.pages.length - 1) return; state.pageIndex += 1; renderPage(); });
+      $('helpBtn').addEventListener('click', () => $('helpDialog').showModal()); $('soundBtn').addEventListener('click', toggleSound);
+      $('exportBtn').addEventListener('click', () => exportSnapshot(snapshotFromState(), state.pageIndex));
+      $('albumScroll').addEventListener('scroll', updateAlbumScrollHint, { passive: true });
+      bindMachineParallax();
+      albumTarget.addEventListener('click', () => { if (document.body.dataset.state === 'torn') archivePaper(); });
+      $('reprintBtn').addEventListener('click', reprintCurrentTicket); $('saveTicketBtn').addEventListener('click', () => { const ticket = getCurrentTicket(); if (ticket) exportSnapshot(ticket, ticket.pageIndex || 0); }); $('deleteTicketBtn').addEventListener('click', deleteCurrentTicket);
+      document.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', () => $(btn.dataset.close).close()));
+      document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } }));
+      let resizeTimer = null; window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (canEdit()) { syncPaperGeometry(); relayout(); } updateAlbumScrollHint(); }, 160); });
+    }
+
+    function finishLoading() {
+      const loader = $('pageLoader');
+      if (!loader || loader.classList.contains('is-hidden')) return;
+      loader.classList.add('is-hidden');
+      document.body.classList.remove('is-loading');
+      $('app').setAttribute('aria-busy', 'false');
+      window.setTimeout(() => loader.remove(), reducedMotion ? 0 : 460);
+    }
+    function beginLoadingSequence() {
+      window.setTimeout(finishLoading, reducedMotion ? 100 : 900);
+    }
+    if (document.readyState === 'complete') beginLoadingSequence();
+    else window.addEventListener('load', beginLoadingSequence, { once: true });
+    window.setTimeout(finishLoading, 2800);
+
+    restore(); updateKnobUI(); updateSoundUI(); bindEvents(); setState('ready'); syncPaperGeometry(); relayout(); renderTickets(); resetPaperRoll();
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "sugar-crystal-city",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "糖晶都市 — 可交互的 Three.js 果冻微缩城市",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs",
+    "dev": "npm run build && npm start",
+    "preview": "npm run build && npm start",
+    "test": "node tests/smoke.mjs mobile && node tests/smoke.mjs desktop"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright": "^1.65.1"
+  }
+}

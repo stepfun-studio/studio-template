@@ -1,5 +1,90 @@
 # TrendAtlas · 提交验证
 
+## Homepage revision 3 — 2026-11-18
+
+The user requested coordinated, restrained scale rather than merely enlarged type. This revision uses regular-weight system sans, removes the isolated colored full stop, relaxes tracking, reduces the headline and increases the photograph's visual share. The small ornamental side labels and image index were removed. The user explicitly approved revision 3 and requested an MR on 2026-11-18 (「好的 提pr吧」).
+
+- `npm run build:template` passed. Current runtime: `assets/index-p3ZZcgZn.js` and `assets/index-DprV7IS6.css`, both referenced by the generated HTML/manifest. Research logic and storage were not changed in this typography refinement.
+- Chrome 157 rendered checks at 320 / 390 / 768 / 1024 / 1280 / 1440px: no headline/document overflow; title and photo left edges aligned. Font weight is 400, tracking -.02em, and headline text is exactly “看见下一季”. Measured sizes: 52 / 62.4 / 65.28 / 87.04 / 99.84 / 112.32px.
+- Desktop 1280×800 and mobile 390×844 screenshots were visually reviewed. Each axe audit returned **27 passes, 0 violations, 0 incomplete**. Skip link → heading → Tab → entry → workspace passed; browser back returned to the homepage heading. Final browser session had no JavaScript errors.
+- Gate A's eight static checks were rechecked before submission and passed. Current screenshots: `design-kb/shipped/guanchao-home/laptop-v3.png` and `mobile-v3.png`; earlier revision screenshots remain as comparison evidence. The approved spec and reusable design constraints are archived alongside them; `design-kb/history.log` records explicit approval and the runtime deliverable path.
+
+| Current media | Verified properties |
+| --- | --- |
+| `preview/cover.png` | Actual revision-3 homepage PNG; 1280×800; 565,047 bytes |
+| `preview/video.mp4` | Actual recording; H.264/yuv420p; 1280×800; 30 fps; 10.866667s; 590,757 bytes; no audio; faststart |
+
+Decoded and inspected homepage → overview → detail → social content → planner → homepage frames. The final MP4 loaded at readyState 4; playback advanced, seek to 5s succeeded, and end-of-video looping returned to approximately 0.81s, without a media error. Catalog validation passed: 6 scenes, 23 templates and the existing unrelated `step-studio` cover warning. The approved template change is submitted for merge review; no Studio rollout is claimed.
+
+## Homepage revision 2 — superseded
+
+The following records describe revision 2 and its former media, before the user's typography/proportion correction.
+
+Status: superseded after the user's font, punctuation and proportion feedback. The two reference attachments were unavailable, so this revision is an independently authored response to the identified layout/type/image issues, not a verified reproduction of those screenshots.
+
+- Replaced the two-column bold-sans/photo-card layout with a cross-column serif headline, italic annotation, a single panoramic lifestyle photograph and a restrained entry link. Headline: “看见下一季。”
+- Runtime build: `assets/index-DkcjIFtH.js` and `assets/index-fyLv5pEA.css`; generated HTML and `.runtime-files.json` match. No dependency, data, filter, storage or workspace-view logic changed in this revision; the home document title was updated.
+- `npm run build:template` and `npm test` passed; **13/13 tests passed**. Gate A's eight checks passed: explicit scoped tokens, working controls, static non-controls, real copy, resolved imagery, requested scope, deliberate font extension and observable acceptance.
+- Browser: Chrome 157 via agent-browser/CDP. Desktop 1280×800 and phone 390×844 homepage audits each returned **27 passes, 0 violations, 0 incomplete**. Entry, skip/Tab/Enter, heading focus, back and forward passed. The recorded workflow exercised overview, trend details, social content, planner and home return.
+- Widths 320 / 390 / 768 / 1024 / 1280 / 1440px: no document or headline overflow; the image loaded and the entry stayed visible in the first viewport. Title sizes were 64 / 76.05 / 89.088 / 118.784 / 147.2 / 165.6px. Mobile retains the entry before the photo.
+- Reduced motion: hovered arrow had `transform: none` and `transition-duration: 0s`. No continuous animation was added. Final session reported no JavaScript errors.
+- Revision-2 screenshots: `design-kb/shipped/guanchao-home/laptop-v2.png` and `mobile-v2.png`; original `laptop.png` and `mobile.png` retain the first revision for comparison.
+
+| Current media | Verified properties |
+| --- | --- |
+| `preview/cover.png` | Actual revision-2 homepage PNG; 1280×800; 476,771 bytes |
+| `preview/video.mp4` | Real browser recording; H.264/yuv420p; 1280×800; 30 fps; 10.9s; 576,461 bytes; no audio; faststart |
+
+Decoded and visually inspected six frames across homepage → overview → detail → social content → planner → homepage. Browser playback advanced; seek to 5s succeeded; looping from the last 0.2s returned to approximately 0.81s; readyState 4 and no media error. Seeking/looping used the complete MP4 loaded as a Blob.
+
+Historical catalog validation: **6 scenes, 23 templates, 0 errors, 1 pre-existing warning** for the unrelated `step-studio` cover size. `git diff --check` passed. Revision 2 was replaced before submission.
+
+## Homepage revision 1 — superseded
+
+The following notes describe the first iteration, including its former media sizes and screenshots. It was rejected visually and is superseded by revision 2 above.
+
+Base: `origin/main` at `7e227a5`. Branch: `feat/guanchao-home-20261118`. The first implementation passed functional checks but was rejected in user visual review.
+
+### Scope and build
+
+- Added the large-title homepage in `source/src/HomePage.jsx` and its scoped `home.css`. Reused the walnut/cream/wine system, DM Sans/CJK font stack, primary button and shared brand mark.
+- App navigation supports homepage return, browser history and direct view hashes; existing research state remains in the same App instance and existing localStorage keys.
+- `npm ci`, `npm test` and `npm run build:template` succeeded. **13 tests passed**, covering filtering, CSV handling/validation and seasonal planning. The existing lockfile/dependency set is unchanged; install reported four existing high-severity dependency advisories.
+- Generated runtime: `assets/index-DwUTYq7d.js` and `assets/index-a3gvrvxv.css`; `.runtime-files.json` and the distributed HTML point to these files. Preview media is not a runtime dependency.
+- Gate A: semantic colors/spacing and explicit homepage geometry tokens; real entry/skip controls; static references and labels; real copy; local resolved images; requested scope; existing fonts; observable acceptance — **8/8 checked**.
+
+### Browser checks
+
+Chrome 157 via agent-browser/CDP, using the rebuilt repository-subpath entry.
+
+- Homepage ↔ overview, back/forward, return-brand focus, one visible h1/main landmark, keyboard skip/Tab/Enter, and `/` search shortcut passed.
+- Direct `#overview`, `#trends`, `#retail`, `#planner`, `#saved`, `#sources`, `#workspace`, and legacy `#main-content` reached the intended view. All six workspace pages had no horizontal overflow at 390px.
+- Returning home from the mobile navigation drawer closed the drawer, restored scrolling and focused the homepage heading.
+- Set the market to US, returned home and entered again: market selection was retained and the `trendatlas:` localStorage snapshot was unchanged. Restored the default filter afterward.
+- Chart keyboard date selection changed to 2026-11-06 with exact readout values; opening its data table showed five rows. Opened the new-plan editor and cancelled with Escape; focus returned to “新建选题”, with zero plans created.
+- Trend-detail and social-content views, and the seasonal planner, were exercised in the actual recording. No user library, CSV import or new plan was submitted for the recording.
+- At 320 / 390 / 768 / 1024 / 1280 / 1440px: no horizontal overflow, clipped headline, broken image, or reference-card/caption overlap. Headline sizes: 48 / 48 / 50 / 66.56 / 87.04 / 97.92px.
+- Axe 4.12.1 homepage audits at 1280×800 and 390×844: **37 passes, 0 violations, 0 incomplete** each. Reduced-motion rendering and entry were checked; there is no continuous homepage animation.
+- Final runtime/media session reported no JavaScript errors. The local preview cache held an older directory entry during development; final validation confirmed the new hashed script using a versioned review URL.
+- Revision-1 desktop/mobile screenshots are preserved in `design-kb/shipped/guanchao-home/`. These results describe the runtime at the time of that recording.
+
+### Refreshed gallery media
+
+| File | Verified properties |
+| --- | --- |
+| `preview/cover.png` | Actual homepage PNG; 1280×800; 408,415 bytes |
+| `preview/video.mp4` | H.264, yuv420p; 1280×800; 30 fps; 10.933333s; 567,408 bytes; no audio; faststart |
+
+Sequence: homepage → overview → trend detail → social content → quarterly planner → homepage. Converted the real WebM using libx264, CRF 23, `-an` and `-movflags +faststart`; decoded and visually reviewed the six corresponding frames. A hidden-tab recording was discarded; the final recording kept the tab visible at every step.
+
+Final MP4 browser check: readyState 4, correct dimensions and duration, playback advanced, seek to 5s succeeded, and looping from the final 0.2s returned to approximately 0.86s with no media error. Loaded the full local MP4 as a Blob for deterministic seek/loop validation.
+
+`python3 scripts/validate-catalog.py`: **6 scenes, 23 templates, 0 errors, 1 existing warning** for the unrelated `step-studio` cover size. `git diff --check` passed. This is local template validation, not a Studio rollout.
+
+---
+
+## Original submission record
+
 日期：2026-11-13。验证对象为本目录预构建静态文件和 `source/`；浏览器为本机 Chromium。本记录不是目标 Studio 环境的上架验收。
 
 ## 工程与资源

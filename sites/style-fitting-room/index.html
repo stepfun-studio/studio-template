@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3efe6">
+  <meta name="description" content="风格试衣间：上传一张照片，用四种风格重新认识它。12 款本地实时预览与 4 款可选 AI 重绘，原比例导出 PNG。">
+  <title>风格试衣间 · 一张照片，十二种可能</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#gallery">跳到试衣镜</a>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="风格试衣间首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="icon"><use href="assets/icons.svg#shirt"></use></svg>
+      </span>
+      <span class="brand-name">风格试衣间</span>
+      <span class="brand-edition">创刊号</span>
+    </a>
+    <div class="header-actions">
+      <span class="local-pill"><span class="status-dot"></span>本地优先</span>
+      <button class="text-button with-icon" id="helpButton" type="button">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#circle-help"></use></svg>
+        怎么玩
+      </button>
+      <button class="outline-button" id="settingsButton" type="button">
+        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#settings"></use></svg>
+        图片服务
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>一张照片的风格实验</span><span>第 01 期</span></p>
+        <h1 id="heroTitle">一张照片，<br><em>十二种</em>可能。</h1>
+        <p class="hero-intro">把日常放进不同的视觉语言里。选最多四款，并排试穿；喜欢的，再放大细看。</p>
+        <div class="demo-row" aria-label="演示照片">
+          <span class="demo-label">先试一件</span>
+          <button class="demo-button" type="button" data-demo="portrait">
+            <img src="assets/portrait.webp" alt="" width="44" height="52">
+            <span>人像</span>
+          </button>
+          <button class="demo-button" type="button" data-demo="landscape">
+            <img src="assets/landscape.webp" alt="" width="52" height="44">
+            <span>风景</span>
+          </button>
+          <button class="demo-button" type="button" data-demo="animal">
+            <img src="assets/animal.webp" alt="" width="44" height="52">
+            <span>动物</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="upload-card" id="uploadCard">
+        <div class="upload-card-top">
+          <span class="step-number">01</span>
+          <span class="micro-label">放入你的照片</span>
+          <span class="format-note">支持 JPG / PNG / WEBP</span>
+        </div>
+        <button class="upload-dropzone" id="uploadButton" type="button">
+          <svg class="icon upload-illustration" aria-hidden="true"><use href="assets/icons.svg#image-plus"></use></svg>
+          <strong>点击上传，或把照片拖到这里</strong>
+          <span>建议 1000 px 以上 · 最大 20 MB</span>
+          <span class="upload-cta">选择照片 <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></span>
+        </button>
+        <input class="visually-hidden" id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+        <p class="privacy-note"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#lock-keyhole"></use></svg>本地效果在浏览器中完成，不会上传照片。</p>
+      </div>
+    </section>
+
+    <section class="style-workbench" aria-labelledby="styleHeading">
+      <div class="workbench-heading">
+        <div>
+          <span class="step-number">02</span>
+          <h2 id="styleHeading">挑四款，换上身</h2>
+        </div>
+        <div class="selection-status" aria-live="polite">
+          <span>已选 <strong id="selectedCount">4</strong> / 4</span>
+          <button class="text-button small" id="clearSelection" type="button">清空</button>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="风格分类"></div>
+      <div class="style-shelf" id="styleShelf" aria-live="polite"></div>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="galleryHeading">
+      <div class="gallery-heading">
+        <div class="gallery-title-group">
+          <span class="step-number">03</span>
+          <div>
+            <h2 id="galleryHeading">试衣镜</h2>
+            <p id="gallerySubtitle">同一张照片，四种不同的目光。</p>
+          </div>
+        </div>
+        <div class="source-chip" id="sourceChip">
+          <img id="sourceThumb" src="assets/portrait.webp" alt="当前原图缩略图">
+          <span><strong id="sourceName">人像演示</strong><small id="sourceMeta">原图 · 正在读取</small></span>
+          <button class="icon-button" id="replaceButton" type="button" aria-label="更换照片">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#refresh-cw"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+      <div class="gallery-empty" id="galleryEmpty" hidden>
+        <span class="empty-hanger" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#shirt"></use></svg></span>
+        <h3>衣架还空着</h3>
+        <p>从上方挑选 1–4 款风格，照片会在这里并排出现。</p>
+        <button class="solid-button" id="emptyPickButton" type="button">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sparkles"></use></svg>
+          帮我选四款
+        </button>
+      </div>
+
+      <div class="gallery-footnote">
+        <p><svg class="icon footnote-mark" aria-hidden="true"><use href="assets/icons.svg#circle-alert"></use></svg>点击任一结果，可放大、与原图对比、调参并下载 PNG。所有导出保持原图长宽比。</p>
+        <span class="gallery-count" id="galleryCount">4 款风格</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">风格试衣间 <span>让同一张照片，有不同的说法。</span></div>
+    <div class="footer-notes"><span>12 款本地预览</span><span>4 款可切换 AI</span><span>原比例 PNG</span></div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <header class="lightbox-header">
+        <div><span class="micro-label" id="lightboxIndex">第 01 款</span><h2 id="lightboxTitle">暖调胶片</h2></div>
+        <button class="close-button" id="closeLightbox" type="button" aria-label="关闭大图">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg>
+        </button>
+      </header>
+      <div class="lightbox-body">
+        <div class="preview-column">
+          <div class="compare-stage" id="compareStage">
+            <canvas id="originalCanvas" aria-label="原图"></canvas>
+            <canvas id="resultCanvas" aria-label="风格效果图"></canvas>
+            <div class="compare-divider" id="compareDivider"><span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#move-horizontal"></use></svg></span></div>
+            <span class="compare-label before-label">原图</span>
+            <span class="compare-label after-label">效果</span>
+            <div class="compare-hint" id="compareHint">拖动滑杆对比</div>
+            <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="100" aria-label="原图与效果对比位置">
+          </div>
+          <div class="preview-toolbar">
+            <button class="outline-button compact" id="compareToggle" type="button" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#git-compare-arrows"></use></svg>
+              <span>对比已开启</span>
+            </button>
+            <span id="canvasMeta">原比例 · PNG</span>
+          </div>
+          <div class="server-pending" id="serverPending" hidden>
+            <div class="pending-icon" aria-hidden="true"><svg class="icon"><use href="assets/icons.svg#sparkles"></use></svg></div>
+            <div><strong>这款风格使用 AI 重绘</strong><p>点击「生成」后才会发送当前照片。服务端会尽量保留主体特征、姿势与构图。</p></div>
+            <button class="outline-button compact" id="pendingSettings" type="button">查看配置</button>
+          </div>
+          <div class="generation-error" id="generationError" role="alert" hidden></div>
+        </div>
+
+        <aside class="parameter-panel" aria-label="风格参数">
+          <div class="parameter-intro">
+            <span class="micro-label with-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sliders-horizontal"></use></svg><span id="parameterMode">本地实时渲染</span></span>
+            <p id="parameterDescription">调节后即时重绘。</p>
+          </div>
+          <div class="parameter-list" id="parameterList"></div>
+          <div class="parameter-actions">
+            <button class="solid-button generate-button" id="generateButton" type="button" hidden>生成这款风格</button>
+            <button class="solid-button" id="downloadButton" type="button">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>
+              下载 PNG
+            </button>
+            <button class="text-button with-icon" id="resetParameters" type="button">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rotate-ccw"></use></svg>
+              恢复默认参数
+            </button>
+          </div>
+          <p class="generation-note" id="generationNote" hidden>每次生成都会使用当前照片与参数。请求只在你点击生成后发送。</p>
+        </aside>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-heading"><div><span class="micro-label">可选服务</span><h2 id="settingsTitle">图片服务</h2></div><button class="close-button" type="button" data-close-dialog="settingsDialog" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button></div>
+    <div class="service-status" id="serviceStatus"><span class="status-dot"></span><div><strong>正在检查服务状态</strong><p>12 款本地预览不受影响。</p></div></div>
+    <p>赛璐璐动画、透明水彩、立体剪纸和软陶定格优先使用服务端图生图接口；未配置时自动使用本地预览。密钥只保存在服务端环境变量中，不写入浏览器。</p>
+    <div class="config-block">
+      <span class="micro-label">服务端环境变量</span>
+      <code>IMAGE_API_URL</code><code>IMAGE_API_KEY</code><code>IMAGE_MODEL <small>（可选）</small></code>
+      <p>接口需兼容 OpenAI Images edits 请求格式，并返回 b64_json、data URL 或图片二进制。未设置时，四款预设自动使用本地实时预览。</p>
+    </div>
+    <div class="dialog-actions"><button class="outline-button" id="recheckService" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#refresh-cw"></use></svg>重新检查</button><button class="solid-button" type="button" data-close-dialog="settingsDialog">知道了</button></div>
+  </dialog>
+
+  <dialog class="info-dialog" id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-heading"><div><span class="micro-label">快速试穿</span><h2 id="helpTitle">三步，换一种眼光</h2></div><button class="close-button" type="button" data-close-dialog="helpDialog" aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button></div>
+    <ol class="help-steps">
+      <li><span>01</span><div><strong>放入一张照片</strong><p>上传自己的照片，或直接点击人像、风景、动物演示。</p></div></li>
+      <li><span>02</span><div><strong>最多选四款风格</strong><p>按六个风格家族浏览。选满四款后，先取消一款再换装。</p></div></li>
+      <li><span>03</span><div><strong>放大、对比、带走</strong><p>点开结果拖动对比，调整参数，下载保持原比例的单张 PNG。</p></div></li>
+    </ol>
+    <div class="help-tip"><strong>关于 AI 重绘</strong><p>四款预设当前可离线预览；配置图片服务后自动切换为 AI 重绘。只有点击「生成」才会发送照片。</p></div>
+    <button class="solid-button full-width" type="button" data-close-dialog="helpDialog">开始试穿<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow-up-right"></use></svg></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

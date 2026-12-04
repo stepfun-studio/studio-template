@@ -1,0 +1,11 @@
+{
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "version": "step-5-ga-alpha-c-261120"
+  },
+  "temperature": null,
+  "seed": null,
+  "iterations": 20,
+  "generation_date": "2026-11-28",
+  "notes": "温度与 seed 未记录；迭代轮次与生成日期由作者提供。"
+}

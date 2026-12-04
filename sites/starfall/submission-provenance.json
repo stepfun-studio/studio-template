@@ -1,0 +1,16 @@
+{
+  "template_id": "starfall",
+  "title": "STARFALL / 星落成曲",
+  "author": "彭荃艺",
+  "review_record_id": "reczz28gEnK0iYRr",
+  "submission_record_id": "reczz28gEnFcORku",
+  "source_archive": "starfall-delivery-mobile-fixed.zip",
+  "source_archive_sha256": "e30c3b9a87004f4cea7f0bf668bde7b6b2c383be2bdd32b297065556b81a30e5",
+  "submitted_entry": "starfall.html",
+  "submitted_entry_sha256": "41fae7522c42b104260319b1ebe68c48cd6f3b29fc0005069a33a371bdce9dc7",
+  "base_commit": "783df752bcf66aced3ce06eddc8dbb53f6cd2581",
+  "integration_notes": [
+    "Keep the modular upstream runtime and source layout; port the submitted mobile safe-area/scrolling and WebGL texture fallback fixes.",
+    "Gallery video remuxed to silent H.264 MP4 with faststart, preserving recorded frames. Frame at 2.5 seconds from the submitted preview recording."
+  ]
+}

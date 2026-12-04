@@ -1,0 +1,109 @@
+{
+  "id": "oneballthreecourt",
+  "checks": {
+    "desktop": {
+      "bodyText": "OB / TC\n场地实验室\n球场实验\n模型与参数 ↗\n\nSPORTS SCIENCE / INTERACTIVE STUDY 01\n\nONE BALL,\nTHREE COURTS.\n同一击球 · 同步观察\n\n同一颗球，同一段空中飞行。\n差异，从第一次触地开始。\n\n击球条件 / SHOT SETUP\n\n力量映射：v = 4 + 24 × 力量比例 · 39% → 13.36 m/s\n\n离拍仰角\n55°\n5° 平射\n85° 高挑\n\n相对水平面的出射角；55° 是一记高弧线球。\n\n力量\n39%\n0%\n100%\n\n百分比不是物理单位，只用于映射初速度。\n\n映射后速度\n13.36m/s\n4.00\n28.00 m/s\n可直接修改速度，力量会同步换算\n旋转\n1200rpm · 下旋\n−3000 上旋\n+3000 下旋\n\n只模拟绕侧向轴的旋转，不包含侧旋。\n\n击球\n继续\n逐帧\n重播\n恢复预设\n0.000 / 3.595 s\n1×\n0.5×\n0.25×\n三块微缩球场 / THE COURTS\n\n从近端单打边线向对角方向击球。俯视看球场与落点，侧视看飞行与反弹高度。\n\n俯视 · 球场与落点\n侧视 · 飞行与弹跳\n草地\nGRASS\n01\n一落界内 · 二落界内\ne 0.58 · μ 0.38\n红土\nCLAY\n02\n一落界内 · 二落界内\ne 0.72 · μ 0.70\n硬地\nHARD\n03\n一落界内 · 二落界内\ne 0.82 · μ 0.52\n读图：实线为已发生轨迹，虚线为预测轨迹；圆环是一落，叉号是二落。悬停或点击弧线读取样本。\n已发生\n预测\n○ 一落 · ✕ 二落\n触地之后 / AFTER THE BOUNCE\n\n数值来自同一条确定性计算轨迹，不随播放速度、暂停或重播改变。\n\n计算预览\n过网\n过网 · 净空 0.71 m\n第一次触地\n界内 · x 12.74 m\n统一初速度\n13.36 m/s · 55°\n草地 / Grass\n首次反弹高度\n1.62m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n5.12m\n\n较低 e 削弱法向反弹，μ 较低且未到上限，本次切向冲量仍由接触滑移决定；本次一落至二落 5.12 m。\n\n红土 / Clay\n首次反弹高度\n2.45m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n6.24m\n\ne 带来中等法向反弹，μ 较高但未到上限，本次切向冲量仍由接触滑移决定；本次一落至二落 6.24 m。\n\n硬地 / Hard\n首次反弹高度\n3.12m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n7.00m\n\n较高 e 增强法向反弹，μ 未到上限，本次切向冲量由接触滑移决定；本次一落至二落 7.00 m。\n\nOne Ball, Three Courts · 一颗球，三种触地答案。\n本地单文件 · 无外部依赖 · 固定步长确定性模型",
+      "canvases": [
+        {
+          "height": 283,
+          "width": 390
+        },
+        {
+          "height": 283,
+          "width": 390
+        },
+        {
+          "height": 283,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "One Ball, Three Courts — 网球场地科学实验",
+      "url": "http://127.0.0.1:8769/sites/oneballthreecourt/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 10,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "OB / TC\n球场实验\n模型与参数 ↗\n\nSPORTS SCIENCE / INTERACTIVE STUDY 01\n\nONE BALL,\nTHREE COURTS.\n同一击球 · 同步观察\n\n同一颗球，同一段空中飞行。\n差异，从第一次触地开始。\n\n击球条件 / SHOT SETUP\n\n力量映射：v = 4 + 24 × 力量比例 · 39% → 13.36 m/s\n\n离拍仰角\n55°\n5° 平射\n85° 高挑\n\n相对水平面的出射角；55° 是一记高弧线球。\n\n力量\n39%\n0%\n100%\n\n百分比不是物理单位，只用于映射初速度。\n\n映射后速度\n13.36m/s\n4.00\n28.00 m/s\n可直接修改速度，力量会同步换算\n旋转\n1200rpm · 下旋\n−3000 上旋\n+3000 下旋\n\n只模拟绕侧向轴的旋转，不包含侧旋。\n\n击球\n继续\n逐帧\n重播\n恢复预设\n0.000 / 3.595 s\n1×\n0.5×\n0.25×\n三块微缩球场 / THE COURTS\n\n从近端单打边线向对角方向击球。俯视看球场与落点，侧视看飞行与反弹高度。\n\n俯视 · 球场与落点\n侧视 · 飞行与弹跳\n草地\nGRASS\n01\n一落界内 · 二落界内\ne 0.58 · μ 0.38\n红土\nCLAY\n02\n一落界内 · 二落界内\ne 0.72 · μ 0.70\n硬地\nHARD\n03\n一落界内 · 二落界内\ne 0.82 · μ 0.52\n读图：实线为已发生轨迹，虚线为预测轨迹；圆环是一落，叉号是二落。悬停或点击弧线读取样本。\n已发生\n预测\n○ 一落 · ✕ 二落\n触地之后 / AFTER THE BOUNCE\n\n数值来自同一条确定性计算轨迹，不随播放速度、暂停或重播改变。\n\n计算预览\n过网\n过网 · 净空 0.71 m\n第一次触地\n界内 · x 12.74 m\n统一初速度\n13.36 m/s · 55°\n草地 / Grass\n首次反弹高度\n1.62m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n5.12m\n\n较低 e 削弱法向反弹，μ 较低且未到上限，本次切向冲量仍由接触滑移决定；本次一落至二落 5.12 m。\n\n红土 / Clay\n首次反弹高度\n2.45m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n6.24m\n\ne 带来中等法向反弹，μ 较高但未到上限，本次切向冲量仍由接触滑移决定；本次一落至二落 6.24 m。\n\n硬地 / Hard\n首次反弹高度\n3.12m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n7.00m\n\n较高 e 增强法向反弹，μ 未到上限，本次切向冲量由接触滑移决定；本次一落至二落 7.00 m。\n\nOne Ball, Three Courts · 一颗球，三种触地答案。\n本地单文件 · 无外部依赖 · 固定步长确定性模型",
+      "canvases": [
+        {
+          "height": 253,
+          "width": 347
+        },
+        {
+          "height": 253,
+          "width": 347
+        },
+        {
+          "height": 253,
+          "width": 347
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "One Ball, Three Courts — 网球场地科学实验",
+      "url": "http://127.0.0.1:8769/sites/oneballthreecourt/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": [],
+    "source_entry": {
+      "bodyText": "OB / TC\n场地实验室\n球场实验\n模型与参数 ↗\n\nSPORTS SCIENCE / INTERACTIVE STUDY 01\n\nONE BALL,\nTHREE COURTS.\n同一击球 · 同步观察\n\n同一颗球，同一段空中飞行。\n差异，从第一次触地开始。\n\n击球条件 / SHOT SETUP\n\n力量映射：v = 4 + 24 × 力量比例 · 39% → 13.36 m/s\n\n离拍仰角\n55°\n5° 平射\n85° 高挑\n\n相对水平面的出射角；55° 是一记高弧线球。\n\n力量\n39%\n0%\n100%\n\n百分比不是物理单位，只用于映射初速度。\n\n映射后速度\n13.36m/s\n4.00\n28.00 m/s\n可直接修改速度，力量会同步换算\n旋转\n1200rpm · 下旋\n−3000 上旋\n+3000 下旋\n\n只模拟绕侧向轴的旋转，不包含侧旋。\n\n击球\n继续\n逐帧\n重播\n恢复预设\n0.000 / 3.595 s\n1×\n0.5×\n0.25×\n三块微缩球场 / THE COURTS\n\n从近端单打边线向对角方向击球。俯视看球场与落点，侧视看飞行与反弹高度。\n\n俯视 · 球场与落点\n侧视 · 飞行与弹跳\n草地\nGRASS\n01\n一落界内 · 二落界内\ne 0.58 · μ 0.38\n红土\nCLAY\n02\n一落界内 · 二落界内\ne 0.72 · μ 0.70\n硬地\nHARD\n03\n一落界内 · 二落界内\ne 0.82 · μ 0.52\n读图：实线为已发生轨迹，虚线为预测轨迹；圆环是一落，叉号是二落。悬停或点击弧线读取样本。\n已发生\n预测\n○ 一落 · ✕ 二落\n触地之后 / AFTER THE BOUNCE\n\n数值来自同一条确定性计算轨迹，不随播放速度、暂停或重播改变。\n\n计算预览\n过网\n过网 · 净空 0.71 m\n第一次触地\n界内 · x 12.74 m\n统一初速度\n13.36 m/s · 55°\n草地 / Grass\n首次反弹高度\n1.62m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n5.12m\n\n较低 e 削弱法向反弹，μ 较低且未到上限，本次切向冲量仍由接触滑移决定；本次一落至二落 5.12 m。\n\n红土 / Clay\n首次反弹高度\n2.45m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n6.24m\n\ne 带来中等法向反弹，μ 较高但未到上限，本次切向冲量仍由接触滑移决定；本次一落至二落 6.24 m。\n\n硬地 / Hard\n首次反弹高度\n3.12m\n反弹后水平速度\n4.73m/s\n一落至二落距离\n7.00m\n\n较高 e 增强法向反弹，μ 未到上限，本次切向冲量由接触滑移决定；本次一落至二落 7.00 m。\n\nOne Ball, Three Courts · 一颗球，三种触地答案。\n本地运行 · 无外部依赖 · 固定步长确定性模型",
+      "canvases": [
+        {
+          "height": 283,
+          "width": 390
+        },
+        {
+          "height": 283,
+          "width": 390
+        },
+        {
+          "height": 283,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "One Ball, Three Courts — 网球场地科学实验",
+      "url": "http://127.0.0.1:8769/sites/oneballthreecourt/source.html",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "source_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

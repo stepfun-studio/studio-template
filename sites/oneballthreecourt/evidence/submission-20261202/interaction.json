@@ -1,0 +1,34 @@
+{
+  "id": "oneballthreecourt",
+  "interaction": "Navigate to the physical model and parameter view.",
+  "metrics": {
+    "bodyText": "OB / TC\n场地实验室\n球场实验\n模型与参数 ↗\n← 返回球场实验\n\nBEHIND THE BOUNCE\n\n模型与参数\n\n了解这次实验如何计算，也可以调整三块场地的碰撞参数。\n\n模型说明 / Model Notes\n统一球体与飞行\n\n质量 0.057 kg，半径 0.0335 m，重力 9.81 m/s²，空气密度 1.225 kg/m³，阻力系数 0.55。起球高度 0.90 m，位置 x = 0、z = −4.115 m，沿近端单打边线朝对角远端单打边线出射；无风、无侧旋。\n\nFᴅ = −½ρCᴅA|v|v\n旋转升力\n\nMagnus 力垂直于速度与旋转轴。采用 Cʟ = min(0.35, 0.65·r|ω|/|v|)，方向取归一化 ω × v；正 rpm 定义为下旋。空中旋转以 0.035 s⁻¹ 指数衰减。\n\nFᴍ = ½ρACʟ|v|² · ê\n固定步长积分\n\n以 1/240 s 固定步长做 RK4 积分；触地步内用二分法回求精确接触时刻。三块场地共享触地前样本，之后才分别计算碰撞。\n\nΔt = 1/240 s\n碰撞与判罚\n\n球视为均质球体，I = ⅖mr²。法向冲量由恢复系数 e 决定，切向冲量由摩擦系数 μ 限制，并同时改变水平速度与旋转。球场 23.77 × 10.97 m，网高 0.914 m；一落越过底线或边线即出界。触网即停，不模拟网带形变。\n\n|Jₜ| ≤ μJₙ\n可复现与简化\n\n不使用随机物理、风力或场地隐藏修正。相同输入始终得到相同样本。出界球仍继续计算二跳以便比较，但判罚保持“一落出界”。颗粒反馈使用固定种子，仅影响视觉。\n\n如何阅读结果\n\n“首次反弹高度”从球心触地高度量到二落前最高点；“反弹后水平速度”为碰撞冲量完成瞬间的速率；“一落至二落距离”为两次接地点之间的水平直线距离。\n\n示例场地参数\n\n以下为教学用可调示例，不是温网或任何真实球场的实测数据。\n\n场地\ne 恢复\nμ 摩擦\n草地\n红土\n硬地\n\n调整后立即重算轨迹；播放控制不会反向修改参数。\n\n返回球场，观察变化 →\n\nOne Ball, Three Courts · 一颗球，三种触地答案。\n本地单文件 · 无外部依赖 · 固定步长确定性模型",
+    "canvases": [
+      {
+        "height": 1,
+        "width": 1
+      },
+      {
+        "height": 1,
+        "width": 1
+      },
+      {
+        "height": 1,
+        "width": 1
+      }
+    ],
+    "images": [],
+    "optionalFaviconMissing": false,
+    "overflow": false,
+    "resources": [],
+    "title": "One Ball, Three Courts — 网球场地科学实验",
+    "url": "http://127.0.0.1:8769/sites/oneballthreecourt/#model",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
+  "after_snapshot": "- navigation \"页面导航\" [ref=e1283]\n  - link \"OB / TC 场地实验室\" [ref=e1284]\n  - link \"球场实验\" [ref=e1285]\n  - link \"模型与参数 ↗\" [ref=e1286]\n- link \"← 返回球场实验\" [ref=e1317]\n- heading \"模型与参数\" [level=1, ref=e1318]\n- region \"模型与场地参数\" [ref=e1316]\n  - heading \"统一球体与飞行\" [level=3, ref=e1320]\n  - heading \"旋转升力\" [level=3, ref=e1321]\n  - heading \"固定步长积分\" [level=3, ref=e1322]\n  - heading \"碰撞与判罚\" [level=3, ref=e1323]\n  - heading \"可复现与简化\" [level=3, ref=e1324]\n  - heading \"如何阅读结果\" [level=3, ref=e1325]\n  - heading \"示例场地参数\" [level=2, ref=e1326]\n  - spinbutton \"草地\" [ref=e1327]: 0.5799999833106995\n  - spinbutton [ref=e1328]: 0.3799999952316284\n  - spinbutton \"红土\" [ref=e1329]: 0.7200000286102295\n  - spinbutton [ref=e1330]: 0.699999988079071\n  - spinbutton \"硬地\" [ref=e1331]: 0.8199999928474426\n  - spinbutton [ref=e1332]: 0.5199999809265137\n- link \"返回球场，观察变化 →\" [ref=e1319]",
+  "errors": [],
+  "passed": true
+}

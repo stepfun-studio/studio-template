@@ -18,6 +18,11 @@
   --c-white: var(--c-cloud);
   --c-shadow: #20323b;
   --c-wood: #d5c3aa;
+  /* Merchandise colors: match the revised bitmap midtones, not room accents. */
+  /* Keep in sync with palette.json, the bitmap-processing colour source. */
+  --product-glacier: #a4c6d1; --product-teal: #326b70;
+  --product-chalk: #e4e8e4; --product-limestone: #c8c9bb;
+  --product-ink: #334751; --product-slate: #74838a;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
   --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
   --size-xs: 10px; --size-sm: 12px; --size-body: 14px; --size-md: 16px;

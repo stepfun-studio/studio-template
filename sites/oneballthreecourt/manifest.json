@@ -1,0 +1,43 @@
+{
+  "id": "oneballthreecourt",
+  "title": {
+    "zh": "一球三场",
+    "en": "One Ball, Three Courts"
+  },
+  "domain": "交互设计、科学可视化、体育科普、网页互动体验",
+  "themeCluster": "文化与人文、科学与技术",
+  "interactionType": "web",
+  "description": {
+    "zh": "《一球三场》将草地、红土与硬地并置为可交互的微缩球场，用户通过调整击球角度、力量与旋转，结合俯视／侧视切换、慢动作和逐帧观察，比较同一颗球在不同场地上的反弹高度、速度与落点。作品以“相同输入、不同结果”的对照实验呈现场地如何塑造运动，将牛顿运动定律、空气阻力、Magnus 旋转升力及摩擦碰撞转化为直观的探索体验。技术上采用原生 JavaScript 与 Canvas 2D，通过固定步长 RK4 积分计算轨迹，让三颗球共享首次触地前的飞行，再依据各场地的教学示例参数分岔，建立可重复观察的因果关系。",
+    "en": "One Ball, Three Courts presents interactive miniature grass, clay and hard courts, inviting users to adjust launch angle, power and spin, then compare bounce height, speed and landing positions through top and side views, slow motion and frame stepping. Using the same input across different surfaces, the work makes the court’s influence on play tangible through a simplified model of Newtonian motion, aerodynamic drag, Magnus lift and frictional impact. Built with vanilla JavaScript and Canvas 2D, it uses fixed-step RK4 integration to calculate a shared flight before first contact, followed by surface-specific trajectories based on illustrative parameters, creating a repeatable exploration of cause and effect."
+  },
+  "keywords": [
+    "一球三场",
+    "One Ball Three Courts",
+    "网球",
+    "Tennis",
+    "草地",
+    "Grass Court",
+    "红土",
+    "Clay Court",
+    "硬地",
+    "Hard Court",
+    "运动轨迹",
+    "反弹",
+    "上旋",
+    "下旋",
+    "Magnus Effect",
+    "恢复系数",
+    "摩擦系数",
+    "对照实验",
+    "交互科普",
+    "科学可视化",
+    "Canvas",
+    "RK4",
+    "慢动作",
+    "逐帧",
+    "程序纹理"
+  ],
+  "author": "彭荃艺",
+  "createdAt": "2026-11-28"
+}

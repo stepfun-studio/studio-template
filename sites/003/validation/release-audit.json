@@ -1,0 +1,332 @@
+{
+  "engines": {
+    "chromium": {
+      "readyMs": 492.4,
+      "fonts": {
+        "field": true,
+        "bodoni": true,
+        "display": true,
+        "work": true
+      },
+      "coreFlow": {
+        "modeSwitch": true,
+        "slider": true,
+        "pause": true,
+        "reset": {
+          "mode": 0,
+          "seed": 3817,
+          "strength": 52,
+          "speed": 35,
+          "paused": false,
+          "camera": false,
+          "recording": false,
+          "exporting": false
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "badResponses": []
+    },
+    "webkit": {
+      "readyMs": 383.3,
+      "fonts": {
+        "field": true,
+        "bodoni": true,
+        "display": true,
+        "work": true
+      },
+      "coreFlow": {
+        "modeSwitch": true,
+        "slider": true,
+        "pause": true,
+        "reset": {
+          "mode": 0,
+          "seed": 3817,
+          "strength": 52,
+          "speed": 35,
+          "paused": false,
+          "camera": false,
+          "recording": false,
+          "exporting": false
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [],
+      "failedRequests": [],
+      "badResponses": []
+    }
+  },
+  "performance": {
+    "1440x900-Vortex": {
+      "elapsed": 3.011100000047684,
+      "steps": 90,
+      "stepsPerSecond": 29.889409185538426,
+      "rafFps": 60.11092291758283,
+      "particles": 10000
+    },
+    "1440x900-Streams": {
+      "elapsed": 3.0096999999761582,
+      "steps": 91,
+      "stepsPerSecond": 30.23557165189915,
+      "rafFps": 60.13888427465655,
+      "particles": 10000
+    },
+    "1440x900-Swarm": {
+      "elapsed": 3.0043999999523163,
+      "steps": 90,
+      "stepsPerSecond": 29.9560644392985,
+      "rafFps": 60.24497403903365,
+      "particles": 4200
+    },
+    "390x844-Vortex": {
+      "elapsed": 3.0128000000000004,
+      "steps": 91,
+      "stepsPerSecond": 30.204460966542747,
+      "rafFps": 60.077004779607,
+      "particles": 10000
+    },
+    "390x844-Streams": {
+      "elapsed": 3.009400000023842,
+      "steps": 90,
+      "stepsPerSecond": 29.90629361310792,
+      "rafFps": 60.14487937747259,
+      "particles": 10000
+    },
+    "390x844-Swarm": {
+      "elapsed": 3.0105999999523165,
+      "steps": 91,
+      "stepsPerSecond": 30.22653291750525,
+      "rafFps": 60.120906132620334,
+      "particles": 4200
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  "touch": {
+    "engine": "Chromium CDP synthesized touch",
+    "down": {
+      "fieldState": "Repelling / hold to scatter",
+      "cursor": {
+        "visible": true,
+        "pushing": true
+      }
+    },
+    "move": {
+      "fieldState": "Repelling / hold to scatter",
+      "cursor": {
+        "visible": true,
+        "pushing": true
+      }
+    },
+    "end": {
+      "fieldState": "Recovering / autonomous field",
+      "cursor": {
+        "visible": false,
+        "pushing": false
+      }
+    },
+    "tap": {
+      "fieldState": "Recovering / autonomous field",
+      "cursor": {
+        "visible": false,
+        "pushing": false
+      }
+    },
+    "targets": [
+      {
+        "id": "fullscreen",
+        "w": 134.734375,
+        "h": 32.6875
+      },
+      {
+        "id": "reset",
+        "w": 69.03125,
+        "h": 29.390625
+      },
+      {
+        "id": "Vortex",
+        "w": 117.328125,
+        "h": 32
+      },
+      {
+        "id": "Streams",
+        "w": 117.328125,
+        "h": 32
+      },
+      {
+        "id": "Swarm",
+        "w": 117.34375,
+        "h": 32
+      },
+      {
+        "id": "seedInput",
+        "w": 210.4375,
+        "h": 32
+      },
+      {
+        "id": "applySeed",
+        "w": 59.75,
+        "h": 32
+      },
+      {
+        "id": "variation",
+        "w": 79.8125,
+        "h": 32
+      },
+      {
+        "id": "tension",
+        "w": 360,
+        "h": 22
+      },
+      {
+        "id": "energy",
+        "w": 360,
+        "h": 22
+      },
+      {
+        "id": "camera",
+        "w": 360,
+        "h": 34.84375
+      },
+      {
+        "id": "pause",
+        "w": 360,
+        "h": 34.84375
+      },
+      {
+        "id": "save",
+        "w": 360,
+        "h": 38.84375
+      },
+      {
+        "id": "record",
+        "w": 360,
+        "h": 34.84375
+      }
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  },
+  "offline": {
+    "requests": [
+      "file:///C:/Users/cat77/WorkBuddy/2026-11-28-10-57-42/emergence/Emergence.html"
+    ],
+    "externalRequests": [],
+    "externalReferencesInHtml": [],
+    "inlineFonts": 4,
+    "licenseTemplate": true,
+    "singleFileBytes": 479074
+  },
+  "accessibility": {
+    "title": "Emergence \u2014 Generative particle studies",
+    "lang": "en",
+    "h1Count": 1,
+    "landmarks": {
+      "header": 1,
+      "main": 1,
+      "aside": 1,
+      "footer": 1
+    },
+    "unlabeledButtons": 0,
+    "unlabeledInputs": 0,
+    "focusables": 15,
+    "canvasLabel": "Interactive particle field",
+    "noticeLive": "polite",
+    "reducedMotionRule": true
+  },
+  "extremes": {
+    "cases": [
+      {
+        "mode": 0,
+        "strength": 0,
+        "speed": 0,
+        "time": 0.36666666666666664,
+        "count": 10000
+      },
+      {
+        "mode": 0,
+        "strength": 100,
+        "speed": 100,
+        "time": 0.49999999999999994,
+        "count": 10000
+      },
+      {
+        "mode": 0,
+        "strength": 0,
+        "speed": 100,
+        "time": 1.0666666666666667,
+        "count": 10000
+      },
+      {
+        "mode": 0,
+        "strength": 100,
+        "speed": 0,
+        "time": 1.166666666666667,
+        "count": 10000
+      },
+      {
+        "mode": 1,
+        "strength": 0,
+        "speed": 0,
+        "time": 0.3333333333333333,
+        "count": 10000
+      },
+      {
+        "mode": 1,
+        "strength": 100,
+        "speed": 100,
+        "time": 0.4666666666666666,
+        "count": 10000
+      },
+      {
+        "mode": 1,
+        "strength": 0,
+        "speed": 100,
+        "time": 0.6666666666666666,
+        "count": 10000
+      },
+      {
+        "mode": 1,
+        "strength": 100,
+        "speed": 0,
+        "time": 0.7666666666666666,
+        "count": 10000
+      },
+      {
+        "mode": 2,
+        "strength": 0,
+        "speed": 0,
+        "time": 0.2333333333333333,
+        "count": 4200
+      },
+      {
+        "mode": 2,
+        "strength": 100,
+        "speed": 100,
+        "time": 0.36666666666666664,
+        "count": 4200
+      },
+      {
+        "mode": 2,
+        "strength": 0,
+        "speed": 100,
+        "time": 0.49999999999999994,
+        "count": 4200
+      },
+      {
+        "mode": 2,
+        "strength": 100,
+        "speed": 0,
+        "time": 0.6333333333333333,
+        "count": 4200
+      }
+    ],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "failedRequests": [],
+    "badResponses": []
+  }
+}

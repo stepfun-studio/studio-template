@@ -1,0 +1,72 @@
+{
+  "model": {
+    "name": "step-5-ga-alpha-c-261120",
+    "provider": "阶跃星辰 / StepFun",
+    "api": "OpenAI-compatible Chat Completions",
+    "endpoint": "https://api.stepfun.com/v1/chat/completions",
+    "base_url": "https://api.stepfun.com/v1"
+  },
+  "generation": {
+    "date": "2026-11-29",
+    "updatedDate": "2026-12-02",
+    "reasoningEffort": "low",
+    "temperature": "N/A",
+    "seed": "N/A",
+    "notes": "温度和 seed 未在可查调用参数中明确设置，无法确认，故如实记为 N/A，未作推断。"
+  },
+  "iteration": {
+    "userFeedbackRounds": 19,
+    "modelInvocationCount": "N/A",
+    "description": "按去重后的作品需求统计：初次生成、继续问卷、花朵尺寸与感应、物种扩展、蘑菇扩展、落叶替换、箩筐提手、超过十个提醒、花朵显示修复、科普卡、物种画像、字体、引导页、箩筐气泡、最终更名、箩筐植物小图卡片点击可视化、自然背景音乐与风叶音效、主题切换渐变转场（野花草地/蘑菇森林/落叶之地，约1.8秒）、蘑菇森林程序化细雨与椭圆涟漪及减少动画适配，共19轮。重复投递与上传操作不计入迭代；未获得完整逐次调用记录，因此模型调用总数记为 N/A。"
+  },
+  "runtime": {
+    "language": "HTML / CSS / native JavaScript",
+    "entry": "004.html",
+    "offline": true,
+    "singleFile": true,
+    "externalDependencies": false,
+    "canvasWorldWidthRatio": 3,
+    "canvasWorldHeightRatio": 2,
+    "synthesizedAudio": true,
+    "audioApi": "Web Audio API"
+  },
+  "audio": {
+    "source": "程序化合成，无外部音频文件",
+    "background": "轻柔五声音阶旋律与低通风声",
+    "interactions": [
+      "划动叶子沙沙声",
+      "采摘轻响",
+      "飞入箩筐轻响",
+      "超过十个的克制提示音"
+    ],
+    "defaultOnAfterUserGesture": true,
+    "mutePreferenceKey": "nature-collection-sound-muted-v1",
+    "maxMasterGain": 0.16
+  },
+  "preview": {
+    "file": "preview/video.mp4",
+    "sourceCommit": "N/A",
+    "captureSize": [
+      1280,
+      720
+    ],
+    "durationSeconds": 35.8,
+    "frameRate": 15,
+    "videoCodec": "H.264",
+    "pixelFormat": "yuv420p",
+    "audio": false,
+    "faststart": true,
+    "method": "使用同版 004.html 源码，通过真实 Chrome 交互录制与剪辑",
+    "previewUiMatchesLatestSource": true,
+    "notes": "2026-12-02使用含主题渐变转场和蘑菇细雨的004.html重新录制，35.8秒、15fps、H.264/yuv420p、无音轨、faststart，内容含开场、采集16株野花、飞入箩筐、庆祝卡片、野花科普、蘑菇森林渐变、蘑菇森林细雨与涟漪、蘑菇科普、落叶之地渐变、落叶采集与16种卡片、声音开关。"
+  },
+  "skillsUsed": true,
+  "externalAssetsUsed": false,
+  "debugReference": {
+    "userScreenshotProvided": true,
+    "originalFileAvailable": false,
+    "embeddedInArtwork": false,
+    "includedInPackage": false,
+    "notes": "制作调试时收到一张用户本地问题截图，仅用于定位花朵显示问题；原文件当前不可取得，未嵌入作品或交付包，最终作品无外部素材依赖。"
+  }
+}

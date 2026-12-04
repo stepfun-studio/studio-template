@@ -1,5 +1,7 @@
 # 发布验证 · 2026-11-16
 
+> 开屏封面于 2026-11-18 更新，当前封面/视频规格及本轮回归记录见 [verification/OPENING-COVER.md](./verification/OPENING-COVER.md)。本文中的媒体数据为原发布版本记录。
+
 验证对象为本目录已构建的静态模板，以及 `source/` 中的 Node 接口版本。环境：macOS、Node.js 26.12.0、Chrome/CDP、agent-browser、FFmpeg/ffprobe 9.0.2。最低 Node 22.12 来自构建工具要求，本轮未额外使用该最低版本跑一遍。
 
 ## 构建与自动检查

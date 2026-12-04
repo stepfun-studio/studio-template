@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#071827">
+  <link rel="icon" href="data:,">
+  <title>StarFall — the water remembers every falling star</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="water"></canvas>
+<canvas id="stars"></canvas>
+
+<div class="ui">
+  <header class="brand">
+    <h1>StarFall</h1>
+    <p>the water remembers every falling star</p>
+  </header>
+
+  <div class="hint-wrap" id="hintWrap">
+    <span class="hint" id="hint">Touch water to leave a star · touch the same light to let it go</span>
+  </div>
+
+  <div class="beats" id="beats" aria-hidden="true">
+    <div class="dots" id="dots"></div>
+    <div class="bars" id="bars"></div>
+  </div>
+
+  <nav class="controls">
+    <button class="btn" id="playBtn" aria-label="Play or pause">
+      <svg class="ic-on" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19.5 12z" class="fill-icon"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" class="fill-icon"/></svg>
+      <span id="playLabel">Play</span>
+    </button>
+    <button class="btn" id="muteBtn" aria-label="Mute or unmute">
+      <svg class="ic-on" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.4L12.6 19V5L7.4 9.2H4z"/><path d="M16.2 8.6a5.2 5.2 0 0 1 0 6.8"/><path d="M18.8 6a8.8 8.8 0 0 1 0 12"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24"><path d="M4 9.2v5.6h3.4L12.6 19V5L7.4 9.2H4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+      <span id="muteLabel">Sound</span>
+    </button>
+    <button class="btn" id="recordBtn" aria-label="Start recording" aria-pressed="false" disabled>
+      <svg class="ic-on" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5" fill="currentColor" stroke="none"/></svg>
+      <svg class="ic-off" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor" stroke="none"/></svg>
+      <span id="recordLabel">Record</span>
+    </button>
+    <button class="btn" id="exportBtn" aria-label="Export recording" title="Record something first" disabled>
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 15v5h14v-5"/></svg>
+      <span>Export</span>
+    </button>
+    <button class="btn" id="clearBtn" aria-label="Clear all notes">
+      <svg viewBox="0 0 24 24"><path d="M12 3.4l2.3 5.1 5.4.5-4.1 3.6 1.2 5.3L12 15.2 7.2 17.9l1.2-5.3-4.1-3.6 5.4-.5z"/><path d="M4.5 20.5L19.5 4"/></svg>
+      <span>Clear</span>
+    </button>
+  </nav>
+
+  <button class="compose-toggle" id="composeToggle" aria-expanded="false" aria-controls="composePanel">
+    <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    <span>Compose</span>
+  </button>
+  <section class="compose-panel" id="composePanel" hidden>
+    <div class="compose-head">
+      <strong>Compose</strong>
+      <button class="compose-close" id="composeClose" aria-label="Close compose">×</button>
+    </div>
+    <div class="compose-section">
+      <div class="compose-label"><span>Harmony</span><span>4 bars</span></div>
+      <div class="harmony-grid" id="harmonyGrid"></div>
+    </div>
+    <div class="compose-section">
+      <div class="compose-label"><span>Tempo</span><output id="tempoValue">96 BPM</output></div>
+      <input class="tempo-range" id="tempoRange" type="range" min="60" max="140" step="1" value="96" aria-label="Tempo in beats per minute">
+      <div class="range-labels"><span>Slow</span><span>Fast</span></div>
+    </div>
+    <div class="compose-section">
+      <div class="compose-label"><span>Resonance</span><output id="resonanceValue">45%</output></div>
+      <input class="resonance-range" id="resonanceRange" type="range" min="0" max="100" value="45" aria-label="Resonance from dry to dreamy">
+      <div class="range-labels"><span>Dry</span><span>Dreamy</span></div>
+    </div>
+    <button class="compose-reset" id="composeReset">Reset defaults</button>
+  </section>
+</div>
+
+
+  <script src="js/config.js"></script>
+  <script src="js/sequencer.js"></script>
+  <script src="js/audio-engine.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/water.js"></script>
+  <script src="js/star-system.js"></script>
+  <script src="js/interaction.js"></script>
+  <script src="js/transport.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/compose.js"></script>
+  <script src="js/scheduler.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

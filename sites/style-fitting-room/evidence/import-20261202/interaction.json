@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "interaction": "Ran original Node server with no image API configured; selected animal sample, rendered four local styles and opened enlarged warm-film comparison.",
+  "node_config": {
+    "configured": false,
+    "model": null
+  },
+  "errors": [],
+  "snapshot": "- heading \"暖调胶片\" [level=2, ref=e323]\n- button \"关闭大图\" [ref=e324]\n- slider \"原图与效果对比位置\" [ref=e325]: 52\n- button \"对比已开启\" [ref=e322]\n- slider \"暖调强度\" [ref=e328]: 62\n- slider \"胶片颗粒\" [ref=e329]: 28\n- slider \"褪色程度\" [ref=e330]: 35\n- button \"下载 PNG\" [ref=e326]\n- button \"恢复默认参数\" [ref=e327]"
+}

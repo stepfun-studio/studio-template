@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UMBRA ONE — AI 硬件产品发布页 · 16:9 封面</title>
+  <style>
+    /* Gallery-only composition. The website never loads this file.
+       Palette and font families follow ../index.html; canvas geometry is deliberate. */
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --fg: rgba(255,255,255,.92);
+      --fg-2: rgba(255,255,255,.72);
+      --fg-3: rgba(255,255,255,.50);
+      --glass-bg: rgba(255,255,255,.04);
+      --glass-line: rgba(255,255,255,.08);
+      --glass-hi: rgba(255,255,255,.10);
+      --serif: 'Gloock','Songti SC',serif;
+      --sans: 'Work Sans',-apple-system,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+      --mono: 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace;
+      --canvas-width: 1280px;
+      --canvas-height: 720px;
+      --canvas-scale: 1;
+      --safe-x: 56px;
+      --safe-y: 48px;
+      --space-sm: 12px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --column-gap: 48px;
+      --font-title: 64px;
+      --font-brand: 22px;
+      --font-context: 20px;
+      --font-body: 18px;
+      --font-caption: 14px;
+      --font-frame-caption: 10px;
+      --source-width: 1120px;
+      --source-height: 800px;
+      --source-scale: .59;
+      --frame-width: calc(var(--source-width) * var(--source-scale));
+      --frame-height: calc(var(--source-height) * var(--source-scale));
+      --frame-radius: 14px;
+      --frame-bar: 30px;
+      --frame-shadow: 0 24px 64px rgba(0,0,0,.35);
+      --grid-size: 88px;
+      --grid-line: rgba(255,255,255,.025);
+      --focus-outline: 2px solid var(--fg);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .cover {
+      position: absolute;
+      width: var(--canvas-width);
+      height: var(--canvas-height);
+      padding: var(--safe-y) var(--safe-x);
+      display: grid;
+      grid-template-rows: 28px 1fr 44px;
+      gap: var(--space-md);
+      overflow: hidden;
+      transform: scale(var(--canvas-scale));
+      background: var(--bg);
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid-line) 1px,transparent 1px),
+        linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+      background-size: var(--grid-size) var(--grid-size);
+      mask-image: linear-gradient(90deg,transparent 24%,#000);
+    }
+    .identity, .composition, .footer { position: relative; }
+    .identity, .footer { display: flex; align-items: center; justify-content: space-between; }
+    .brand { margin: 0; font: 400 var(--font-brand)/1 var(--mono); letter-spacing: .18em; }
+    .brand span { color: var(--fg-3); }
+    .style-note { margin: 0; color: var(--fg-2); font-size: var(--font-caption); letter-spacing: .08em; }
+    .composition { display: grid; grid-template-columns: 1fr var(--frame-width); gap: var(--column-gap); align-items: center; }
+    .context { margin: 0 0 var(--space-md); color: var(--fg-2); font-size: var(--font-context); letter-spacing: .04em; }
+    h1 { margin: 0; font-family: var(--serif); font-size: var(--font-title); font-weight: 400; line-height: 1.18; letter-spacing: -.015em; }
+    h1 span { display: block; }
+    .capabilities { margin: var(--space-lg) 0 0; padding: var(--space-md) 0 0; border-top: 1px solid var(--glass-hi); list-style: none; display: flex; gap: var(--space-md); font-size: var(--font-body); color: var(--fg-2); }
+    .page-frame { margin: 0; border: 1px solid var(--glass-hi); border-radius: var(--frame-radius); overflow: hidden; background: var(--glass-bg); box-shadow: var(--frame-shadow); }
+    .frame-bar { height: var(--frame-bar); padding: 0 var(--space-sm); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--glass-line); color: var(--fg-3); font: 400 var(--font-frame-caption)/1 var(--mono); letter-spacing: .08em; }
+    .frame-bar span:last-child { color: var(--fg-2); }
+    .viewport { position: relative; width: var(--frame-width); height: var(--frame-height); overflow: hidden; }
+    iframe { display: block; width: var(--source-width); height: var(--source-height); border: 0; transform: scale(var(--source-scale)); transform-origin: top left; pointer-events: none; }
+    .failure { position: absolute; inset: 0; display: grid; place-content: center; padding: var(--space-lg); font-size: var(--font-body); background: var(--bg); color: var(--fg-2); }
+    .failure[hidden] { display: none; }
+    .footer { font-size: var(--font-caption); color: var(--fg-3); }
+    .footer p { margin: 0; }
+    .full-page { min-height: 44px; display: inline-flex; gap: var(--space-sm); align-items: center; color: var(--fg-2); text-decoration: none; text-underline-offset: .3em; }
+    .full-page:hover { color: var(--fg); text-decoration: underline; }
+    .full-page:focus-visible { outline: var(--focus-outline); outline-offset: 4px; }
+    .full-page span { font-size: var(--font-context); }
+  </style>
+</head>
+<body>
+  <main class="cover" aria-labelledby="cover-title">
+    <header class="identity">
+      <p class="brand">UMBRA<span>/ONE</span></p>
+      <p class="style-note">黑白液态玻璃 · 单文件网页</p>
+    </header>
+    <div class="composition">
+      <section class="purpose" aria-labelledby="cover-title">
+        <p class="context">端侧 AI 私有计算终端</p>
+        <h1 id="cover-title"><span>AI 硬件</span><span>产品发布页</span></h1>
+        <ul class="capabilities" aria-label="页面用途">
+          <li>规格展示</li><li>配置对比</li><li>候补预约</li>
+        </ul>
+      </section>
+      <figure class="page-frame" aria-label="UMBRA ONE 网页真实首屏预览">
+        <figcaption class="frame-bar"><span>UMBRA ONE</span><span>PRODUCT PAGE</span></figcaption>
+        <div class="viewport">
+          <iframe id="product-page" title="UMBRA ONE 产品发布页预览" tabindex="-1" aria-hidden="true" inert></iframe>
+          <p class="failure" role="status" hidden>预览暂时不可用，请打开完整页面查看</p>
+        </div>
+      </figure>
+    </div>
+    <footer class="footer">
+      <p>概念产品 · 本地交互演示</p>
+      <a class="full-page" href="../index.html">浏览完整页面 <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const frame = document.querySelector('#product-page');
+    const failure = document.querySelector('.failure');
+
+    function fitCanvas() {
+      const tokens = getComputedStyle(root);
+      const width = parseFloat(tokens.getPropertyValue('--canvas-width'));
+      const height = parseFloat(tokens.getPropertyValue('--canvas-height'));
+      root.style.setProperty('--canvas-scale', Math.min(innerWidth / width, innerHeight / height));
+    }
+    fitCanvas();
+    addEventListener('resize', fitCanvas);
+
+    function showFailure() {
+      if (root.dataset.ready === 'true') return;
+      root.dataset.ready = 'error';
+      failure.hidden = false;
+    }
+    const loadTimeout = setTimeout(showFailure, 15000);
+    frame.addEventListener('error', showFailure);
+    frame.addEventListener('load', async () => {
+      try {
+        const page = frame.contentDocument;
+        const hero = page?.querySelector('.hero h1');
+        if (!hero) throw new Error('Product hero unavailable');
+        // A read-only miniature has no scrolling affordance; preserve its page layout.
+        page.documentElement.style.scrollbarWidth = 'none';
+
+        // Reuse the embedded, licensed font definitions without adding runtime assets.
+        const fontSheet = [...page.querySelectorAll('style')].find(style => style.textContent.includes('@font-face'));
+        if (fontSheet) document.head.append(fontSheet.cloneNode(true));
+        await page.fonts.ready;
+        await document.fonts.ready;
+        await Promise.all(page.getAnimations().filter(animation => animation.effect?.target?.classList.contains('in')).map(animation => animation.finished.catch(() => {})));
+        frame.contentWindow.scrollTo({ top: 0, behavior: 'instant' });
+        clearTimeout(loadTimeout);
+        failure.hidden = true;
+        root.dataset.ready = 'true';
+      } catch {
+        clearTimeout(loadTimeout);
+        showFailure();
+      }
+    });
+    // A query isolates scroll restoration from other visits to the product page.
+    frame.src = '../index.html?gallery-cover=1';
+  </script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+{
+  "geometry": [
+    {
+      "viewport": "1440x900",
+      "mode": "Vortex",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "36px",
+      "stage": {
+        "x": 0,
+        "y": 156,
+        "w": 1108.8125,
+        "h": 707.0625,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 1108.8125,
+        "y": 156,
+        "w": 331.1875,
+        "h": 707.0625,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "mode": "Streams",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "36px",
+      "stage": {
+        "x": 0,
+        "y": 156,
+        "w": 1108.8125,
+        "h": 707.0625,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 1108.8125,
+        "y": 156,
+        "w": 331.1875,
+        "h": 707.0625,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "1440x900",
+      "mode": "Swarm",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "36px",
+      "stage": {
+        "x": 0,
+        "y": 156,
+        "w": 1108.8125,
+        "h": 707.0625,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 1108.8125,
+        "y": 156,
+        "w": 331.1875,
+        "h": 707.0625,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "844x390",
+      "mode": "Vortex",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "25px",
+      "stage": {
+        "x": 0,
+        "y": 97.9375,
+        "w": 614,
+        "h": 263.125,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 614,
+        "y": 97.9375,
+        "w": 230,
+        "h": 263.125,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "844x390",
+      "mode": "Streams",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "25px",
+      "stage": {
+        "x": 0,
+        "y": 97.9375,
+        "w": 614,
+        "h": 263.125,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 614,
+        "y": 97.9375,
+        "w": 230,
+        "h": 263.125,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "844x390",
+      "mode": "Swarm",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "25px",
+      "stage": {
+        "x": 0,
+        "y": 97.9375,
+        "w": 614,
+        "h": 263.125,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 614,
+        "y": 97.9375,
+        "w": 230,
+        "h": 263.125,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "390x844",
+      "mode": "Vortex",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "21px",
+      "stage": {
+        "x": 0,
+        "y": 71.984375,
+        "w": 390,
+        "h": 292.5,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 0,
+        "y": 364.484375,
+        "w": 390,
+        "h": 703.4375,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "390x844",
+      "mode": "Streams",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "21px",
+      "stage": {
+        "x": 0,
+        "y": 71.984375,
+        "w": 390,
+        "h": 292.5,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 0,
+        "y": 364.484375,
+        "w": 390,
+        "h": 703.4375,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "390x844",
+      "mode": "Swarm",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "21px",
+      "stage": {
+        "x": 0,
+        "y": 71.984375,
+        "w": 390,
+        "h": 292.5,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 0,
+        "y": 364.484375,
+        "w": 390,
+        "h": 703.4375,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "320x650",
+      "mode": "Vortex",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "21px",
+      "stage": {
+        "x": 0,
+        "y": 78.375,
+        "w": 320,
+        "h": 240,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 0,
+        "y": 318.375,
+        "w": 320,
+        "h": 703.4375,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "320x650",
+      "mode": "Streams",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "21px",
+      "stage": {
+        "x": 0,
+        "y": 78.375,
+        "w": 320,
+        "h": 240,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 0,
+        "y": 318.375,
+        "w": 320,
+        "h": 720.828125,
+        "fontSize": "13px"
+      }
+    },
+    {
+      "viewport": "320x650",
+      "mode": "Swarm",
+      "differences": {},
+      "captionCodeOverlap": false,
+      "captionFontSize": "21px",
+      "stage": {
+        "x": 0,
+        "y": 78.375,
+        "w": 320,
+        "h": 240,
+        "fontSize": "16px"
+      },
+      "aside": {
+        "x": 0,
+        "y": 318.375,
+        "w": 320,
+        "h": 720.828125,
+        "fontSize": "13px"
+      }
+    }
+  ],
+  "checks": {
+    "referenceComposition": {
+      "Vortex": {
+        "sizeMatch": true,
+        "exact": true,
+        "diffBounds": null
+      },
+      "Streams": {
+        "sizeMatch": true,
+        "exact": true,
+        "diffBounds": null
+      },
+      "Swarm": {
+        "sizeMatch": true,
+        "exact": true,
+        "diffBounds": null
+      }
+    },
+    "canvasSizing": {
+      "width": 1108,
+      "height": 707,
+      "cssWidth": 1107.8125,
+      "cssHeight": 707.0625,
+      "dpr": 1
+    },
+    "sliders": {
+      "low": {
+        "strength": 0,
+        "speed": 0,
+        "time": 0,
+        "display": "0.50\u00d7"
+      },
+      "high": {
+        "strength": 100,
+        "speed": 100,
+        "time": 0,
+        "display": "2.40\u00d7"
+      }
+    },
+    "pauseResume": {
+      "pausedStable": true,
+      "resumedAdvanced": true
+    },
+    "pointer": {
+      "attract": "Attracting / move to sculpt",
+      "repel": "Repelling / hold to scatter",
+      "release": "Attracting / move to sculpt",
+      "leave": "Recovering / autonomous field",
+      "cursor": {
+        "visible": true,
+        "pushing": true
+      }
+    },
+    "seed": {
+      "invalidNotice": "Enter a whole number from 1 to 999999.",
+      "newSeedDiffers": true,
+      "replayDeterministic": true
+    },
+    "cameraFallback": {
+      "notice": "Camera unavailable or permission denied. Mouse and touch remain active.",
+      "pointerStillActive": "Attracting / move to sculpt"
+    },
+    "cameraActive": {
+      "started": true,
+      "button": "Disable camera \u00d7",
+      "stopped": true
+    },
+    "resetAll": {
+      "state": {
+        "mode": 0,
+        "seed": 3817,
+        "strength": 52,
+        "speed": 35,
+        "paused": false,
+        "camera": false,
+        "recording": false,
+        "exporting": false
+      },
+      "notice": "Defaults restored / Vortex / Seed 3817."
+    },
+    "poster": {
+      "ignoredWhileTyping": true,
+      "filename": "Emergence-Vortex-3817-A3.png",
+      "size": [
+        3508,
+        4961
+      ],
+      "bytes": 8221196
+    },
+    "fullscreen": {
+      "entered": true,
+      "exited": true
+    },
+    "recording": {
+      "started": true,
+      "filename": "Emergence-Vortex-3817-12s.webm",
+      "bytes": 10475377,
+      "header": "1a45dfa3"
+    },
+    "reducedMotion": {
+      "paused": true,
+      "button": "Resume motion \u25b7"
+    },
+    "offlineRequests": []
+  },
+  "errors": [],
+  "console_errors": [],
+  "requests": [
+    "file:///C:/Users/cat77/WorkBuddy/2026-11-28-10-57-42/emergence/Emergence.html",
+    "file:///C:/Users/cat77/WorkBuddy/2026-11-28-10-57-42/emergence/Emergence.html",
+    "file:///C:/Users/cat77/WorkBuddy/2026-11-28-10-57-42/emergence/Emergence.html",
+    "file:///C:/Users/cat77/WorkBuddy/2026-11-28-10-57-42/emergence/Emergence.html",
+    "file:///C:/Users/cat77/WorkBuddy/2026-11-28-10-57-42/emergence/Emergence.html"
+  ]
+}

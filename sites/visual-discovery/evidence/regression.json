@@ -1,0 +1,1855 @@
+{
+  "passed": 302,
+  "results": [
+    {
+      "pass": true,
+      "label": "Isolated QA save namespace"
+    },
+    {
+      "pass": true,
+      "label": "No horizontal overflow"
+    },
+    {
+      "pass": true,
+      "label": "Notebook controls remain inside panel"
+    },
+    {
+      "pass": true,
+      "label": "Sound toggle"
+    },
+    {
+      "pass": true,
+      "label": "Museum credits"
+    },
+    {
+      "pass": true,
+      "label": "Zoom-in button"
+    },
+    {
+      "pass": true,
+      "label": "Zoom-out button"
+    },
+    {
+      "pass": true,
+      "label": "Wheel zoom"
+    },
+    {
+      "pass": true,
+      "label": "Maximum zoom clamp"
+    },
+    {
+      "pass": true,
+      "label": "Minimum zoom clamp"
+    },
+    {
+      "pass": true,
+      "label": "Reset view"
+    },
+    {
+      "pass": true,
+      "label": "Frontal inspection"
+    },
+    {
+      "pass": true,
+      "label": "Keyboard orbit"
+    },
+    {
+      "pass": true,
+      "label": "Room textures loaded",
+      "room": "cabinet",
+      "count": 60
+    },
+    {
+      "pass": true,
+      "label": "Clue selection"
+    },
+    {
+      "pass": true,
+      "label": "Hint spends a charge and highlights an object"
+    },
+    {
+      "pass": true,
+      "label": "Exhausted hints are disabled"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "lute"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "lute"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "lute"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "kettle"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "kettle"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "kettle"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "nautilus"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "nautilus"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "nautilus"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "hercules"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "hercules"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "hercules"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "gorgon"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "gorgon"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "gorgon"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "clock"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "clock"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "clock"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "albarello"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "albarello"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "albarello"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "prunt"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "prunt"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "prunt"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "ring"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "ring"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "ring"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "nut"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "nut"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "nut"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 0,
+      "key": "tulip"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 0,
+      "key": "tulip"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "tulip"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "cabinet",
+      "set": 0,
+      "clicked": 11
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "cabinet"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "adameve"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "adameve"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "adameve"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "mars"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "mars"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "mars"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "lionfight"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "lionfight"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "lionfight"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "inkwell"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "inkwell"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "inkwell"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "graces"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "graces"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "graces"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "liondish"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "liondish"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "liondish"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "marriage"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "marriage"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "marriage"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "mortar"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "mortar"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "mortar"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "roundel"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "roundel"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "roundel"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "pilgrim"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "pilgrim"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "pilgrim"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "cabinet",
+      "set": 1,
+      "key": "signet"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "cabinet",
+      "set": 1,
+      "key": "signet"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "signet"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "cabinet",
+      "set": 1,
+      "clicked": 11
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "cabinet"
+    },
+    {
+      "pass": true,
+      "label": "Room textures loaded",
+      "room": "jewels",
+      "count": 70
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "pope"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "pope"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "pope"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "pelican"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "pelican"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "pelican"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "coins"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "coins"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "coins"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "lovers"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "lovers"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "lovers"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "cameo"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "cameo"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "cameo"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "madonna"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "madonna"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "madonna"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "frame"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "frame"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "frame"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "spoon"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "spoon"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "spoon"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "mirror"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "mirror"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "mirror"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 0,
+      "key": "sun"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 0,
+      "key": "sun"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "sun"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "jewels",
+      "set": 0,
+      "clicked": 10
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "jewels"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "emperor"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "emperor"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "emperor"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "betrayal"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "betrayal"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "betrayal"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "beret"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "beret"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "beret"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "putto"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "putto"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "putto"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "clock"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "clock"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "clock"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "gorgon"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "gorgon"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "gorgon"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "dagger"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "dagger"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "dagger"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "bigspoon"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "bigspoon"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "bigspoon"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "nut"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "nut"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "nut"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "jewels",
+      "set": 1,
+      "key": "signet"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "jewels",
+      "set": 1,
+      "key": "signet"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "signet"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "jewels",
+      "set": 1,
+      "clicked": 10
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "jewels"
+    },
+    {
+      "pass": true,
+      "label": "Room textures loaded",
+      "room": "armory",
+      "count": 48
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "skull"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "skull"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "skull"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "grotesque"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "grotesque"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "grotesque"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "crest"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "crest"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "crest"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "chanfron"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "chanfron"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "chanfron"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "saddle"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "saddle"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "saddle"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "stirrups"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "stirrups"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "stirrups"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "crossbow"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "crossbow"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "crossbow"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "pistol"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "pistol"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "pistol"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "hauberk"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "hauberk"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "hauberk"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "flask"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "flask"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "flask"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 0,
+      "key": "falconet"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 0,
+      "key": "falconet"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "falconet"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "armory",
+      "set": 0,
+      "clicked": 11
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "armory"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "warhat"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "warhat"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "warhat"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "barred"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "barred"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "barred"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "cabasset"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "cabasset"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "cabasset"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "gorget"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "gorget"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "gorget"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "breastplate"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "breastplate"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "breastplate"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "gauntlet"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "gauntlet"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "gauntlet"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "shield"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "shield"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "shield"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "mace"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "mace"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "mace"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "axe"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "axe"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "axe"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "cranequin"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "cranequin"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "cranequin"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "armory",
+      "set": 1,
+      "key": "horn"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "armory",
+      "set": 1,
+      "key": "horn"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "horn"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "armory",
+      "set": 1,
+      "clicked": 11
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "armory"
+    },
+    {
+      "pass": true,
+      "label": "Room textures loaded",
+      "room": "banquet",
+      "count": 39
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "owl"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "owl"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "owl"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "coconut"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "coconut"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "coconut"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "unicorn"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "unicorn"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "unicorn"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "lion"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "lion"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "lion"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "toad"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "toad"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "toad"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "snake"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "snake"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "snake"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "harp"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "harp"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "harp"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "scales"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "scales"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "scales"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "salt"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "salt"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "salt"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "chariot"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "chariot"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "chariot"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 0,
+      "key": "flute"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 0,
+      "key": "flute"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "flute"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "banquet",
+      "set": 0,
+      "clicked": 11
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "banquet"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "lute"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "lute"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "lute"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "candles"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "candles"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "candles"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "goldcup"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "goldcup"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "goldcup"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "silvercup"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "silvercup"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "silvercup"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "humpen"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "humpen"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "humpen"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "thumb"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "thumb"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "thumb"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "kuttrolf"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "kuttrolf"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "kuttrolf"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "venice"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "venice"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "venice"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "jug"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "jug"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "jug"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "albarello"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "albarello"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "albarello"
+    },
+    {
+      "pass": true,
+      "label": "Visible, alpha-tested target",
+      "room": "banquet",
+      "set": 1,
+      "key": "platter"
+    },
+    {
+      "pass": true,
+      "label": "Target click updates progress",
+      "room": "banquet",
+      "set": 1,
+      "key": "platter"
+    },
+    {
+      "pass": true,
+      "label": "Discovery card matches object",
+      "key": "platter"
+    },
+    {
+      "pass": true,
+      "label": "Riddle completed",
+      "room": "banquet",
+      "set": 1,
+      "clicked": 11
+    },
+    {
+      "pass": true,
+      "label": "Completion collection images"
+    },
+    {
+      "pass": true,
+      "label": "Replay rotates riddle and resets progress",
+      "room": "banquet"
+    }
+  ]
+}

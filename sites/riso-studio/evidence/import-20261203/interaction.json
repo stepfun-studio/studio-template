@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "styles": 4,
+  "print_complete": true,
+  "png_export": true,
+  "plate_zip_export": true,
+  "professional_mode": true,
+  "density_control": true,
+  "zoom_fit": true,
+  "brush_stroke": true,
+  "image_import": true,
+  "language_toggle": true
+}

@@ -1,0 +1,49 @@
+name: renaissance-3d
+output: index.html
+intent: Extend the existing Renaissance seek-and-find game into a tactile 3D cabinet experience.
+assumptions:
+  format: Standalone browser game; desktop-first with a compact mobile layout.
+  dimensions: Cabinet front is 12 by 7.5 scene units, matching the original 2400 by 1500 composition.
+  fidelity: Solid geometric furniture with layered museum photograph cutouts; the artifacts are not volumetric reconstructions.
+  direction: Walnut, antique brass, warm parchment, muted olive-black gallery, Chinese Songti and Baskerville.
+in_scope:
+  - Real WebGL cabinet geometry, shelves, framing, lighting and depth-separated photographic artifacts.
+  - Four existing rooms and eight existing riddle sets, original museum attribution and local progress.
+  - Drag to orbit within a readable frontal range, bounded zoom, reset view and frontal inspection.
+  - Game selection, target finding, hints, collection cards, timer, sound and completion flow.
+  - Offline-friendly bundled scripts and embedded optimized textures.
+out_of_scope:
+  - New levels, fabricated artifact models, authentication, online leaderboard, multiplayer.
+sections:
+  header: Brand, collection index, sound and museum credits.
+  navigation: Four room buttons with Roman numerals, thumbnails and progress.
+  gallery: Exhibit title, dominant 3D viewport, view controls, load/error states.
+  field_notes: Parchment riddle notebook, progress and clue selection.
+  overlay: Artifact information and completion dialog.
+tokens:
+  reuse: [ink, paper, gold, oxblood, serif, latin]
+  extend: [gallery-bg, panel-bg, text-secondary, hairline, brass-dim, radius-control, space-1, space-2, space-3, space-4, space-6, space-8]
+interactions:
+  room: Select a room and restore its current riddle/progress; timer runs during active play only.
+  pointer: Click an alpha-opaque artifact to find it; drag moves the camera and suppresses a click.
+  zoom: Wheel or +/- changes bounded camera distance; reset restores the starting view.
+  frontal: Toggle between an angled display view and frontal inspection view.
+  clue: Select an unfound clue for the next hint; found clues reopen artifact notes.
+  hint: Spend one of three hints and briefly highlight the corresponding region.
+  audio: Toggle synthesized found/miss/complete feedback.
+  complete: Show current results, replay with the next riddle, or visit the next room.
+  credits: Open a scrollable source list with real museum links.
+states: [loading, ready, selected, dragging, found, complete, hints-exhausted, WebGL-unavailable, texture-error]
+content:
+  riddles: assets/riddles.js
+  museum_metadata: assets/scenes.js
+  images: tools/cut/*.png, tools/tapestry_122570.jpg
+  interface_language: zh-CN
+acceptance:
+  - Graybox screenshots at front, elevated and oblique views precede visual detailing.
+  - Four rooms have complete physical frames and visible depth; opaque back and sides survive orbit checks.
+  - Every target in all eight riddle sets can be clicked through its alpha-tested photograph.
+  - Dragging does not mark targets, zoom is bounded, and reset restores the initial camera.
+  - Hints, sound state, progress restoration and riddle rotation have real browser verification.
+  - Offline file opening and local HTTP opening both load assets without external runtime requests.
+  - At 1440x900 and 1280x800 the exhibit and riddle panel are visible without horizontal overflow.

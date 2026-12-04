@@ -1,0 +1,47 @@
+{
+  "vendor": {
+    "three.module.js": {
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/build/three.module.js",
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+      "supplied_and_upstream_match": true
+    },
+    "addons/OrbitControls.js": {
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/controls/OrbitControls.js",
+      "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e",
+      "supplied_and_upstream_match": true
+    },
+    "addons/RoomEnvironment.js": {
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/environments/RoomEnvironment.js",
+      "sha256": "85869bdd22f7cf0b22e68dcefe6cb710480af0f5c901a76f7a7764fd07fc8014",
+      "supplied_and_upstream_match": true
+    },
+    "addons/RoundedBoxGeometry.js": {
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r170/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb",
+      "supplied_and_upstream_match": true
+    }
+  },
+  "original_geometry_and_animation_definitions_unchanged": true,
+  "reproducible_bundle_sha256": "c856c04402f6efeba1d0b6b075ba612cb27861768c00aee4399124e4da19dbb8",
+  "catalog_append_at_head_preserves_existing_entries": true,
+  "cover": {
+    "size": [
+      1600,
+      900
+    ],
+    "bytes": 544025,
+    "sha256": "9b305394de3cc82f34c1537a76c8b90856b73771c8ff9437c71124e1c92a0448"
+  },
+  "video": {
+    "duration": "9.133008",
+    "bytes": "729544",
+    "codec": "h264",
+    "audio_streams": 0,
+    "size": [
+      1280,
+      720
+    ],
+    "sha256": "47362186d7c9ea67e227dd64ac5f20cae77ebd4af0c7c16f810be75b63a2a669",
+    "full_decode": true
+  }
+}

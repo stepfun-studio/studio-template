@@ -11,7 +11,7 @@ import { Environment, Lightformer, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { BOOKS, SECTIONS } from '../data/books';
-import { computeShelfLayout } from '../lib/layout';
+import { BAY_HEIGHT, bayCenterX, computeShelfLayout } from '../lib/layout';
 import { SpineTextureManager } from '../lib/textures';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { Bookshelf } from './Bookshelf';
@@ -22,9 +22,9 @@ import { Hud } from './Hud';
 import type { Book, SectionId } from '../types';
 
 /** 书架中心（OrbitControls 的默认目标） */
-const SHELF_TARGET = new THREE.Vector3(0, 1.0, 0.15);
+const SHELF_TARGET = new THREE.Vector3(0, BAY_HEIGHT / 2, 0.04);
 
-export function Scene() {
+export function Scene({ cover = false }: { cover?: boolean }) {
   const reducedMotion = usePrefersReducedMotion();
 
   /* ── 数据与布局 ─────────────────────────────────────────────── */
@@ -57,6 +57,8 @@ export function Scene() {
   const [activeBookId, setActiveBookId] = useState<string | null>(null);
   const [hoveredBookId, setHoveredBookId] = useState<string | null>(null);
   const [activeSectionId, setActiveSectionId] = useState<SectionId>('first-editions');
+  const [overview, setOverview] = useState(true);
+  const [viewRevision, setViewRevision] = useState(0);
   const [modalBookId, setModalBookId] = useState<string | null>(null);
   const [textureState, setTextureState] = useState<{ id: string; state: 'loading' | 'ready' | 'released' } | null>(null);
   const [announcement, setAnnouncement] = useState('');
@@ -110,6 +112,8 @@ export function Scene() {
 
   const handleSectionChange = useCallback(
     (id: SectionId) => {
+      setOverview(false);
+      setViewRevision(v => v + 1);
       setActiveSectionId(id);
       setActiveBookId(null);
       setModalBookId(null);
@@ -119,30 +123,14 @@ export function Scene() {
     [counts]
   );
 
-  /** 分区聚焦：相机与 OrbitControls 目标平滑移到对应书区（首次挂载跳过，保留全景取景） */
-  const sectionFocusDone = useRef(false);
-  useEffect(() => {
-    const controls = controlsRef.current;
-    const bay = layout.bays.find((b) => b.section === activeSectionId);
-    if (!controls || !bay) return;
-    if (!sectionFocusDone.current) {
-      sectionFocusDone.current = true;
-      return;
-    }
-    const camera = controls.object;
-    const target = new THREE.Vector3(bay.center[0], 1.05, SHELF_TARGET.z);
-    // 固定俯视角，距离随分区收敛，保证切换后该书区占据画面主体
-    const dir = new THREE.Vector3(0, 0.16, 1).normalize();
-    const camPos = target.clone().addScaledVector(dir, 2.45);
-    const dur = reducedMotion ? 0.001 : 0.9;
-    const onUpdate = () => controls.update();
-    gsap.to(controls.target, { x: target.x, y: target.y, z: target.z, duration: dur, ease: 'power2.inOut', onUpdate });
-    gsap.to(camera.position, { x: camPos.x, y: camPos.y, z: camPos.z, duration: dur, ease: 'power2.inOut', onUpdate });
-    return () => {
-      gsap.killTweensOf(controls.target);
-      gsap.killTweensOf(camera.position);
-    };
-  }, [activeSectionId, layout, reducedMotion]);
+  const restoreOverview = useCallback(() => {
+    setOverview(true);
+    setViewRevision(v => v + 1);
+    setActiveBookId(null);
+    setModalBookId(null);
+    setHoveredBookId(null);
+    setAnnouncement('已返回总览，显示全部 60 册馆藏');
+  }, []);
 
   /* ── 键盘导航 ───────────────────────────────────────────────── */
   useEffect(() => {
@@ -174,6 +162,7 @@ export function Scene() {
           const i = SECTIONS.findIndex((s) => s.id === activeSectionId);
           const dir = e.key === 'ArrowDown' ? 1 : -1;
           const next = SECTIONS[(i + dir + SECTIONS.length) % SECTIONS.length];
+          setOverview(false);
           setActiveSectionId(next.id);
           setActiveBookId(null);
           setModalBookId(null);
@@ -262,6 +251,7 @@ export function Scene() {
       sections: SECTIONS.map((s) => s.id),
       activeBookId,
       activeSectionId,
+      overview,
       hoveredBookId,
       modalBookId,
       textureStats: () => textureManager.stats,
@@ -274,7 +264,7 @@ export function Scene() {
         return t ? [+t.x.toFixed(2), +t.y.toFixed(2), +t.z.toFixed(2)] : null;
       },
     };
-  }, [layout, activeBookId, activeSectionId, hoveredBookId, modalBookId, textureManager]);
+  }, [layout, activeBookId, activeSectionId, overview, hoveredBookId, modalBookId, textureManager]);
 
   return (
     <div className="stage">
@@ -282,7 +272,7 @@ export function Scene() {
         className="stage__canvas"
         id="shelf-panel"
         role="tabpanel"
-        aria-labelledby={`tab-${activeSectionId}`}
+            aria-labelledby={overview ? undefined : `tab-${activeSectionId}`}
         tabIndex={0}
         aria-label="古籍书架 3D 视图：拖拽旋转，滚轮缩放，方向键切换书本"
       >
@@ -300,19 +290,21 @@ export function Scene() {
           <fog attach="fog" args={['#1a120b', 7, 16]} />
 
           {/* 首帧按可视区域自动取景（之后完全交给用户） */}
-          <CameraRig totalWidth={layout.totalWidth} totalHeight={layout.totalHeight} />
+          <CameraRig totalWidth={layout.totalWidth} totalHeight={layout.totalHeight} section={overview ? null : activeSectionId} revision={viewRevision} reducedMotion={reducedMotion} cover={cover} />
+          {import.meta.env.DEV && <GeometryReview />}
 
           {/* ── 黄金时刻光影：暖色环境 + 低角度暖金平行光 ── */}
-          <ambientLight color="#ffdfb8" intensity={0.85} />
+          <ambientLight color="#eee6d9" intensity={0.7} />
           <directionalLight
-            color="#ffb45e"
-            intensity={3.1}
-            position={[-3.4, 2.0, 2.8]}
+            color="#fff0da"
+            intensity={2.2}
+            position={[-3.4, 4.5, 4]}
             castShadow
             shadow-mapSize-width={2048}
             shadow-mapSize-height={2048}
             shadow-bias={-0.0004}
-            shadow-normalBias={0.02}
+            shadow-normalBias={0.001}
+            shadow-radius={3}
             shadow-camera-left={-2.8}
             shadow-camera-right={2.8}
             shadow-camera-top={3}
@@ -321,10 +313,9 @@ export function Scene() {
             shadow-camera-far={14}
           />
           {/* 右侧弱补光：提亮远处分区，避免一侧死黑 */}
-          <directionalLight color="#ffd2a0" intensity={0.55} position={[3.6, 2.2, 2.4]} />
-          <pointLight color="#ffc98d" intensity={0.45} distance={8} decay={2} position={[1.8, 1.6, 1.6]} />
+          <directionalLight color="#dce5ef" intensity={0.65} position={[3.6, 2.2, 2.4]} />
           <Environment resolution={256} frames={1}>
-            <Lightformer form="rect" intensity={2.6} color="#ffc98d" position={[-2.6, 1.1, 2.6]} scale={[5, 2.4, 1]} />
+            <Lightformer form="rect" intensity={1.5} color="#fff0db" position={[-2.6, 1.1, 2.6]} scale={[5, 2.4, 1]} />
             <Lightformer form="rect" intensity={1.4} color="#ffe8c8" position={[3.2, 2.4, -1.4]} scale={[3.4, 2, 1]} />
             <Lightformer form="circle" intensity={0.9} color="#ffd9a0" position={[0, 3.2, 1]} scale={[2.4, 2.4, 1]} />
           </Environment>
@@ -333,18 +324,14 @@ export function Scene() {
           <group onClick={handleBackgroundClick}>
             <mesh rotation-x={-Math.PI / 2} receiveShadow>
               <planeGeometry args={[26, 26]} />
-              <meshStandardMaterial color="#2b2015" roughness={0.95} metalness={0} />
-            </mesh>
-            <mesh position={[0, 2.4, -0.8]} receiveShadow>
-              <planeGeometry args={[16, 7]} />
-              <meshStandardMaterial color="#241a12" roughness={1} metalness={0} />
+              <meshStandardMaterial color="#2b2015" roughness={0.95} metalness={0} side={THREE.DoubleSide} />
             </mesh>
             {layout.bays.map((bay) => (
               <group key={bay.section}>
                 {bay.boards.map((board, i) => (
                   <mesh key={i} position={board.position} castShadow receiveShadow>
                     <boxGeometry args={board.size} />
-                    <meshStandardMaterial color="#5f4128" roughness={0.82} metalness={0.02} />
+                    <meshStandardMaterial color="#493426" roughness={0.72} metalness={0} />
                   </mesh>
                 ))}
               </group>
@@ -357,7 +344,7 @@ export function Scene() {
             placements={layout.placements}
             activeBookId={activeBookId}
             hoveredBookId={hoveredBookId}
-            activeSectionId={activeSectionId}
+            activeSectionId={overview ? null : activeSectionId}
             reducedMotion={reducedMotion}
             textureManager={textureManager}
             onHoverChange={handleHoverChange}
@@ -368,7 +355,7 @@ export function Scene() {
           />
 
           {/* ── 微尘 ── */}
-          <DustMotes reducedMotion={reducedMotion} />
+          <DustMotes reducedMotion={reducedMotion || cover} />
 
           <OrbitControls
             ref={controlsRef}
@@ -377,8 +364,13 @@ export function Scene() {
             dampingFactor={0.06}
             enablePan={false}
             minDistance={0.9}
-            maxDistance={7}
-            maxPolarAngle={1.62}
+            maxDistance={12}
+            minPolarAngle={0.3}
+            maxPolarAngle={1.53}
+            onStart={() => {
+              const controls = controlsRef.current;
+              if (controls) { gsap.killTweensOf(controls.target); gsap.killTweensOf(controls.object.position); }
+            }}
             makeDefault
           />
         </Canvas>
@@ -386,8 +378,9 @@ export function Scene() {
 
       <div className="stage__overlay">
         <div className="stage__tabs">
-          <SectionTabs sections={SECTIONS} activeId={activeSectionId} counts={counts} onChange={handleSectionChange} />
-          <p className="stage__hint">{activeSection?.hint}</p>
+          <SectionTabs sections={SECTIONS} activeId={overview ? null : activeSectionId} counts={counts} onChange={handleSectionChange} />
+          <p className="stage__hint">{overview ? '四区珍藏 · 60 册 · 拖拽近看装帧与纸页' : activeSection?.hint}</p>
+          <button className="overview-reset" onClick={restoreOverview}>返回总览</button>
         </div>
         <Hud
           activeBook={activeBook}
@@ -417,25 +410,60 @@ export function Scene() {
   );
 }
 
-/** 首帧取景：按画布比例把整个书架纳入视野，之后不再干预用户操作 */
-function CameraRig({ totalWidth, totalHeight }: { totalWidth: number; totalHeight: number }) {
-  const { camera, size } = useThree();
+/** Fit the actual canvas on resize; discrete section/reset actions are interruptible. */
+function CameraRig({ totalWidth, totalHeight, section, revision, reducedMotion, cover }: { totalWidth: number; totalHeight: number; section: SectionId | null; revision: number; reducedMotion: boolean; cover: boolean }) {
+  const { camera, size, controls } = useThree();
   const didInit = useRef(false);
-
   useLayoutEffect(() => {
-    if (didInit.current) return;
+    if (!controls) return;
+    const orbit = controls as unknown as { target: THREE.Vector3; update: () => void };
+    const first = !didInit.current;
     didInit.current = true;
     const fov = ((camera as THREE.PerspectiveCamera).fov * Math.PI) / 180;
     const aspect = size.width / Math.max(1, size.height);
-    const halfW = totalWidth / 2 + 0.2;
-    const halfH = totalHeight / 2 + 0.28;
-    const dist = Math.max(halfW / (Math.tan(fov / 2) * aspect), halfH / Math.tan(fov / 2), 2.1);
-    const dir = new THREE.Vector3().subVectors(camera.position, SHELF_TARGET);
-    if (dir.lengthSq() < 1e-6) dir.set(0, 0.12, 1);
-    dir.normalize();
-    camera.position.copy(SHELF_TARGET).addScaledVector(dir, dist);
-    camera.lookAt(SHELF_TARGET);
-  }, [camera, size, totalWidth, totalHeight]);
+    const halfW = section ? 0.42 : totalWidth / 2 + 0.12;
+    const halfH = totalHeight / 2 + (cover ? 0.1 : 0.4);
+    const dist = Math.max(halfW / (Math.tan(fov / 2) * aspect * (cover ? 0.55 : 1)), halfH / Math.tan(fov / 2));
+    const perspective = camera as THREE.PerspectiveCamera;
+    if (cover) perspective.setViewOffset(size.width, size.height, -size.width * 0.18, 0, size.width, size.height);
+    else perspective.clearViewOffset();
+    const target = SHELF_TARGET.clone();
+    if (!cover && size.width < 650) target.y += 0.15;
+    if (section) target.x = bayCenterX(SECTIONS.findIndex(s => s.id === section));
+    const dir = new THREE.Vector3(cover ? 0.38 : section ? 0.1 : 0.23, 0.16, 1).normalize();
+    if (import.meta.env.DEV) {
+      const angle = new URLSearchParams(location.search).get('view');
+      if (angle === 'front') dir.set(0, 0.02, 1).normalize();
+      if (angle === 'raised') dir.set(0.25, 0.75, 1).normalize();
+      if (angle === 'left') dir.set(-0.8, 0.25, 1).normalize();
+      if (angle === 'back') dir.set(0.6, 0.3, -1).normalize();
+    }
+    const pos = target.clone().addScaledVector(dir, dist);
+    const duration = first || reducedMotion ? 0 : 0.65;
+    const onUpdate = () => orbit.update();
+    gsap.to(orbit.target, { x: target.x, y: target.y, z: target.z, duration, onUpdate, ease: 'power2.inOut' });
+    gsap.to(camera.position, { x: pos.x, y: pos.y, z: pos.z, duration, onUpdate, ease: 'power2.inOut' });
+    return () => { gsap.killTweensOf(orbit.target); gsap.killTweensOf(camera.position); };
+  }, [camera, controls, size.width, size.height, totalWidth, totalHeight, section, revision, reducedMotion, cover]);
+  return null;
+}
 
+/** Development-only clay gate; absent from production. */
+function GeometryReview() {
+  const { scene } = useThree();
+  useLayoutEffect(() => {
+    if (!new URLSearchParams(location.search).has('clay')) return;
+    const material = new THREE.MeshStandardMaterial({ color: '#a8a8a8', roughness: 1 });
+    scene.overrideMaterial = material;
+    const lights: [THREE.Light, THREE.Color, number][] = [];
+    scene.traverse(object => {
+      if (object instanceof THREE.Light) {
+        lights.push([object, object.color.clone(), object.intensity]);
+        object.color.set('white');
+        object.intensity *= 0.6;
+      }
+    });
+    return () => { scene.overrideMaterial = null; material.dispose(); lights.forEach(([light, color, intensity]) => { light.color.copy(color); light.intensity = intensity; }); };
+  }, [scene]);
   return null;
 }

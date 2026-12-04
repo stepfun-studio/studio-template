@@ -205,7 +205,8 @@ legend { padding: 0; }
 .swatch-list { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
 .color-swatch { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--surface); outline: 1px solid var(--border); color: var(--text); }
 .color-swatch.selected { outline: 1px solid var(--text); }
-.swatch-sky { background: var(--accent); }.swatch-pink { background: var(--highlight); color: var(--surface); }.swatch-cloud { background: var(--c-cloud); }.swatch-ink { background: var(--text); color: var(--surface); }
+.swatch-glacier { background: var(--product-glacier); }.swatch-teal { background: var(--product-teal); }.swatch-chalk { background: var(--product-chalk); }
+.swatch-limestone { background: var(--product-limestone); }.swatch-ink { background: var(--product-ink); }.swatch-slate { background: var(--product-slate); }
 .size-field { margin-top: var(--space-4); }
 .size-field legend { display: flex; align-items: center; justify-content: space-between; }
 .size-field .text-link { font-size: 9px; color: var(--text-secondary); min-height: 20px; }
@@ -257,7 +258,7 @@ legend { padding: 0; }
 @keyframes drawer-in { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* Exact user palette: sky architecture, white wayfinding, hot-pink focal gear. */
+/* Sky architecture and white wayfinding frame the revised merchandise palette. */
 .site-header, .site-footer { background: var(--brand-surface); color: var(--on-brand); }
 .site-header { border-color: var(--brand-border); }
 .site-header .brand-lockup svg, .header-center .mono { color: var(--on-brand); }

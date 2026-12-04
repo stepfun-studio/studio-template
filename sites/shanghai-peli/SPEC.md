@@ -8,6 +8,8 @@
 ## Visual thesis
 Ten supplied 1200×750 plates hang as prints on an ink-green wall. Their baked typography carries the historical copy. Each plate contains its own pixel pelican, standing on that era's ground or water and entering from the plate's left edge. The yellow UI accent belongs to the same family as the bird's beak and feet.
 
+The opening cover is a chronological 3×3 mosaic of plates 02–10. Each complete plate carries its matching static pelican; the source Song-style title stack and a start control sit beside the mosaic on desktop, above it on mobile. No tile zoom, click behavior, cropping or extra bird animation is introduced.
+
 ## Source assets
 - `assets/plates/01…10-*.png`: user-supplied `shanghai-timeline-png-svg.zip`, copied unmodified.
 - `assets/birds/01…10-*.svg`: user-supplied `shanghai-pixel-birds-png-svg.zip`, copied unmodified; each bird matches its plate.
@@ -16,11 +18,11 @@ Ten supplied 1200×750 plates hang as prints on an ink-green wall. Their baked t
 
 ## Layout / components
 - Fixed top rail: brand mark, edition line, sources trigger, chapter counter, gold progress hairline.
-- Full-height horizontal story: ten plates, each scaled to fit both viewport height and width.
+- Full-height horizontal story: one nine-image cover followed by the original ten plates, each scaled to fit both viewport height and width.
 - Each panel is a `figure`: a `.scene` wrapper at the plate's 1200:750 aspect ratio, the plate image, and an absolutely positioned `.scene-bird`; below it a `<figcaption>` and a `<aside class="plate-note">` labelled `小鹈注`.
 - No fixed margin companion and no click bubble. The note is permanent HTML, revealed automatically when its panel becomes current.
 - Fixed bottom navigation: previous arrow, chapter dots/years, next arrow; at the final chapter next becomes restart.
-- Compact cover cue: start button and browse hint, only on the cover.
+- Cover cue: start button and browse hint within the title block. Start opens the original prologue; the brand, Home and final restart return to the mosaic.
 - Sources dialog: four primary sources, a schematic-map caveat, and historical cautions.
 - Mobile: plate at the top, readable caption below, note below the caption, navigation at the bottom.
 
@@ -35,6 +37,8 @@ Ten supplied 1200×750 plates hang as prints on an ink-green wall. Their baked t
 - Vertical wheel advances one chapter; horizontal wheel/trackpad, touch, drag, arrows, Page keys, Home/End and timeline buttons also work. Movement is bounded and reversible.
 - Jumps of more than three chapters land immediately instead of skipping through every intermediate count state; short moves stay smooth.
 - Active chapter updates URL hash, count, progress, timeline `aria-current` and accessible live status.
+- Cover index is 00, followed by ten story panels. Inactive panels are inert; a chapter change moves focus out of the panel being hidden. Dragging excludes interactive controls so the cover start button works normally.
+- Optional Google Fonts load after the local page without blocking its CSS or deferred interaction scripts; system fonts remain a complete fallback.
 - Bird entrance is a ground walk, not a flight: `.scene-bird` starts at `left:-12%` of the scene, then crosses the full plate linearly to `left:89%` over `--motion-walk` (3000ms). The scene clips the entry, so the bird appears from behind the left edge. A 6-cycle `--motion-gait` (500ms) step animation ends with the walk. The bird never idles with a hover or bob after settling.
 - Notes reveal automatically on `.panel.is-current` via opacity/translate; no click is required.
 - The scene-bird and gait animations pause while the sources dialog is open or the document is hidden; `prefers-reduced-motion: reduce` removes them and leaves the bird at its final position.

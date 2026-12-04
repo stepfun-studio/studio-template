@@ -129,10 +129,10 @@ function drawSpine(ctx: CanvasRenderingContext2D, w: number, h: number, book: Bo
   ctx.strokeRect(inset * 1.7, inset * 1.7, w - inset * 3.4, h - inset * 3.4);
 
   // 5) 凸起棱线（raised bands）：暗-金-亮-暗 四条线一组，跨过整条书脊
-  const bands = detail === 'high' ? 6 : 5;
+  const bands = 4;
   const bandH = Math.max(1.5, h * 0.0035);
   for (let i = 1; i <= bands; i++) {
-    const y = (h * i) / (bands + 1);
+    const y = h * [0.13, 0.23, 0.76, 0.87][i - 1];
     const x0 = inset * 1.7;
     const bw = w - inset * 3.4;
     ctx.fillStyle = 'rgba(0,0,0,0.34)';
@@ -157,7 +157,7 @@ function drawSpine(ctx: CanvasRenderingContext2D, w: number, h: number, book: Bo
 
   // 7) 竖排烫金文字：自下而上阅读（ctx.rotate(+90°) 使文字沿书脊向上）
   ctx.save();
-  ctx.translate(cx, 0);
+  ctx.translate(cx, h / 2);
   ctx.rotate(Math.PI / 2);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -168,16 +168,18 @@ function drawSpine(ctx: CanvasRenderingContext2D, w: number, h: number, book: Bo
 
   const line = (text: string, fracFromBottom: number, sizeFrac: number, alpha = 1) => {
     ctx.globalAlpha = alpha;
-    fitFont(ctx, text, h * 0.62, h * sizeFrac);
+    fitFont(ctx, text, h * 0.46, h * sizeFrac);
     ctx.fillText(text, -(fracFromBottom - 0.5) * h, 0);
     ctx.globalAlpha = 1;
   };
 
-  line(book.title, 0.62, 0.056);
-  line(book.author, 0.31, 0.028);
-  line(book.year, 0.18, 0.024, 0.92);
-  if (detail === 'high') line(book.titleEn.toUpperCase(), 0.07, 0.019, 0.85);
+  line(book.title, 0.5, 0.056);
   ctx.restore();
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = book.giltColor;
+  fitFont(ctx, book.year, w * 0.72, w * 0.15);
+  ctx.fillText(book.year, cx, h * 0.815);
 }
 
 export interface SpineTextureStats {

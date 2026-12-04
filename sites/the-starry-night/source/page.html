@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1227">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23132342'/%3E%3Cpath d='M23 21A10 10 0 0 1 12 7a10 10 0 1 0 11 14Z' fill='%23efd98e'/%3E%3C/svg%3E">
+<title>The Starry Night</title>
+<style>/*INLINE:style*/</style>
+</head>
+<body data-phase="loading">
+<main id="gallery" aria-label="The Starry Night interactive painting">
+  <canvas id="painting" tabindex="0" aria-label="The Starry Night. Click the painting or press G to scatter its glowing particles. Drag to orbit."></canvas>
+  <div id="shade" aria-hidden="true"></div>
+  <div id="sceneMarks" aria-label="Interactive places"></div>
+  <div id="worldNote" hidden></div>
+  <header>
+    <div class="caption"><h1>The Starry Night</h1><p>After Vincent van Gogh <span>1889</span></p>
+      <div id="visitMeta" hidden><span id="visitCount"></span><button type="button" id="leaveVisit">Leave route</button></div>
+      <button type="button" id="rejoin" hidden>Join village route</button>
+    </div>
+    <nav aria-label="Painting controls">
+      <button id="gaussian" class="tool" hidden aria-label="Scatter particles from the moon" title="Scatter particles from the moon (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="2.5"/><circle cx="16" cy="8" r="1.6"/><circle cx="18.5" cy="15" r="1"/><circle cx="7.5" cy="6" r=".8"/></svg></button>
+      <button id="front" class="tool" hidden aria-label="Switch between front and side views" title="Front or side view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 8-3v15l-8 2zm8-3 10 3v14l-10-2m4-10 3 .8m-3 3.6 3 .8"/></svg></button>
+      <button id="home" class="tool" aria-label="Return to the original view" title="Return to the original view"><svg viewBox="0 0 24 24"><path d="M4.5 10a7.7 7.7 0 1 1 .4 5.4M4.4 4.8v5.5h5.5"/></svg></button>
+      <button id="how" class="tool helpTool" aria-label="Visit guide and controls" title="Visit guide and controls (H)" aria-controls="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zm9 1v14"/></svg><span>Guide</span></button>
+    </nav>
+  </header>
+  <div id="zoomTools" role="group" aria-label="Zoom" hidden>
+    <button class="tool" id="closer" type="button" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="tool" id="farther" type="button" aria-label="Zoom out" title="Zoom out (−)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+  </div>
+  <div id="loading" role="status"><span class="seed"></span><span id="loadingText">Preparing the painting…</span></div>
+  <footer id="bar">
+    <div id="legend"><b id="phaseName">Overlook</b><span class="sep" aria-hidden="true"></span><span id="hint"></span></div>
+    <div id="actions">
+      <label id="density" hidden><span>Dispersion</span><input id="scrub" type="range" min="0" max="100" value="100" aria-label="Dispersion"></label>
+      <button id="advance" type="button"><svg id="actionIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 16a7.8 7.8 0 0 1-9.9-10 8.2 8.2 0 1 0 9.9 10Z"/></svg><span>Touch the moon</span></button>
+    </div>
+  </footer>
+  <div id="joystick" aria-label="Movement joystick" hidden><span id="stick"></span></div>
+  <div id="live" class="sr" aria-live="polite"></div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="guidehead"><h2 id="guideTitle">Visit guide</h2><button class="tool" id="closeGuide" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m7 7 10 10m0-10L7 17"/></svg></button></div>
+  <p class="guideIntro">Follow the grains lifting from the moon and rooftops. In the village, raise the lantern wick, dust the baker’s loaf and hammer the cooper’s hoop. Leave the route at any stop to roam.</p>
+  <ol id="itinerary" aria-label="Guided visit itinerary"></ol>
+  <button id="restartVisit" type="button">Start guided visit from the painting</button>
+  <details id="reference"><summary>Controls and shortcuts</summary>
+  <dl><dt>Particle painting</dt><dd>Tap the moon, a branch or a roof. Follow the light to the edge, then drag sideways to see the grains pass between the cypress and the rooftops. Tap again to stir them. G starts at the moon.</dd>
+  <dt>Orbit</dt><dd>Drag around the cypress to see the roofs and stars behind it. Scroll or pinch to zoom. Use Particle size to adjust the grains. F restores the front view.</dd>
+  <dt>The painting</dt><dd>Choose Gather the stars in the painting, or Reassemble painting in free exploration, to call the glowing particles back into the complete canvas.</dd>
+  <dt>Hillside path</dt><dd>From the painting, choose Walk into the lane or hold W to follow the path at your own pace. Pause anywhere and drag to look around. Hold S to step back.</dd>
+  <dt>Walk</dt><dd>Move with WASD or the arrow keys. Drag or use Q and E to turn. On a touchscreen, use the left joystick to walk and drag elsewhere to look.</dd>
+  <dt>Village workshops</dt><dd>Follow the ground lights on foot, or touch them to walk along the trail. Look for flickering glass, rising steam and a rocking mallet. Slide the lantern wheel up or down to adjust the wick. Sweep across the warm loaf to dust the crust. Lift the mallet and release for each blow. A quick tap also works at each stop. Leave route to wander. Rejoin route picks up at the same stop.</dd>
+  <dt>Shortcuts</dt><dd>Arrow keys orbit the painting. + and − zoom. Enter activates the main action. R returns to the original painting, and H opens these controls.</dd></dl>
+  </details><button id="resume">Back to the scene</button>
+</dialog>
+<script type="module">/*INLINE:app*/</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "units": "metres",
+  "viewBox": [
+    0,
+    0,
+    16.97,
+    29.77
+  ],
+  "bounds": {
+    "x": 3,
+    "y": 3,
+    "width": 10.97,
+    "length": 23.77
+  },
+  "singlesWidth": 8.23,
+  "netY": 14.885,
+  "serviceOffsetFromNet": 6.4,
+  "segments": [
+    {
+      "id": "baseline-far",
+      "start": [
+        3,
+        3
+      ],
+      "end": [
+        13.97,
+        3
+      ],
+      "width": 0.1
+    },
+    {
+      "id": "sideline-right",
+      "start": [
+        13.97,
+        3
+      ],
+      "end": [
+        13.97,
+        26.77
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "baseline-near",
+      "start": [
+        13.97,
+        26.77
+      ],
+      "end": [
+        3,
+        26.77
+      ],
+      "width": 0.1
+    },
+    {
+      "id": "sideline-left",
+      "start": [
+        3,
+        26.77
+      ],
+      "end": [
+        3,
+        3
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "singles-left",
+      "start": [
+        4.37,
+        3
+      ],
+      "end": [
+        4.37,
+        26.77
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "singles-right",
+      "start": [
+        12.600000000000001,
+        3
+      ],
+      "end": [
+        12.600000000000001,
+        26.77
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "service-far",
+      "start": [
+        4.37,
+        8.485
+      ],
+      "end": [
+        12.600000000000001,
+        8.485
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "service-near",
+      "start": [
+        4.37,
+        21.285
+      ],
+      "end": [
+        12.600000000000001,
+        21.285
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "centre-service",
+      "start": [
+        8.485,
+        8.485
+      ],
+      "end": [
+        8.485,
+        21.285
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "centre-mark-far",
+      "start": [
+        8.485,
+        3
+      ],
+      "end": [
+        8.485,
+        3.1
+      ],
+      "width": 0.05
+    },
+    {
+      "id": "centre-mark-near",
+      "start": [
+        8.485,
+        26.77
+      ],
+      "end": [
+        8.485,
+        26.669999999999998
+      ],
+      "width": 0.05
+    }
+  ]
+}

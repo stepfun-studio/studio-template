@@ -15,6 +15,18 @@ export function rod(a,b,r=.025,m=C.steel,p=scene){a=new T.Vector3(...a);b=new T.
 export function line(points,r=.018,m=C.ink,p=scene){return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v))),32,r,6,false),m,0,0,0,p);}
 export function group(x=0,y=0,z=0,rot=0,p=scene){let g=new T.Group();g.position.set(x,y,z);g.rotation.y=rot;p.add(g);return g;}
 export function texture(draw,w=1024,h=256){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t;}
+// Preserve physical aspect ratio; spend texels on long fascias, not tiny OPEN tags.
+export function signTextureSize(w,h){
+  let width=Math.min(3072,Math.ceil(Math.max(512,w*640,96*w/h)/128)*128),height=Math.round(width*h/w);
+  if(height>2048){width=Math.round(width*2048/height);height=2048;}
+  return [width,Math.max(32,height)];
+}
+export function configureTextureSampling(renderer,root){
+  const maximum=renderer.capabilities.getMaxAnisotropy(),seen=new Set();
+  root.traverse(o=>{for(const m of [o.material].flat().filter(Boolean))for(const key of ['map','bumpMap','normalMap','roughnessMap','metalnessMap','aoMap','alphaMap']){
+    const t=m[key];if(!t?.isTexture||seen.has(t))continue;seen.add(t);t.anisotropy=maximum;t.minFilter=T.LinearMipmapLinearFilter;t.magFilter=T.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;
+  }});
+}
 export function label(text,w,h,x,y,z,{bg='#173b40',fg='#edffdf',size=100,rot=0,parent=scene,sub='',glow=true,canvasWidth=1024}={}){
 const font='"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';
 const tex=texture((c,W,H)=>{c.fillStyle=bg;c.fillRect(0,0,W,H);c.textAlign='center';c.textBaseline='middle';c.fillStyle=fg;c.font=`600 ${size}px ${font}`;c.fillText(text,W/2,H*(sub?.40:.52));if(sub){c.font=`42px ${font}`;c.fillText(sub,W/2,H*.81);}},canvasWidth,256);

@@ -1,4 +1,4 @@
-import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, BarChart3, Bookmark, Check, CheckCheck, ChevronDown, ChevronRight, CircleHelp, Compass, Database, ExternalLink, FileDown, Globe2, Layers3, LayoutDashboard, Leaf, Menu, Plus, Search, ShoppingBag, SlidersHorizontal, Sparkles, Sprout, TrendingUp, Upload, Waves, X } from 'lucide-react';
 import { CATEGORIES, DEMO_DATE, HOLIDAYS, MARKETS, SOURCES, demoTrends, filterTrends, holidayLabel, nextQuarters, opportunityScore, primaryPlatform, quarterMonths, researchUrl, sourceSlug } from './data.js';
 import { downloadFile, makeCSV, templateCSV, trendCSV, validateImport } from './csv.js';
@@ -7,6 +7,7 @@ import { resolveTiming } from './seasonal.js';
 import { PlanAction } from './ActionControls.jsx';
 import { ResearchContext, ResearchFocus } from './ResearchContext.jsx';
 import { TrendChart } from './TrendChart.jsx';
+import { BrandMark, HomePage } from './HomePage.jsx';
 
 const NAV = [
   { id: 'overview', label: '新品机会总览', en: 'Overview', icon: LayoutDashboard },
@@ -24,6 +25,11 @@ const PAGE_COPY = {
   sources: ['数据来源', '每一个趋势，都应该知道从哪里来。'],
 };
 const STATUS = ['待调研', '设计中', '已完成'];
+const viewFromLocation = () => {
+  const hash = window.location.hash.slice(1);
+  if (['workspace', 'main-content'].includes(hash)) return 'overview';
+  return Object.hasOwn(PAGE_COPY, hash) ? hash : 'home';
+};
 const provenanceText = mode => mode === 'demo' ? '演示数据 · 非真实市场结论' : '用户导入 · 未经平台独立核验';
 
 function readStored(key, fallback, valid) {
@@ -169,7 +175,7 @@ function SourcesView({ mode, setMode, imported, onImport, notify }) {
 }
 
 export default function App() {
-  const [view, setView] = useState('overview');
+  const [view, setView] = useState(viewFromLocation);
   const [mode, setMode] = useState(() => readStored('mode', 'demo', v => ['demo', 'imported'].includes(v)));
   const [imported, setImported] = useState(() => readStored('imports', [], v => Array.isArray(v) && v.every(t => typeof t.title === 'string' && Array.isArray(t.sources) && Array.isArray(t.tags) && Array.isArray(t.history) && Array.isArray(t.colors))));
   const [saved, setSaved] = useState(() => readStored('saved', [], v => Array.isArray(v) && v.every(id => typeof id === 'string')));
@@ -194,12 +200,13 @@ export default function App() {
   const restoreSidebarFocus = useRef(false);
   const toastTimer = useRef(null);
   const titleRef = useRef(null);
+  const navigationFrame = useRef(null);
   const today = new Date().toISOString().slice(0, 10);
   const anchor = mode === 'demo' ? DEMO_DATE : today;
   const activeData = mode === 'demo' ? demoTrends : imported;
   const quarters = [...new Set([quarter, ...nextQuarters(new Date(`${anchor}T12:00:00`))])].sort();
   const currentNav = NAV.find(n => n.id === view);
-  const [title, subtitle] = PAGE_COPY[view];
+  const [title, subtitle] = PAGE_COPY[view] || PAGE_COPY.overview;
   const filtered = useMemo(() => filterTrends(activeData, { market, category, festival, platform: view === 'trends' ? platform : 'all', query, days, anchor, channel: view === 'trends' ? 'social' : view === 'retail' ? 'retail' : 'all' }), [activeData, market, category, festival, platform, query, days, anchor, view]);
   const visibleTrends = useMemo(() => {
     const list = view === 'saved' ? filtered.filter(t => saved.includes(t.id)) : [...filtered];
@@ -214,6 +221,24 @@ export default function App() {
   const highPotential = filtered.filter(t => opportunityScore(t) >= 75);
   const avg = key => filtered.length ? Math.round(filtered.reduce((sum, trend) => sum + trend[key], 0) / filtered.length) : '—';
 
+  const navigate = useCallback((next, { fromHistory = false } = {}) => {
+    if (!fromHistory && window.location.hash !== `#${next}`) window.history.pushState(null, '', `#${next}`);
+    setView(next); setSidebarOpen(false); setQuery(''); setSort(next === 'retail' ? 'retail' : 'score');
+    setDetail(null); setEditor(null); setExportOpen(false); setHelp(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    cancelAnimationFrame(navigationFrame.current);
+    navigationFrame.current = requestAnimationFrame(() => titleRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      navigate(viewFromLocation(), { fromHistory: true });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => { window.removeEventListener('hashchange', onHashChange); cancelAnimationFrame(navigationFrame.current); };
+  }, [navigate]);
+  useEffect(() => { document.title = view === 'home' ? '观潮 TrendAtlas · 看见下一季' : `观潮 TrendAtlas · ${title}`; }, [view, title]);
+
   useEffect(() => {
     try {
       localStorage.setItem('trendatlas:mode', JSON.stringify(mode));
@@ -225,10 +250,10 @@ export default function App() {
     } catch { setStorageError(true); }
   }, [mode, imported, saved, plans, timing]);
   useEffect(() => {
-    const onKey = event => { if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !document.querySelector('dialog[open]')) { event.preventDefault(); searchRef.current?.focus(); } };
+    const onKey = event => { if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !document.querySelector('dialog[open]')) { event.preventDefault(); if (document.querySelector('.landing')) { navigate('overview'); requestAnimationFrame(() => searchRef.current?.focus()); } else searchRef.current?.focus(); } };
     document.addEventListener('keydown', onKey);
     return () => { document.removeEventListener('keydown', onKey); clearTimeout(toastTimer.current); };
-  }, []);
+  }, [navigate]);
   useEffect(() => {
     if (!sidebarOpen) {
       if (restoreSidebarFocus.current) {
@@ -259,7 +284,6 @@ export default function App() {
   }, [sidebarOpen]);
 
   const notify = (message, undo, action) => { clearTimeout(toastTimer.current); setToast({ message, undo, action }); toastTimer.current = setTimeout(() => setToast(null), undo || action ? 8000 : 4000); };
-  const navigate = next => { setView(next); setSidebarOpen(false); setQuery(''); setSort(next === 'retail' ? 'retail' : 'score'); window.scrollTo({ top: 0 }); requestAnimationFrame(() => titleRef.current?.focus()); };
   const resetFilters = () => { setMarket('all'); setCategory('all'); setFestival('all'); setPlatform('all'); setQuery(''); };
   const toggleSave = id => { setSaved(old => old.includes(id) ? old.filter(value => value !== id) : [...old, id]); notify(saved.includes(id) ? '已从灵感收藏中移除' : '已收入灵感收藏'); };
   const isPlanned = trend => currentPlans.some(p => p.trendId === trend.id);
@@ -281,11 +305,13 @@ export default function App() {
     query.trim() && { key: 'query', label: `关键词：${query.trim()}`, remove: () => setQuery('') },
   ].filter(Boolean);
 
+  if (view === 'home') return <HomePage onEnter={() => navigate('overview')} titleRef={titleRef} />;
+
   return <div className="app-shell">
-    <a className="skip-link" href="#main-content">跳转到主要内容</a>
+    <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); titleRef.current?.focus(); }}>跳转到主要内容</a>
     {sidebarOpen && <button className="sidebar-backdrop" aria-label="关闭导航菜单" onClick={() => { restoreSidebarFocus.current = true; setSidebarOpen(false); }} />}
     <aside className={`sidebar ${sidebarOpen ? 'is-open' : ''}`} role={sidebarOpen ? 'dialog' : undefined} aria-modal={sidebarOpen || undefined} aria-label="主导航菜单">
-      <button className="brand" onClick={() => navigate('overview')} aria-label="观潮 TrendAtlas 首页"><span className="brand-symbol"><Waves size={25} strokeWidth={2} /></span><span><b>观潮<span className="brand-period">.</span></b><small>TrendAtlas</small></span></button>
+      <button className="brand" onClick={() => navigate('home')} aria-label="观潮 TrendAtlas 首页"><BrandMark /></button>
       <div className="workspace-label"><span>欧美节日 · 家居研究</span><span>PRODUCT INTELLIGENCE</span></div>
       <nav aria-label="主导航">{NAV.map(({ id, label, icon: Icon }) => <button key={id} className={`nav-item ${view === id ? 'active' : ''}`} onClick={() => navigate(id)} aria-current={view === id ? 'page' : undefined}><Icon size={19} strokeWidth={1.7} /><span>{label}</span>{id === 'saved' && currentSaved.length > 0 ? <span className="nav-count">{currentSaved.length}</span> : id === 'overview' ? <span className="nav-active-dot" /> : null}</button>)}</nav>
       <div className="sidebar-season"><span className="season-kicker"><Sprout size={16} />为下一季，早一步</span><h3><strong>{quarter.replace('-', ' ')}</strong><span>企划</span></h3><p>{currentPlans.length ? `${currentPlans.length} 个设计方向正在酝酿` : '把好趋势，变成好产品'}</p><button onClick={() => navigate('planner')}>进入季度企划<ArrowUpRight size={16} /></button><span className="season-ornament" aria-hidden="true"><Leaf size={85} strokeWidth={.7} /></span></div>

@@ -8,7 +8,11 @@
     "dev": "node build.mjs --dev && vite",
     "build": "node build.mjs --dev && tsc --noEmit && vite build && node build.mjs",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "test:geometry": "node tests/geometry.test.mjs",
+    "preview": "vite preview",
+    "cover:generate": "python3 -B tools/cover_png.py",
+    "cover:check": "python3 -B tools/cover_png.py --check",
+    "test:cover": "python3 -B -m unittest discover -s tests -v"
   },
   "dependencies": {
     "@react-three/drei": "^9.114.3",

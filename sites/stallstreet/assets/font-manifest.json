@@ -1,0 +1,74 @@
+[
+  {
+    "family": "Fraunces",
+    "weight": "400",
+    "style": "normal",
+    "file": "assets/fonts/fraunces-400-normal-1a13692d.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "Fraunces",
+    "weight": "600",
+    "style": "normal",
+    "file": "assets/fonts/fraunces-600-normal-11682a05.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "Fraunces",
+    "weight": "700",
+    "style": "normal",
+    "file": "assets/fonts/fraunces-700-normal-cc613be9.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "Fraunces",
+    "weight": "900",
+    "style": "normal",
+    "file": "assets/fonts/fraunces-900-normal-8bc0d07c.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "Fraunces",
+    "weight": "600",
+    "style": "italic",
+    "file": "assets/fonts/fraunces-600-italic-926e7aef.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "DM Sans",
+    "weight": "400",
+    "style": "normal",
+    "file": "assets/fonts/dm-sans-400-normal-7cf8a1c1.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "DM Sans",
+    "weight": "500",
+    "style": "normal",
+    "file": "assets/fonts/dm-sans-500-normal-4a162522.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "DM Sans",
+    "weight": "700",
+    "style": "normal",
+    "file": "assets/fonts/dm-sans-700-normal-fc315581.woff2",
+    "license": "OFL-1.1",
+    "license_file": "assets/licenses/OFL-1.1.txt"
+  },
+  {
+    "family": "Special Elite",
+    "weight": "400",
+    "style": "normal",
+    "file": "assets/fonts/special-elite-400-normal-f6a504bc.woff2",
+    "license": "Apache-2.0",
+    "license_file": "assets/licenses/Apache-2.0.txt"
+  }
+]

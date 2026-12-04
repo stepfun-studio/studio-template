@@ -1,0 +1,73 @@
+{
+  "id": "starfall",
+  "checks": {
+    "desktop": {
+      "bodyText": "StarFall\n\nthe water remembers every falling star\n\nTouch water to leave a star · touch the same light to let it go\nPLAY\nSOUND\nRECORD\nEXPORT\nCLEAR\nCOMPOSE",
+      "canvases": [
+        {
+          "height": 800,
+          "width": 1280
+        },
+        {
+          "height": 800,
+          "width": 1280
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "StarFall — the water remembers every falling star",
+      "url": "http://127.0.0.1:8769/sites/starfall/",
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "media": {
+      "cover": [
+        1280,
+        720
+      ],
+      "decoded": true,
+      "duration": 8.278567,
+      "looped": true,
+      "played": true,
+      "sought": true,
+      "video": [
+        1280,
+        720
+      ]
+    },
+    "desktop_errors": [],
+    "mobile": {
+      "bodyText": "StarFall\n\nthe water remembers every falling star\n\nTouch water to leave a star · touch the same light to let it go\nPLAY\nSOUND\nRECORD\nEXPORT\nCLEAR\nCOMPOSE",
+      "canvases": [
+        {
+          "height": 844,
+          "width": 390
+        },
+        {
+          "height": 844,
+          "width": 390
+        }
+      ],
+      "images": [],
+      "optionalFaviconMissing": false,
+      "overflow": false,
+      "resources": [],
+      "title": "StarFall — the water remembers every falling star",
+      "url": "http://127.0.0.1:8769/sites/starfall/",
+      "viewport": [
+        390,
+        844
+      ]
+    },
+    "mobile_errors": []
+  },
+  "screenshots": [
+    "desktop.png",
+    "mobile.png"
+  ],
+  "passed": true
+}

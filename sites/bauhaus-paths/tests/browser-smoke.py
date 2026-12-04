@@ -6,11 +6,14 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=os.environ.get('BAUHAUS_BASE','http://127.0.0.1:8876/').rstrip('/')+'/'
 (ROOT/'qa').mkdir(exist_ok=True)
 CDP=os.environ.get('BAUHAUS_CDP','http://127.0.0.1:9223')
-CLI=['agent-browser','--session','bauhaus-prototype']
+CLI=['agent-browser','--session','bauhaus-prototype','--pin-tab']
 results=[]
 def run(*args):
     r=subprocess.run(CLI+list(map(str,args)),capture_output=True,text=True,timeout=25)
     if r.returncode:raise RuntimeError(f'{args[0]}: {r.stderr or r.stdout}')
+    if args[0] in ('open','back','forward'):
+        tabs=json.loads(run('tab','--json'))['data']['tabs']
+        run('tab',next(tab['tabId'] for tab in tabs if tab['active']))
     return r.stdout.strip()
 def ev(expression):
     value=json.loads(run('eval',expression))
@@ -25,7 +28,33 @@ def capture(name,full=False):
     args=['screenshot']+(['--full'] if full else [])+[str(ROOT/'qa'/name)]
     return run(*args)
 try:
-    run('connect',CDP);run('set','viewport',1440,900)
+    run('connect',CDP);run('tab','new',BASE+'?qa=setup');run('set','viewport',1280,720)
+    run('open',BASE+'?qa=cover')
+    check('default entry shows the cover and isolates the reader',ev('JSON.stringify({view:document.documentElement.dataset.view,hidden:document.querySelector("#reading").hidden,inert:document.querySelector("#reading").inert})')=={'view':'cover','hidden':True,'inert':True})
+    metrics=ev('JSON.stringify({w:innerWidth,scroll:document.documentElement.scrollWidth,bottom:document.querySelector("#cover").getBoundingClientRect().bottom,height:innerHeight})')
+    check('cover fits a 16:9 laptop frame',metrics['scroll']<=metrics['w'] and metrics['bottom']<=metrics['height']+1,metrics)
+    run('press','ArrowRight');check('cover keyboard does not turn the hidden book',state()['committed']==0 and not state()['moving'])
+    run('click','#cover-swap-colours');run('click','#cover-show-values')
+    exercise=ev('JSON.stringify({colours:[...document.querySelectorAll(".colour-patch")].map(e=>getComputedStyle(e).backgroundColor),studies:[...document.querySelectorAll(".colour-study")].map(e=>({swapped:e.classList.contains("is-swapped"),shown:e.classList.contains("show-values")}))})')
+    check('cover and book share one equal-grey exercise state',len(set(exercise['colours']))==1 and len(exercise['studies'])==2 and all(x['swapped'] and x['shown'] for x in exercise['studies']),exercise)
+    capture('cover-exercise-revealed.png')
+    run('click','#cover [data-open-spread="2"]')
+    entered=ev('JSON.stringify({state:BauhausBook.getState().committed,hash:location.hash,hidden:document.querySelector("#cover").hidden})')
+    check('cover experiment entry opens the second spread',entered=={'state':1,'hash':'#spread-2','hidden':True},entered)
+    run('back');run('wait','--fn','document.documentElement.dataset.view === "cover" && document.querySelector("#cover").contains(document.activeElement)')
+    returned=ev('JSON.stringify({view:document.documentElement.dataset.view,inside:document.querySelector("#cover").contains(document.activeElement),inert:!!document.activeElement.closest("[inert]")})')
+    check('back restores the cover and accessible focus',returned=={'view':'cover','inside':True,'inert':False},returned)
+    run('forward');time.sleep(.8);check('forward restores the selected reading spread',state()['committed']==1 and ev('JSON.stringify(document.documentElement.dataset.view)')=='reader')
+    run('click','.identity');run('click','#cover .cover-contents a[href="#objects"]')
+    run('wait','--fn','document.activeElement.id === "objects-heading" && document.querySelector("#object-canvas").width > 0')
+    check('cover object entry reveals a working focused model chapter',ev('JSON.stringify({hash:location.hash,focus:document.activeElement.id,ready:document.querySelector("#object-layout").classList.contains("webgl-ready"),width:document.querySelector("#object-canvas").width})')['focus']=='objects-heading' and ev('JSON.stringify(document.querySelector("#object-canvas").width)')>0)
+    run('click','.identity');run('click','.source-link')
+    check('cover sources entry opens the sourced explanation',ev('JSON.stringify({view:document.documentElement.dataset.view,open:document.querySelector("#sources").open,focus:document.activeElement.tagName})')=={'view':'reader','open':True,'focus':'SUMMARY'})
+    run('click','.identity');run('set','viewport',390,844)
+    check('mobile cover is a readable non-overflowing stack',ev('JSON.stringify({overflow:document.documentElement.scrollWidth>innerWidth,size:parseFloat(getComputedStyle(document.querySelector(".cover-title")).fontSize),columns:getComputedStyle(document.querySelector(".cover-main")).gridTemplateColumns.split(" ").length})')=={'overflow':False,'size':34,'columns':1})
+    capture('cover-mobile.png',True)
+    run('click','.cover-start');check('mobile cover opens the first spread immediately',state()['committed']==0 and ev('JSON.stringify(document.documentElement.dataset.view)')=='reader')
+    run('set','viewport',1440,900)
     run('open',(ROOT/'index.html').as_uri()+'#objects')
     direct=ev('JSON.stringify({url:location.protocol,webgl:!!window.BauhausObjects?.getState().webgl,ready:document.querySelector("#object-layout").classList.contains("webgl-ready"),canvas:document.querySelector("#object-canvas").width})')
     check('direct file open runs real WebGL rather than SVG fallback',direct['url']=='file:' and direct['webgl'] and direct['ready'] and direct['canvas']>0,direct)
@@ -79,7 +108,7 @@ try:
     run('click','.source-link')
     check('source panel opens and receives focus',ev('JSON.stringify({open:document.querySelector("#sources").open,focus:document.activeElement.tagName})')=={'open':True,'focus':'SUMMARY'})
     run('press','ArrowRight');check('source region does not intercept reading arrows',state()['committed']==0)
-    run('click','#sources > summary');run('click','.identity')
+    run('click','#sources > summary');run('click','.identity');run('click','.cover-start')
     run('set','viewport',1280,800)
     metrics=ev('JSON.stringify({w:innerWidth,scroll:document.documentElement.scrollWidth,extra:[...document.querySelectorAll(".page-body")].map(e=>e.scrollHeight-e.clientHeight)})')
     check('1280 desktop has no horizontal or inner-page overflow',metrics['scroll']<=metrics['w'] and max(metrics['extra'])<=1,metrics)
