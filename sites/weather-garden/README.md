@@ -140,5 +140,3 @@ agent-browser eval --stdin < sites/weather-garden/tests/cover-browser.js
 ## 已知边界
 
 需要现代浏览器；未认证真实 iOS/Android 设备性能，也没有原生安装包。存在风场/太阳进程的艺术化表达，不能用于专业灾害决策。数据服务可用性和额度受提供方约束；缓存/快照让页面仍可演示，但不意味着离线数据是新预报。无 WebGL 降级不是 3D 材质或手势的等价实现，不宣称全站 WCAG 合规。
-
-合并并不自动上架。由对应 Studio 环境负责人选择同时包含 catalog、源码和媒体的已合并完整 SHA，更新 `STUDIO_TEMPLATE_REF`，再验收 hover/聚焦、选中 composer、详情视频及失败回退；本 PR 不修改 Studio 配置或自动部署。参见[上架流程](../../docs/template-publishing.md)。

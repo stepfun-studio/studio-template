@@ -62,7 +62,7 @@ npm start
 
 封面为 1280×800 PNG（约 329 KiB）；视频为同画幅、20 fps、10.2 秒的 H.264 MP4（约 1.80 MiB），无音轨并启用 faststart。两者均通过完整解码及浏览器检查。
 
-登记：`autumn-letter` / `creative` / `sand`。清单、源码、封面和视频通过同一个 PR 提交。合并后由目标 Studio 环境负责人选取包含它们的已合并完整 SHA，更新服务端 `STUDIO_TEMPLATE_REF` 并完成画廊验收；PR 本身不代表已在 Studio 上架。参见[上架流程](../../docs/template-publishing.md)。
+模板在根 [catalog.json](../../catalog.json) 中登记为 `autumn-letter`，分类为 `creative`，色调为 `sand`。
 
 ## 许可与署名
 

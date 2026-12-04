@@ -91,8 +91,6 @@ periodic-table-3d/
 
 `python3 scripts/validate-catalog.py` 通过：6 scenes、11 templates；唯一 WARN 是既有 `step-studio` 封面超过建议 1 MiB，本模板无媒体告警，ffprobe 检查未跳过。根 `catalog.json` 是登记来源：`periodic-table-3d` / `creative` / `forest`；原有条目及相对顺序保持不变。
 
-**提交 PR 不代表已经上架。** 合并后由对应 Studio 环境负责人选择包含目录、源码和媒体的同一已合并完整 SHA，更新服务端 `STUDIO_TEMPLATE_REF`，再验收静态封面、hover/聚焦、选中 composer、详情视频和加载失败回退。本 PR 不修改 Studio 配置，不自动合并或部署。参见[上架流程](../../docs/template-publishing.md)。
-
 ## 许可与署名
 
 应用代码未指定独立开源许可证，不额外宣称 MIT 或无限制商用。以下依赖保留各自许可：

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validate catalog.json and gallery preview assets against the repository contract.
 
-Implements the checks from the README "Catalog: source of truth" and
-"Gallery preview assets" sections. Run from the repository root:
+Implements the checks from the README "Catalog" and "Gallery assets"
+sections. Run from the repository root:
 
     python3 scripts/validate-catalog.py
 
@@ -28,12 +28,11 @@ VIDEO_MAX_BYTES = 10 * 1024 * 1024         # 10 MiB
 VIDEO_MIN_SECONDS = 5
 VIDEO_MAX_SECONDS = 30
 
-# Templates grandfathered by the README before the PNG/MP4 pair rule:
-# pocket-planet keeps preview/cover.svg; plane-war keeps preview/hover.gif
-# via coverHover; aurora-launch / prism-studio / atelier
+# Templates grandfathered before the PNG/MP4 pair rule:
+# plane-war keeps preview/hover.gif via coverHover; aurora-launch / prism-studio / atelier
 # keep PNG covers without a video. New entries are NOT grandfathered.
 LEGACY_WITHOUT_VIDEO = {
-    "plane-war", "aurora-launch", "prism-studio", "atelier", "pocket-planet",
+    "plane-war", "aurora-launch", "prism-studio", "atelier",
 }
 
 errors: list[str] = []
