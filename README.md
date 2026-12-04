@@ -2,7 +2,7 @@
 
 English · [简体中文](./README.zh-CN.md)
 
-A collection of front-end website templates for StepFun Studio. This repository is for browsing and local previews, not for publishing templates to Studio.
+A collection of front-end website templates for StepFun Studio. This repository is for browsing and local previews.
 
 ## Preview locally
 

@@ -2,7 +2,7 @@
 
 [English](./README.md) · 简体中文
 
-这是 StepFun Studio 的前端网站模板合集，用于浏览和本地预览，不作为 Studio 模板的上架来源。
+这是 StepFun Studio 的前端网站模板合集，用于浏览和本地预览。
 
 ## 本地预览
 
