@@ -1,5 +1,7 @@
 # Showcase prompt 审计 · 2026-12-01
 
+> **2026-12-04 更新**：已复核最新已合并清单，共 **64 个模板、128 条双语文案**。「一日碳足迹」和「星落成曲」均已从仓库清单移除，线上未复验。详见[增量复核](#2026-12-04-增量复核)；其余章节保留 12 月 1 日审计快照。
+
 ## 范围与结论
 
 - 入口：<https://studio.stepfun.com/showcase>。
@@ -22,7 +24,7 @@
 6. 内容有误的 19 个模板同步修正中文／英文。除莫奈花园现成双语正文外，英文按采用的中文要求翻译并在 2000 字符内压缩，保留核心创作、视觉、交互与交付约束；省略次要几何常数和重复说明，不要求逐句等长。圣诞树以英文原始文件为依据整理双语正文。TrendAtlas 原文已是 prompt，仅英文超长，依据原文与本仓库 `DEVELOPER_PROMPT.md` 压缩。
 7. 羚迁浮境原文要求读取作者当时的 `demo02` 素材包，但这些历史路径不在模板运行目录中。本次以实际存在的 `index.html`、`source/` 和本地资源替代该依赖，保留最终版交互规则。
 
-修正后的完整中英文内容见根目录 [catalog.json](../catalog.json) 对应 ID 的 `description.zh` / `description.en`，MR diff 可直接逐项对照前后全文。
+本轮修正后的完整中英文内容见 [12 月 1 日合并快照的 catalog.json][dec01-catalog] 对应 ID 的 `description.zh` / `description.en`，可在 [!39][dec01-mr] 逐项对照前后全文。快照也保留了后来下架的条目。
 
 ## 问题清单（20 / 51）
 
@@ -87,7 +89,7 @@
 | `12` | 云的工厂 | “设计并实现……”；天气、云型、参数和云字明确 |
 | `stallstreet` | Stall Street | “制作一个……”；交易教学、挑战和本地记录明确 |
 
-## 验证与发布
+## 12 月 1 日验证与发布
 
 - `python3 scripts/validate-catalog.py`：6 scenes、51 templates，0 warnings，退出码 0。
 - `git diff --check`：通过。
@@ -95,8 +97,44 @@
 - 长度校验：全部 51 个模板的 102 条 description 均不超过 2000 Unicode 字符及 2000 UTF-16 代码单元；中文最长 1839，英文最长 1982。
 - 中英文均有可执行创作要求；无仅标题的 description，无“制作提示词与复现说明”等外围标签。
 - 来源检查区分了原提交 prompt、后整理说明和本次补写；独立元数据没有作为 prompt 正文使用。
-- 本 MR 提交的是目录内容修正。合并后由 Studio 发布流程选择包含修正的已合并 SHA，更新 `STUDIO_TEMPLATE_REF` 才会在生产页生效；本审计不宣称生产页已更新。
+- [!39][dec01-mr] 已合并。这是仓库清单变更；Studio 生产页是否生效取决于目标环境配置的 `STUDIO_TEMPLATE_REF`。
 
+## 2026-12-04 增量复核
+
+本轮核对的是[仓库 `main` 合并快照][dec04-catalog]（`4e4dbcc18e80517d81d76c85c366d4281b323d47`），不是生产画廊的实时快照。
+
+- 对比 12 月 1 日修正后的 51 个模板：**50 个仍在列，双语文案及相对顺序均未变**，其中包含原来修正的 19 个模板；`starfall` 是唯一不再在列的原审计条目。另有 14 个此前不在该快照的条目，其中包含恢复登记的开发者公寓。
+- 14 个新增或恢复登记的条目中，开发者公寓、糖晶都市、风格试衣间、Always Blossom、棱镜圣殿、海平面以下、教练，你什么成分？、潮间带、微境、The Starry Night、视觉大发现这 11 个模板的双语文案都直接描述了创作目标、视觉与交互。现有文案不等同于作者原始 prompt。
+- 全量 **128 条文案**均非空、不是仅标题，也没有原审计识别的说明性前缀；Unicode 字符数及 UTF-16 代码单元数均不超过 **2000**。中文最长 **1839**（`garden-maze`），英文最长 **1982**（`snowbound`）。
+- `python3 scripts/validate-catalog.py` 退出码 `0`：6 个分类、64 个模板；开发者公寓封面超过建议体积，当前环境跳过视频编码、音轨及时长探测。这些告警不影响本轮文案复核，不代表媒体已复验。
+
+### 已从清单移除
+
+| ID · 模板 | 合并状态 | 历史文案与保留内容 |
+| --- | --- | --- |
+| `yi-ri-tan-footprint` · 一日碳足迹 | [!79][carbon-unlist] 已合并；不计入这 64 个模板 | [下架前的双语文案][pre-unlist-catalog]和[最终版 prompt](../sites/yi-ri-tan-footprint/final_prompt.md)可追溯；源码、封面和视频均保留。 |
+| `starfall` · 星落成曲 | [!74][starfall-unlist] 已合并；不计入这 64 个模板 | 保留上文 12 月 1 日的审计记录；源码、封面和视频均保留。 |
+
+### 仍待补齐的创作 prompt
+
+以下 3 个模板虽然满足长度上限，但双语文案仍偏体验简介，只简述功能或玩法，未提供完整创作要求。继续保留现有文案；找到作者原始 prompt 后，再按[发布规范](./template-publishing.md#4-在同一个-pr-登记清单)整理双语正文，不用 README 或实现反推的内容冒充原文。
+
+| ID · 模板 | 已核对的来源 |
+| --- | --- |
+| `riso-studio` · RISO STUDIO | [导入时的最终版 Prompt 档案][riso-prompt]明确标为 `N/A`。 |
+| `aqua-piano` · 水面钢琴 | [导入核验记录][aqua-import]及[作品 README](../sites/aqua-piano/README.md)记录交付与操作，未找到独立创作 prompt。 |
+| `air-rights` · 航权：斑头雁 | [交付来源清单](../sites/air-rights/submission-provenance.json)及[作品 README](../sites/air-rights/README.md)记录源码、角色资产与玩法，未找到独立创作 prompt。 |
+
+本次只更新审计文档，不改清单或部署配置。要确认下架在线上生效，须核对目标 Studio 的 `STUDIO_TEMPLATE_REF` 并在真实画廊确认这两个 ID 不再展示。
+
+[dec01-mr]: https://gitlab.basemind.com/ai-studio/template/-/merge_requests/39
+[dec01-catalog]: https://gitlab.basemind.com/ai-studio/template/-/blob/681e04ef5ad210f99a4612af6c6e40274df1e8a3/catalog.json
+[dec04-catalog]: https://gitlab.basemind.com/ai-studio/template/-/blob/4e4dbcc18e80517d81d76c85c366d4281b323d47/catalog.json
+[pre-unlist-catalog]: https://gitlab.basemind.com/ai-studio/template/-/blob/b954056e0a02a1029c045fcd666f67244d4fd90e/catalog.json
+[carbon-unlist]: https://gitlab.basemind.com/ai-studio/template/-/merge_requests/79
+[starfall-unlist]: https://gitlab.basemind.com/ai-studio/template/-/merge_requests/74
+[riso-prompt]: https://gitlab.basemind.com/ai-studio/template/-/blob/69f4123d2d20f4494ea96ef3511c8d076cb66c36/sites/riso-studio/012.md
+[aqua-import]: https://gitlab.basemind.com/ai-studio/template/-/blob/a1e7c75a62cfbd6fdb70a8ccfdc928c43ebfe698/sites/aqua-piano/IMPORT_VERIFICATION.md
 [pixel]: https://github.com/Aesthetic-Education-Program/superdemo/blob/57c6f95329e6984e598c839c3268cc2022797e13/sites/pixel-loom/README.md
 [starfall]: https://github.com/Aesthetic-Education-Program/superdemo/blob/57c6f95329e6984e598c839c3268cc2022797e13/sites/starfall/PROMPT.md
 [mars]: https://github.com/Aesthetic-Education-Program/superdemo/blob/57c6f95329e6984e598c839c3268cc2022797e13/sites/07/PROMPT.md
