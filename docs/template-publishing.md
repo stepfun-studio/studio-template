@@ -60,7 +60,7 @@ sites/my-template/
   "id": "my-template",
   "scene": "tools",
   "title": { "zh": "示例工具", "en": "Example tool" },
-  "description": { "zh": "简明说明演示内容及能力边界。", "en": "Describe the demo and its limitations." },
+  "description": { "zh": "制作一个支持输入、实时预览与重置的工具，采用清晰简洁的布局，适配桌面和手机。", "en": "Create a tool with input, live preview and reset, using a clear layout for desktop and phones." },
   "dir": "sites/my-template",
   "tone": "ink",
   "cover": "sites/my-template/preview/cover.png",
@@ -72,6 +72,8 @@ sites/my-template/
 
 - `schemaVersion` 为 `1`；scene/template ID 唯一，`scene` 引用存在的分类。
 - `title.zh` / `title.en` 为非空字符串；建议同时填写双语 `description`。
+- `description` 作为画廊创作 prompt：尽量依据已有原始 prompt 整理，直接描述创作目标、视觉、交互与必要规则；中英文每条分别不超过 2000 字符（含空格、标点、换行，同时检查 Unicode 字符数与 UTF-16 长度）。
+- prompt 正文必须可独立理解，不写具体文件名、路径、扩展名或文件格式名，也不混入源码、构建脚本、审计命令和工程交付清单。将“保存 PNG”写成“保存图片”，将对素材文件的引用改为具体视觉要求；来源路径留在审计记录中。缺少原始 prompt 时如实记录，不把作品简介或实现反推内容称为原始 prompt。
 - `tone` 使用根规范列出的现有枚举；没有逐模板 `repo` 或 `ref`。
 - 所有目录/素材路径都是仓库根相对 POSIX 路径，无前导 `/`、`..`、URL 或本机路径；封面/视频位于自己的模板目录且使用上述固定文件名。
 - `previewUrl` 可省略；提供时必须是实际公开 HTTPS 演示地址，不是本地服务地址。没有线上 demo 时不要编造链接。
