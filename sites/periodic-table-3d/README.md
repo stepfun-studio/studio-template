@@ -98,4 +98,4 @@ periodic-table-3d/
 - **Three.js r160 / OrbitControls**：Copyright 2010–2023 three.js authors，MIT；完整文本见 [`src/vendor/LICENSE-three.txt`](./src/vendor/LICENSE-three.txt)，来源 [three.js r160 LICENSE](https://github.com/mrdoob/three.js/blob/r160/LICENSE)。
 - **PT Mono**：Copyright 2011 ParaType Ltd.，SIL Open Font License 1.1；保留字体名约束，字体文件未修改。完整文本见 [`src/vendor/OFL-PTMono.txt`](./src/vendor/OFL-PTMono.txt)，来源 [Google Fonts / PT Mono](https://github.com/google/fonts/tree/main/ofl/ptmono)。
 
-构建会将两份完整依赖许可放进生成 HTML 的 `script#third-party-notices[type="text/plain"]` 中，因此单独分发 HTML 也保留许可文本。系统字体不随本模板分发。设计技能仅用于实现指导，不是运行依赖，也不随模板打包。参见根 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
+构建会将两份完整依赖许可放进生成 HTML 的 `script#third-party-notices[type="text/plain"]` 中，因此单独分发 HTML 也保留许可文本。系统字体不随本模板分发。设计技能仅用于实现指导，不是运行依赖，也不随模板打包。
