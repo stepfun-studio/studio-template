@@ -1,6 +1,6 @@
 # 04 · 来棵圣诞树吧！/ Christmas Wonderland
 
-画廊模板 ID 为 `christmas-wonderland`，目录为 `sites/christmas-wonderland/`，分类为「3D」（`games`）。为避免与《末班车之前》的 `sites/04/` 冲突，使用独立目录；原始交付编号及 `04.html`、`04.md`、`thumbs/04.jpg` 文件名保留。
+画廊模板 ID 为 `christmas-wonderland`，目录为 `sites/christmas-wonderland/`，分类为「3D」（`games`）。与原始交付编号相同的《末班车之前》（`sites/before-the-last-tram/`）使用不同目录；本模板保留 `04.html`、`04.md`、`thumbs/04.jpg` 等原始文件名。
 
 一款纯黑星空下的粒子圣诞树互动网页。用户可上传自己和朋友的照片，制作双面相框挂饰，拖到树上、切换树色、点亮灯光，并导出个性化圣诞海报。
 

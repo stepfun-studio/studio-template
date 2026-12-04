@@ -286,7 +286,7 @@
       "previewVideo": "sites/pixel-loom/preview/video.mp4"
     },
     {
-      "id": "07",
+      "id": "ares-initiative",
       "scene": "creative",
       "title": {
         "zh": "火星殖民地建造模拟器",
@@ -296,13 +296,13 @@
         "zh": "你是一名资深创意前端工程师与交互设计师。请制作一个名为火星殖民地建造师（MARS COLONY BUILDER）的轻量级单文件网页互动作品。目标是让玩家在 10 秒内理解“先做什么”，并能轻松开始建造，而不是被密集数据包围。\n\n输出一个可双击运行的自包含 HTML 文件，所有 CSS、JavaScript、SVG、Canvas 绘制逻辑均内联。不依赖后端、构建工具、CDN、在线字体、外部图片、外部音频或外部链接。使用原生 HTML / CSS / JavaScript 与 Canvas 2D。使用 localStorage 自动保存殖民地状态。\n\n首屏视觉焦点必须中央火星地图，避免满屏数据、线条和面板。顶部只保留四个整齐的单行指标：预算、能源、水、人口。基地状态、环境、健康、科技、食物、氧气等次要信息收进按需打开的状态抽屉。左侧保留完整 15 类建筑目录，不得为了简洁而减少建筑数量。玩家第一次进入时，只展示当前最重要的一步引导，不显示大段说明。\n\n深色火星任务控制台风格，主色使用 #17141A、#FF784D、#78D6B5、#F5EDE5。地图使用程序化火星地形：陨石坑、岩屑、古河道、网格、沙尘、夜间灯光和生态穹顶。支持滚轮缩放、拖动平移、点击设施选择、拖动设施移动。提供网格开关、放大、缩小和重置视图按钮。\n\n选择建筑后点击网格部署。拖动已建设施可移动。点击设施打开“建筑档案”，可旋转或拆除。支持撤销、重置、重置后撤销。提供 1× / 2× / 4× 三个常用速度按钮和暂停按钮。时间倍速必须影响环境循环、资源生产、人口、预算和模拟时钟。桌面端：左侧完整建筑目录，中央地图，右侧按需状态抽屉。手机端：顶部保留预算与能源，建筑目录变为可横向滚动的紧凑托盘，地图仍占主要空间。",
         "en": "Act as a senior creative frontend engineer and interaction designer. Create a lightweight, single-file interactive webpage called MARS COLONY BUILDER. Help players understand their first action within ten seconds and start building easily instead of surrounding them with dense data.\n\nDeliver a self-contained HTML file that opens by double-clicking, with all CSS, JavaScript, SVG and Canvas drawing logic inline. Use native HTML, CSS, JavaScript and Canvas 2D, with no backend, build tools, CDN, online fonts, external images, audio or links. Automatically save the colony state in localStorage.\n\nMake the central Mars map the first-screen focal point. Keep only four tidy, single-line metrics at the top: budget, energy, water and population. Place secondary information such as base status, environment, health, technology, food and oxygen in an on-demand status drawer. Retain the complete 15-category building catalog on the left. On first use, show only the next essential onboarding action rather than a long explanation.\n\nUse a dark Mars mission-control style with #17141A, #FF784D, #78D6B5 and #F5EDE5. Draw procedural terrain with craters, debris, ancient riverbeds, a grid, dust, night lighting and ecological domes. Support wheel zoom, drag-to-pan, facility selection and dragging facilities to move them. Provide grid, zoom-in, zoom-out and reset-view controls.\n\nLet players select a building and click the grid to deploy it. Clicking a facility opens its building profile with rotation and demolition actions. Support undo, reset and undoing a reset. Provide 1×, 2× and 4× speed controls and pause; speed must affect environmental cycles, resource production, population, budget and the simulation clock. On desktop, place the complete catalog on the left, the map centrally and the optional status drawer on the right. On mobile, keep budget and energy at the top and use a horizontally scrolling compact building tray while giving most of the space to the map."
       },
-      "dir": "sites/07",
+      "dir": "sites/ares-initiative",
       "tone": "night",
-      "cover": "sites/07/preview/cover.png",
-      "previewVideo": "sites/07/preview/video.mp4"
+      "cover": "sites/ares-initiative/preview/cover.png",
+      "previewVideo": "sites/ares-initiative/preview/video.mp4"
     },
     {
-      "id": "084",
+      "id": "todays-little-things-settled",
       "scene": "games",
       "title": {
         "zh": "今天的小事，结个账",
@@ -312,13 +312,13 @@
         "zh": "制作一个名为《今天的小事，结个账》的中文 3D 互动网页 Demo：在雨夜便利店的微缩收银台前，用米饭、水杯、金币、太阳和乌云记录饮食、饮水、消费与心情；五件物件均可无限扫描，扫描后进入五格托盘，支持记录表单、台面旋转、动态雨幕、撕票、纸色墨色与装饰自定义、PNG 保存。交付为内联 Three.js 的自包含 HTML，离线可运行。",
         "en": "Build a Chinese 3D interactive web demo titled Today's Little Things, Settled: at a miniature rainy-night convenience-store checkout, use rice, a water cup, a coin, the sun, and a rain cloud to record meals, water, spending, and moods. Allow unlimited scans, a five-slot tray, record forms, workbench rotation, animated rain, receipt tearing, paper and ink colors, decorations, and PNG export. Deliver a self-contained HTML file with Three.js inlined for offline use."
       },
-      "dir": "sites/084",
+      "dir": "sites/todays-little-things-settled",
       "tone": "night",
-      "cover": "sites/084/preview/cover.png",
-      "previewVideo": "sites/084/preview/video.mp4"
+      "cover": "sites/todays-little-things-settled/preview/cover.png",
+      "previewVideo": "sites/todays-little-things-settled/preview/video.mp4"
     },
     {
-      "id": "002",
+      "id": "cyanotype-lab",
       "scene": "creative",
       "title": {
         "zh": "蓝晒实验室",
@@ -328,10 +328,10 @@
         "zh": "设计并实现《蓝晒实验室》：一款模拟植物蓝晒制作过程的响应式交互网页。以深蓝青花布料、水彩纸与原创 SVG 标本构成俯视工作台，玩家依次完成蘸墨涂布、拖拽构图、计时曝光和喷洒显影，生成专属植物蓝晒作品。",
         "en": "Design and build Cyanotype Lab, a responsive interactive webpage that simulates botanical cyanotype making. On a deep-blue floral workbench with watercolor paper and original SVG specimens, players coat the paper, arrange plants, expose, spray, and reveal a unique botanical print."
       },
-      "dir": "sites/002",
+      "dir": "sites/cyanotype-lab",
       "tone": "ink",
-      "cover": "sites/002/preview/cover.png",
-      "previewVideo": "sites/002/preview/video.mp4"
+      "cover": "sites/cyanotype-lab/preview/cover.png",
+      "previewVideo": "sites/cyanotype-lab/preview/video.mp4"
     },
     {
       "id": "poetry-in-bloom",
@@ -382,7 +382,7 @@
       "previewVideo": "sites/y2k-digital-playground/preview/video.mp4"
     },
     {
-      "id": "03",
+      "id": "space-observatory",
       "scene": "games",
       "title": {
         "zh": "太空观测站",
@@ -392,13 +392,13 @@
         "zh": "构建一个自包含的太空观测站：包括粒子星系、N 体引力太阳系、锁定跟随与自由飞行、轨道预测、截图，以及带科学标注的韦布影像档案。",
         "en": "Build a self-contained Space Observatory with particle galaxies, an N-body solar system, follow camera, free flight, trajectory prediction, screenshots, and a scientifically annotated Webb image archive."
       },
-      "dir": "sites/03",
+      "dir": "sites/space-observatory",
       "tone": "night",
-      "cover": "sites/03/preview/cover.png",
-      "previewVideo": "sites/03/preview/video.mp4"
+      "cover": "sites/space-observatory/preview/cover.png",
+      "previewVideo": "sites/space-observatory/preview/video.mp4"
     },
     {
-      "id": "021",
+      "id": "poems-under-the-lamplight",
       "scene": "sites",
       "title": {
         "zh": "灯下有诗",
@@ -408,13 +408,13 @@
         "zh": "设计一个名为《灯下有诗》的东方诗意互动网页。首页是一条深靛色夜廊，老梅探入画面，六盏灯依次垂下诗卷，分别为素方灯、六角灯、朱砂鱼灯、椭圆纱灯、海棠纱灯和竹篾渔灯，初始全部熄灭，纸、竹、木只保留冷灰环境光。读者横向巡廊，点击卷签进入对应诗人的完整场景：冬至驿舍、雨窗酒案、元夕街巷、风雪营帐、春窗灯剪与夜河小舟。入卷时只显示无字场景，点击画中的灯，先亮起一小簇暖光，再让诗题、全文、作者小像与简介同步缓缓显现；每读完一首，首页对应的灯便保持点亮，六卷读完后形成一条温暖完整的夜廊。视觉采用中国木版水印与古籍白描结合的语言，靛青、墨灰、暗赭为主，暖金只集中在灯身及照得到的位置，右侧保留深色阅读区。桌面左侧场景、右侧文字，手机竖屏上图下文，横屏左图右文。按钮使用无描边纸墨风，字体字号统一，点灯、显诗、合卷与换卷采用柔和缓动，避免爆闪、粒子与大幅位移，营造安静、克制、可慢慢阅读的东方夜色。",
         "en": "Design an Eastern poetic interactive webpage titled Poems Under the Lamplight. The homepage is a deep-indigo night corridor with an old plum tree reaching into the frame and six hanging poetry scrolls, each corresponding to a lamp: a plain square lamp, a hexagonal lamp, a cinnabar fish lamp, an oval gauze lamp, a crabapple gauze lamp, and a bamboo-woven fishing lamp. All begin unlit, with paper, bamboo, and wood retaining only cool gray ambient light. Readers move horizontally through the corridor and click a scroll label to enter the poet's full scene: a winter-solstice post station, a rainy-window wine table, a Lantern Festival street, a wind-and-snow military camp, a spring-window lamplit silhouette, and a night-river boat. On entry, only the wordless scene appears. Clicking the lamp first kindles a small warm glow, then slowly reveals the poem title, full text, portrait, and author introduction. Each completed poem leaves its lamp glowing on the homepage; after all six, the corridor becomes a complete, warm night scene. Combine Chinese woodblock printing with classical line drawing, using indigo, ink gray, and dark ochre, with warm gold confined to the lamps and the areas they illuminate. Keep a dark reading panel on the right. On desktop, place the scene on the left and text on the right; on mobile portrait, stack image above text; in landscape, keep scene left and text right. Use borderless paper-and-ink buttons with consistent typography, and soft easing for lighting, text reveal, closing, and switching. Avoid flashes, particles, and large movement, creating a quiet, restrained Eastern night for slow reading."
       },
-      "dir": "sites/021",
+      "dir": "sites/poems-under-the-lamplight",
       "tone": "night",
-      "cover": "sites/021/preview/cover.png",
-      "previewVideo": "sites/021/preview/video.mp4"
+      "cover": "sites/poems-under-the-lamplight/preview/cover.png",
+      "previewVideo": "sites/poems-under-the-lamplight/preview/video.mp4"
     },
     {
-      "id": "06",
+      "id": "pattern-lab",
       "scene": "tools",
       "title": {
         "zh": "纹样实验室",
@@ -424,10 +424,10 @@
         "zh": "打造一座可以亲手操作的数字纹样博物馆。用户可以选择传统纹样类型，调整结构、对称方式、颜色和复杂程度，实时生成独特的装饰图案。",
         "en": "Create a digital museum of patterns that users can interact with firsthand. Users can select from various traditional pattern types and adjust elements such as structure, symmetry, color, and complexity to generate unique decorative designs in real time."
       },
-      "dir": "sites/06",
+      "dir": "sites/pattern-lab",
       "tone": "sand",
-      "cover": "sites/06/preview/cover.png",
-      "previewVideo": "sites/06/preview/video.mp4"
+      "cover": "sites/pattern-lab/preview/cover.png",
+      "previewVideo": "sites/pattern-lab/preview/video.mp4"
     },
     {
       "id": "demo02-chiru-floating-realm",
@@ -447,7 +447,7 @@
       "previewUrl": "https://chiru-floating-realm.app.workbuddy.host/?sharecode=AEKQXCIJJC"
     },
     {
-      "id": "056",
+      "id": "volcanic-island",
       "scene": "games",
       "title": {
         "zh": "火山岛",
@@ -457,13 +457,13 @@
         "zh": "请使用 Three.js 制作一个可直接在浏览器运行的实时 3D 微缩火山岛，整体呈现博物馆地质展台的质感。所有几何、纹理、鱼群和粒子均实时生成，不使用外部图片、字体或音频。\n\n搭建低而宽的不对称玄武岩山体，火山口偏左后方并明显向内凹陷，口沿由高低错落的破碎岩石组成。山坡包含断开的岩台、放射状岩脊、冲刷沟、层状玄武岩和坡脚碎屑，左前方设置浅色砂滩，右侧不设置玄武岩柱，植被只在低处零星出现。从火口向右前方铺设弯曲熔岩沟，熔岩必须贴合真实地形高度。\n\n岛体置于方形透明海水切面中，岸边为浅蓝青，外海逐渐过渡为深青蓝。水面要有细波纹、少量斜向金色反光和柔和焦散，侧壁保持上浅下深。水下砂底、碎石和黑礁可见，山体从岸线向海床连续缓坡下降，不能出现竖直筒壁。\n\n背景为明亮暖米白展台，底部有接触阴影。夕阳固定在画面左上方，以低角度照亮山体，迎光岩面带琥珀色亮边，背光面呈冷灰色。默认镜头为略俯视的正面偏右视角，完整展示岛体、方形水块和火口，并支持拖动环绕、滚轮或双指缩放，以及正面、右侧、俯视三个正交视图。\n\n保留休眠、蓄压、喷发、冷却四个阶段。按住蓄压时压力持续上涨，松开或失焦后停止。提供轻喷、持续喷、强喷三档预设，以及风向、风力、黏度、热量、水量、波浪和透明度等参数，同时支持暂停、继续和重置，暂停恢复不能出现跳帧。\n\n喷发时先出现短而集中的橙色喷泉，再有火星沿弧线落下、暖灰烟柱随风扩散。熔岩沿岩沟贴地流动，中心细亮，边缘逐渐冷却为暗红和黑壳。火口岩浆使用细分的流体曲面，具有动态起伏、流动噪声、明亮裂缝和漂浮结壳，不能是平面圆片。暖光只照亮火口、熔岩及附近岩面与水面，砂滩和山体轮廓始终清楚。\n\n在前侧透明水域加入 5 条简洁的 3D 小鱼，包含鱼身、尾鳍、胸鳍和眼睛。鱼群沿不同深浅的弧线游动，尾巴轻摆，鱼头顺着游动方向转弯，并避开海岸和礁石，始终位于水面与海床之间。\n\n场景加载完成、镜头稳定后，自动演示一次约 3–4 秒的轻喷。火口先短暂变亮，再喷出小股岩浆，熔岩流到半山，烟量较轻。演示结束后提示“按住蓄压，再点喷发”。用户提前蓄压、喷发、暂停、切换预设或重置时，立即取消演示并执行用户操作，每次打开页面只自动演示一次。\n\n桌面采用中央大画布、右侧可收起窄参数面板和底部核心控制条。手机竖屏默认收起参数抽屉，横屏控制区不能遮挡火口。参数面板独立滚动，表单控件接收输入时快捷键不能抢操作。移动端需要限制 DPR、减少粒子和地形分段，不使用昂贵后处理。\n\n输出自包含 HTML，可直接双击运行。确保背面、侧面、俯视和桌面及手机横竖屏都能看到完整结构，并保留清晰的火山口、透明水体、鱼群和可操作的喷发控制。",
         "en": "Create a real-time Three.js miniature volcanic island resembling a museum geology display. Generate geometry, textures, fish and particles procedurally; use no external images, fonts or audio. Deliver self-contained HTML that opens offline by double-clicking.\n\nBuild a low, broad asymmetric basalt mountain with a recessed rear-left crater, broken rim, layered ridges and erosion channels. Add a pale front-left beach, sparse low vegetation and a curved lava channel toward the front right. Place it in a square transparent water section, pale cyan near shore and deep teal offshore, with ripples, caustics and a visible seabed. Slope the shore continuously underwater. Use a warm-ivory background, contact shadows and upper-left sunset light. Frame the whole island and crater; support orbit, wheel/pinch zoom and front/right/top views.\n\nImplement dormant, pressure-building, eruption and cooling phases. Hold to build pressure; release or focus loss stops it. Offer gentle, sustained and strong presets, wind, viscosity, heat, water, wave and transparency controls, plus pause/resume/reset without time jumps. Animate an orange fountain, arcing sparks, drifting smoke and terrain-following lava with bright centers and cooling crust. Crater magma must have moving fluid relief, cracks and floating crust, not a flat disc. Add five swimming 3D fish that avoid shore and reefs.\n\nAfter loading, demonstrate one gentle 3–4-second eruption, ending with a hold-pressure/erupt hint. Cancel immediately on user interaction. Use a large canvas, collapsible parameter panel and bottom controls; keep mobile controls clear of the crater. Scroll parameters independently and preserve form input. Limit mobile DPR, particles and terrain detail without expensive post-processing. Check complete geometry and usable controls from all views and both mobile orientations."
       },
-      "dir": "sites/056",
+      "dir": "sites/volcanic-island",
       "tone": "sea",
-      "cover": "sites/056/preview/cover.png",
-      "previewVideo": "sites/056/preview/video.mp4"
+      "cover": "sites/volcanic-island/preview/cover.png",
+      "previewVideo": "sites/volcanic-island/preview/video.mp4"
     },
     {
-      "id": "003",
+      "id": "emergence",
       "scene": "creative",
       "title": {
         "zh": "涌现",
@@ -473,10 +473,10 @@
         "zh": "制作一件可离线运行的生成式粒子交互作品，以局部运动形成集体结构为主题，包含 Vortex、Streams、Swarm 三种实时模式。观众通过鼠标、触摸或本地摄像头运动改变流场，并可使用种子、强度、速度、暂停、A3 导出与 12 秒录像功能。",
         "en": "Build an offline generative particle artwork about collective structure emerging from local motion. Include live Vortex, Streams, and Swarm modes shaped by mouse, touch, or local camera movement, with seed, strength, speed, pause, A3 export, and 12-second recording controls."
       },
-      "dir": "sites/003",
+      "dir": "sites/emergence",
       "tone": "night",
-      "cover": "sites/003/preview/cover.png",
-      "previewVideo": "sites/003/preview/video.mp4"
+      "cover": "sites/emergence/preview/cover.png",
+      "previewVideo": "sites/emergence/preview/video.mp4"
     },
     {
       "id": "miniature-playground",
@@ -799,7 +799,7 @@
       "previewVideo": "sites/t06-poem-receipt/preview/video.mp4"
     },
     {
-      "id": "007",
+      "id": "dwelling-in-light",
       "scene": "games",
       "title": {
         "zh": "栖光",
@@ -809,13 +809,13 @@
         "zh": "你是一名资深创意前端工程师与Three.js场景设计师。请从零生成《栖光·四季之间》自包含单文件HTML Demo，所有资源内联，可离线双击运行。首次进入让房间柔和淡入，再用5秒快进晨光、正午、暮色与夜灯，最后回到秋分15:30，让人先感到惊艳再自由探索；右上角提供“跳过”。默认画面中阳光穿过木格窗，在茶桌、茶壶、摊开的书和地板上形成清晰窗影。\n\n房间包含粉色灰泥墙、木地板、纱帘、蓝色榻凳、茶桌茶具、藤编地毯、木柜陶器和纸灯，茶壶手柄为贴合的C形陶瓷曲线。左上角为品牌标识，右上角为布置、重置与全屏；底部常驻播放、时间轴、四季切换和详情。天花板显示窗格投光，并可通过详情开关隐藏屋顶查看剖面。\n\n光照按纬度45°计算太阳方向，春分与秋分赤纬为0°，夏至+23.44°，冬至-23.44°，并据此得出昼夜长度。阳光、窗格阴影、地面光斑、体积光与天空连续平滑变化；傍晚纸灯渐亮，夜间保留冷色天光。四季树木分别为春五瓣花簇、夏浓密树冠、秋赭橙疏叶、冬裸枝积雪。\n\n时间轴支持00:00–24:00拖动与自动播放，支持旋转、缩放、重置视角和详情展开。布置面板可更换沙发面料、靠垫与地毯颜色，支持随机、重置和随季节配色；家具模式可选中长凳、茶桌、编织篮、木柜和纸灯桌，直接拖动移动，并支持收纳、放回、45°旋转、复位、随机摆放、全部收纳与全部放回；移动和旋转时自动检测碰撞，避免家具之间以及家具与窗帘、窗台、隔板等物体穿模。桌面单行布局，手机竖屏减少天花板占比，横屏保持紧凑；主要交互保持30 FPS以上。",
         "en": "Build Light Between Seasons with Three.js as self-contained, single-file HTML with inline resources, opening offline by double-clicking. Fade the room in, preview dawn, noon, dusk and lamplight over five seconds, then return to autumn-equinox 15:30. Provide Skip. Cast clear lattice-window sunlight across the tea table, teapot, open book and floor.\n\nInclude pink plaster walls, wood flooring, sheer curtains, a blue bench, tea set, woven rattan rug, cabinet with pottery and paper lamp. Give the teapot a fitted C-shaped handle. Place branding upper left, furnishing/reset/fullscreen upper right, and playback, timeline, seasons and details below. Show ceiling light projections and a hide-roof cutaway option.\n\nCalculate sunlight at latitude 45°, using declination 0° at equinoxes and ±23.44° at solstices to derive daylight duration. Smoothly update sunlight, window shadows, floor patches, volumetric light and sky. Light the paper lamp gradually at dusk; retain cool skylight at night. Trees show spring blossoms, dense summer foliage, sparse ochre autumn leaves and snowy bare winter branches.\n\nProvide a draggable, autoplaying 00:00–24:00 timeline, orbit, zoom, reset and details. Customize sofa fabric, cushion and rug colors with random/reset/seasonal palettes. Select and drag the bench, tea table, basket, cabinet and lamp table; support storing, restoring, 45° rotation, reset, random placement, store-all and restore-all. Detect collisions during movement and rotation against furniture, curtains, windowsills and partitions. Use one-row desktop controls, less ceiling in mobile portrait and compact landscape controls. Keep core interactions above 30 FPS."
       },
-      "dir": "sites/007",
+      "dir": "sites/dwelling-in-light",
       "tone": "forest",
-      "cover": "sites/007/preview/cover.png",
-      "previewVideo": "sites/007/preview/video.mp4"
+      "cover": "sites/dwelling-in-light/preview/cover.png",
+      "previewVideo": "sites/dwelling-in-light/preview/video.mp4"
     },
     {
-      "id": "08",
+      "id": "generative-cosmic-art-canvas",
       "scene": "games",
       "title": {
         "zh": "生成式宇宙艺术画布",
@@ -825,13 +825,13 @@
         "zh": "创建一个未来宇宙艺术实验装置。用户通过调整参数和上传自己的图片生成独一无二的宇宙结构，包括星云、粒子旋涡、星系、分形和能量流。这是一个真正可操作的生成艺术工具，每次参数变化都会产生实时视觉反馈。",
         "en": "Create an artistic experimental installation centered on a futuristic universe. Users can generate unique cosmic structures—such as nebulae, particle vortices, galaxies, fractals, and energy flows—by adjusting parameters and uploading their own images. This is a fully functional generative art tool that provides real-time visual feedback with every change to the parameters."
       },
-      "dir": "sites/08",
+      "dir": "sites/generative-cosmic-art-canvas",
       "tone": "ink",
-      "cover": "sites/08/preview/cover.png",
-      "previewVideo": "sites/08/preview/video.mp4"
+      "cover": "sites/generative-cosmic-art-canvas/preview/cover.png",
+      "previewVideo": "sites/generative-cosmic-art-canvas/preview/video.mp4"
     },
     {
-      "id": "09",
+      "id": "fluid-emotional-particles",
       "scene": "creative",
       "title": {
         "zh": "流动情绪粒子",
@@ -841,13 +841,13 @@
         "zh": "设计并实现《流动情绪粒子》：将抽象情绪转化为动态生成艺术。用户通过选择情绪、调整强度和色彩，让屏幕中的粒子形成不同的流动、扩散、旋转和聚合形态。",
         "en": "Design and build Fluid Emotional Particles, a generative artwork that transforms abstract emotions into dynamic particle art. Users select an emotion and adjust intensity and color to make particles flow, diffuse, rotate, and coalesce into distinct patterns."
       },
-      "dir": "sites/09",
+      "dir": "sites/fluid-emotional-particles",
       "tone": "night",
-      "cover": "sites/09/preview/cover.png",
-      "previewVideo": "sites/09/preview/video.mp4"
+      "cover": "sites/fluid-emotional-particles/preview/cover.png",
+      "previewVideo": "sites/fluid-emotional-particles/preview/video.mp4"
     },
     {
-      "id": "04",
+      "id": "before-the-last-tram",
       "scene": "games",
       "title": {
         "zh": "末班车之前",
@@ -857,10 +857,10 @@
         "zh": "设计并实现《末班车之前》：一款原创 Three.js 像素微缩站台 Demo。以冬季雪夜为初始场景，包含 1 号社区站台与 2 号现代站台；玩家可扳道岔、拉铃迎车、开关车门、点击奖励，并在四季与天气变化中观察车站。保留雪夜末班车停靠、暖黄灯光从双开门涌入站台的标志性瞬间。",
         "en": "Design and build Before the Last Tram, an original Three.js pixel-miniature station demo. Start on a snowy winter night with a community platform and a modern platform. Players switch tracks, ring for the train, open the doors, unlock rewards, and watch the station change through four seasons and weather. Preserve the signature moment when the last tram stops on a snowy night and warm light spills onto the platform through its double doors."
       },
-      "dir": "sites/04",
+      "dir": "sites/before-the-last-tram",
       "tone": "night",
-      "cover": "sites/04/preview/cover.png",
-      "previewVideo": "sites/04/preview/video.mp4"
+      "cover": "sites/before-the-last-tram/preview/cover.png",
+      "previewVideo": "sites/before-the-last-tram/preview/video.mp4"
     },
     {
       "id": "christmas-wonderland",
@@ -911,7 +911,7 @@
       "previewVideo": "sites/oneballthreecourt/preview/video.mp4"
     },
     {
-      "id": "004",
+      "id": "nature-collection",
       "scene": "creative",
       "title": {
         "zh": "收藏大自然",
@@ -921,13 +921,13 @@
         "zh": "设计并实现《收藏大自然》：一款以自然采集为主题的单文件互动网页。在比屏幕更大的柔软草地上按住划动，采集野花、蘑菇或落叶，松手后收藏依次飞入箩筐；支持三种版本、分类统计、本地最高纪录、物种手绘画像与科普资料卡，没有倒计时和失败。",
         "en": "Design and build Nature Collection, a single-file nature-collecting webpage. Drag across a soft meadow larger than the screen to gather wildflowers, mushrooms, or fallen leaves, then watch them fly into a basket. Includes three versions, category counts, local best scores, hand-drawn species portraits, and knowledge cards, with no timer or failure."
       },
-      "dir": "sites/004",
+      "dir": "sites/nature-collection",
       "tone": "forest",
-      "cover": "sites/004/preview/cover.png",
-      "previewVideo": "sites/004/preview/video.mp4"
+      "cover": "sites/nature-collection/preview/cover.png",
+      "previewVideo": "sites/nature-collection/preview/video.mp4"
     },
     {
-      "id": "001",
+      "id": "tear-up-a-landscape-painting",
       "scene": "creative",
       "title": {
         "zh": "撕一幅风景画",
@@ -937,10 +937,10 @@
         "zh": "请制作一个名为《撕一幅风景画》的离线手工剪纸拼贴网页。提供山坡、草原、河谷、瀑布、麦浪和森林六套主题，每套由六层纸片构成，并允许自定义拼贴。用户沿朱红虚线在完整纸面上裁剪，松手后自动连接起终点、提取内部纸片；支持从纸边到纸边裁剪并选择保留哪一片，处理自交与多余纸耳。点击“保留纸片”后进入画框，调整位置再贴上，支持拖动、旋转、缩放、翻转、层级调整、删除、重剪和撤销。提供卡纸、宣纸、瓦楞纸、牛皮纸、压纹纸和硫酸纸六种纹理，以及作品名、底纸色、纸色和材质自定义。让六层纸片逐渐组成完整风景成为核心体验，预览页可导出 1440×960 PNG 和可编辑 SVG。适配桌面、手机竖屏及横屏，交付可直接双击运行、无需安装依赖的自包含 HTML。",
         "en": "Create an offline paper-cut collage webpage called Tearing a Landscape. Provide six themes—hills, grasslands, valleys, waterfalls, wheat fields and forests—each formed from six paper layers, plus custom collages. Let users cut along vermilion dashed guides on a complete sheet. On release, automatically join the endpoints and extract the interior piece. Support edge-to-edge cuts with a choice of which piece to keep, handling self-intersections and stray paper tabs. After Keep Piece, move into the frame to position and paste it, with dragging, rotation, scaling, flipping, layer ordering, deletion, recutting and undo. Offer cardstock, xuan paper, corrugated paper, kraft paper, embossed paper and tracing-paper textures, plus custom artwork names, backing colors, paper colors and materials. Make the gradual assembly of six layers into a landscape the core experience. Export 1440×960 PNGs and editable SVGs from the preview. Support desktop and both mobile orientations, and deliver self-contained HTML that opens by double-clicking without dependency installation."
       },
-      "dir": "sites/001",
+      "dir": "sites/tear-up-a-landscape-painting",
       "tone": "forest",
-      "cover": "sites/001/preview/cover.png",
-      "previewVideo": "sites/001/preview/video.mp4"
+      "cover": "sites/tear-up-a-landscape-painting/preview/cover.png",
+      "previewVideo": "sites/tear-up-a-landscape-painting/preview/video.mp4"
     },
     {
       "id": "garden-maze",
@@ -959,7 +959,7 @@
       "previewVideo": "sites/garden-maze/preview/video.mp4"
     },
     {
-      "id": "11",
+      "id": "ink-flow",
       "scene": "tools",
       "title": {
         "zh": "墨迹山河",
@@ -969,13 +969,13 @@
         "zh": "请制作一件名为「墨迹山河」的自包含交互式中国数字水墨作品。作品必须为单个 HTML 文件，使用原生 HTML、CSS、JavaScript 与 Canvas 2D 实现，双击即可运行，不依赖后端、外部链接、在线字体或外部素材。\n\n画面为宣纸质感的水墨山水，包含远山、中山、前景、水面、云雾、树木、人物、小舟、亭台、桥梁、芦苇、瀑布与飞鸟等意象。提供至少九种笔触：浓墨、淡墨、飞白、晕染、山石皴法、焦墨、湿笔、点苔、游丝；至少五种墨色：墨黑、花青、赭石、石绿、朱砂。生成结果必须具有传统水墨特征：不规则墨渍、浓淡层次、干笔、飞白、皴擦、墨粒、纸张纤维与柔和云雾，避免光滑的数字插画感。\n\n用户可用鼠标、触控笔或手指在画布上作画，笔触大小、浓度、晕染程度可调。点击「生成山河」时，不得要求用户重新绘制。系统必须分析当前画面的全部有效笔触，提炼山形位置、走向、起伏、笔墨密度与主要墨色。山河模式优先使用精确矢量笔触；自由作画模式从 Canvas 像素中提炼轮廓。生成山脊必须忠实跟随用户笔触的位置、走向与起伏，不得随机翻转、重排或大幅缩放主山体。多条笔触分别形成对应山体，并继承各自墨色；额外远山与前景仅沿原笔触做少量偏移。图层为空时可使用随机山河作为回退。支持撤销、重做、清空、随机灵感、云雾/远山/流水开关、朱砂印章开关与 PNG 导出。不显示图层列表、新建图层、图层显隐、图层排序或图层透明度选项；作品保持单画布逻辑。\n\n生成时完整替换当前画布，不保留原稿残影。不使用破碎的轮廓遮罩；生成内容必须铺满整张画布。四边加入淡墨气氛与细微墨点，避免出现无图案的空白边缘。取消会制造大量透明缺口的全局纸纤维擦除与山体内部擦除，确保山河完整。兼容 Chrome、Edge、Safari 最近两个大版本，手机端可触控。",
         "en": "Create Ink Landscapes, an interactive Chinese ink-wash artwork in one self-contained HTML file using native HTML/CSS/JavaScript and Canvas 2D. Open offline by double-clicking, without a backend, external links, fonts or assets.\n\nDraw xuan-paper landscapes with layered mountains, water, mist, trees, people, boats, pavilions, bridges, reeds, waterfalls and birds. Provide nine brushes: dense/light ink, flying white, wash, mountain texture, dry dark ink, wet brush, moss dots and fine lines. Include ink black, indigo, ochre, mineral green and cinnabar. Preserve irregular stains, tonal variation, dry brush, ink grains and paper fibers rather than smooth digital illustration.\n\nPaint with mouse, stylus or touch, adjusting size, concentration and diffusion. Generate Landscape analyzes every existing valid stroke without requiring redrawing. Use vector strokes in landscape mode and pixel contours in free-paint mode. Ridges must follow stroke position, direction and shape without arbitrary flipping, reordering or rescaling. Map each stroke to its own mountain and color, adding only slightly offset background/foreground forms. Generate random terrain only on an empty canvas.\n\nSupport undo/redo, clear, random inspiration, mist/mountains/water toggles, a cinnabar seal and PNG export. Keep a single canvas without layer-management controls. Generation replaces the whole canvas without residual drawings or broken masks. Fill edges with pale ink and fine dots; avoid erasure that leaves transparent gaps. Support recent Chrome, Edge and Safari versions and mobile touch."
       },
-      "dir": "sites/11",
+      "dir": "sites/ink-flow",
       "tone": "sand",
-      "cover": "sites/11/preview/cover.png",
-      "previewVideo": "sites/11/preview/video.mp4"
+      "cover": "sites/ink-flow/preview/cover.png",
+      "previewVideo": "sites/ink-flow/preview/video.mp4"
     },
     {
-      "id": "13",
+      "id": "sound-garden",
       "scene": "creative",
       "title": {
         "zh": "声音生成艺术花园",
@@ -985,13 +985,13 @@
         "zh": "请制作一个名为「声音生成艺术花园 / SOUND GARDEN」的自包含单文件交互式数字艺术作品。作品必须使用原生 HTML、CSS、JavaScript、Canvas 2D 与 Web Audio API，所有样式、脚本、图标与声音均内联，不依赖后端、CDN、在线字体、外部图片或音频文件。双击 HTML 即可运行，并兼容 Chrome、Edge、Safari 最近两个大版本及手机触控。\n\n构建一座深色、通透、带有空气感的“声音花园”：音符落下后会生长为发光的花朵，实时音频以短暂声波环附着在新花周围。画面应优雅、安静、具有生成艺术质感，避免传统 Dashboard 或游戏化界面。\n\n用户进入后通过音阶按钮或键盘 A S D F G H J 演奏，Z / X 切换八度。每次发声都会在花园中生成一朵花，花朵位置带有确定性随机分布与避碰，避免同列音符严重重叠。点击花朵可查看声音档案，包括音名、音色、波形、结构、音量、频率与生成时间。提供花园、声波、混合三种观察模式。声波与混合模式强化新花周围的实时声波反应。新花出现后，在其周围绘制约 1.5 秒的声波环与频谱短线；声波环跟随花朵位置并随音频能量变化，不出现固定中央波形或固定中央反应花。支持麦克风、本地音频文件、系统/标签页音频作为外部声源。外部声音经过实时分析后生成花朵；麦克风默认不回放以避免啸叫。提供静音、音量、BPM、节拍器、密度、音阶、根音、花朵结构、暂停动态、随机一朵、重新生成、撤销与清空花园等控制。保留内部旋律录制与回放逻辑，但默认隐藏录制器 UI，避免界面拥挤。\n\n在舞台左侧提供四个始终可见的快捷配方按钮，并显示对应操作提示：空灵花园：Bell + Sine + 五声音阶 + 68 BPM + 稀疏密度 + 螺旋花；云雾花园：Pad + Triangle + 小调 + 60 BPM + 较高密度 + 多层花；脉冲花园：Pluck + Square + 五声音阶 + 132 BPM + 中低密度 + 几何花；野声花园：Pure + Sawtooth + 大调 + 104 BPM + 高密度 + 自动结构。点击配方后同步更新音色、波形、音阶、根音、BPM、密度、结构、按钮状态与提示文案，新生成的音符立即使用该配方。\n\n桌面端显示右侧控制面板与底部音阶 dock。手机端控制面板收纳为“调音”抽屉，音阶按钮足够大，支持触控。支持 prefers-reduced-motion，减少摆动、呼吸与过渡动画。音频需要用户手势启动；若浏览器限制麦克风或屏幕共享权限，应给出明确提示。",
         "en": "Create SOUND GARDEN as self-contained HTML using native HTML/CSS/JavaScript, Canvas 2D and Web Audio. Inline styles, scripts, icons and synthesized sounds; use no backend, CDN, online fonts or external media. Support offline opening, desktop browsers and mobile touch.\n\nBuild a dark, airy generative garden where notes grow into luminous flowers. Play with scale buttons or A S D F G H J; Z/X changes octave. Place flowers with deterministic randomness and collision avoidance. Clicking one reveals note, timbre, waveform, structure, volume, frequency and time. Offer Garden, Wave and Mixed views. Show audio-reactive rings and spectrum marks around each new flower for about 1.5 seconds, following the flower rather than a fixed center.\n\nAnalyze microphone, local audio and system/tab audio to grow flowers. Disable microphone monitoring by default. Provide mute, volume, BPM, metronome, density, scale, root, structure, motion pause, random flower, regenerate, undo and clear. Retain melody recording/playback internally while hiding its UI by default.\n\nKeep four recipe buttons visible: Ethereal—Bell/Sine/pentatonic/68 BPM/sparse/spiral; Mist—Pad/Triangle/minor/60 BPM/denser/layered; Pulse—Pluck/Square/pentatonic/132 BPM/medium-low density/geometric; Wild—Pure/Sawtooth/major/104 BPM/dense/automatic. Each selection synchronizes all parameters, button state and hints, applying immediately to new notes.\n\nUse a right panel and bottom note dock on desktop; a Tuning drawer and large touch controls on mobile. Respect reduced motion and provide focus styles and readable labels. Start audio only after a user gesture and explain denied microphone or screen-sharing permissions."
       },
-      "dir": "sites/13",
+      "dir": "sites/sound-garden",
       "tone": "night",
-      "cover": "sites/13/preview/cover.png",
-      "previewVideo": "sites/13/preview/video.mp4"
+      "cover": "sites/sound-garden/preview/cover.png",
+      "previewVideo": "sites/sound-garden/preview/video.mp4"
     },
     {
-      "id": "10",
+      "id": "character-evolution",
       "scene": "sites",
       "title": {
         "zh": "汉字的前世今生",
@@ -1001,13 +1001,13 @@
         "zh": "设计并实现《汉字的前世今生》：一款自包含、可离线运行的单文件交互网页。以纸本编辑设计呈现汉字从历史字形到现代结构再进入生成艺术的视觉场景；支持 10,203 字检索、真实笔画中心轨迹与部件拆解、历史时间轴、英文释义、系统语音朗读和 PNG 导出。初始字为「山」，兼容桌面与手机触控，不依赖后端、CDN 或在线字体。",
         "en": "Design and build Character Evolution, a self-contained offline single-file interactive webpage. Using an editorial paper-and-ink visual language, it presents Chinese characters from historical glyphs through modern structure and into generative art. Support search across 10,203 characters, real stroke-centerline and component deconstruction, a historical timeline, English meanings, system speech, and PNG export. Start with 山, support desktop and mobile touch, and require no backend, CDN, or online fonts."
       },
-      "dir": "sites/10",
+      "dir": "sites/character-evolution",
       "tone": "sea",
-      "cover": "sites/10/preview/cover.png",
-      "previewVideo": "sites/10/preview/video.mp4"
+      "cover": "sites/character-evolution/preview/cover.png",
+      "previewVideo": "sites/character-evolution/preview/video.mp4"
     },
     {
-      "id": "15",
+      "id": "gem-atelier",
       "scene": "creative",
       "title": {
         "zh": "宝石工坊",
@@ -1017,13 +1017,13 @@
         "zh": "制作一个可离线运行的单文件互动网页作品：玩家在温暖、精致的珠宝工坊中，把一块原石加工成独一无二的宝石，再完成切割、研磨、抛光、首饰设计与镶嵌，最终揭示并收藏成品。\n\n原生 HTML / CSS / JavaScript，使用 Canvas 2D、Pointer Events、Web Audio 与 localStorage。所有图形、图标、音效均由代码实时生成；不引用外部图片、字体、音频、CDN 或网络接口。单个 HTML 文件，双击即可运行，无需后端。兼容 Chrome、Edge、Safari 最近两个大版本，支持手机触控。保持单件作品只有一颗宝石，宝石数据从原石阶段到最终收藏不得改变或复制。\n\n主题：复古而优雅的宝石工坊，暖金色灯光、深色木质工作台、天鹅绒垫、工具与珠宝陈列。界面支持中英文切换，移动端无横向溢出。\n\n选择原石：提供多种宝石与岩壳组合。敲碎岩壳：点击或触摸岩壳区域进行敲击；长按蓄力决定轻敲、普通敲击或重敲。轻敲使晶体逐步变大；重敲剥离范围更大，但会使晶体变小；尺寸范围约为初始尺寸的 78%–128%；每次有效敲击都可能改变形状与刻面数量；外壳碎块快速下落、碰撞、扬尘，并配有敲击音效与画面震动。切割：48 个不可重复扇区，切割器必须沿宝石实际轮廓移动；偏离导轨不能推进进度。研磨与抛光：延续同一颗宝石的轮廓、刻面与尺寸。首饰设计：选择戒指、项链或手镯，以及金属、链长、镶口款式。镶嵌：拖拽宝石到镶口，逐颗闭合爪钉；支持撤销与重做。揭示与收藏：展示成品、宝石参数与唯一编号，并保存到本地收藏柜。\n\n支持圆形、椭圆形、梨形、马眼形、祖母绿形、公主方、垫形、心形、蛋面等形状。每颗宝石具有独立的颜色、名称、图标、岩壳 Voronoi 分区与最终轮廓。形状变化需同步影响切割导轨、镶口、爪钉、包边和最终饰品底座。戒指、项链、手镯的底座必须贴合宝石真实轮廓，不能统一使用圆形座。所有关键操作同时支持鼠标与触控。使用确定性随机生成岩壳分区，保证同一原石可复现。收藏数据保存于 localStorage。切割进度不可通过抖动、瞬移或重复路径刷取。所有阶段保持同一颗宝石，最终收藏的形状、刻面与尺寸参数正确。",
         "en": "Create an offline, single-file jewelry workshop where players transform a raw stone through cutting, grinding, polishing, jewelry design and setting, then reveal and collect the result. Use native HTML/CSS/JavaScript, Canvas 2D, Pointer Events, Web Audio and localStorage. Generate visuals and sounds in code without external assets, CDNs or APIs. Open by double-clicking, with desktop and mobile touch support. Preserve one gemstone's identity throughout, without substitution or duplication.\n\nUse warm golden light, a dark wooden bench, velvet pads, tools and jewelry displays. Support Chinese/English switching without mobile overflow. Offer multiple gems and rock shells. Click/touch to strike, holding to charge light, normal or heavy blows. Light blows enlarge the crystal; heavy blows remove more shell but shrink it, within roughly 78%–128% of initial size. Update shape and facets with fragments, dust, sound and subtle shake.\n\nCut along the actual contour through 48 non-repeatable sectors; off-guide movement, jitter and repeated paths must not advance progress. Preserve contour, facets and size through grinding and polishing. Choose ring/necklace/bracelet, metal, chain length and setting. Drag the gem into place and close prongs individually, with undo/redo. Reveal parameters and a unique ID, saving to a local collection.\n\nSupport round, oval, pear, marquise, emerald, princess, cushion, heart and cabochon shapes. Use deterministic Voronoi shell divisions and distinct colors, names and contours. Update guides, settings, prongs, bezels and jewelry bases when shape changes; fit each base to the real contour rather than a universal circle. Keep every stage and final collection consistent, supporting mouse and touch."
       },
-      "dir": "sites/15",
+      "dir": "sites/gem-atelier",
       "tone": "sand",
-      "cover": "sites/15/preview/cover.png",
-      "previewVideo": "sites/15/preview/video.mp4"
+      "cover": "sites/gem-atelier/preview/cover.png",
+      "previewVideo": "sites/gem-atelier/preview/video.mp4"
     },
     {
-      "id": "12",
+      "id": "cloud-factory",
       "scene": "creative",
       "title": {
         "zh": "云的工厂",
@@ -1033,13 +1033,13 @@
         "zh": "设计并实现《云的工厂》：一个自包含单文件天气艺术实验室，使用原生 HTML/CSS/JavaScript 与 Canvas 2D 实时生成八种云、大气光照、风场与天气事件；支持风力、湿度、温度、云量和时间交互，并让用户输入英文或中文，生成连续、柔软、不规则、边缘羽化的云字。",
         "en": "Design and build Cloud Factory, a self-contained weather-art laboratory using native HTML/CSS/JavaScript and Canvas 2D. Render eight cloud families, atmospheric light, wind fields, and weather events in real time; expose wind, humidity, temperature, density, and time controls; and turn English or Chinese input into continuous, soft, irregular, feathered cloud lettering."
       },
-      "dir": "sites/12",
+      "dir": "sites/cloud-factory",
       "tone": "lilac",
-      "cover": "sites/12/preview/cover.png",
-      "previewVideo": "sites/12/preview/video.mp4"
+      "cover": "sites/cloud-factory/preview/cover.png",
+      "previewVideo": "sites/cloud-factory/preview/video.mp4"
     },
     {
-      "id": "083",
+      "id": "telephone-booth",
       "scene": "games",
       "title": {
         "zh": "电话亭",
@@ -1049,10 +1049,10 @@
         "zh": "请用 Three.js 制作一个名为《电话亭》的交互式微缩场景网页：银杏树下放置红色电话亭，周围以分层花草、踏步石和短木凳构成小景。支持拖动环绕、滚轮或双指缩放，通过右上角控件切换昼夜以及晴、雨、雪天气。点击电话亭推门进入，点击听筒摘起或放回，支持连续拨号，输入第 11 位号码后触发接通结局。适配桌面鼠标和手机触控，交付可离线双击运行的自包含 HTML，并提供可编辑源码。",
         "en": "Use Three.js to create an interactive miniature-scene webpage called Telephone Booth. Place a red phone booth beneath a ginkgo tree, surrounded by layered flowers and foliage, stepping stones and a short wooden bench. Support drag orbit and wheel or pinch zoom, with top-right controls for day/night and sunny, rainy or snowy weather. Clicking the booth opens the door and enters it; clicking the receiver picks it up or puts it back. Allow consecutive dialing and trigger the connected ending when the 11th digit is entered. Support desktop mouse and mobile touch, and deliver self-contained HTML that opens offline by double-clicking, together with editable source."
       },
-      "dir": "sites/083",
+      "dir": "sites/telephone-booth",
       "tone": "night",
-      "cover": "sites/083/preview/cover.png",
-      "previewVideo": "sites/083/preview/video.mp4"
+      "cover": "sites/telephone-booth/preview/cover.png",
+      "previewVideo": "sites/telephone-booth/preview/video.mp4"
     },
     {
       "id": "stallstreet",
