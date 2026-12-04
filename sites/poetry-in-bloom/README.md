@@ -48,7 +48,7 @@ npm run build -- --base=./
 - 汉字笔画数据：[Hanzi Writer Data](https://github.com/chanind/hanzi-writer-data)，来源于 [Make Me a Hanzi](https://github.com/skishore/makemeahanzi)，遵循 Arphic Public License。
 - 字体：Songti SC 与 Baskerville 的展示用子集，字体权利归各自权利人所有。
 - 花卉、宣纸纹理与界面图形：本作品原创资源。
-- 第三方资源详细说明见仓库根目录 `THIRD_PARTY_NOTICES.md`。
+- 第三方资源详细说明见本模板的 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 
 ## 预览素材
 

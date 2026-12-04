@@ -62,7 +62,7 @@ MP4：约 **15.13 秒**、H.264、30fps、yuv420p、无音轨，FFmpeg 开启 fa
 - 点阵实现参考用户提供的 StepFun 品牌 UIUX 技能中 `dotmatrix.js` 的几何规则与采样思路（P/d=1.35、七行英文标题）。不是 StepFun 官方硬件宣传；技能包本身不在此分发，其独立许可未声明。
 - Gloock / Crimson Pro / Work Sans：内嵌拉丁字符 WOFF2 子集，SIL OFL 1.1；保留版权和许可。
 - IBM Plex Mono：内嵌原始、未经修改的 Regular TTF；不分发保留字体名 Plex 的修改子集。
-- 完整版权及许可证位于 `licenses/`，亦嵌入 HTML 注释，单文件复制仍保留字体许可。参见仓库根 `THIRD_PARTY_NOTICES.md`。
+- 完整版权及许可证位于 [`licenses/`](./licenses/)，亦嵌入 HTML 注释，单文件复制仍保留字体许可。
 
 ## 本次验证
 

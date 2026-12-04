@@ -139,7 +139,7 @@ cat > "$SITES/dashboard/index.html" <<'HTML'
 HTML
 cat > "$SITES/dashboard/ATTRIBUTION.txt" <<EOF
 UI kit: Tabler (https://tabler.io) — MIT License
-This page loads Tabler from jsDelivr CDN; see THIRD_PARTY_NOTICES.md in repo root.
+This page loads Tabler from jsDelivr CDN. Upstream license: https://github.com/tabler/tabler/blob/dev/LICENSE
 EOF
 
 echo "Done. Sites under $SITES"
